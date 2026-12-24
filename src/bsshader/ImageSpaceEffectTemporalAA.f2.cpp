@@ -1,10 +1,10 @@
 // Functions of bsshader/ImageSpaceEffectTemporalAA in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428742e0
 namespace ns_ImageSpaceEffectTemporalAA_UpdateParams {
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2,

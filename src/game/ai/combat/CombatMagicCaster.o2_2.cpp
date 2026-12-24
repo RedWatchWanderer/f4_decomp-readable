@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
+#include "shared/Shared.h"
 
 // @f4 0x1410679c0
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm {
@@ -2955,13 +2958,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor();
@@ -2987,13 +2983,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3021,13 +3010,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon();
@@ -3053,13 +3035,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3087,13 +3062,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm();
@@ -3119,13 +3087,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3153,13 +3114,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight();
@@ -3185,13 +3139,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3219,13 +3166,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze();
@@ -3251,13 +3191,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3285,13 +3218,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore();
@@ -3317,13 +3243,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3351,13 +3270,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger();
@@ -3383,13 +3295,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3417,13 +3322,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
@@ -3449,13 +3347,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3483,13 +3374,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor();
@@ -3515,13 +3399,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3549,13 +3426,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon();
@@ -3581,13 +3451,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3615,13 +3478,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm();
@@ -3647,13 +3503,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3681,13 +3530,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight();
@@ -3713,13 +3555,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3747,13 +3582,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze();
@@ -3779,13 +3607,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3813,13 +3634,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore();
@@ -3845,13 +3659,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3879,13 +3686,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger();
@@ -3911,13 +3711,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -3945,13 +3738,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
@@ -3977,13 +3763,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4011,13 +3790,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor();
@@ -4043,13 +3815,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4077,13 +3842,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon();
@@ -4109,13 +3867,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4143,13 +3894,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm();
@@ -4175,13 +3919,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4209,13 +3946,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight();
@@ -4241,13 +3971,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4275,13 +3998,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze();
@@ -4308,13 +4024,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate();
@@ -4340,13 +4049,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4400,13 +4102,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger();
@@ -4432,13 +4127,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4466,13 +4154,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
@@ -4498,13 +4179,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4532,13 +4206,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor();
@@ -4564,13 +4231,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4598,13 +4258,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon();
@@ -4630,13 +4283,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4664,13 +4310,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm();
@@ -4696,13 +4335,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4730,13 +4362,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight();
@@ -4763,13 +4388,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
@@ -4795,13 +4413,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4857,13 +4468,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore();
@@ -4890,13 +4494,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript();
@@ -4922,13 +4519,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -4989,13 +4579,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
@@ -5022,13 +4605,6 @@ namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard();
@@ -5054,13 +4630,6 @@ namespace ns_CombatInventoryItemPotion_dtor {
 // CombatInventoryItemPotion_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -5117,13 +4686,6 @@ namespace ns_CombatInventoryItemStaff_dtor {
 // CombatInventoryItemStaff_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -16358,16 +15920,6 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_Co
 // AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase: deleting destructor of a creator for CombatObjectBase
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

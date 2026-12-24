@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <stdlib.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1401e6a80
 namespace ns_TESActorUtils_lambda_3917b636_operator_call {
@@ -24,13 +26,6 @@ bool TESActorUtils_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1401e6ad0
 namespace ns_TESActorUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -95,12 +90,6 @@ extern void __cdecl atexit_BSFixedString_QEmptyString_empty();
 extern int __cdecl atexit(void (*func)());
 extern uint32_t BSFixedString_QLength(const void* str);
 extern uint32_t BGSEquipIndex_DEFAULT;
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class TESRace
 {
@@ -281,13 +270,6 @@ bool TESActorUtils_lambda_59c32d61_helper_func_cdecl(void** handle)
 
 // @f4 0x1401e6ea0
 namespace ns_TESActorUtils_lambda_257183ab_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -308,13 +290,6 @@ bool TESActorUtils_lambda_257183ab_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1401e6ef0
 namespace ns_TESActorUtils_lambda_257183ab_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

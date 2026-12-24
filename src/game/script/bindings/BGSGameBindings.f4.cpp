@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/VMRefHandle.h"
+#include "shared/VarType.h"
 
 // @f4 0x1413c00e0
 namespace ns_GameScript_st_Game_AdvanceSkill {
@@ -849,13 +851,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -993,13 +988,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -5157,7 +5145,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -5166,12 +5153,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -5537,7 +5518,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -5573,7 +5553,6 @@ public:
 };
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, float, BSFixedString const &>::StubHandler<float, BSFixedString const &, true, NativeFunction1<BSScript::StaticFunctionTag, float, BSFixedString const &>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, void*, BSFixedString const &), BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString
@@ -5624,7 +5603,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -5633,12 +5611,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -6004,7 +5976,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -6040,7 +6011,6 @@ public:
 };
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, BSFixedString const &>::StubHandler<BSFixedString, BSFixedString const &, true, NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, BSFixedString const &>::DummyStruct>::CallStub(Variable&, BSFixedString (*)(IVirtualMachine*, unsigned int, void*, BSFixedString const &), BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings

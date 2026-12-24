@@ -25,6 +25,8 @@
 #include <winhttp.h>
 #include <stdexcept>
 #include <Windows.h>
+#include "shared/MovePair.h"
+#include "shared/Tail.h"
 
 // @f4 0x1425a80c0
 namespace ns_bnet_impl_Memory_PlacementNew_StringCountryPair {
@@ -6494,12 +6496,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -7256,12 +7252,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -7331,12 +7321,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -7364,17 +7348,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_CdpFileInfoResult[];
     extern void* bnet_CallbackBind_vftable_CdpFileInfoResult[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -7409,12 +7382,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_CdpFileInfoResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -7486,12 +7453,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -7519,17 +7480,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_CdpKeyResult[];
     extern void* bnet_CallbackBind_vftable_CdpKeyResult[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -7564,12 +7514,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_CdpKeyResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -7641,12 +7585,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -7674,17 +7612,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_FileChunk[];
     extern void* bnet_CallbackBind_vftable_FileChunk_DownloadFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -7719,12 +7646,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_FileChunk), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -9869,12 +9790,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -9944,12 +9859,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -9977,17 +9886,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_LegalDocument[];
     extern void* bnet_CallbackBind_vftable_LegalDocument_ListLegalDocumentsFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -10022,12 +9920,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_LegalDocument), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -10518,12 +10410,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -10551,17 +10437,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_LegalDocument[];
     extern void* bnet_CallbackBind_vftable_LegalDocument_AccountQuickCreateFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -10596,12 +10471,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_LegalDocument), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -10673,12 +10542,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -10706,17 +10569,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_BeamUserData[];
     extern void* bnet_CallbackBind_vftable_BeamUserData[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -10751,12 +10603,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_BeamUserData), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {

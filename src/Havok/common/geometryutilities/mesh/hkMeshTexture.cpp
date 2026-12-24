@@ -1,5 +1,6 @@
 // Functions of Havok/common/geometryutilities/mesh/hkMeshTexture in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141ffff20
 namespace ns_hkMeshTexture_Sampler_ctor {
@@ -83,12 +84,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

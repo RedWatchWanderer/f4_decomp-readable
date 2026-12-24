@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141c46230
 namespace ns_NiSequenceStreamHelper_LoadBinary {
@@ -121,12 +122,6 @@ void CreateNS_NiSequenceStreamHelper_Create(void)
 
 // @f4 0x141c46340
 namespace ns_NiSequenceStreamHelper_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiObjectNET_ctor(ConstructedObject* object);
 

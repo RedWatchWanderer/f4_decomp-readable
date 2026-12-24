@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x14078c1b0
 namespace ns_NavMeshSearchMaxCost_ctor {
@@ -37,7 +38,6 @@ Object* NavMeshSearchMaxCost_ctor(Object* apThis, unsigned __int64 auiArg1, unsi
 
 // @f4 0x14078c230
 namespace ns_NavMeshSearchMaxCost_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NavMeshSearchMaxCost_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 

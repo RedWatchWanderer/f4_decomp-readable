@@ -15,6 +15,15 @@
 #include "BSSpinLock.h"
 #include <limits.h>
 #include <intrin.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerList.h"
 
 // @f4 0x1404e7250
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -42,15 +51,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3689,12 +3689,6 @@ bool TESScriptCompiler_lambda_70a65a26_operator_call(const uint32_t& key, void* 
 
 // @f4 0x1404edc80
 namespace ns_TESScriptCompiler_lambda_c54b83fc_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -3709,12 +3703,6 @@ bool TESScriptCompiler_lambda_c54b83fc_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1404edd00
 namespace ns_TESScriptCompiler_lambda_b2238477_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -3765,15 +3753,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -3792,13 +3771,6 @@ bool TESScriptCompiler_lambda_9d1976e6_operator_call(void* unused, Record** reco
 
 // @f4 0x1404ede50
 namespace ns_TESScriptCompiler_lambda_9d1976e6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3829,15 +3801,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -3856,13 +3819,6 @@ bool TESScriptCompiler_lambda_8189c6e1_operator_call(void* unused, Record** reco
 
 // @f4 0x1404edf00
 namespace ns_TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3885,20 +3841,6 @@ bool TESScriptCompiler_lambda_8189c6e1_helper_func_cdecl(ManagedObject* const& o
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7(PointerList* list, MatchContext* context) {
@@ -3988,11 +3930,6 @@ uint64_t SCRIPT_WORD_ctor(uint64_t arg1)
 
 // @f4 0x1404ee290
 namespace ns_BSSimpleList_SCRIPT_LINE_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -4624,19 +4561,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESScriptCompiler()
 
 // @f4 0x142b6c5f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

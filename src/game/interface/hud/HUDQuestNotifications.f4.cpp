@@ -12,6 +12,9 @@
 #include <type_traits>
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueEventSink.h"
 
 // @f4 0x140a83bc0
 namespace ns_HUDQuestVaultBoy_dtor {
@@ -937,17 +940,6 @@ const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 // nsHUDModes::QQuestUpdateModesA  src: PC_PDB_2019 0x140a4fa40
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 
-// A sink that keeps the last value of an event.  src: PC_PDB_2019 (class name); size src: reasoned (0x18 between
-// the sinks)
-template <class Event>
-class BSTValueEventSink {
-public:
-    // BSTValueEventSink::BSTValueEventSink  src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-
-    uint8_t pad00[0x18];
-};
-
 // How fast quest updates fade.  src: PC_PDB_2019 (bound name)
 extern SettingT<INISettingCollection> fQuestFadePerSecond;
 
@@ -1005,7 +997,6 @@ public:
  virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent)BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent->source.UnregisterSink(this);}
 };
 struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject {unsigned char storage[72];public:virtual ~BSGFxDisplayObject();};
 class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class HUDQuestUpdates:public HUDComponentBase {
@@ -1332,23 +1323,6 @@ public:
     const char* pString;
 };
 
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -1496,23 +1470,6 @@ public:
     ~BSFixedStringCS();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

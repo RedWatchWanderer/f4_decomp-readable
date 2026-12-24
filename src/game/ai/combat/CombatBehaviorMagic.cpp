@@ -10,6 +10,16 @@
 #include <string.h>
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BehaviorThread.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/DispatchObject.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/Member8_Object.h"
+#include "shared/PointerList.h"
 
 // @f4 0x14115e6c0
 namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
@@ -79,13 +89,6 @@ bool CombatBehaviorMagic_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x14115e780
 namespace ns_CombatBehaviorMagic_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1236,11 +1239,6 @@ void CombatBehaviorCastImmediateSpell_SaveGame(Source* self, ByteArray* array)
 namespace ns_CombatBehaviorCastImmediateSpell_LoadGame {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -1565,11 +1563,6 @@ void SavedRecord::CombatBehaviorCastConcentrationSpell_SaveGame(WriteBuffer* buf
 namespace ns_CombatBehaviorCastConcentrationSpell_LoadGame {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -1588,12 +1581,6 @@ void CombatBehaviorCastConcentrationSpell_LoadGame(Object* apThis, unsigned __in
 
 // @f4 0x141161230
 namespace ns_CombatBehaviorMagic_lambda_14e183bb_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1667,13 +1654,6 @@ bool CombatBehaviorMagic_lambda_3ff29791_helper_func_cdecl(void* entry)
 
 // @f4 0x141161430
 namespace ns_CombatBehaviorMagic_lambda_bb457d99_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1694,13 +1674,6 @@ bool CombatBehaviorMagic_lambda_bb457d99_operator_call(void* context, ManagedObj
 
 // @f4 0x141161480
 namespace ns_CombatBehaviorMagic_lambda_bb457d99_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1721,13 +1694,6 @@ bool CombatBehaviorMagic_lambda_bb457d99_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x1411614e0
 namespace ns_CombatBehaviorMagic_lambda_50634135_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1748,13 +1714,6 @@ bool CombatBehaviorMagic_lambda_50634135_operator_call(void* context, ManagedObj
 
 // @f4 0x141161530
 namespace ns_CombatBehaviorMagic_lambda_50634135_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2206,10 +2165,6 @@ void* CombatBehaviorTree_AddValueNode_MagicSystem_CastingType(void* apThis)
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -3079,20 +3034,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -3374,7 +3315,6 @@ Object* CombatBehaviorTreeNodeObject1_CombatBehaviorCastImmediateSpell_bool_ctor
 
 // @f4 0x141162850
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCastConcentrationSpell_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorCastConcentrationSpell[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3410,7 +3350,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411628b0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3664,18 +3603,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextMagic_dtor(void* object) {
@@ -3695,18 +3622,6 @@ namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMagic {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(void* object);
@@ -4234,12 +4149,6 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextMagic_Abort()
 
 // @f4 0x1411633b0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
@@ -5454,10 +5363,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_GetType()
 // @f4 0x141163fc0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextMagic {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -5997,12 +5902,6 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, St
 
 // @f4 0x141164620
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCastConcentrationSpell {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorCastConcentrationSpell_Update(void* object);
 
@@ -6021,12 +5920,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCas
 
 // @f4 0x141164630
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorCastImmediateSpell_Update(void* object);
 
@@ -6045,12 +5938,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmedi
 
 // @f4 0x141164640
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorPrepareDualCast_Update(void* object);
 

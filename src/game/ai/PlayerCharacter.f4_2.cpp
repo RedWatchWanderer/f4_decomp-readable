@@ -8,6 +8,8 @@
 #include "BSSimpleList.h"
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "shared/BSIRagdollDriver.h"
+#include "shared/IMovementPlayerControlsFilter.h"
 
 // @f4 0x140ea0240
 namespace ns_PlayerCharacter_SetParentCell {
@@ -895,7 +897,6 @@ class Perks;
 struct Modifiers { float fModifiers[3]; };
 struct AITimeStamp { float fTimeStamp; };
 
-
 class TESWorldSpace;
 class NiCamera;
 class NiObjectNET;
@@ -925,7 +926,6 @@ public:
     TESObjectCELL* GetCellFromCellCoord(int aiX, int aiY, TESWorldSpace* apWorldSpace, bool abCreate);
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
-
 
 class NiUpdateData
 {
@@ -1162,7 +1162,6 @@ enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
 class MenuOpenCloseEvent; struct PositionPlayerEvent;
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
-class IMovementPlayerControlsFilter { public: virtual ~IMovementPlayerControlsFilter(); };
 class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;
 class TESQuestStageItem; class BGSInstancedQuestObjective; class TESQuest; class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
@@ -1870,12 +1869,6 @@ public:
 struct BSIntrusiveRefCounted
 {
     volatile uint32_t uiRefCount;
-};
-
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
 };
 
 // BSTEventSource layout: lock, sinks, pending registers, pending unregisters, notifying flag.

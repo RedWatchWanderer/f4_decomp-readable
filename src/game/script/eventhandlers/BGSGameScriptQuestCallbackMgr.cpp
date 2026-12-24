@@ -11,6 +11,10 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x1413496c0
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call {
@@ -932,12 +936,6 @@ namespace GameScript
 
 // @f4 0x14134d000
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_bf689864_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -994,13 +992,6 @@ bool BGSGameScriptQuestCallbackMgr_lambda_405f8d89_operator_call(const Event* ev
 
 // @f4 0x14134d110
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_a426612e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1021,13 +1012,6 @@ bool BGSGameScriptQuestCallbackMgr_lambda_a426612e_operator_call(void* context, 
 
 // @f4 0x14134d160
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_a426612e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5233,12 +5217,6 @@ void BSTArray<GameScript::ScriptWithStage, BSTArrayHeapAllocator>::DestructItems
 
 // @f4 0x141351ba0
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_DestructItems {
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
 struct Entry
 {
     uint64_t key;
@@ -7270,16 +7248,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x141353720
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_5 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_WaitingOnProcessEventScripts(HashMap* map);
@@ -7304,16 +7272,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 
 // @f4 0x1413537b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_6 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts(HashMap* map);
@@ -7338,16 +7296,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 
 // @f4 0x141353840
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_7 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts(HashMap* map);
@@ -7372,16 +7320,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 
 // @f4 0x1413538d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptQuestCallbackMgr_8 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_WaitingOnQuestStartScripts(HashMap* map);

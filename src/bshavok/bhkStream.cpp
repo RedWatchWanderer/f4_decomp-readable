@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "shared/NiBinaryStream.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141db9990
 namespace ns_hkMath_quadFabs_bhkStream {
@@ -630,36 +632,6 @@ void bhkStream::LoadBinary(NiStream& arStream, hkQsTransformf& arTransf)
 
 // @f4 0x141dbac00
 namespace ns_NiBinaryStreamSave_hkVector4f {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -723,18 +695,6 @@ void NiBinaryStreamSave<hkVector4f>(NiBinaryStream& stream, hkVector4f* values, 
 
 // @f4 0x141dbac20
 namespace ns_NiStreamSaveBinary_hkVector4f {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];

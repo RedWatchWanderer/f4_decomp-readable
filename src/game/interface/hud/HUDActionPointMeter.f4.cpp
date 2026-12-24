@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // @f4 0x140a033f0
 #pragma push_macro("SF_INLINE")
@@ -200,11 +201,6 @@ public:
 };
 struct ApplyColorUpdateEvent;
 
-// The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)
-class UsesBSGFXFunctionHandler {
-public:
-    uint8_t pad00[0x18];
-};
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:

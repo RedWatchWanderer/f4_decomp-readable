@@ -11,6 +11,7 @@
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x14013fdb0
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
@@ -30,13 +31,6 @@ bool BGSIdleCollection_lambda_3917b636_operator_call(const uint32_t& key, void* 
 
 // @f4 0x14013fe00
 namespace ns_BGSIdleCollection_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -444,13 +438,6 @@ bool BGSIdleCollection_lambda_63b9d3bb_helper_func_cdecl(void* const& item)
 
 // @f4 0x140140cf0
 namespace ns_BGSIdleCollection_lambda_b04e91e7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -471,13 +458,6 @@ bool BGSIdleCollection_lambda_b04e91e7_operator_call(void* context, ManagedObjec
 
 // @f4 0x140140d40
 namespace ns_BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

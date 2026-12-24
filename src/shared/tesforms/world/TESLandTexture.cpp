@@ -10,6 +10,12 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <float.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1403aac00
 namespace ns_TESLandTexture_lambda_3917b636_operator_call {
@@ -37,15 +43,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -298,14 +295,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
-
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
@@ -448,7 +437,6 @@ public:
 
     uint8_t pad08[0x10 - 0x08];
 };
-
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -905,15 +893,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -932,13 +911,6 @@ bool TESLandTexture_lambda_f9728c43_operator_call(void* unused, Record** recordS
 
 // @f4 0x1403ab820
 namespace ns_TESLandTexture_lambda_f9728c43_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -959,26 +931,7 @@ bool TESLandTexture_lambda_f9728c43_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x1403ab8b0
 namespace ns_ConcreteFormFactory_TESLandTexture_23_ctor {
-class TESForm;
 class TESLandTexture;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1003,11 +956,6 @@ ConcreteFormFactory<TESLandTexture, 23>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1403ab920
 namespace ns_BSSimpleList_TESGrass_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1034,26 +982,7 @@ void BSSimpleList_TESGrass_dtor(ListNode* list)
 
 // @f4 0x1403ab9c0
 namespace ns_ConcreteFormFactory_TESLandTexture_23_dtor {
-class TESForm;
 class TESLandTexture;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

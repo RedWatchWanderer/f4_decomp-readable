@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include <new>
 #include <cstdint>
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x141765020
 namespace ns_hkMath_quadAsin_hkInertiaTensorComputer {
@@ -710,13 +711,6 @@ OutputSlot* hkInertiaTensorComputer_computeConvexHullMassProperties(OutputSlot* 
 
 // @f4 0x141766dc0
 namespace ns_hkInertiaTensorComputer_computeApproximateConvexHullMassProperties {
-struct hkStridedVertices
-{
-    const float* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
-
 struct hkMassProperties
 {
     float m_volume;

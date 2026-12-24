@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <type_traits>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140c5b200
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
@@ -21,13 +25,6 @@ bool DisguiseEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140c5b250
 namespace ns_DisguiseEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -595,11 +592,6 @@ struct Cls {
     void* unk00;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls* self, void* obj)
 {
     void* result = nullptr;
@@ -713,13 +705,6 @@ bool DisguiseEffect_lambda_9ef6b578_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140c5bb10
 namespace ns_DisguiseEffect_lambda_0cb161a9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -740,13 +725,6 @@ bool DisguiseEffect_lambda_0cb161a9_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140c5bb60
 namespace ns_DisguiseEffect_lambda_0cb161a9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -831,13 +809,6 @@ bool DisguiseEffect_lambda_2b534564_operator_call(const void*, Asset* const& ent
 
 // @f4 0x140c5bc80
 namespace ns_DisguiseEffect_lambda_2b534564_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1227,17 +1198,6 @@ void init_bhkConvert_vHk2BSScaleSC_DisguiseEffect()
 
 // @f4 0x142bd4ed0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DisguiseEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -4,6 +4,9 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/Member8_Object.h"
+#include "shared/Part.h"
 
 // @f4 0x140ae1160
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
@@ -80,11 +83,6 @@ void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* a2, 
 // @f4 0x140ae11f0
 namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -373,10 +371,6 @@ extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* self, void* arg2
 namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -707,23 +701,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

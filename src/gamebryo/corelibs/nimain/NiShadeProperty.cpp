@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/DispatchObject.h"
+#include "shared/Pointer.h"
 
 // @f4 0x141bcf340
 namespace ns_NiShadeProperty_CreateClone {
@@ -267,10 +269,6 @@ void CreateNS_NiShadeProperty_Create(void)
 
 // @f4 0x141bcf610
 namespace ns_NiPointer_NiShadeProperty_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* NiPointer_NiShadeProperty_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -280,7 +278,6 @@ Pointer* NiPointer_NiShadeProperty_ctor(Pointer* ptr)
 
 // @f4 0x141bcf620
 namespace ns_NiShadeProperty_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiShadeProperty_vftable[];
 void NiObjectNET_ctor(DispatchObject* self);
 

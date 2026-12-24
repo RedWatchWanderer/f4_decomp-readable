@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141255fc0
 namespace ns_TweenMenuCameraState_SetCameraPosition {
@@ -140,9 +141,6 @@ struct NiPoint2 {
   }
   float SqrLength() const { return x * x + y * y; }
   bool operator==(const NiPoint2 &b) const { return x == b.x && y == b.y; }
-};
-struct NiQuaternion {
-  float w, x, y, z;
 };
 extern float appTimer_fRealTimeDelta, fTweenCamRotSpeed_uValue_str, fTweenCamRotClosingSpeed_uValue_str, fTweenCamZoomSpeed_uValue_str;
 

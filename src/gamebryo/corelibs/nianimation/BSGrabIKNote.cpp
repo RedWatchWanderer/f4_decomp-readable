@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/NiBinaryStream.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c483f0
 namespace ns_BSGrabIKNote_LoadBinary {
@@ -412,36 +414,6 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(Object* object, uint64_t value
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -498,36 +470,6 @@ void NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM(NiBinaryStream& stream, uint32_t
 
 // @f4 0x141c48a30
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_STATE {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -635,18 +577,6 @@ void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* apThis, void* apValue)
 
 // @f4 0x141c48ac0
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -663,18 +593,6 @@ void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(Object* object, void* context)
 
 // @f4 0x141c48af0
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];

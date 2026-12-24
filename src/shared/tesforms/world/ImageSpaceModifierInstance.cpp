@@ -9,6 +9,8 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x140396300
 namespace ns_ImageSpaceModifierInstance_UpdateAge {
@@ -1617,16 +1619,6 @@ namespace ns_ImageSpaceModifierInstanceForm_scalar_deleting_dtor {
 // ImageSpaceModifierInstanceForm_scalar_deleting_dtor: ImageSpaceModifierInstanceForm, virtual function slot 0 (the deleting
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

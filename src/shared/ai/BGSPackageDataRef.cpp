@@ -5,15 +5,21 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <new>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IPackageData.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1406b1110
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -36,15 +42,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -120,11 +117,6 @@ public:
     ExtraDataList* extraDataList;
 };
 
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
-
 class TESQuest;
 class BGSPackageDataList;
 
@@ -162,7 +154,6 @@ struct SmartRef {
     operator bool() const { return ptr != 0; }
 };
 
-
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectHandle& handle, SmartRef& out) throw();
 
 inline SmartRef::SmartRef(const ObjectHandle& handle) throw() : ptr(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
@@ -171,7 +162,6 @@ class PackageTarget {
 public:
     ObjectHandle PackageTarget_GetRef(AITargetContext& context) const throw();
 };
-
 
 BGSPrimitive* ExtraDataList_GetPrimitive(const ExtraDataList* list) throw();
 IAIWorldLocation* BGSAIWorldLocationPrimitive_Allocate(const SmartRef& ref) throw();
@@ -680,12 +670,6 @@ void BGSPackageDataRef_InternalLoad(ValueReader* reader, SaveRecord* record)
 
 // @f4 0x1406b1920
 namespace ns_BGSPackageDataRef_lambda_b2dd4ca3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -700,12 +684,6 @@ bool BGSPackageDataRef_lambda_b2dd4ca3_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1406b19a0
 namespace ns_BGSPackageDataRef_lambda_a5b171e1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -730,15 +708,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -757,13 +726,6 @@ bool BGSPackageDataRef_lambda_7c816417_operator_call(void* unused, Record** reco
 
 // @f4 0x1406b1aa0
 namespace ns_BGSPackageDataRef_lambda_7c816417_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -811,18 +773,6 @@ bool BGSPackageDataRef_lambda_fc05bb69_helper_func_cdecl(void* const& item)
 
 // @f4 0x1406b1b90
 namespace ns_BGSPackageDataRef_lambda_c22820d6_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -851,12 +801,6 @@ int BGSPackageDataRef_lambda_2cc2ed8e_operator_call(void* apArg1)
 
 // @f4 0x1406b1c10
 namespace ns_BGSPackageDataRef_lambda_26a78cf4_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1303,10 +1247,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataRef_IPackageData_Destroy(void*, IPackageData* product)
@@ -1482,8 +1422,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataRef;
     extern uint64_t kPackageDataRef2TypeName_2;
@@ -1550,19 +1488,6 @@ void init_kPackageDataRef2TypeName()
 
 // @f4 0x142bb86d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataRef {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -5,6 +5,7 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1407a6630
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
@@ -237,10 +238,6 @@ extern char IPathBuilderFactoryBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)

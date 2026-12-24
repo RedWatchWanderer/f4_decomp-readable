@@ -1,5 +1,7 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpCircularSurfaceVelocityReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141e04400
 namespace ns_finishLoadedObjecthknpCircularSurfaceVelocity {
@@ -47,7 +49,6 @@ void* getVtablehknpCircularSurfaceVelocity()
 
 // @f4 0x141e04440
 namespace ns_hknpCircularSurfaceVelocity_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hknpCircularSurfaceVelocity_vftable[];
 
 DispatchObject* hknpCircularSurfaceVelocity_ctor(DispatchObject* self)
@@ -59,7 +60,6 @@ DispatchObject* hknpCircularSurfaceVelocity_ctor(DispatchObject* self)
 
 // @f4 0x141e04450
 namespace ns_hknpSurfaceVelocity_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hknpSurfaceVelocity_vftable[];
 
 DispatchObject* hknpSurfaceVelocity_ctor(DispatchObject* self)
@@ -193,12 +193,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

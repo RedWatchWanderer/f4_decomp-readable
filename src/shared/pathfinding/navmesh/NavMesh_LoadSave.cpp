@@ -8,6 +8,16 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/ArrayCount.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x140749cb0
 namespace ns_NavMesh_Save {
@@ -403,12 +413,6 @@ int NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl(void* context, HeapArray*
 
 // @f4 0x14074a8d0
 namespace ns_NavMesh_LoadSave_lambda_faefe99d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -423,12 +427,6 @@ bool NavMesh_LoadSave_lambda_faefe99d_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14074a950
 namespace ns_NavMesh_LoadSave_lambda_5d3ea0cc_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -443,13 +441,6 @@ bool NavMesh_LoadSave_lambda_5d3ea0cc_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14074aa20
 namespace ns_NavMesh_LoadSave_lambda_9c339363_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -470,13 +461,6 @@ bool NavMesh_LoadSave_lambda_9c339363_operator_call(void* context, ManagedObject
 
 // @f4 0x14074aa70
 namespace ns_NavMesh_LoadSave_lambda_9c339363_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -623,11 +607,6 @@ unsigned ArrayPartitionRecursive(BSTArray<unsigned short, BSScrapArrayAllocator>
 
 // @f4 0x14074ace0
 namespace ns_ArrayQuickSortRecursive_ushort {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ushort(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -809,21 +788,6 @@ void EntryTable::BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2()
 
 // @f4 0x14074af10
 namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -864,12 +828,6 @@ void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*rele
 
 // @f4 0x14074afd0
 namespace ns_QuickSort_ushort {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ushort(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_ushort(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1000,11 +958,6 @@ Obj* BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14074b150
 namespace ns_BSScrapArray_unsigned_short_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1031,11 +984,6 @@ void AllocatorArray::BSScrapArray_unsigned_short_dtor()
 
 // @f4 0x14074b180
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1124,13 +1072,6 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(ArrayOb
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_ushort {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -1490,17 +1431,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh_LoadSave()
 
 // @f4 0x142bbd970
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x14288aba0
 namespace ns_BSCubeMapCamera_ctor {
@@ -267,18 +268,6 @@ public:
     NiBound m_kWorldBound;       // B0
     char padc0[0x108 - 0xc0];
     unsigned __int64 m_uFlags;   // 108
-};
-
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;                // 08
-    unsigned short m_usMaxSize;  // 10
-    unsigned short m_usSize;     // 12
-    unsigned short m_usESize;    // 14
-    unsigned short m_usGrowBy;   // 16
 };
 
 class NiNode : public NiAVObject {

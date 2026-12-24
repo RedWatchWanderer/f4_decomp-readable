@@ -18,6 +18,10 @@
 #include "NiPointer.h"
 #include <new>
 #include "Actor.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140ffb880
 namespace ns_CombatAreaShape_SetupPathingRequest {
@@ -467,7 +471,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -488,8 +491,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -799,7 +800,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -820,8 +820,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2636,11 +2634,6 @@ struct lambda_7ac1b1199dc419738dd9bbac4837f23e
     }
 };
 
-// src: PC_PDB_2019 (BSTSetKeyValuePolicy)
-struct BSTSetKeyValuePolicy
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2654,12 +2647,6 @@ struct BSTScatterTableEntry
 {
     Key key;                        // 00
     BSTScatterTableEntry* pNext;    // 08
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,KeyValuePolicy,HashPolicy,Allocator,8>)

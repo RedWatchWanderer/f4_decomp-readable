@@ -37,6 +37,8 @@
 #include "havok_base.h"
 #include "NiPoint2.h"
 #include <stdint.h>
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1700,11 +1702,6 @@ public:
   char navmeshData[0x1c8];
 };
 
-class TESChildCell {
-public:
-  virtual ~TESChildCell();
-};
-
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
   // Construction skips a null allocation.
@@ -1741,8 +1738,6 @@ public:
 
   T *pObject;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 struct ScatterEntry {
   unsigned short key;

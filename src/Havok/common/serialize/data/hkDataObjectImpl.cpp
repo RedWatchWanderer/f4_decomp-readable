@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1419381b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -73,8 +74,6 @@ public:
     hkDataObjectImpl* m_impl;   // 0x0
     const _hkDataObject_MemberHandle* m_handle;   // 0x8
 };
-
-struct hkDataObject_Handle { void* p0; void* p1; };
 
 class hkDataObjectImpl : public hkDataRefCounted
 {
@@ -273,12 +272,6 @@ struct hkDataClass_MemberInfo
 	const hkDataClassImpl* m_owner;
 	hkTypeManager::Type* m_type;
 	const void* m_valuePtr;
-};
-
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
 };
 
 // Havok 2014.1 hkDataObjectImpl.h

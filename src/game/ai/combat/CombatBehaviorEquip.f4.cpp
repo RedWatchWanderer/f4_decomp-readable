@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatState.h"
 
 // @f4 0x141106320
 namespace ns_CombatBehaviorEquipObject_Enter {
@@ -83,7 +85,6 @@ enum ATTACK_STATE_ENUM
 
 class AIProcess;
 class BGSEquipSlot;
-
 
 class Actor : public TESObjectREFR, public BSHandleRefObject
 {
@@ -218,14 +219,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -250,14 +243,6 @@ struct CombatBehaviorStack
 		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
 	};
 };
-
-class CombatState
-{
-public:
-	uint8_t pad00[0x22];
-	bool bFlag22;
-};
-
 
 class CombatInventoryItem
 {

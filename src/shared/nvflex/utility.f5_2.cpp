@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "havok_base.h"
 #include <new>
+#include "shared/CFilter.h"
 
 // @f4 0x14027bd40
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -39,11 +40,6 @@ public:
     char worldData[0x6c0];
     void* m_userData;
     bhkWorld* GetWorld() const { return static_cast<bhkWorld*>(m_userData); }
-};
-
-class CFilter {
-public:
-    unsigned int uiFilter;
 };
 
 struct hknpRayCastQueryResult {

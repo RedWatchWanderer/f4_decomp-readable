@@ -8,15 +8,15 @@
 #include <cstdint>
 #include <math.h>
 #include <stdarg.h>
+#include "shared/ConstructedObject.h"
+#include "shared/DataDesc.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1421ed1e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -4646,11 +4646,6 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp(
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -4663,11 +4658,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadUpdateSync_ctor(ObjectSlot* slot, vo
 // @f4 0x1421f0f40
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefBindStates_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -4817,12 +4807,6 @@ int64_t Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef(int64_t argu
 
 // @f4 0x1421f1550
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_ShapeDataBase_ctor(ConstructedObject* object);
 
@@ -6603,24 +6587,6 @@ namespace Scaleform
 
 // @f4 0x1421f3070
 namespace ns_Scaleform_HashSetBase_dtor_String_bool {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -7002,24 +6968,6 @@ void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCach
 
 // @f4 0x1421f3300
 namespace ns_Scaleform_HashSetLH_dtor_uint {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -9132,7 +9080,6 @@ struct Heap {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-struct DataDesc { uint64_t a; int32_t RefCount; };
 extern Heap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
@@ -9393,7 +9340,6 @@ struct Heap {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-struct DataDesc { uint64_t a; int32_t RefCount; };
 extern Heap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
@@ -11214,24 +11160,6 @@ void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_HashsetCachedEnt
 
 // @f4 0x1421f79f0
 namespace ns_Scaleform_HashSetBase_Clear_ShapeMeshProvider {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -11876,24 +11804,6 @@ namespace Scaleform
 
 // @f4 0x1421f7da0
 namespace ns_Scaleform_HashSetBase_Clear_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -14103,16 +14013,6 @@ uint64_t Scaleform_HashsetNodeEntry_GetCachedHash_GFx(UnkObject* obj, uint64_t m
 
 // @f4 0x1421f95a0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_FontResource {
-// Scaleform_ArrayDataBase_GetCapacity_FontResource: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_FontResource(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14121,16 +14021,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_FontResource(Scaleform_ArrayDataBas
 
 // @f4 0x1421f95b0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TimelineDef {
-// Scaleform_ArrayDataBase_GetCapacity_TimelineDef: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TimelineDef(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14139,16 +14029,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_TimelineDef(Scaleform_ArrayDataBase
 
 // @f4 0x1421f95c0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_SceneInfo {
-// Scaleform_ArrayDataBase_GetCapacity_SceneInfo: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_SceneInfo(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14157,16 +14037,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_SceneInfo(Scaleform_ArrayDataBase_G
 
 // @f4 0x1421f95d0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl {
-// Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14175,16 +14045,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl(Scaleform_ArrayDat
 
 // @f4 0x1421f95e0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorGH_264 {
-// Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorGH_264: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorGH_264(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14193,16 +14053,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorGH_264(Sc
 
 // @f4 0x1421f95f0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorLH_264 {
-// Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorLH_264: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorLH_264(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14211,16 +14061,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_MovieDefImpl_AllocatorLH_264(Sc
 
 // @f4 0x1421f9600
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_String {
-// Scaleform_ArrayDataBase_GetCapacity_String: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_String(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

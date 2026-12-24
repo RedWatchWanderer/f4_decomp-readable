@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x1412478b0
 namespace ns_HorseCameraState_SaveGame {
@@ -165,13 +166,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: PDB 1.10.155 (base)
 class Actor : public TESObjectREFR
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template

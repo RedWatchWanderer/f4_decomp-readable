@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c714e0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
@@ -109,7 +110,6 @@ void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
 
 // @f4 0x141c716c0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterPlanarAngleVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -123,7 +123,6 @@ DispatchObject* NiPSysEmitterPlanarAngleVarCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c716f0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterPlanarAngleVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

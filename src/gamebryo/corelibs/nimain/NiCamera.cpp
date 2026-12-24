@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141babc40
 namespace ns_NiCamera_CopyMembers {
@@ -463,7 +464,6 @@ NiCamera::NiCamera()
 
 // @f4 0x141bac500
 namespace ns_NiCamera_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiCamera_vftable[];
 void NiAVObject_dtor(DispatchObject* self);
 

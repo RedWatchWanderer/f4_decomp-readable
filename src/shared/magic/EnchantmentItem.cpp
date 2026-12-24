@@ -8,6 +8,7 @@
 #include <new>
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140073520
 namespace ns_EnchantmentItem_dtor {
@@ -1018,13 +1019,6 @@ bool EnchantmentItem_lambda_dee671a6_helper_func_cdecl(void** handle)
 
 // @f4 0x140074110
 namespace ns_EnchantmentItem_lambda_50ad5b6c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1045,13 +1039,6 @@ bool EnchantmentItem_lambda_50ad5b6c_operator_call(void* context, ManagedObject*
 
 // @f4 0x140074160
 namespace ns_EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

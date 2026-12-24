@@ -8,6 +8,7 @@
 #include <cstring>
 #include <new>
 #include <assert.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x1425e90f0
 namespace ns_bnet_ConfigurationEntryLong_ctor {
@@ -45,7 +46,6 @@ ConfigurationEntryLong::ConfigurationEntryLong(uint64_t a, uint64_t b, uint64_t 
 
 // @f4 0x1425e96a0
 namespace ns_bnet_ConfigurationEntryLong_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 

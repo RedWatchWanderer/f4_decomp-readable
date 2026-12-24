@@ -4,6 +4,9 @@
 #include <emmintrin.h>
 #include <windows.h>
 #include <cstdint>
+#include "shared/StackAlloc.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x1417973e0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase {
@@ -75,25 +78,12 @@ struct hknpCollisionQuery {
 
 class hknpShape;
 class hknpBody;
-class hknpTriangleShape;
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     const hknpShape* m_shape;
     float m_maxDistance;
     uint32_t unk2c;
     const hknpBody* m_body;
-};
-
-struct hknpShapeQueryInfo {
-    uint8_t unk00[0x60];
-};
-
-struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    uint32_t m_externallyAllocatedTriangles;
 };
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -289,14 +279,6 @@ namespace ns_hkAllocateStack_hkRadixSort_SortData32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkRadixSort_SortData32(int n, const char*) {
@@ -318,14 +300,6 @@ namespace ns_hkAllocateStack_TreeSortData {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 

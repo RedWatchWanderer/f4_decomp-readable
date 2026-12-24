@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406dae30
 namespace ns_BGSProcedureFollowTo_Process {
@@ -133,12 +135,6 @@ class TESQuest;
 class BGSPackageDataList;
 class BGSVisitProceduresInitActorLocation;
 
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 class BGSPackageDataBool : public IPackageData
 {
 public:
@@ -162,12 +158,6 @@ public:
     BGSPackageDataList* pDataList;
 
     BGSPackageDataList* GetDataList() const { return pDataList; }
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcessContext

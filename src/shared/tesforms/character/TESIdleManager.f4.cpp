@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTSingletonSDM.h"
 #include "BSFixedString.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1405aa020
 namespace ns_IDLE_ANIM_ROOT_ctor {
@@ -469,12 +470,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-};
-
-// A list of conditions.  src: PC_PDB_2019 TESIdleForm (field type)
-class TESCondition {
-public:
-    void* pHead;
 };
 
 // src: PC_PDB_2019 IDLE_DATA

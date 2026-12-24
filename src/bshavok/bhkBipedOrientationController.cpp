@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141dd5d30
 namespace ns_bhkBipedOrientationController_ctor {
@@ -315,7 +316,6 @@ void* BSTSingletonSDMOpStaticBuffer_bhkBipedOrientationController_ctor(void* val
 
 // @f4 0x141dd6180
 namespace ns_bhkICharOrientationController_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char bhkICharOrientationController_vftable[];
 
 DispatchObject* bhkICharOrientationController_ctor(DispatchObject* self)

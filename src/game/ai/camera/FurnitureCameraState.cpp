@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141246010
 namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
@@ -21,13 +22,6 @@ bool FurnitureCameraState_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x141246060
 namespace ns_FurnitureCameraState_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -951,13 +945,6 @@ bool FurnitureCameraState_lambda_f99ba986_helper_func_cdecl(void* entry)
 
 // @f4 0x141247420
 namespace ns_FurnitureCameraState_lambda_558d7aa4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -978,13 +965,6 @@ bool FurnitureCameraState_lambda_558d7aa4_operator_call(void* context, ManagedOb
 
 // @f4 0x141247470
 namespace ns_FurnitureCameraState_lambda_558d7aa4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/version/hkVersionPatchManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417f51f0
 namespace ns_hkVersionPatchManager_recomputePatchDependencies {
@@ -28,11 +29,6 @@ class hkCachedHashMap
 		int m_numElems;
 		int m_hashMod;
 		Operations m_ops;
-};
-
-// src: Havok 2013.2 Common/Base/Container/StringMap/hkStringMap.h
-struct hkStringMapOperations
-{
 };
 
 template <typename V, typename Allocator=hkContainerHeapAllocator>

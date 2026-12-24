@@ -9,6 +9,10 @@
 #include <Windows.h>
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1401a3380
 namespace ns_BGSInventoryInterface_lambda_3763db3e_ctor {
@@ -646,11 +650,6 @@ struct FormID
     uint32_t value;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct CheckStackID
 {
     const void* vtable;
@@ -705,11 +704,6 @@ namespace ns_BGSInventoryInterface_ModItemCount {
 struct InventoryList;
 struct InventoryItem;
 struct FormID
-{
-    uint32_t value;
-};
-
-struct ReferenceHandle
 {
     uint32_t value;
 };
@@ -1185,13 +1179,6 @@ bool BGSInventoryInterface_lambda_9b51f702_operator_call(const uint32_t& key, vo
 
 // @f4 0x1401a4530
 namespace ns_BGSInventoryInterface_lambda_743d3a10_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1212,13 +1199,6 @@ bool BGSInventoryInterface_lambda_743d3a10_operator_call(void* context, ManagedO
 
 // @f4 0x1401a4580
 namespace ns_BGSInventoryInterface_lambda_743d3a10_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1717,23 +1697,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2058,13 +2021,6 @@ void* BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin(Owner_140
 
 // @f4 0x1401a54d0
 namespace ns_BSTArray_end_FavoriteChangedEvent {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_FavoriteChangedEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

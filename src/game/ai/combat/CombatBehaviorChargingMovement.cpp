@@ -25,21 +25,66 @@
 #include <cstdint>
 #include <string.h>
 #include <atomic>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorFunc1.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatPathDestination.h"
+#include "shared/CombatPathDestinationActor.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathDestinationPoint.h"
+#include "shared/CombatPathDestinationRef.h"
+#include "shared/CombatPathIntrusiveObject.h"
+#include "shared/CombatPathIntrusivePointer.h"
+#include "shared/CombatPathPolicyPointer.h"
+#include "shared/CombatPathRefCounted.h"
+#include "shared/CombatPathRefOffset.h"
+#include "shared/CombatPathRequestCovered.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathRequestLanding.h"
+#include "shared/CombatPathRequestOrbit.h"
+#include "shared/CombatPathRequestRotatePath.h"
+#include "shared/CombatPathRequestStandard.h"
+#include "shared/CombatPathRequestStraightPath.h"
+#include "shared/CombatPathSmartPointer.h"
+#include "shared/CombatPathingGoalPolicyAvoidThreat.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "shared/CombatPathingGoalPolicyFindFlankCover.h"
+#include "shared/CombatPathingGoalPolicyFindValidLocation.h"
+#include "shared/CombatPathingGoalPolicyFlankDistant.h"
+#include "shared/CombatPathingGoalPolicyFlee.h"
+#include "shared/CombatPathingGoalPolicyRetreat.h"
+#include "shared/CombatPathingGoalPolicyWithdraw.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPtr.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/Factory.h"
+#include "shared/FactoryManager.h"
+#include "shared/FactoryRegistry.h"
+#include "shared/FixedString.h"
+#include "shared/LocationPoint.h"
+#include "shared/ManagedObject.h"
+#include "shared/NullPtr_.h"
+#include "shared/ObjectRegistration.h"
+#include "shared/Params.h"
+#include "shared/PathSource.h"
+#include "shared/Range2_.h"
+#include "shared/Range2_b.h"
+#include "shared/Registrant.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
+#include "shared/Zero_.h"
 
 // @f4 0x140845f20
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -59,13 +104,6 @@ bool CombatBehaviorChargingMovement_lambda_3917b636_operator_call(const Registry
 
 // @f4 0x140845f70
 namespace ns_CombatBehaviorChargingMovement_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2971,7 +3009,6 @@ public:
     unsigned char cFormType;
 };
 
-
 class TESBoundObject;
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -3025,7 +3062,6 @@ public:
     unsigned int uiUnknown08;  // meaning unknown
     unsigned int uiUnknown0C;  // meaning unknown
 };
-
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -3138,7 +3174,6 @@ public:
     T* pPointer;             // +08
 };
 
-
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
 template <unsigned int N>
@@ -3150,7 +3185,6 @@ public:
         char cLocalBuffer[N];  // inline element storage used before the array grows
     } kData;
 };
-
 
 template<class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T)*N> > {};
@@ -3339,15 +3373,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-
-class CombatPtr
-{
-public:
-    const void* pPointer;
-    unsigned int uiOffset;
-};
-
 
 extern unsigned int CombatEventT_CombatMeleeAttackEvent_uiEventID;
 extern unsigned int CombatEventT_CombatActorHitEvent_uiEventID;
@@ -3846,10 +3871,6 @@ public:
 };
 
 class CombatAimController;
-
-class CombatBehaviorAction
-{
-};
 
 template <class Context, class Action>
 class CombatBehaviorContextChild
@@ -5840,17 +5861,6 @@ void Data::CombatPathingGoalPolicyWithdraw_LoadGame(Stream* stream)
 namespace ns_CombatBehaviorChargingMovement_lambda_b74d170b_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -5870,17 +5880,6 @@ bool CombatBehaviorChargingMovement_lambda_b74d170b_operator_call(const Registry
 // @f4 0x1408539f0
 namespace ns_CombatBehaviorChargingMovement_lambda_315572ef_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -5926,13 +5925,6 @@ bool CombatBehaviorChargingMovement_lambda_11096d47_helper_func_cdecl(void* cons
 
 // @f4 0x140853af0
 namespace ns_CombatBehaviorChargingMovement_lambda_a16603f9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5953,13 +5945,6 @@ bool CombatBehaviorChargingMovement_lambda_a16603f9_operator_call(void* context,
 
 // @f4 0x140853b40
 namespace ns_CombatBehaviorChargingMovement_lambda_a16603f9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5996,20 +5981,6 @@ struct Object {
 struct Reference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
-};
-
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
-struct Params {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    PathSource* source;
-    uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    float radius;
 };
 
 struct Filter {
@@ -6077,13 +6048,6 @@ struct LocalReference {
     Object handleRef;
 };
 
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
 struct Params {
     uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18; uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38; uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58; uint64_t field60; uint64_t field68; uint64_t field70;
     PathSource* source;
@@ -6135,23 +6099,6 @@ int CombatBehaviorChargingMovement_lambda_700a7aa9_operator_call(Filter* self, c
 
 // @f4 0x140853eb0
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1 {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -6272,23 +6219,6 @@ uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Combat
 
 // @f4 0x140853f80
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorChargingMovement_2 {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -6324,23 +6254,6 @@ CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextChargingM
 
 // @f4 0x140853fe0
 namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatBehaviorContextChargingMovement {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -6456,23 +6369,6 @@ uint32_t CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_Combat
 
 // @f4 0x1408540b0
 namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorChargingMovement {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -6744,23 +6640,6 @@ void CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorFunc(SelfStep* st
 
 // @f4 0x140854540
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorMemberFunc1 {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -7021,10 +6900,6 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc1(void* apThis)
 namespace ns_CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorMemberFunc {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -8311,8 +8186,6 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<
 
 // @f4 0x140855f20
 namespace ns_BSTObjectArena_Allocate_CombatBehaviorChargingMovement {
-struct BSTObjectArenaHeapAlloc {};
-
 struct BSFastNavmeshEdgeHandle
 {
     uint64_t a;
@@ -8644,9 +8517,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -8781,9 +8651,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 }
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -13275,21 +13142,6 @@ void OwnerStub::BSTScatterTableBase_KillTable_BSTTuple_uchar(void (*callback)(No
 
 // @f4 0x14085a960
 namespace ns_CombatObjectT_Load_CombatAimController_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13355,21 +13207,6 @@ void CombatObjectT_Load_CombatChargingSearchData(BGSLoadGameBuffer* apLoadGameBu
 
 // @f4 0x14085a9e0
 namespace ns_CombatObjectT_Load_CombatDisableActionController {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13392,21 +13229,6 @@ void CombatObjectT_Load_CombatDisableActionController(void* owner, CountedRefHol
 
 // @f4 0x14085aa20
 namespace ns_CombatObjectT_Load_CombatDisableAimController {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13458,21 +13280,6 @@ void CombatObjectT_Load_CombatPath(LoadStream* stream, SharedRecord*& record)
 
 // @f4 0x14085aaa0
 namespace ns_CombatObjectT_Load_CombatTargetLocation {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13495,21 +13302,6 @@ void CombatObjectT_Load_CombatTargetLocation(void* owner, CountedRefHolder* resu
 
 // @f4 0x14085aae0
 namespace ns_CombatObjectT_Load_CombatTargetLocationSearch {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13532,21 +13324,6 @@ void CombatObjectT_Load_CombatTargetLocationSearch(void* owner, CountedRefHolder
 
 // @f4 0x14085ab20
 namespace ns_CombatObjectT_Load_CombatTargetLocationSearchResult_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13569,21 +13346,6 @@ void CombatObjectT_Load_CombatTargetLocationSearchResult_NiPointer(void* owner, 
 
 // @f4 0x14085ab60
 namespace ns_CombatObjectT_Load_CombatTargetSelectorPreferred {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -13641,12 +13403,6 @@ void CombatObjectT_LoadPointer_CombatMovementRequest(void* arg, RefCounted** slo
 
 // @f4 0x14085ac10
 namespace ns_RemoveAllEqual_CombatDelegateBase {
-class CombatPtr {
-public:
-    const void* pPointer;
-    unsigned int uiOffset;
-};
-
 class CombatDelegateBase {
 public:
     bool operator==(const CombatPtr& other) const {
@@ -14220,20 +13976,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatC
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_2;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatCoveredPath;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -14269,20 +14011,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingMovement_2 {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_4;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatCoveredPath_2;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -14320,20 +14048,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatP
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatPath;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -14369,20 +14083,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement_2 {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_3;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatPath_2;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -14420,20 +14120,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatP
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -14469,20 +14155,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_2;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -14520,20 +14192,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequ
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -14569,20 +14227,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatP
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_2;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -14625,10 +14269,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatChargingSearchData;
@@ -15526,10 +15166,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingG
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw[];
 extern const void* const AutoRegisterCreator_vftable_CombatPathingGoalPolicyWithdraw[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -16342,10 +15978,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicy
 extern const uint8_t AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyCharge;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -16387,10 +16019,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyChar
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyWithdraw {
 extern const uint8_t AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyWithdraw;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -17087,21 +16715,6 @@ public:
     Function function;
 };
 
-template <class Function, class Argument>
-class CombatBehaviorFunc1
-{
-public:
-    Function function;
-    Argument argument;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
-};
-
 template <class Expression>
 class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
 {
@@ -17164,10 +16777,6 @@ extern "C" CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorFunc1_CombatBeha
 // @f4 0x14085dcb0
 namespace ns_CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextChargingMovement {
 extern char CombatBehaviorTreeCreateContextNode_vftable_CombatBehaviorContextChargingMovement;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17461,10 +17070,6 @@ Object* CombatBehaviorTreeNodeObject3_ctor_CombatBehaviorWithdraw(Object* apThis
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorChildSelector_RandomChanceChildSelector {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorChildSelector_RandomChanceChildSelector;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17479,10 +17084,6 @@ VtableObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorChildSelector_Rand
 // @f4 0x14085dfc0
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_NextChildSelector {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSelector_NextChildSelector;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17499,10 +17100,6 @@ VtableObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_N
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17518,10 +17115,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_ctor(VtableOb
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdvance_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorAdvance_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17536,10 +17129,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorAdvance_ctor(VtableObje
 // @f4 0x14085e050
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBackoff_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorBackoff_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17574,10 +17163,6 @@ ChargePastBehaviorNode* CombatBehaviorTreeNodeObject_CombatBehaviorChargePast_ct
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCircle_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorCircle_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17592,10 +17177,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorCircle_ctor(VtableObjec
 // @f4 0x14085e0e0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFallback_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorFallback_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17612,10 +17193,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorFallback_ctor(VtableObj
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFlipDynamicObject_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorFlipDynamicObject_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17630,10 +17207,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorFlipDynamicObject_ctor(
 // @f4 0x14085e140
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17650,10 +17223,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorForceFail_ctor(VtableOb
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17668,10 +17237,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_ctor(VtableObjec
 // @f4 0x14085e1a0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReposition_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorReposition_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17688,10 +17253,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorReposition_ctor(VtableO
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSequence_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17706,10 +17267,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorSequence_ctor(VtableObj
 // @f4 0x14085e200
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSideswipe_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorSideswipe_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17726,10 +17283,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorSideswipe_ctor(VtableOb
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSprintAway_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorSprintAway_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17744,10 +17297,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorSprintAway_ctor(VtableO
 // @f4 0x14085e260
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSurround_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorSurround_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17764,10 +17313,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorSurround_ctor(VtableObj
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWithdraw_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorWithdraw_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17782,10 +17327,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorWithdraw_ctor(VtableObj
 // @f4 0x14085e2c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorChildSelector_RandomChanceChildSelector {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChildSelector_RandomChanceChildSelector;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17802,10 +17343,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorChildSelector_
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorDynamicSelector {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorDynamicSelector;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17820,10 +17357,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorDynamicSelecto
 // @f4 0x14085e320
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_NextChildSelector {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFallbackSelector_NextChildSelector;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17840,10 +17373,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelect
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17858,10 +17387,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_ctor(Vtab
 // @f4 0x14085e380
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17878,10 +17403,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_ctor(Vtable
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17896,10 +17417,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_ctor(Vtable
 // @f4 0x14085e3e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17934,10 +17451,6 @@ ChargePastNode* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_ctor(C
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17952,10 +17465,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_ctor(VtableO
 // @f4 0x14085e470
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -17972,10 +17481,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_ctor(Vtabl
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -17991,10 +17496,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_c
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18009,10 +17510,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_ctor(Vtab
 // @f4 0x14085e500
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -18043,10 +17540,6 @@ void** CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_ctor(void** self) {
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18061,10 +17554,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_ctor(Vta
 // @f4 0x14085e590
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -18081,10 +17570,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_ctor(Vtabl
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18099,10 +17584,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSetBlackboardFlag_c
 // @f4 0x14085e5f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -18119,10 +17600,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_ctor(Vtab
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18138,10 +17615,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_ctor(Vta
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18156,10 +17629,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_ctor(Vtabl
 // @f4 0x14085e680
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -18780,10 +18249,6 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18798,10 +18263,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCharge(Vtabl
 // @f4 0x14085edf0
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyWithdraw;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(VtableObject* object);
 
@@ -18818,10 +18279,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyWithdraw(Vta
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyWithdraw;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatPathBuilderOpen_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -18836,10 +18293,6 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyWithdraw(VtableObje
 // @f4 0x14085ee80
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCharge {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCharge;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatPathBuilderStandard_ctor(VtableObject* object);
 
@@ -19220,48 +18673,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -19289,27 +18700,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -19317,95 +18707,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -19448,46 +18753,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlankDistant)
-class CombatPathingGoalPolicyFlankDistant {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyWithdraw)
-class CombatPathingGoalPolicyWithdraw {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
 class CombatPathingSearchPolicyWithdraw {
@@ -19555,41 +18820,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -19601,18 +18831,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -19786,10 +19004,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -19849,13 +19063,6 @@ public:
     Search search;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -19915,48 +19122,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -19984,27 +19149,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -20012,95 +19156,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -20143,46 +19202,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlankDistant)
-class CombatPathingGoalPolicyFlankDistant {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyWithdraw)
-class CombatPathingGoalPolicyWithdraw {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
 class CombatPathingSearchPolicyWithdraw {
@@ -20250,41 +19269,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -20296,18 +19280,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -20362,10 +19334,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -20416,13 +19384,6 @@ public:
     Search search;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -20482,48 +19443,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -20551,27 +19470,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -20579,95 +19477,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -20710,14 +19523,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -20776,41 +19581,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -20822,18 +19592,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -21007,48 +19765,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -21076,27 +19792,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -21104,95 +19799,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -21235,46 +19845,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlankDistant)
-class CombatPathingGoalPolicyFlankDistant {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyWithdraw)
-class CombatPathingGoalPolicyWithdraw {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
 class CombatPathingSearchPolicyWithdraw {
@@ -21342,41 +19912,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -21388,18 +19923,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -21756,48 +20279,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -21825,27 +20306,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -21853,95 +20313,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -21984,46 +20359,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlankDistant)
-class CombatPathingGoalPolicyFlankDistant {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyWithdraw)
-class CombatPathingGoalPolicyWithdraw {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-};
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
 class CombatPathingSearchPolicyWithdraw {
@@ -22091,41 +20426,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -22137,18 +20437,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -22629,10 +20917,6 @@ struct Pair
         void* p;
         struct { int a; int b; };
     };
-};
-
-class CombatCoveredPath
-{
 };
 
 class CombatPathBase_CombatCoveredPath_ctor_Actor
@@ -23208,10 +21492,6 @@ CombatBehaviorTreeChargingMovement* ConstructCombatBehaviorTreeChargingMovement(
 // @f4 0x140860a50
 namespace ns_CombatBehaviorTreeCreateContextNodeBase_ctor {
 extern char CombatBehaviorTreeCreateContextNodeBase_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 

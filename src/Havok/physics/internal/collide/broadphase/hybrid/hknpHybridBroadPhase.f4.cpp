@@ -9,6 +9,9 @@
 #include <new>
 #include "hkAabb16.h"
 #include "hkcdRay.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
+#include "shared/hknpBroadPhase.h"
 
 // @f4 0x14178a1d0
 namespace ns_hknpHybridBroadPhase_ctor {
@@ -281,11 +284,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
 // A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
@@ -358,7 +356,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -1801,13 +1798,6 @@ struct RayCastVisitor   // src: symbol map (anonymous-namespace visitor of hknpH
 }
 
 class hknpBroadPhaseConfig;
-
-// src: PC_PDB_2019 (hknpBroadPhase: no base class, a vtable only)
-class hknpBroadPhase
-{
-public:
-    virtual ~hknpBroadPhase();
-};
 
 // src: PC_PDB_2019 (hknpHybridBroadPhase, 0xa0 bytes: the fields up to m_numLayers)
 class hknpHybridBroadPhase : public hknpBroadPhase
@@ -3381,12 +3371,6 @@ public:
 
 class hknpBroadPhaseConfig;
 class hknpHybridBroadPhaseTaskContext;
-
-class hknpBroadPhase
-{
-public:
-    virtual ~hknpBroadPhase();
-};
 
 class hknpHybridBroadPhase : public hknpBroadPhase
 {

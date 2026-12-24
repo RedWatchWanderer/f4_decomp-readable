@@ -32,6 +32,17 @@
 #include <wchar.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/ArenaPage.h"
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -3512,7 +3523,6 @@ class BSMeshCombiner {
                      unsigned *);
     NiNode *DoCombine(const char *);
 };
-class FixedLengthMemoryManagementPol {};
 template <class C, int N, class Policy> class BSStringT {
   public:
     C storage[N];
@@ -5148,12 +5158,6 @@ int BSGraphicsUtility_lambda_18debf14_helper_func_cdecl(Object* object)
 
 // @f4 0x141d2e5e0
 namespace ns_BSGraphicsUtility_lambda_89f7b3f9_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -5176,13 +5180,6 @@ bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, void** 
 
 // @f4 0x141d2e670
 namespace ns_BSGraphicsUtility_lambda_ce115d5e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5203,13 +5200,6 @@ bool BSGraphicsUtility_lambda_ce115d5e_operator_call(void* context, ManagedObjec
 
 // @f4 0x141d2e6c0
 namespace ns_BSGraphicsUtility_lambda_ce115d5e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6297,24 +6287,6 @@ uint32_t BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add(TargetObject*
 
 // @f4 0x141d2fa40
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -6346,25 +6318,6 @@ Cursor* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Container* c
 
 // @f4 0x141d2fab0
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 
 inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
@@ -6561,23 +6514,6 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
 
 // @f4 0x141d30380
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -6613,24 +6549,6 @@ void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 
 // @f4 0x141d30400
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -7367,24 +7285,6 @@ namespace DirectX
 
 // @f4 0x141d30d00
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

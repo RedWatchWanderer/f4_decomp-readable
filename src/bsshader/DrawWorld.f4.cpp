@@ -22,6 +22,8 @@
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include "Setting.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14284df50
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -998,11 +1000,6 @@ public:
     unsigned __int64 m_uFlags;   // 108
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -1171,15 +1168,6 @@ public:
     T m_right;
     T m_top;
     T m_bottom;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class NiCamera

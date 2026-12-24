@@ -6,6 +6,8 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/StackAlloc.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141a67110
 namespace ns_hkMath_quadSinCos_hkbParametricMotionTriangulatorInternal {
@@ -111,14 +113,6 @@ namespace ns_hkAllocateStack_hkVector2f {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -365,12 +359,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

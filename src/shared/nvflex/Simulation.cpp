@@ -6,6 +6,9 @@
 #include <new>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/DispatchView.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14026b180
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -25,13 +28,6 @@ bool Simulation_lambda_3917b636_operator_call(const uint32_t& key, void* const& 
 
 // @f4 0x14026b1d0
 namespace ns_Simulation_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -899,13 +895,6 @@ bool Simulation_lambda_3b62c54d_operator_call(const uint32_t& key, void* const& 
 
 // @f4 0x14026e330
 namespace ns_Simulation_lambda_5fd29bf4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -926,13 +915,6 @@ bool Simulation_lambda_5fd29bf4_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x14026e380
 namespace ns_Simulation_lambda_5fd29bf4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2027,10 +2009,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* object, uint32_t flags)
 {
@@ -2751,7 +2729,6 @@ bool ReservePinnedArrayFor4ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x1402701d0
 namespace ns_BSTArray_InitialReserve_FlexCollisionGeometry {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2764,7 +2741,6 @@ void BSTArray_InitialReserve_FlexCollisionGeometry(void* self, uint32_t index)
 
 // @f4 0x140270210
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2809,7 +2785,6 @@ uint64_t BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve(uint64_t a
 
 // @f4 0x1402702d0
 namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 

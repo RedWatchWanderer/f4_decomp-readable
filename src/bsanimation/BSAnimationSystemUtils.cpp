@@ -11,6 +11,9 @@
 #include <stdlib.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/Page.h"
+#include "shared/Position.h"
 
 // @f4 0x1414aeae0
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -126,13 +129,6 @@ bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue,
 
 // @f4 0x1414aec50
 namespace ns_BSAnimationSystemUtils_lambda_fb5911df_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -153,13 +149,6 @@ bool BSAnimationSystemUtils_lambda_fb5911df_operator_call(void* context, Managed
 
 // @f4 0x1414aeca0
 namespace ns_BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -525,20 +514,6 @@ int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg
 
 // @f4 0x1414af370
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -1101,20 +1076,6 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(Slot
 
 // @f4 0x1414afb60
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:

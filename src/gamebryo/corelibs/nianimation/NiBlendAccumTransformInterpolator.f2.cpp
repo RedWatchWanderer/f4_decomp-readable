@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <cmath>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c27cf0
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuatTransform {
@@ -364,9 +365,6 @@ struct NiPoint3 {
     return *this;
   }
 };
-struct NiQuaternion {
-  float w, x, y, z;
-};
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE, NiBlendInterpolator_INVALID_TIME;
@@ -622,9 +620,6 @@ struct NiPoint3 {
     z = rhs.z;
     return *this;
   }
-};
-struct NiQuaternion {
-  float w, x, y, z;
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;

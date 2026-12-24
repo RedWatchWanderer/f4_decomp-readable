@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "shared/Less.h"
 
 // @f4 0x1418f9c70
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
@@ -182,10 +183,6 @@ namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask {
 // src: reasoned name
 
 struct SubTask
-{
-};
-
-struct Less
 {
 };
 

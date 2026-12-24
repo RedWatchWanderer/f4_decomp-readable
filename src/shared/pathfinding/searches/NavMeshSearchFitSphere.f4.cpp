@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140788750
 namespace ns_CopyConstructNodeHelper_BSFastNavmeshTriLocation_void_Create {
@@ -28,8 +29,6 @@ public:
     uint64_t field40;
     uint64_t field48;
 };
-
-struct BSTObjectArenaHeapAlloc {};
 
 template <class T, class Alloc, uint32_t N>
 class BSTObjectArena {

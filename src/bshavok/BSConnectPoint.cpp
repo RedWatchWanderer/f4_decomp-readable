@@ -24,6 +24,12 @@
 #include "havok_base.h"
 #include "Setting.h"
 #include <windows.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefObj.h"
 
 // @f4 0x141d66700
 namespace ns_BSConnectPoint_Children_CreateClone {
@@ -682,16 +688,6 @@ extern "C" Children* BSConnectPoint_Children_ctor_uint(Children* self, uint32_t 
 namespace ns_BSConnectPoint_Parent_ctor_2 {
 struct Object;
 struct Arg1;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -5293,12 +5289,6 @@ BSGeometryPtrScrapBSTArray* BSGeometryPtrScrapBSTArray::BSTArray(uint32_t count)
 
 // @f4 0x141d6a9c0
 namespace ns_BSTArray_ctor_BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -5445,11 +5435,6 @@ Named* BSConnectPoint_ConnectPointName_ctor_char(Named* self, void* arg, const c
 
 // @f4 0x141d6ae40
 namespace ns_BSScrapArray_BSGeometry_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5476,11 +5461,6 @@ void AllocatorArray::BSScrapArray_BSGeometry_dtor()
 
 // @f4 0x141d6ae70
 namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5554,10 +5534,6 @@ public:
 
 	NiRefObject* pBone;
 	uint64_t unk08;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -7942,10 +7918,6 @@ bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 void __fastcall BSTArray_DestructItems_BSConnectPoint(void*, uint32_t, uint32_t);
 }
-
-struct RefObj {
-    volatile long refCount;
-};
 
 struct SmartPtr {
     RefObj* ptr;

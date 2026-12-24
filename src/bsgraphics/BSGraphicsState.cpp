@@ -13,6 +13,7 @@
 #include "NiPoint2.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/SettingLifetime.h"
 
 // @f4 0x141d21220
 namespace ns_BSGraphics_State_ctor {
@@ -1538,10 +1539,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

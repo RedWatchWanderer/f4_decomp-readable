@@ -5,6 +5,9 @@
 #include <stdarg.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/AllocInfo.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/TableType.h"
 
 // @f4 0x14226dc40
 namespace ns_Scaleform_HashSetBase_Add_ParagraphFormat {
@@ -2075,16 +2078,6 @@ const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
 
 // @f4 0x14226fc60
 namespace ns_Scaleform_Render_Text_ParagraphFormat_GetTabStops_Text_Core {
-// Scaleform_Render_Text_ParagraphFormat_GetTabStops: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_Render_Text_ParagraphFormat_GetTabStops(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -3591,10 +3584,6 @@ namespace Scaleform
 
 // @f4 0x142271e80
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ParagraphFormat {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 struct MemoryHeap {
     virtual void v0();
     virtual void v1();
@@ -3617,7 +3606,6 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_Alg_UpperBit(uintptr_t v);
 extern uintptr_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(void* p);
 
-
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
@@ -3628,11 +3616,6 @@ struct Entry {
 
         NextInChain = -2;
     }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -3687,10 +3670,6 @@ void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
 
 // @f4 0x142271fc0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_TextFormat_74 {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 struct MemoryHeap {
     virtual void v0();
     virtual void v1();
@@ -3713,7 +3692,6 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern uint8_t Scaleform_Alg_UpperBit(uintptr_t v);
 extern uintptr_t Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash(void* p);
 
-
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
@@ -3724,11 +3702,6 @@ struct Entry {
 
         NextInChain = -2;
     }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {

@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/SettingLifetime.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x141d30db0
 namespace ns_BSGraphics_RenderTargetManager_ctor {
@@ -16796,13 +16798,6 @@ void* BSTList_begin(void* apArg1, void* apArg2)
 
 // @f4 0x141d35650
 namespace ns_BSTArray_end_CubeMapRenderTargetProperties {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_CubeMapRenderTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -16820,13 +16815,6 @@ extern "C" uint64_t* BSTArray_end_CubeMapRenderTargetProperties(SourceStruct* se
 
 // @f4 0x141d35680
 namespace ns_BSTArray_end_DepthStencilTargetProperties {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_DepthStencilTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -16844,13 +16832,6 @@ extern "C" uint64_t* BSTArray_end_DepthStencilTargetProperties(SourceStruct* sel
 
 // @f4 0x141d356b0
 namespace ns_BSTArray_end_RenderTargetProperties {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_RenderTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -16974,10 +16955,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

@@ -18,6 +18,12 @@
 #include <emmintrin.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -2177,15 +2183,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -2204,13 +2201,6 @@ bool TESObjectREFR_Animation_lambda_d6d81cc1_operator_call(void* unused, Record*
 
 // @f4 0x1404325b0
 namespace ns_TESObjectREFR_Animation_lambda_d6d81cc1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2267,15 +2257,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -2294,13 +2275,6 @@ bool TESObjectREFR_Animation_lambda_0c23e58a_operator_call(void* unused, Record*
 
 // @f4 0x1404326f0
 namespace ns_TESObjectREFR_Animation_lambda_0c23e58a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2996,10 +2970,6 @@ extern char IAnimationStreamRead_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3028,10 +2998,6 @@ extern char IAnimationStreamWrite_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3607,17 +3573,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Animation()
 
 // @f4 0x142b6a340
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

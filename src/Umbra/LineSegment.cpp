@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/TargetStruct.h"
 
 // @f4 0x14291da10
 namespace ns_Umbra_LineSegment_ctor_Vector3 {
@@ -48,13 +49,6 @@ Object* Umbra_LineSegment_ctor_Vector3(Object* apThis, Arg1* apArg1, Arg2* apArg
 
 // @f4 0x14291da40
 namespace ns_Umbra_LineSegment_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Umbra_LineSegment_ctor(TargetStruct* self)
 {
     self->unk00 = 0;

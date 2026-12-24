@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <float.h>
+#include "shared/AngleSinCos.h"
 
 // @f4 0x142557c50
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_ctor {
@@ -375,12 +376,6 @@ struct BSPathSmootherPOV
     BSFastNavmeshEdgeHandle EdgeHandle;
     float fCostFactor;
     BSPathSmootherPOV* pAvoidNode;
-};
-
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
 };
 
 enum ANGLE_DIRECTION

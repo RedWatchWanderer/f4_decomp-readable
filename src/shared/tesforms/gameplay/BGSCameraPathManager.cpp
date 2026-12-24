@@ -6,6 +6,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1404a1ce0
 namespace ns_BGSCameraPathManager_lambda_3917b636_operator_call {
@@ -33,15 +36,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -567,15 +561,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -594,13 +579,6 @@ bool BGSCameraPathManager_lambda_aab047e1_operator_call(void* unused, Record** r
 
 // @f4 0x1404a2440
 namespace ns_BGSCameraPathManager_lambda_aab047e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

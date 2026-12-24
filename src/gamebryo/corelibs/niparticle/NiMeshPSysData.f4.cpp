@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include <new>
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c66800
 namespace ns_NiMeshPSysData_ctor_ushort {
@@ -605,11 +606,6 @@ public:
     NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     T* m_pObject;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 template <class T, class Allocator>

@@ -11,6 +11,12 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/ArrayCount.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/InitObject.h"
+#include "shared/RefStub.h"
+#include "shared/SavedContext.h"
+#include "shared/Scratch.h"
 
 // @f4 0x142701ac0
 namespace ns_BSScript_IStackCallbackFunctor_dtor {
@@ -1122,10 +1128,6 @@ void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*func)());
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct SavedContext {
-    uint32_t value;
-};
-
 struct EntryOwner {
     uint8_t unk00[0x58];
     uint32_t count;     // 58
@@ -1655,11 +1657,6 @@ void* BSTThreadScrapFunction_void_cdecl_BSFixedString_ctor_lambda_299489c7(void*
 namespace ns_std_function_void_cdecl_BSFixedString_ctor_lambda_299489c7 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -1981,26 +1978,6 @@ void* BSTScatterTableScrapAllocator_ctor_BSFixedString_uint(void* apArg1)
 
 // @f4 0x1427083a0
 namespace ns_BSTScrapHashMap_BSFixedString_unsigned_int_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator;
@@ -2142,11 +2119,6 @@ void* BSScript_UnlinkedTypes_Function_ctor(Object* apArg1)
 
 // @f4 0x1427086a0
 namespace ns_BSScrapArray_BSScript_StackFrame_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2173,11 +2145,6 @@ void AllocatorArray::BSScrapArray_BSScript_StackFrame_dtor()
 
 // @f4 0x1427086d0
 namespace ns_BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2302,15 +2269,6 @@ void BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor(void** hold
 
 // @f4 0x1427088a0
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2373,15 +2331,6 @@ void std_Func_class_dtor_TypeInfo(OwnerBlock239D* self)
 
 // @f4 0x1427089a0
 namespace ns_std_function_bool_cdecl_BSFixedString_BSScript_TypeInfo_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;

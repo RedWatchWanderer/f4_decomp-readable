@@ -23,6 +23,19 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiPoint4.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/CFilter.h"
+#include "shared/CallFrame.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/QUEST_DATA.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/StringData.h"
 
 // @f4 0x140502f30
 namespace ns_Script_IsActorsAIOff {
@@ -124,7 +137,6 @@ bool Cmd_SetNoAvoidance_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140503130
 namespace ns_Script_IsActorUsingATorchFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsActorUsingATorchConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -311,7 +323,6 @@ bool Cmd_ResetFallDamageTimer_Execute(const SCRIPT_PARAMETER* paramInfo, const c
 
 // @f4 0x1405033e0
 namespace ns_Script_IsXBoxFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsXboxConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -325,7 +336,6 @@ uintptr_t Script_IsXBoxFunction(void*, void*, const void* input, void*, void*, v
 
 // @f4 0x140503420
 namespace ns_Script_IsPS3Function {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsPS3ConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -339,7 +349,6 @@ uintptr_t Script_IsPS3Function(void*, void*, const void* input, void*, void*, vo
 
 // @f4 0x140503460
 namespace ns_Script_IsPCFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsPCConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -353,7 +362,6 @@ uintptr_t Script_IsPCFunction(void*, void*, const void* input, void*, void*, voi
 
 // @f4 0x1405034a0
 namespace ns_Script_IsActorVictimFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsActorVictimConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -367,7 +375,6 @@ uintptr_t Script_IsActorVictimFunction(void*, void*, const void* input, void*, v
 
 // @f4 0x1405034e0
 namespace ns_Script_GetIdleDoneOnceFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetIdleDoneOnceConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -381,30 +388,9 @@ uintptr_t Script_GetIdleDoneOnceFunction(void*, void*, const void* input, void*,
 
 // @f4 0x140503520
 namespace ns_Script_GetNoRumorsFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -579,30 +565,9 @@ extern "C" bool Script_Reset3DStateFunction(void* a, void* b, Cls* self)
 
 // @f4 0x140503790
 namespace ns_Script_IsActorRidingMountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -636,30 +601,9 @@ bool Cmd_IsRidingMount_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x140503820
 namespace ns_Script_IsActorBeingRiddenFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -693,7 +637,6 @@ bool Cmd_IsBeingRidden_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405038b0
 namespace ns_Script_GetRealHoursPassedFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetRealHoursPassedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -782,30 +725,9 @@ bool Cmd_DuplicateAllItems_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140503a20
 namespace ns_Script_IsInDangerousWaterFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -985,11 +907,6 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140503cd0
 namespace ns_Script_ResetHealthFunction {
-struct StringData {
-    uint8_t unk00[26];
-    uint8_t terminator;
-};
-
 void Actor_RestoreFullHealthAndConditions(StringData* string);
 
 bool Script_ResetHealthFunction(void* arg0, void* arg1, StringData* string)
@@ -1033,30 +950,9 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t argument1,uint64_t argument2,int64
 
 // @f4 0x140503e30
 namespace ns_Script_IsPlayersLastRiddenMountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1396,30 +1292,9 @@ bool Script_DumpMasterFileSeekData()
 
 // @f4 0x140504660
 namespace ns_Script_IsEssentialFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1453,30 +1328,9 @@ bool Cmd_IsEssential_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x1405046e0
 namespace ns_Script_IsActorFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1510,30 +1364,9 @@ bool Cmd_IsActor_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
 
 // @f4 0x140504760
 namespace ns_Script_IsPlayerMovingIntoNewSpaceFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1567,30 +1400,9 @@ bool Cmd_IsPlayerMovingIntoNewSpace_Execute(const SCRIPT_PARAMETER* parameters, 
 
 // @f4 0x140504800
 namespace ns_Script_GetTimeDeadFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1645,7 +1457,6 @@ bool Script_DamageObjectFunction(void* a, void* b, void* c, void* d, void* e, vo
 
 // @f4 0x140504910
 namespace ns_Script_GetLastPlayerActionFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetLastPlayerActionConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -1659,30 +1470,9 @@ uintptr_t Script_GetLastPlayerActionFunction(void*, void*, const void* input, vo
 
 // @f4 0x140504950
 namespace ns_Script_IsPlayerActionActiveFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -1736,32 +1526,10 @@ uint8_t Script_SetTalkingActivatorActorFunction(uint64_t arg1, uint64_t arg2, ui
 
 // @f4 0x140504a50
 namespace ns_Script_GetTalkingActivatorActorFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -1918,32 +1686,10 @@ bool Cmd_RemovePerk_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x140504ca0
 namespace ns_Script_HasPerkFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -2243,30 +1989,9 @@ bool Cmd_SetGlobalTimeMultiplier_Execute(const SCRIPT_PARAMETER* paramInfo, cons
 
 // @f4 0x1405051c0
 namespace ns_Script_GetHitLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -2300,30 +2025,9 @@ bool Cmd_GetHitLocation_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140505240
 namespace ns_Script_IsPC1stPersonFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -2357,30 +2061,9 @@ bool Cmd_IsPC1stPerson_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405052c0
 namespace ns_Script_IsCameraUnderWaterFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -2555,7 +2238,6 @@ bool Cmd_PushActorAway_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 
 // @f4 0x140505570
 namespace ns_Script_GetCauseofDeathFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetCauseofDeathConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -2605,7 +2287,6 @@ bool Script_IsLimbGoneFunction(void* owner, void* key, void* source, void* arg4,
 
 // @f4 0x140505650
 namespace ns_Script_GetKillingBlowLimbFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetKillingBlowLimbConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -2916,32 +2597,10 @@ bool Cmd_ShowLockpickMenuDebug_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x140505a90
 namespace ns_Script_GetKillerFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -2971,32 +2630,10 @@ bool Cmd_IsKiller_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x140505b30
 namespace ns_Script_GetKillerObjectFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -3026,32 +2663,10 @@ bool Cmd_IsKillerObject_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140505bd0
 namespace ns_Script_GetFactionCombatReactionFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESFaction;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -3082,30 +2697,9 @@ bool Cmd_GetFactionCombatReaction_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x140505c70
 namespace ns_Script_GetIsMovingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -3139,30 +2733,9 @@ bool Cmd_IsMoving_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x140505cf0
 namespace ns_Script_GetIsTurningFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -3523,30 +3096,9 @@ bool Cmd_UseWeapon_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x140505ec0
 namespace ns_Script_IsOverEncumberedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -3866,30 +3418,9 @@ uint8_t Script_ClearLocationMarkersFunction()
 
 // @f4 0x140506360
 namespace ns_Script_ExistsFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -3919,7 +3450,6 @@ bool Cmd_Exists_Execute(const SCRIPT_PARAMETER* parameters, const char* compiled
 
 // @f4 0x140506400
 namespace ns_Script_DoesNotExistFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_DoesNotExistConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -3933,7 +3463,6 @@ uintptr_t Script_DoesNotExistFunction(void*, void*, const void* input, void*, vo
 
 // @f4 0x140506440
 namespace ns_Script_GetGroupMemberCountFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetGroupMemberCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -3947,7 +3476,6 @@ uintptr_t Script_GetGroupMemberCountFunction(void*, void*, const void* input, vo
 
 // @f4 0x140506480
 namespace ns_Script_GetGroupTargetCountFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetGroupTargetCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -4374,7 +3902,6 @@ bool Cmd_GetObjectiveDisplayed_Execute(const SCRIPT_PARAMETER* paramInfo, const 
 
 // @f4 0x1405069d0
 namespace ns_Script_GetPlantedExplosiveFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlantedExplosiveConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -4457,30 +3984,9 @@ bool Script_FailAllObjectivesFunction(
 
 // @f4 0x140506af0
 namespace ns_Script_GetIsObjectTypeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -4897,32 +4403,10 @@ bool Script_ExitGame()
 
 // @f4 0x1405070b0
 namespace ns_Script_GetInZoneFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -5083,7 +4567,6 @@ bool Script_SetPlayerTeammateFunction(const ScriptParameter* parameters, const v
 
 // @f4 0x1405073e0
 namespace ns_Script_GetPlayerTeammateFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlayerTeammateConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -5097,7 +4580,6 @@ uintptr_t Script_GetPlayerTeammateFunction(void*, void*, const void* input, void
 
 // @f4 0x140507420
 namespace ns_Script_GetPlayerTeammateCountFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetPlayerTeammateCountConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -5187,11 +4669,6 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* parameters,
 
 // @f4 0x140507560
 namespace ns_Script_ClearActorsFactionsPlayerEnemyFunction {
-struct StringData {
-    uint8_t unk00[26];
-    uint8_t terminator;
-};
-
 void Actor_RemoveEnemyFlagFromAllFactions(StringData* string);
 
 bool Script_ClearActorsFactionsPlayerEnemyFunction(void* arg0, void* arg1, StringData* string)
@@ -5208,7 +4685,6 @@ bool Script_ClearActorsFactionsPlayerEnemyFunction(void* arg0, void* arg1, Strin
 
 // @f4 0x140507590
 namespace ns_Script_GetActorCrimePlayerEnemyFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetActorCrimePlayerEnemyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -5253,11 +4729,6 @@ struct ObjectReference
     ReferenceCounter lifetime;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct PlayerCharacter
 {
     ReferenceHandle GrabbedReference() const
@@ -5298,30 +4769,9 @@ bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* parameters, cons
 
 // @f4 0x1405076a0
 namespace ns_Script_IsPlayerGrabbedRefFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -5385,7 +4835,6 @@ bool Cmd_SetRumble_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x140507c40
 namespace ns_Script_GetDestructionStageFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetDestructionStageConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -5411,7 +4860,6 @@ bool Script_ClearDestructionFunction(void* param1, void* param2, void* param3) {
 
 // @f4 0x140507ca0
 namespace ns_Script_GetAggroRadiusViolatedFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetAggroRadiusViolatedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -5559,32 +5007,10 @@ bool Cmd_SetQuestDelay_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 
 // @f4 0x140507ec0
 namespace ns_Script_GetThreatRatioFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -5644,32 +5070,10 @@ unsigned char Script_MatchFaceGeometryFunction(unsigned __int64 auiArg0, unsigne
 
 // @f4 0x140507ff0
 namespace ns_Script_GetIsUsedItemEquipTypeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -5773,13 +5177,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(reinterpret_cast<TESForm*>(apObject), apInstanceData) {}
-};
-
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PC_PDB_2019 (TESObjectREFR: its form type at 0x1a)
@@ -5966,7 +5363,6 @@ bool Script_MatchRaceFunction(void* context, void* script, ActorRecord* actor, v
 
 // @f4 0x1405082f0
 namespace ns_Script_IsCarryableFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsCarryableConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -6117,7 +5513,6 @@ bool Script_SetVATSTargetFunction(void* context, void* source, TrackedObject* ob
 
 // @f4 0x140508530
 namespace ns_Script_GetMapMarkerVisibleFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetMapMarkerVisibleConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -6513,32 +5908,10 @@ bool Script_ResetInventoryFunction(void* a, void* b, Target* obj, void* d) {
 
 // @f4 0x1405085e0
 namespace ns_Script_PlayerKnowsFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -6680,7 +6053,6 @@ bool __fastcall Script_CreateDetectionEventFunction(const SCRIPT_PARAMETER *apPa
 
 // @f4 0x140508810
 namespace ns_Script_IsGreetingPlayerFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsGreetingPlayerConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -6989,7 +6361,6 @@ bool Cmd_StartCannibal_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 
 // @f4 0x140508950
 namespace ns_Script_HasBeenEatenFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_HasBeenEatenConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -7003,7 +6374,6 @@ uintptr_t Script_HasBeenEatenFunction(void*, void*, const void* input, void*, vo
 
 // @f4 0x140508990
 namespace ns_Script_HasBeenReadFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_HasBeenReadConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -7026,7 +6396,6 @@ bool Script_IgnoreCrimeFunction()
 
 // @f4 0x1405089e0
 namespace ns_Script_GetIgnoreCrimeFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetIgnoreCrimeConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -7040,30 +6409,9 @@ uintptr_t Script_GetIgnoreCrimeFunction(void*, void*, const void* input, void*, 
 
 // @f4 0x140508a20
 namespace ns_Script_GetLastHitCriticalFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -7097,32 +6445,10 @@ bool Cmd_GetLastHitCritical_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x140508aa0
 namespace ns_Script_IsCombatTargetFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7152,30 +6478,9 @@ bool Cmd_IsCombatTarget_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140508b40
 namespace ns_Script_GetVATSRightAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7205,30 +6510,9 @@ bool Cmd_GetVATSRightAreaFree_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x140508be0
 namespace ns_Script_GetVATSLeftAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7258,30 +6542,9 @@ bool Cmd_GetVATSLeftAreaFree_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x140508c80
 namespace ns_Script_GetVATSFrontAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7311,30 +6574,9 @@ bool Cmd_GetVATSFrontAreaFree_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x140508d20
 namespace ns_Script_GetVATSBackAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7364,30 +6606,9 @@ bool Cmd_GetVATSBackAreaFree_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x140508dc0
 namespace ns_Script_GetVATSBackRightAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7418,30 +6639,9 @@ bool Cmd_GetVATSBackRightAreaFree_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x140508e60
 namespace ns_Script_GetVATSBackLeftAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7472,30 +6672,9 @@ bool Cmd_GetVATSBackLeftAreaFree_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x140508f00
 namespace ns_Script_GetVATSRightMinusLeftAreaFreeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7526,30 +6705,9 @@ bool Cmd_GetVATSRightMinusLeftAreaFree_Execute(const SCRIPT_PARAMETER* parameter
 
 // @f4 0x140508fa0
 namespace ns_Script_GetVATSRightTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7579,30 +6737,9 @@ bool Cmd_GetVATSRightTargetVisible_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140509040
 namespace ns_Script_GetVATSLeftTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7632,30 +6769,9 @@ bool Cmd_GetVATSLeftTargetVisible_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x1405090e0
 namespace ns_Script_GetVATSFrontTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7685,30 +6801,9 @@ bool Cmd_GetVATSFrontTargetVisible_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140509180
 namespace ns_Script_GetVATSBackTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7738,30 +6833,9 @@ bool Cmd_GetVATSBackTargetVisible_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x140509220
 namespace ns_Script_GetVATSBackRightTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7792,30 +6866,9 @@ bool Cmd_GetVATSBackRightTargetVisible_Execute(const SCRIPT_PARAMETER* parameter
 
 // @f4 0x1405092c0
 namespace ns_Script_GetVATSBackLeftTargetVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7846,30 +6899,9 @@ bool Cmd_GetVATSBackLeftTargetVisible_Execute(const SCRIPT_PARAMETER* parameters
 
 // @f4 0x140509360
 namespace ns_Script_GetVATSTargetLimbVisibleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -7955,32 +6987,10 @@ bool Cmd_SetCriticalStage_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x140509a20
 namespace ns_Script_IsInCritStageFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -8171,7 +7181,6 @@ bool Script::RemoveFromAllFactionsFunction(const SCRIPT_PARAMETER *apParameters,
 
 // @f4 0x140509ca0
 namespace ns_Script_GetXPForNextLevelFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetXPForNextLevelConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -8217,15 +7226,6 @@ extern __declspec(thread) char Script_m_bSystemOutput;
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-
-// src: PDB 1.10.155
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
-};
 
 // BSTArray<TESQuestStage*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
 template <class T, class Allocator>
@@ -8629,32 +7629,10 @@ bool Script::SetRelationshipRankFunction(const SCRIPT_PARAMETER* apParameters, c
 
 // @f4 0x14050a780
 namespace ns_Script_GetRelationshipRankFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -8865,30 +7843,9 @@ bool Cmd_IsSceneActionComplete_Execute(const SCRIPT_PARAMETER* paramInfo, const 
 
 // @f4 0x14050aac0
 namespace ns_Script_GetIsInSceneFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -8916,33 +7873,11 @@ bool Script_GetIsInSceneFunction(const SCRIPT_PARAMETER* parameters, const char*
 
 // @f4 0x14050ab40
 namespace ns_Script_GetRefTypeDeadCountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -8973,33 +7908,11 @@ bool Cmd_GetRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14050abf0
 namespace ns_Script_GetRefTypeAliveCountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9030,30 +7943,9 @@ bool Cmd_GetRefTypeAliveCount_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x14050aca0
 namespace ns_Script_GetInContainerFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9083,32 +7975,10 @@ bool Cmd_GetInContainer_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14050ad40
 namespace ns_Script_IsLocationLoadedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9138,32 +8008,10 @@ bool Cmd_IsLocationLoaded_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14050ade0
 namespace ns_Script_IsLocAliasLoadedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9193,32 +8041,10 @@ bool Cmd_IsLocationAliasLoaded_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x14050ae80
 namespace ns_Script_GetLocationClearedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9284,32 +8110,10 @@ bool Cmd_SetLocationCleared_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14050afa0
 namespace ns_Script_GetLocAliasClearedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9371,32 +8175,10 @@ uint8_t Script_SetLocAliasClearedFunction(uint64_t arg1, uint64_t arg2, uint64_t
 
 // @f4 0x14050b0f0
 namespace ns_Script_GetLocAliasRefTypeDeadCountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9428,32 +8210,10 @@ bool Cmd_GetLocationAliasRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* parame
 
 // @f4 0x14050b1a0
 namespace ns_Script_GetLocAliasRefTypeAliveCountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -9677,7 +8437,6 @@ bool Cmd_EmptyRefAlias_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
 
 // @f4 0x14050b4b0
 namespace ns_Script_InDialogueWithPlayerFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_InDialogueWithPlayerConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -9956,33 +8715,11 @@ void Script_GetIsHastyLandRequest(void* owner, void* parent, void* source, void*
 
 // @f4 0x14050bae0
 namespace ns_Script_HasAssociationTypeIdFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -10013,32 +8750,10 @@ bool Cmd_HasAssociationType_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14050bb90
 namespace ns_Script_HasFamilyRelationshipFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class Actor;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -10100,32 +8815,10 @@ bool Script_HasParentRelationshipFunction(const ScriptParameter* parameters, con
 
 // @f4 0x14050bcd0
 namespace ns_Script_IsWardStateFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11167,30 +9860,9 @@ bool Script_GetCrimeGoldNonViolentFunction(void* a, void* b, void* c, void* d, v
 
 // @f4 0x14050c4b0
 namespace ns_Script_GetMovementSpeedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11218,30 +9890,9 @@ bool Cmd_GetMovementSpeed_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14050c530
 namespace ns_Script_GetPathingTargetOffsetFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11271,30 +9922,9 @@ bool Cmd_GetPathingTargetOffset_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x14050c5c0
 namespace ns_Script_GetPathingTargetAngleOffsetFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11324,30 +9954,9 @@ bool Cmd_GetPathingTargetAngleOffset_Execute(const SCRIPT_PARAMETER* parameters,
 
 // @f4 0x14050c650
 namespace ns_Script_GetPathingTargetSpeedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11375,30 +9984,9 @@ bool Cmd_GetPathingTargetSpeed_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x14050c6d0
 namespace ns_Script_GetPathingTargetSpeedAngleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11428,30 +10016,9 @@ bool Cmd_GetPathingTargetSpeedAngle_Execute(const SCRIPT_PARAMETER* parameters, 
 
 // @f4 0x14050c760
 namespace ns_Script_GetPathingCurrentSpeedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11479,30 +10046,9 @@ bool Cmd_GetPathingCurrentSpeed_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x14050c7e0
 namespace ns_Script_GetPathingCurrentSpeedAngleFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -11603,30 +10149,9 @@ bool Cmd_DualCast_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x14050c980
 namespace ns_Script_IsDualCastingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -11986,31 +10511,10 @@ void Script_GetInfamyFunction(unsigned __int64 auiArg0, unsigned __int64 auiArg1
 
 // @f4 0x14050cec0
 namespace ns_Script_GetViolentInfamyFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESFaction;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -12037,31 +10541,10 @@ bool Cmd_GetInfamyViolent_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14050cf50
 namespace ns_Script_GetNonViolentInfamyFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESFaction;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -12186,30 +10669,9 @@ bool Cmd_SetAllowFlying_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14050d1a0
 namespace ns_Script_GetInSharedCrimeFactionFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -12688,30 +11150,9 @@ bool Cmd_StopShaderParticleGeometry_Execute(const SCRIPT_PARAMETER* parameters, 
 
 // @f4 0x14050da80
 namespace ns_Script_GetCombatStateFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -12745,30 +11186,9 @@ bool Cmd_GetCombatState_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14050db10
 namespace ns_Script_IsAttackingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -12801,30 +11221,9 @@ bool Cmd_IsAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14050dba0
 namespace ns_Script_IsPowerAttackingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -12858,30 +11257,9 @@ bool Cmd_IsPowerAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14050dc30
 namespace ns_Script_IsMeleeAttackingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -12915,30 +11293,9 @@ bool Cmd_IsMeleeAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14050dcc0
 namespace ns_Script_IsLastHostileActorFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -13233,30 +11590,9 @@ bool Script::KnockAreaEffectFunction(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x14050e660
 namespace ns_Script_IsFleeingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The IsFleeing condition: 1.0 when the subject is an actor that is fleeing.
 bool Script_IsFleeingConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result);
@@ -13416,30 +11752,9 @@ bool Script_IsCloserToAThanBFunction(void* a, void* b, void* c, void* d, void* e
 
 // @f4 0x14050e930
 namespace ns_Script_LevelMinusPCLevelFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -13473,30 +11788,9 @@ bool Cmd_LevelMinusPCLevel_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x14050e9c0
 namespace ns_Script_IsProtectedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -13819,32 +12113,10 @@ void Script_CanProduceForWorkshopFunction(void* owner, void* parent, void* sourc
 
 // @f4 0x14050eee0
 namespace ns_Script_GetWorkshopObjectCountFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14472,32 +12744,10 @@ void Script_IsMidActionFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x14050f7b0
 namespace ns_Script_GetWorkshopResourceDamageFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class ActorValueInfo;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14527,30 +12777,9 @@ bool Cmd_GetWorkshopResourceDamage_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x14050f950
 namespace ns_Script_HasKeyFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14627,32 +12856,10 @@ bool Script_KillQuestUpdates()
 
 // @f4 0x14050ffa0
 namespace ns_Script_HasKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14689,32 +12896,10 @@ bool Script_AddKeywordFunction(void* info,void* data,Object* self,void* containi
 
 // @f4 0x1405100e0
 namespace ns_Script_HasMagicEffectKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14762,32 +12947,10 @@ void Script_IsCommandedActorFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x1405101c0
 namespace ns_Script_WornHasKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14817,32 +12980,10 @@ bool Cmd_WornHasKeyword_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140510260
 namespace ns_Script_HasRefTypeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14872,32 +13013,10 @@ bool Cmd_HasRefType_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x140510300
 namespace ns_Script_LocationHasKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14927,32 +13046,10 @@ bool Cmd_LocationHasKeyword_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x1405103a0
 namespace ns_Script_LocationHasRefTypeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -14982,30 +13079,9 @@ bool Cmd_LocationHasRefType_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x140510440
 namespace ns_Script_IsInSameSpaceFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15053,32 +13129,10 @@ void Script_LocationAllowsResetFunction(void* owner, void* parent, void* source,
 
 // @f4 0x140510520
 namespace ns_Script_GetInLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15108,32 +13162,10 @@ bool Cmd_GetIsEditorLocation_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x1405105c0
 namespace ns_Script_GetInCurrentLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15163,32 +13195,10 @@ bool Cmd_GetInCurrentLocation_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x140510660
 namespace ns_Script_GetInCurrentLocFormListFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15218,32 +13228,10 @@ bool Cmd_GetInCurrentLocationFormList_Execute(const SCRIPT_PARAMETER* parameters
 
 // @f4 0x140510700
 namespace ns_Script_GetInCurrentLocAliasFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15273,32 +13261,10 @@ bool Cmd_GetInCurrentLocationAlias_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140510790
 namespace ns_Script_GetIsAliasRefFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15328,32 +13294,10 @@ bool Cmd_GetIsAliasRef_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x140510820
 namespace ns_Script_GetInAliasLocFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15383,32 +13327,10 @@ bool Cmd_GetIsEditorLocationAlias_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x1405108b0
 namespace ns_Script_IsInSameLocAsRefFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15440,32 +13362,10 @@ bool Cmd_HasSameEditorLocationAsRef_Execute(const SCRIPT_PARAMETER* parameters, 
 
 // @f4 0x140510950
 namespace ns_Script_IsInSameLocAsRefAliasFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15497,32 +13397,10 @@ bool Cmd_HasSameEditorLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* paramet
 
 // @f4 0x1405109f0
 namespace ns_Script_IsInSameCurrLocAsRefFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15554,32 +13432,10 @@ bool Cmd_IsInSameCurrentLocationAsRef_Execute(const SCRIPT_PARAMETER* parameters
 
 // @f4 0x140510a90
 namespace ns_Script_IsInSameCurrLocAsRefAliasFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15611,33 +13467,11 @@ bool Cmd_IsInSameCurrentLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* param
 
 // @f4 0x140510b30
 namespace ns_Script_LocAliasIsLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15668,32 +13502,10 @@ bool Cmd_LocationAliasIsLocation_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x140510bd0
 namespace ns_Script_IsLinkedToFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15724,32 +13536,10 @@ bool Cmd_IsLinkedTo_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x140510c70
 namespace ns_Script_GetKeywordDataForCurrentLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15779,33 +13569,11 @@ bool Cmd_GetKeywordDataForCurrentLocation_Execute(const SCRIPT_PARAMETER* parame
 
 // @f4 0x140510d10
 namespace ns_Script_GetKeywordDataForLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class BGSLocation;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15874,32 +13642,10 @@ bool Cmd_SetKeywordDataForLocation_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140510e50
 namespace ns_Script_GetKeywordDataForLocAliasFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -15979,32 +13725,10 @@ bool Cmd_SetKeywordDataForAlias_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x140510fb0
 namespace ns_Script_LocAliasHasKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16067,32 +13791,10 @@ bool Cmd_IsFurnitureEntryType_Execute(const SCRIPT_PARAMETER* paramInfo, const c
 
 // @f4 0x1405110e0
 namespace ns_Script_IsFurnitureExitTypeFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16176,32 +13878,10 @@ void Script_HasFamilyRelationshipAnyFunction(void* owner, void* parent, void* so
 
 // @f4 0x140511230
 namespace ns_Script_HasAssociationTypeAnyFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16267,32 +13947,10 @@ void Script_GetMovementDirectionFunction(void* owner, void* parent, void* source
 
 // @f4 0x1405114a0
 namespace ns_Script_GetIsNullPackageDataFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16357,32 +14015,10 @@ bool Script_GetNumericPackageDataFunction(QueryContext* context, QuerySource* so
 
 // @f4 0x1405115c0
 namespace ns_Script_GetWithinPackageLocationFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -16989,32 +14625,10 @@ void Script_GetIsWeaponOutFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x140511c90
 namespace ns_Script_HasSpellFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -17098,32 +14712,10 @@ void Script_IsPathingFunction(void* owner, void* parent, void* source, void* con
 
 // @f4 0x140511df0
 namespace ns_Script_HasBoundWeaponEquippedFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -17189,32 +14781,10 @@ void Script_GetAllowWorldInteractions(void* owner, void* parent, void* source, v
 
 // @f4 0x140511f10
 namespace ns_Script_GetCombatTargetHasKeywordFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 class TESForm;
-
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -17665,13 +15235,6 @@ namespace BSContainer
     };
 }
 
-// Collision filter info of a body (4 bytes).
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
-
 // Havok hknpBodyId.
 struct hknpBodyId
 {
@@ -17898,12 +15461,6 @@ uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective*
 
 // @f4 0x140513520
 namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -17934,12 +15491,6 @@ bool TESScriptFunctions_lambda_091a4ce6_operator_call(const uint32_t& key, void*
 
 // @f4 0x140513620
 namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -17954,12 +15505,6 @@ bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x1405136a0
 namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -17974,12 +15519,6 @@ bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x140513720
 namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -18004,15 +15543,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -18031,13 +15561,6 @@ bool TESScriptFunctions_lambda_cf48acf0_operator_call(void* unused, Record** rec
 
 // @f4 0x140513800
 namespace ns_TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -18094,15 +15617,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -18121,13 +15635,6 @@ bool TESScriptFunctions_lambda_8926eb78_operator_call(void* unused, Record** rec
 
 // @f4 0x140513940
 namespace ns_TESScriptFunctions_lambda_8926eb78_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -18198,18 +15705,6 @@ bool TESScriptFunctions_lambda_045bb913_helper_func_cdecl(void* object) {
 
 // @f4 0x140513af0
 namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.

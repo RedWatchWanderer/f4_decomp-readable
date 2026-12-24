@@ -9,6 +9,13 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdlib.h>
+#include "shared/ArrayCount.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/DispatchView.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406a6b70
 namespace ns_BGSPackageDataList_ctor {
@@ -132,12 +139,6 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
 
 // @f4 0x1406a71f0
 namespace ns_BGSPackageDataList_RemoveByUID {
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 class BGSPackageDataList
 {
 public:
@@ -579,13 +580,6 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
 namespace ns_BGSPackageDataList_SaveGameAllData {
 // src: PC_PDB_2019 0x1406a7990 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here and
 // SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other size to
@@ -1590,11 +1584,6 @@ void IPackageDataPtrArrayScrap::BSScrapArray_IPackageData_dtor()
 
 // @f4 0x1406a87a0
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1995,13 +1984,6 @@ namespace ns_BSTCreateFactoryManager_BSFixedString_IPackageData_256_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_IPackageData();
 FactoryCreator* BSTFactoryManager_GetFactory_IPackageData(FactoryManager* manager, const BSFixedString& name);
 
@@ -2204,7 +2186,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x1406a9030
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2244,28 +2225,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IPackageData {
 // src: PC_PDB_2019 0x1406a90b0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IPackageData>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IPackageData;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IPackageData;

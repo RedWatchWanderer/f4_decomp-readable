@@ -9,6 +9,21 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "shared/ColorValue.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/InitObject.h"
+#include "shared/Interface.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member20_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ScatterTable.h"
+#include "shared/SortedRange.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402a44c0
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -28,13 +43,6 @@ bool BGSCharacterTint_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1402a4510
 namespace ns_BGSCharacterTint_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3338,13 +3346,6 @@ bool BGSCharacterTint_lambda_5b9aedcc_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1402a7920
 namespace ns_BGSCharacterTint_lambda_ff872916_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3365,13 +3366,6 @@ bool BGSCharacterTint_lambda_ff872916_operator_call(void* context, ManagedObject
 
 // @f4 0x1402a7970
 namespace ns_BGSCharacterTint_lambda_ff872916_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3447,11 +3441,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x1402a7c70
 namespace ns_ArrayQuickSortRecursive_lambda_4ca0cd41 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_4ca0cd41(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_4ca0cd41(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -5120,14 +5109,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 
 // @f4 0x1402a9480
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Entry(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5211,26 +5192,6 @@ Entry* BSTDefaultScrapScatterTable_BGSCharacterTint_Entry_unsigned_int_ctor(Entr
 
 // @f4 0x1402a96a0
 namespace ns_BSTHashMapBase_ctor_BGSCharacterTint {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
@@ -5314,26 +5275,6 @@ void* BSTScatterTableScrapAllocator_ctor_BGSCharacterTint(void* apArg1)
 
 // @f4 0x1402a9800
 namespace ns_BSTScrapHashMap_BGSCharacterTint_Entry_unsigned_int_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSCharacterTint_Entry;
@@ -5445,21 +5386,6 @@ Group::Group() : index(-1), flags(0) {}
 // @f4 0x1402a9940
 namespace ns_BGSCharacterTint_Template_Mask_ctor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -5872,11 +5798,6 @@ extern "C" void BGSCharacterTint_Template_TextureSet_dtor(Entry* self)
 
 // @f4 0x1402aa0e0
 namespace ns_BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -5937,10 +5858,6 @@ extern char BGSCharacterTint_Entry_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_Entry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6137,10 +6054,6 @@ extern char BGSCharacterTint_Entry_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_PaletteEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -6216,10 +6129,6 @@ extern char BGSCharacterTint_Entry_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6646,12 +6555,6 @@ void BSTHashMapBase_GetAt_BGSCharacterTint(Object* apArg1)
 
 // @f4 0x1402aab10
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7251,15 +7154,6 @@ Iterator PointerArray::BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_Rem
 
 // @f4 0x1402ab1f0
 namespace ns_BSTArray_RemoveAt_BGSCharacterTint {
-struct ColorValue {
-    uint32_t a; // +0x0
-    uint32_t b; // +0x4
-    uint32_t c; // +0x8
-    uint32_t d; // +0xc
-    uint32_t e; // +0x10
-    uint32_t f; // +0x14
-};
-
 struct VoltIter {
     __int64 volatile ptr; // +0x0
 };
@@ -7429,22 +7323,6 @@ void Array::BSTArray_SetAllocSize_BGSCharacterTint(uint32_t count)
 
 // @f4 0x1402ab550
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCharacterTint_Entry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -7483,15 +7361,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BG
 
 // @f4 0x1402ab6a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSCharacterTint_Entry_BGSCharacterTint(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSCharacterTint_Entry(HashMap* map);

@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1402c4550
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
@@ -1097,12 +1098,6 @@ public:
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
 };
 
 // src: PC_PDB_2019 IKeywordFormBase

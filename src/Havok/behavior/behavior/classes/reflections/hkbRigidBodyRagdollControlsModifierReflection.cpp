@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de6130
 namespace ns_finishLoadedObjecthkbRigidBodyRagdollControlsModifier {
@@ -83,17 +84,6 @@ void init_hkbRigidBodyRagdollControlsModifierClass()
 
 // @f4 0x142afeac0
 namespace ns_init_hkbRigidBodyRagdollControlsModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbRigidBodyRagdollControlsModifierTypeInfo;
 const void* getVtablehkbRigidBodyRagdollControlsModifier();
 void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* object, int finishing);

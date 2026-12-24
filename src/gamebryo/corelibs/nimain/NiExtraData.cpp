@@ -11,6 +11,8 @@
 #include <atomic>
 #include <windows.h>
 #include "BSSpinLock.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -355,11 +357,6 @@ Object* NiExtraData_ctor(Object* apThis)
 namespace ns_NiExtraData_ctor_BSFixedString {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -393,14 +390,6 @@ public:
     virtual ~NiRefObject() throw() { _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 
     volatile long refCount;   // 0x08
-};
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
 };
 
 // src: RTTI (vtable ??_7NiExtraData@@6B@)

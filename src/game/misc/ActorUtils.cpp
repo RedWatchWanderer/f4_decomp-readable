@@ -20,6 +20,21 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include <stdlib.h>
+#include "shared/Collector.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HashMap.h"
+#include "shared/InitObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterTable.h"
+#include "shared/SourceStruct.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140ca5280
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -40,11 +55,6 @@ namespace ns_ActorUtils_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2352,13 +2362,6 @@ bool ActorUtils_lambda_e7c4731d_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x140ca7990
 namespace ns_ActorUtils_lambda_8e5e8c47_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2379,13 +2382,6 @@ bool ActorUtils_lambda_8e5e8c47_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140ca79e0
 namespace ns_ActorUtils_lambda_8e5e8c47_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2431,12 +2427,6 @@ bool ActorUtils_lambda_3790b1fb_helper_func_cdecl(void* apArg)
 
 // @f4 0x140ca7b20
 namespace ns_ActorUtils_lambda_44f92950_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2620,11 +2610,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3051,11 +3036,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(Elem
 
 // @f4 0x140ca84b0
 namespace ns_BGSInventoryList_ForEach_lambda_ba723688 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3124,11 +3104,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(Elem
 
 // @f4 0x140ca8590
 namespace ns_BGSInventoryList_ForEach_lambda_bfa7a2eb {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3234,11 +3209,6 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
 
 // @f4 0x140ca86a0
 namespace ns_BGSInventoryList_ForEach_lambda_b7a29f16 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3271,20 +3241,6 @@ void Collection::BGSInventoryList_ForEach_lambda_b7a29f16(void* argument)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8(PointerList* list, MatchContext* context) {
@@ -4044,14 +4000,6 @@ bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator
 
 // @f4 0x140ca92c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSDamageType_int_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSDamageType(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4107,26 +4055,6 @@ Entry* BSTDefaultScrapScatterTable_BGSDamageType_int_ctor(Entry* entry)
 
 // @f4 0x140ca93e0
 namespace ns_BSTHashMapBase_ctor_BGSDamageType {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSDamageType;
@@ -4241,26 +4169,6 @@ void* BSTScatterTableScrapAllocator_ctor_BGSDamageType(void* apArg1)
 
 // @f4 0x140ca9580
 namespace ns_BSTScrapHashMap_BGSDamageType_int_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSDamageType;
@@ -4924,12 +4832,6 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(SlotTable
 
 // @f4 0x140caa180
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5468,15 +5370,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamag
 
 // @f4 0x140caa910
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSDamageType {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSDamageType(HashMap* map);
@@ -5695,13 +5588,6 @@ extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStr
 
 // @f4 0x140caab40
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -5943,17 +5829,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorUtils()
 
 // @f4 0x142bd7420
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

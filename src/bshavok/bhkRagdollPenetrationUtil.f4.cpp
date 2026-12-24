@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <new>
 #include <intrin.h>
+#include "shared/hkaNpRagdollRaycastInterface.h"
 
 // @f4 0x141db5380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -102,13 +103,6 @@ public:
 private:
     __int64 iStartTime;
     __int64 iTargetTime;
-};
-
-// src: PDB 1.10.155 (the virtual destructor in slot 0); the ragdoll's ray cast interface
-class hkaNpRagdollRaycastInterface
-{
-public:
-    virtual ~hkaNpRagdollRaycastInterface();
 };
 
 // src: PDB 1.10.155 (bases, members, the constructor and the virtual destructor); the world pointer and the

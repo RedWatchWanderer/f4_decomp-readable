@@ -19,6 +19,11 @@
 #include "BSPointerHandle.h"
 #include "BSTEventSink.h"
 #include <float.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/NodeData.h"
 
 // @f4 0x14114ea40
 namespace ns_CombatBehaviorTakeoff_Enter {
@@ -628,7 +633,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -649,8 +653,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -831,10 +833,6 @@ public:
 };
 
 extern SettingT<GameSettingCollection> fCombatOrbitDistance;
-
-class CombatBehaviorAction
-{
-};
 
 class CombatBehaviorOrbit : public CombatBehaviorAction
 {
@@ -1129,9 +1127,6 @@ public:
 
     float fStartTime;
     float fDuration;
-};
-
-class CombatBehaviorAction {
 };
 
 class CombatBehaviorOrbit : public CombatBehaviorAction {
@@ -2223,10 +2218,6 @@ public:
 extern unsigned int CombatBehaviorTrackedFlightAction_uiActiveCount;
 extern unsigned int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -2867,7 +2858,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -2892,8 +2882,6 @@ template <class Key, class Value>
 struct BSTDefaultScatterTable : public BSTScatterTableBase<Key, Value>
 {
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value, template <class, class> class Table>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public Table<Key, Value>
@@ -3006,10 +2994,6 @@ public:
         pThread->SetFailed(true);
         pThread->Ascend();
     }
-};
-
-class CombatBehaviorAction
-{
 };
 
 // src: PC_PDB_2019 CombatBehaviorFlyingAttack
@@ -3588,10 +3572,6 @@ public:
                                        float afOrbitRadius, CombatFlagsT<__int64> aParameters);
 };
 
-class CombatBehaviorAction
-{
-};
-
 // src: PC_PDB_2019 CombatBehaviorOrbitDistant  (game/ai/combat/combatbehaviorflight.h)
 class CombatBehaviorOrbitDistant : public CombatBehaviorAction
 {
@@ -3786,12 +3766,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -3850,12 +3824,6 @@ struct BSFixedString
     const char* data;
     BSFixedString(const char* text);
     ~BSFixedString();
-};
-
-struct NodeData
-{
-    void* first;
-    void* second;
 };
 
 struct NodeBase
@@ -4481,13 +4449,6 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 };
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -4576,10 +4537,6 @@ public:
 
 // CombatBehaviorTrackedFlightAction<CombatBehaviorHover>::uiActiveCount.  src: PC_PDB_2019 (static member)
 extern uint32_t CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
-
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
-};
 
 // A flight action that counts how many of its kind are running.  src: PC_PDB_2019 CombatBehaviorTrackedFlightAction
 template <class T>
@@ -4678,13 +4635,6 @@ template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT {
 public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack

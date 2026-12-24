@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406c1b60
 namespace ns_BGSProcedureAcquire_InitExecState {
@@ -101,12 +103,6 @@ public:
     AITargetContext(Actor& arActor, void* apTarget) : pActor(&arActor), pTarget(apTarget) {}
     Actor* pActor;
     void* pTarget;
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 class IAITarget
@@ -228,7 +224,6 @@ namespace ns_BGSProcedureAcquire_ProcessHigh {
 class Actor;
 class AIProcess;
 class HandleManager;
-class IProcedureTreeExecState;
 class TESObjectREFR;
 
 template <class Base, int N>
@@ -364,12 +359,6 @@ public:
     void* GetPackageData() const { return pPackageData; }
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 class BGSProcedureAcquireExecState : public IProcedureTreeExecState
 {
 public:
@@ -502,7 +491,6 @@ extern BSFixedString BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 class TESBoundObject;
 class PackageTarget;
 class BGSProcessParams;
-class IProcedureTreeExecState;
 class IAIWorldLocation;
 class IAITarget;
 
@@ -585,12 +573,6 @@ public:
     void* unk00;
     void* unk08;
     void* unk10;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcessContext

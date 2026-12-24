@@ -5,6 +5,9 @@
 #include <new>
 #include <stdint.h>
 #include <Windows.h>
+#include "shared/CriticalSection.h"
+#include "shared/Member8_Object.h"
+#include "shared/Pointer.h"
 
 // @f4 0x14211e370
 namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor {
@@ -27,10 +30,6 @@ Object* Object::Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_c
 
 // @f4 0x14211e380
 namespace ns_Scaleform_RadixTree_ctor_HeapMH {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -120,11 +119,6 @@ ResourceManager* ResourceManager::Scaleform_HeapMH_RootMH_ctor(void* owningHeap)
 // @f4 0x14211e430
 namespace ns_Scaleform_HeapMH_RootMH_dtor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -633,17 +627,6 @@ struct BlockPool
 };
 
 extern BlockPool Scaleform_HeapMH_GlobalPageTableMH[];
-
-// Same layout as the Windows CRITICAL_SECTION.
-struct CriticalSection
-{
-    void* debugInfo;        // 00
-    long lockCount;         // 08
-    long recursionCount;    // 0C
-    void* owningThread;     // 10
-    void* lockSemaphore;    // 18
-    uintptr_t spinCount;    // 20
-};
 
 struct BlockPoolManager
 {

@@ -4,11 +4,11 @@
 #include <new>
 #include <vector>
 #include <stddef.h>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x1426c6fc0
 namespace ns_bnet_RetrieveExternalAccountRequest_ApplyResponse {
 struct BNetResponseData;
-
 
 namespace bnet {
 class BaseCallback;
@@ -23,7 +23,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint8_t data[0x108];
@@ -53,11 +52,6 @@ struct BNetResponseData {
     uint8_t pad11[7];
     BNetScopedData data;
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

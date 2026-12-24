@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x14292ca40
 namespace ns_BSGameDataSystemUtility_QInstance {
@@ -30,7 +31,6 @@ void* BSGameDataSystemUtility_QInstance()
 
 // @f4 0x14292caa0
 namespace ns_BSWin32GameDataSystemUtility_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSWin32GameDataSystemUtility_vftable[];
 void BSGameDataSystemUtility_ctor(DispatchObject* self);
 

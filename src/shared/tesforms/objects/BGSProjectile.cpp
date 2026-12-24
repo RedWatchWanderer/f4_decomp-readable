@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <new>
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402f9580
 namespace ns_BGSProjectile_lambda_3763db3e_ctor {
@@ -77,13 +81,6 @@ bool BGSProjectile_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1402f9640
 namespace ns_BGSProjectile_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1758,13 +1755,6 @@ bool BGSProjectile_lambda_57ee0ef9_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1402fb450
 namespace ns_BGSProjectile_lambda_a9e1024e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1785,13 +1775,6 @@ bool BGSProjectile_lambda_a9e1024e_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1402fb4a0
 namespace ns_BGSProjectile_lambda_a9e1024e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1915,26 +1898,7 @@ bool TESForm_InitItemTT_TESObjectWEAP(FormReference<TESObjectWEAP>& reference, u
 
 // @f4 0x1402fb770
 namespace ns_ConcreteFormFactory_BGSProjectile_51_ctor {
-class TESForm;
 class BGSProjectile;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1959,26 +1923,7 @@ ConcreteFormFactory<BGSProjectile, 51>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402fb7e0
 namespace ns_ConcreteFormFactory_BGSProjectile_51_dtor {
-class TESForm;
 class BGSProjectile;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2797,19 +2742,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
 
 // @f4 0x142b63400
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProjectile {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

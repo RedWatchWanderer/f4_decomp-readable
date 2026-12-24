@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/NiBinaryStream.h"
+#include "shared/NiIntegersExtraData.h"
 
 // @f4 0x141bc44a0
 namespace ns_NiIntegersExtraData_CopyMembers {
@@ -386,36 +388,6 @@ void NiIntegersExtraData_SetArray(TargetArray* self, uint32_t count, const int* 
 
 // @f4 0x141bc48e0
 namespace ns_NiStreamLoadBinary_int_uint {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -472,36 +444,6 @@ void NiStreamLoadBinary<int>(NiStream& stream, int* values, uint32_t count)
 
 // @f4 0x141bc4910
 namespace ns_NiStreamSaveBinary_int_uint {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -567,14 +509,6 @@ extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 
-struct NiIntegersExtraData {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
 extern "C" void NiIntegersExtraData_dtor(NiIntegersExtraData* self)
 {
     self->vtable = &NiIntegersExtraData_vftable;
@@ -593,14 +527,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
-struct NiIntegersExtraData {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
 
 extern "C" NiIntegersExtraData* NiIntegersExtraData_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {

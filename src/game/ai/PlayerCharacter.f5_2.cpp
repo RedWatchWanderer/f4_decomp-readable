@@ -44,6 +44,7 @@
 #include <DirectXMath.h>
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -2901,10 +2902,6 @@ public:
     }
 };
 
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 struct ReadAccess {
     hknpThreadSafetyCheck *check;
     __forceinline ReadAccess(hknpThreadSafetyCheck *c) : check(c) { check->acquireReadAccess(); }

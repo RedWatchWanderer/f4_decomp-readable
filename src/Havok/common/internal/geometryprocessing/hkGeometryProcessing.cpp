@@ -13,6 +13,14 @@
 #include "havok_base.h"
 #include <new>
 #include "BSTArray.h"
+#include "shared/BuildEdge.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ItemList.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141803180
 namespace ns_hkMath_quadAtan_hkGeometryProcessing {
@@ -1814,12 +1822,6 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
-};
-
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 static inline Object* GlobalAllocator()
@@ -1855,11 +1857,6 @@ public:
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct BuildEdge
-{
-	char m_pad[12];
-};
 
 template <typename T, typename A>
 class hkArray
@@ -1915,14 +1912,6 @@ namespace ns_hkAllocateStack_unsigned_int64 {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -3254,13 +3243,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -3684,13 +3666,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -3883,13 +3858,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkgpIndexedMesh_SetInfos_dtor(ValueBuffer* buffer)
@@ -4161,27 +4129,6 @@ namespace ns_hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkgpAbstractMesh_operator_delete_hkgpIndexedMeshDefinitions(GameObject* object, uint64_t index)
 {
@@ -5232,11 +5179,6 @@ template ClusterTreeNode& hkArrayBase<ClusterTreeNode>::_expandOne(hkMemoryAlloc
 
 // @f4 0x14180da50
 namespace ns_hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -5638,12 +5580,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(void* block, uint32_t size);
-};
-
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
 };
 
 struct ListArray {
@@ -6211,13 +6147,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {
@@ -9462,11 +9391,6 @@ template class hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkS
 
 // @f4 0x141810cf0
 namespace ns_hkArray_reserve_hkGeometryProcessing {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

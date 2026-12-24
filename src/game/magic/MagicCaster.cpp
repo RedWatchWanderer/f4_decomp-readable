@@ -19,6 +19,11 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleManager.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -35,13 +40,6 @@ bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140c62d40
 namespace ns_MagicCaster_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3614,13 +3612,6 @@ bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140c69010
 namespace ns_MagicCaster_lambda_cddf3ba0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3641,13 +3632,6 @@ bool MagicCaster_lambda_cddf3ba0_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140c69060
 namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3697,13 +3681,6 @@ bool MagicCaster_lambda_2d22699f_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c69150
 namespace ns_MagicCaster_lambda_88029055_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3724,13 +3701,6 @@ bool MagicCaster_lambda_88029055_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140c691a0
 namespace ns_MagicCaster_lambda_88029055_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3751,12 +3721,6 @@ bool MagicCaster_lambda_88029055_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140c69260
 namespace ns_MagicCaster_lambda_e2ba4da9_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3790,12 +3754,6 @@ int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
 
 // @f4 0x140c692e0
 namespace ns_MagicCaster_lambda_5de3dc32_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4425,11 +4383,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-// Owns the slot table BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries; the lookup is done in the interface below.
-class HandleManager
-{
-};
-
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface
 {
@@ -4871,19 +4824,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicCaster()
 
 // @f4 0x142bd5470
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicCaster {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -8,14 +8,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/ListNode.h"
+#include "shared/TwoPointers.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1407253a0
 namespace ns_PackageList_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -635,11 +633,6 @@ void PackageList::VisitPackages(IPackageVisitor& visitor) const
 
 // @f4 0x140725e70
 namespace ns_BSSimpleList_TESPackage_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -695,17 +688,6 @@ Cls* Cls::BSSimpleList_TESPackage_scalar_deleting_dtor(int flags)
 
 // @f4 0x140725f70
 namespace ns_BSSimpleList_TESPackage_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 

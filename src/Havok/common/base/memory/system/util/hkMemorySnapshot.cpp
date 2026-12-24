@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "shared/HashSlot.h"
 
 // @f4 0x141a7c620
 namespace ns_hkMemorySnapshot_ctor_hkMemoryAllocator {
@@ -1020,11 +1021,6 @@ void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apAr
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

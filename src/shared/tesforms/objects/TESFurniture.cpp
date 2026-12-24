@@ -10,6 +10,24 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "shared/ArrayCount.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RecordTable.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140314140
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -82,13 +100,6 @@ bool TESFurniture_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x140314200
 namespace ns_TESFurniture_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1160,11 +1171,6 @@ struct ConditionGroup
     Candidates candidates;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 ReferenceHandle* TESObjectREFR_GetMarkerUser(ReferenceSource* source, ReferenceHandle* handle, uint32_t index, bool includeDisabled);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ReferencePtr* reference);
 
@@ -1780,13 +1786,6 @@ extern "C" int TESFurniture_lambda_dbb91358_operator_call(CallbackTargets* targe
 
 // @f4 0x140317190
 namespace ns_TESFurniture_lambda_52a3d4e4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1807,13 +1806,6 @@ bool TESFurniture_lambda_52a3d4e4_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1403171e0
 namespace ns_TESFurniture_lambda_52a3d4e4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1859,13 +1851,6 @@ bool TESFurniture_lambda_12bcd1d2_helper_func_cdecl(void** handle)
 
 // @f4 0x1403172b0
 namespace ns_TESFurniture_lambda_3cbd6713_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1886,13 +1871,6 @@ bool TESFurniture_lambda_3cbd6713_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140317300
 namespace ns_TESFurniture_lambda_3cbd6713_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1913,18 +1891,6 @@ bool TESFurniture_lambda_3cbd6713_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1403173c0
 namespace ns_TESFurniture_lambda_27be115b_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2068,12 +2034,6 @@ uint32_t CategorizedEntryVisitor::Visit(CategorizedEntry* entry, void* unused, b
 
 // @f4 0x140317680
 namespace ns_TESFurniture_lambda_7f507289_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2575,12 +2535,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(Owner* self, Con
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63 {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint32_t formId;
     uint32_t unk04;
@@ -2649,12 +2603,6 @@ scan:
 
 // @f4 0x140318200
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_467e152c {
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -2760,11 +2708,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_TESFurniture(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2800,19 +2743,6 @@ void BSTScatterTableBase_KillTable_TESFurniture(unsigned char* table, void (*des
 
 // @f4 0x140318420
 namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESFurniture(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -2888,14 +2818,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOp
 
 // @f4 0x140318590
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESFurniture(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3263,11 +3185,6 @@ void Anonymous_namespace_BSFurnitureMarkerSaveStruct_BeforeVersion125ArrayScrap:
 
 // @f4 0x140318c40
 namespace ns_BSTArray_char_BSScrapArrayAllocator_dtor_TESFurniture {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3294,11 +3211,6 @@ void AllocatorArray::BSTArray_char_BSScrapArrayAllocator_dtor_TESFurniture()
 
 // @f4 0x140318c70
 namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3325,11 +3237,6 @@ void AllocatorArray::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_
 
 // @f4 0x140318ca0
 namespace ns_BSTArray_dtor_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3891,10 +3798,6 @@ extern char IMessageBoxCallback_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -4392,12 +4295,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESFurniture(void*, void* block)
 
 // @f4 0x140319a80
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5672,23 +5569,10 @@ extern bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTabl
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
@@ -5817,22 +5701,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 
 // @f4 0x14031a490
 namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESFurniture(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -5871,15 +5739,6 @@ bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAl
 
 // @f4 0x14031a5e0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESFurniture(HashMap* map);
@@ -6453,17 +6312,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFurniture()
 
 // @f4 0x142b63de0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

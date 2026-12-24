@@ -7,19 +7,12 @@
 #include <utility>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/FixedString.h"
+#include "shared/MessageObject.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x142784e90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -47,10 +40,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(Messa
 
 // @f4 0x142784f10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -160,10 +149,6 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
 
 // @f4 0x142785070
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -263,16 +248,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x1427851d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -373,16 +348,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg(Cached
 
 // @f4 0x142785300
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -463,10 +428,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142785430
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -560,10 +521,6 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
 
 // @f4 0x142785590
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -663,16 +620,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x1427856f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -763,10 +710,6 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
 
 // @f4 0x142785820
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -1098,16 +1041,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142785c40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1490,16 +1423,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142786210
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1580,16 +1503,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x1427863f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1673,16 +1586,6 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
 
 // @f4 0x142786680
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1766,16 +1669,6 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
 
 // @f4 0x1427867b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1803,10 +1696,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(Messa
 
 // @f4 0x142786830
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -1853,16 +1742,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMs
 
 // @f4 0x142786af0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -1890,10 +1769,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(Messa
 
 // @f4 0x142786b70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -1940,16 +1815,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMs
 
 // @f4 0x142786c20
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -2043,10 +1908,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg(ErrorC
 
 // @f4 0x142786eb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -2093,16 +1954,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMs
 
 // @f4 0x1427870c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -2130,10 +1981,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(Messa
 
 // @f4 0x1427872a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;

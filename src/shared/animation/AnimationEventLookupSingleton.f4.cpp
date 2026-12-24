@@ -7,12 +7,14 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14002b110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
-
 
 namespace BSStringPool { class Entry; }
 
@@ -115,7 +117,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 
 void BSTScatterTableBase_dtor_BehaviorGraphSpecificData(void* pTable);   // BSTScatterTableBase<...BehaviorGraphSpecificData*...>::~BSTScatterTableBase (PC_PDB_2019)
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -159,8 +160,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -384,13 +383,6 @@ public:
     BSFixedString(const BSFixedString& other);
 
     const char* data;
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkTimerCommand.h"
 
 // @f4 0x141e60060
 namespace ns_hclBoneSpaceSkinPOperator_ctor_hclBoneSpaceSkinPOperatorCpu {
@@ -2731,11 +2732,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -2948,11 +2944,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {
@@ -3169,11 +3160,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -3386,11 +3372,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {

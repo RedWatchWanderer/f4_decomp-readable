@@ -25,6 +25,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -2842,12 +2844,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
-
 class BSExtraData {
 public:
     virtual ~BSExtraData();
@@ -3827,13 +3823,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with their parameters);
 // SaveData writes a value of its own size directly and hands any other size to SaveDataEndian, and SaveSimpleData grows
@@ -4589,13 +4578,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with their parameters);
 // SaveData writes a value of its own size directly and hands any other size to SaveDataEndian, and SaveSimpleData grows
@@ -5044,13 +5026,6 @@ private:
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template

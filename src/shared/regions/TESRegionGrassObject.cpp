@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140290d70
 namespace ns_TESRegionGrassObject_ctor {
@@ -214,10 +215,6 @@ extern char TESRegionObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionGrassObject_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -246,10 +243,6 @@ extern char TESRegionObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionObjectBase_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

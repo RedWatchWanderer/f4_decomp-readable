@@ -8,6 +8,9 @@
 #include <cstdint>
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "shared/Factory.h"
+#include "shared/FixedString.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142535d60
 namespace ns_MovementMessageWarpToMultiple_ctor {
@@ -288,10 +291,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple {
 extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple[];
 extern const void* const AutoRegisterCreator_vftable_MovementMessageWarpToMultiple[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -345,10 +344,6 @@ const void** AutoRegisterFactory_MovementMessageWarpToMultiple(const void** crea
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToMultiple;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -709,10 +704,6 @@ namespace ns_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Des
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(void*, MovementMessage* product)

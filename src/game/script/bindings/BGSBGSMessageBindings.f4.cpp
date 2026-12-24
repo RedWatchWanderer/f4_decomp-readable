@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include <intrin.h>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -329,7 +330,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -338,12 +338,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -714,7 +708,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5, class P6, class P7, class P8, class P9>
 class NativeFunction9 {
 public:
@@ -752,7 +745,6 @@ public:
 };
 
 template bool NativeFunction9<BGSMessage, bool, float, float, float, float, float, float, float, float, float>::StubHandler<bool, float, float, float, float, float, float, float, float, float, false, NativeFunction9<BGSMessage, bool, float, float, float, float, float, float, float, float, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, BGSMessage*, float, float, float, float, float, float, float, float, float), float, float, float, float, float, float, float, float, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction9_StubHandler_CallStub_BGSMessage

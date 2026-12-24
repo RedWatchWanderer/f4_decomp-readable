@@ -10,6 +10,10 @@
 #include <emmintrin.h>
 #include <stdlib.h>
 #include <xmmintrin.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140d65af0
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -30,11 +34,6 @@ namespace ns_TESTrackedEvents_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -446,13 +445,6 @@ bool TESTrackedEvents_lambda_cb55aac6_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d66270
 namespace ns_TESTrackedEvents_lambda_ba76e8bf_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -473,13 +465,6 @@ bool TESTrackedEvents_lambda_ba76e8bf_operator_call(void* context, ManagedObject
 
 // @f4 0x140d662c0
 namespace ns_TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -500,13 +485,6 @@ bool TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x140d66340
 namespace ns_TESTrackedEvents_lambda_3b3b6907_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -527,13 +505,6 @@ bool TESTrackedEvents_lambda_3b3b6907_operator_call(void* context, ManagedObject
 
 // @f4 0x140d66390
 namespace ns_TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5760,17 +5731,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents()
 
 // @f4 0x142bdc7f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

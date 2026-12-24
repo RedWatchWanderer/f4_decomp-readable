@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x141941100
 namespace ns_hkIArchive_ctor_hkStreamReader {
@@ -101,20 +103,10 @@ struct Object3
     virtual void* vf1(int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkIArchive_vftable[];
 void* hkMemoryStreamReader_ctor(void*, void*, int, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -330,16 +322,6 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
 
 // @f4 0x141941560
 namespace ns_hkIArchive_getStreamReader {
-// hkIArchive_getStreamReader: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkIArchive_getStreamReader(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

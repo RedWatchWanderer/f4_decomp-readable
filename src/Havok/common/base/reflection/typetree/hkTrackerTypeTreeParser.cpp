@@ -5,6 +5,7 @@
 #include <new>
 #include <limits.h>
 #include <stdint.h>
+#include "shared/hkSubString.h"
 
 // @f4 0x141ac6290
 namespace ns_hkTrackerTypeTreeParser_parseType_char {
@@ -14,12 +15,6 @@ public:
     hkBool(bool b) : m_bool(b) {}
     operator bool() const { return m_bool != 0; }
     char m_bool;
-};
-
-struct hkSubString
-{
-    const char* m_start;
-    const char* m_end;
 };
 
 class hkTrackerTypeTreeNode;

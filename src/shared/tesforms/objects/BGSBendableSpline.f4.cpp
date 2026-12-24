@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/objects/BGSBendableSpline in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x1402e7210
 namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_ctor {
@@ -51,15 +52,6 @@ namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_dtor {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSBendableSpline;  // src: RTTI
 
@@ -163,15 +155,6 @@ namespace ns_atexit_sBendableSplineFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSBendableSpline;  // src: RTTI
 

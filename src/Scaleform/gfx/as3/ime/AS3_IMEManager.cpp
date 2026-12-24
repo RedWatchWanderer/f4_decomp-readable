@@ -4,15 +4,12 @@
 #include "NiObject.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/Matrix3x4.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1424196f0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -1598,11 +1595,6 @@ void Scaleform_GFx_AS3_IMEManager_ShutDown(Owner* self)
 
 // @f4 0x142b37dc0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_IMEManager {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

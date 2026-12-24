@@ -6,6 +6,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140b07020
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -73,19 +77,6 @@ extern const void* const BSTValueEventSink_SaveLoadMessageStringEvent_vftable[];
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_SaveLoadMessageStringEvent_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<SaveLoadMessageStringEvent>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -736,23 +727,6 @@ PartSetOwner* PartSetOwner::std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWi
 namespace ns_ButtonBarMenu_scalar_deleting_dtor {
 extern "C" void ButtonBarMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -1141,23 +1115,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1299,23 +1256,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

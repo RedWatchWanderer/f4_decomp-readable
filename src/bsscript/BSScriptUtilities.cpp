@@ -15,6 +15,28 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <functional>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSIntToType.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/FixedStr.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/InitObject.h"
+#include "shared/InitializedOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/Member28_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/MessageObject.h"
+#include "shared/PoolState.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObj.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/StringHandle.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x14270deb0
 namespace ns_BSScript_Internal_ReadableStringTable_ctor {
@@ -630,16 +652,6 @@ namespace ns_BSScript_Internal_WritableStringTable_Clear {
 // BSScript_Internal_WritableStringTable_Clear: releases the two owned objects: the first is torn down and returned to the
 // small-block pool; the second is torn down and its block (whose header just before it names
 // the owning allocator) is freed.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -1899,11 +1911,6 @@ bool ReadableTypeTable::ReadStructTable(const BSStorage &aInput,
 
 // @f4 0x14270fa10
 namespace ns_BSScript_Internal_WritableTypeTable_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BSScript_Internal_WritableTypeTable_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -1967,12 +1974,6 @@ public:
     const char* QString() const;
 
     BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
 };
 
 namespace BSCRC32
@@ -5121,19 +5122,6 @@ void* BSScript_StructTypeInfo_ForEachVariable_lambda_8e604b27_BSScriptUtilities_
 
 // @f4 0x142712940
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptUtilities {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_ReadableTypeTable(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -5251,11 +5239,6 @@ struct Elem {
     uint8_t unk00[8];
     void* unk08;
     void* unk10;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator(Cls* self, void (*fn)(void*, void*), uint8_t flag)
@@ -6073,14 +6056,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_c03fb01d(Target* target, 
 
 // @f4 0x1427137c0
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptUtilities {
-struct FixedStr {
-    void* pData;
-};
-
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -6442,14 +6417,6 @@ bool NameTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSmart
 
 // @f4 0x142713d60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptUtilities {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ReadableTypeTable(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptUtilities(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -6468,7 +6435,6 @@ void BSTScatterTableBase_SetAtImpl_BSScriptUtilities(ScatterTable* table, const 
 
 // @f4 0x1427144c0
 namespace ns_BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry_ctor(InitializedOwner* self)
@@ -6617,26 +6583,6 @@ Entry* BSTDefaultScrapScatterTable_ctor_StructTypeInfo(Entry* entry)
 
 // @f4 0x142714640
 namespace ns_BSTHashMapBase_ctor_ObjectTypeInfo {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator;
@@ -6664,26 +6610,6 @@ InitObject* BSTHashMapBase_ctor_ObjectTypeInfo(InitObject* self)
 
 // @f4 0x1427146a0
 namespace ns_BSTHashMapBase_ctor_ReadableTypeTable {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_ReadableTypeTable;
@@ -6711,26 +6637,6 @@ InitObject* BSTHashMapBase_ctor_ReadableTypeTable(InitObject* self)
 
 // @f4 0x142714700
 namespace ns_BSTHashMapBase_ctor_StructTypeInfo {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
@@ -7177,26 +7083,6 @@ ScratchScatterTable* ScratchScatterTable::BSTScrapHashMap_ctor_ObjectTypeInfo()
 
 // @f4 0x142714bf0
 namespace ns_BSTScrapHashMap_ctor_Internal {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_ReadableTypeTable;
@@ -7224,26 +7110,6 @@ InitObject* BSTScrapHashMap_ctor_Internal(InitObject* self)
 
 // @f4 0x142714c50
 namespace ns_BSTScrapHashMap_ctor_StructTypeInfo {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
@@ -7400,16 +7266,6 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_ctor(void** apTh
 // @f4 0x142715020
 namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_ctor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -7573,12 +7429,6 @@ void BSTScatterTableBase_dtor_StructTypeInfo(HashMap* map)
 
 // @f4 0x142715260
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_ObjectTypeInfo {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x8.  src: reasoned name
 struct Holder {
     char unknown000[0x8];
@@ -7602,12 +7452,6 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_ObjectTypeInfo()
 
 // @f4 0x142715300
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_StructTypeInfo {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x8.  src: reasoned name
 struct Holder {
     char unknown000[0x8];
@@ -7631,14 +7475,6 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_StructTypeInfo()
 
 // @f4 0x142715330
 namespace ns_BSTScatterTableEntry_dtor_ObjectTypeInfo {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
-
 // NiRefObject-style: virtual destructor first, count at +8.
 class RefCounted
 {
@@ -8951,12 +8787,6 @@ HashEntry* BSTScatterTableKernel_GetAt_BSScriptUtilities_2(const HashTable* tabl
 
 // @f4 0x142716900
 namespace ns_BSTScatterTableBase_GetAtImpl_ReadableTypeTable {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -8998,16 +8828,6 @@ bool BSTScatterTableBase_GetAtImpl_ReadableTypeTable(HashTable* table, uint64_t*
 
 // @f4 0x142716a50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9035,16 +8855,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_15e19293_GetErrorMsg(Messa
 
 // @f4 0x142716ad0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9072,16 +8882,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1af8c5e2_GetErrorMsg(Messa
 
 // @f4 0x142716b50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9109,16 +8909,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_35d81f77_GetErrorMsg(Messa
 
 // @f4 0x142716bd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9146,16 +8936,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_6c92b5e9_GetErrorMsg(Messa
 
 // @f4 0x142716c50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9183,16 +8963,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_9dc072ec_GetErrorMsg(Messa
 
 // @f4 0x142716d80
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c03fb01d_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9927,13 +9697,6 @@ void ScatterTable::BSTScatterTableBase_ReserveImpl_ReadableTypeTable(uint32_t co
 
 // @f4 0x1427176b0
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -9984,13 +9747,6 @@ bool BSTScatterTableKernel_SetAt_BSScript_ObjectTypeInfo_BSTScatterTableScrapAll
 
 // @f4 0x142717800
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -10041,13 +9797,6 @@ bool BSTScatterTableKernel_SetAt_BSScriptUtilities_2(ScatterTable* table, Scatte
 
 // @f4 0x142717950
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -10202,15 +9951,6 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSm
 
 // @f4 0x142717c00
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptUtilities_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScriptUtilities(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_ReadableTypeTable(HashMap* map);

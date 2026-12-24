@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include <windows.h>
 #include <cstdint>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141986bf0
 namespace ns_hkaMirroredSkeleton_ctor {
@@ -395,13 +401,9 @@ namespace ns_hkaMirroredSkeleton_computeBonePairingFromNames {
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkLocalFrame;
-struct hkStringMapOperations;
 class hkaBone;
 class hkaMirroredSkeleton;
 class hkaSkeleton;
-struct hkStringMapOperations
-{
-};
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {
 public:
@@ -470,7 +472,6 @@ public:
 extern "C" int hkStringBuf_compareTo(const hkStringBuf* self, char const * other);   // hkStringBuf::compareToIgnoreCase (its decorated name ?compareToIgnoreCase@hkStringBuf@@QEBAHPEBD@Z is not in the checker's symbol map, so the call binds by address)
 
 typedef hkStringMap<char const *,hkContainerHeapAllocator> hkl_t5;
-
 
 // src: rebuilt from the listing and PDB layouts (hkaMirroredSkeleton.cpp)
 void hkaMirroredSkeleton::computeBonePairingFromNames(const hkArrayBase<hkStringPtr>& ltag, const hkArrayBase<hkStringPtr>& rtag, const hkaSkeleton* skeleton, short* bonePairMap) throw()
@@ -818,10 +819,6 @@ namespace ns_hkStringMap_char_hkContainerHeapAllocator_ctor_hkaMirroredSkeleton 
 
 class hkClass;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -1006,27 +1003,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkaMirroredSkeleton_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1053,12 +1029,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1093,11 +1063,6 @@ hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator 
 
 // @f4 0x1419886c0
 namespace ns_hkArrayBase_hkQsTransformf_reserveExactly {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1143,10 +1108,6 @@ struct hkResult
 };
 
 struct hkContainerHeapAllocator;
-
-struct hkStringMapOperations
-{
-};
 
 template<typename OPS, typename Allocator>
 class hkCachedHashMap

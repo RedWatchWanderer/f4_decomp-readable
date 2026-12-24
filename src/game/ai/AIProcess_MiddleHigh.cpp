@@ -26,6 +26,19 @@
 #include "BSSimpleList.h"
 #include <cstdint>
 #include "BaseFormComponent.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/Collector.h"
+#include "shared/ContainerObject.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/SavedContext.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140e6e770
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -42,13 +55,6 @@ bool AIProcess_MiddleHigh_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x140e6e7c0
 namespace ns_AIProcess_MiddleHigh_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -75,13 +81,6 @@ namespace ns_EquippedItem_SaveGame {
 class BGSLoadFormBuffer;
 class EquippedItem;
 class TESForm;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -1957,11 +1956,6 @@ TESAmmo* AIProcess::GetCurrentAmmo(BGSEquipIndex index, void* unused) const
 
 // @f4 0x140e70580
 namespace ns_AIProcess_GetCurrentAmmoCount {
-class BGSEquipIndex {
-public:
-	unsigned int uiIndex;
-};
-
 // Reference-counted weapon data; the count is at +8 and the ammo count at +0x18.
 class EquippedWeaponData {
 public:
@@ -2169,10 +2163,6 @@ void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment,
 extern __declspec(thread) uint32_t etMemContextS;
 
 class TESForm;
-
-struct SavedContext {
-    uint32_t value;
-};
 
 struct HandleKey {
     uint32_t id;
@@ -2809,11 +2799,6 @@ struct Cls {
     void* unk08;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool AIProcess_GetAnimationGraphManager(Cls* self, void** slot)
 {
     void* rax = self->unk08;
@@ -3155,7 +3140,6 @@ bool LocalAIProcess::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& a
 namespace ns_AIProcess_ActivateSubGraphIdleManagerRoot {
 // src: PC_PDB_2019 0x140e71490
 struct Actor;
-struct SubgraphIdentifier { unsigned __int64 ulIdentifier; };
 
 struct IdleRootData {
     char pad[0x11];
@@ -3344,12 +3328,6 @@ bool AIProcess::DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const Su
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// (layout from the 2019 PC symbols)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;   // 0x0
-};
 
 // One sub-graph idle manager root a middle-high process keeps; only the members used here are modelled.
 struct SubGraphIdleRootData
@@ -18194,12 +18172,6 @@ BSVisitControl lambda_6edc271223f5d7331bb7f2dac675c051::operator()(NiAVObject* a
 
 // @f4 0x140e87bb0
 namespace ns_AIProcess_MiddleHigh_lambda_254947d6_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -18248,13 +18220,6 @@ bool AIProcess_MiddleHigh_lambda_0144167e_operator_call(unsigned int* apValue, v
 
 // @f4 0x140e87d60
 namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -18275,13 +18240,6 @@ bool AIProcess_MiddleHigh_lambda_4cff9954_operator_call(void* context, ManagedOb
 
 // @f4 0x140e87db0
 namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -18327,13 +18285,6 @@ bool AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e87e80
 namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -18354,13 +18305,6 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_operator_call(void* context, ManagedOb
 
 // @f4 0x140e87ed0
 namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -18381,12 +18325,6 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x140e87f90
 namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -18604,11 +18542,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -19827,20 +19760,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -20496,11 +20415,6 @@ uint32_t BSTArray_ForEach_CanUnequipObjectFunctor(EntryArray* entries, void* con
 
 // @f4 0x140e89c30
 namespace ns_BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -20680,11 +20594,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x140e89e90
 namespace ns_BGSInventoryList_ForEach_SetAmmoItemInfoFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -20925,8 +20834,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
-
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
 class BGSInventoryItem
 {
@@ -20939,13 +20846,6 @@ public:
 
     TESBoundObject* pObject;
     Stack* pStackData;
-};
-
-// src: PC_PDB_2019 (ContainerObject: the count, then the object)
-struct ContainerObject
-{
-    unsigned int uiCount;
-    TESBoundObject* pObject;
 };
 
 // src: PC_PDB_2019 (TESContainer, 24 bytes)

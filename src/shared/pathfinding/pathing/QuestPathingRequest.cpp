@@ -8,6 +8,11 @@
 #include <stdlib.h>
 #include "BSSimpleList.h"
 #include <stdint.h>
+#include "shared/Factory.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/Member8_Object.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -760,10 +765,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest {
 extern const uint8_t AutoRegisterFactory_vftable_QuestPathingRequest;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_QuestPathingRequest;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -949,10 +950,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_QuestPathingRequest(PolymorphicObject* object, uint32_t flags)
 {
@@ -981,10 +978,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_QuestPathingRequest(PolymorphicObject* object, uint32_t flags)
@@ -1166,10 +1159,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IPathBuilderFactoryBase_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1254,11 +1243,6 @@ struct Object;
 struct Localm38
 {
 	char pad00[0x30];
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1583,26 +1567,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingRequest {
 // src: PC_PDB_2019 0x14028a410
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSPathingRequest;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingRequest_64;
@@ -1689,26 +1656,9 @@ namespace ns_BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase {
 // src: PC_PDB_2019 0x14028a4f0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IPathBuilderFactoryBase,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IPathBuilderFactoryBase;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IPathBuilderFactoryBase;

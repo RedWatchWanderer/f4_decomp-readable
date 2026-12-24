@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407c5010
 namespace ns_BGSTerrainNode_dtor {
@@ -1965,12 +1966,6 @@ bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const N
 
 // @f4 0x1407c78d0
 namespace ns_BGSTerrainNode_lambda_f20c04a7_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 

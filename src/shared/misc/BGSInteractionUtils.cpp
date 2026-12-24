@@ -22,6 +22,11 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <atomic>
+#include "shared/ArrayCount.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member20_Object.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/hkObj.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -41,13 +46,6 @@ bool BGSInteractionUtils_lambda_3917b636_operator_call(const uint32_t& key, void
 
 // @f4 0x140198d00
 namespace ns_BGSInteractionUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1004,12 +1002,6 @@ namespace ns_CreateInteractionDataForIdles {
 // The empty string the string helpers fall back to.
 extern const char str_empty[];
 
-// src: PDB 1.10.155 - a subgraph is identified by the number at the end of its file name.
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
-
 // src: PDB 1.10.155 - the animation event name of an idle form, at 0x50.
 struct TESIdleForm
 {
@@ -1403,13 +1395,6 @@ bool BGSInteractionUtils_lambda_5756ef47_helper_func_cdecl(void** handle)
 
 // @f4 0x14019de50
 namespace ns_BGSInteractionUtils_lambda_279274ac_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1430,13 +1415,6 @@ bool BGSInteractionUtils_lambda_279274ac_operator_call(void* context, ManagedObj
 
 // @f4 0x14019dea0
 namespace ns_BGSInteractionUtils_lambda_279274ac_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3515,11 +3493,6 @@ NamedTextOwner* InteractionUtils_EntryPoint_ctor(NamedTextOwner* self, const cha
 namespace ns_InteractionUtils_MarkerData_ctor {
 struct Object;
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -3661,11 +3634,6 @@ void BSScrapArray_AnimationSystemUtils_UtilsClipData_dtor(void* self)
 
 // @f4 0x1401a0550
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteractionUtils {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3692,11 +3660,6 @@ void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSInteract
 
 // @f4 0x1401a0580
 namespace ns_BSTArray_BSTTuple_IDLE_ANIM_ROOT_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3826,11 +3789,6 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(in
 
 // @f4 0x1401a0720
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4010,11 +3968,6 @@ extern "C" void CollectQualifyingSubgraphsFunctor_dtor(Obj* self)
 
 // @f4 0x1401a0990
 namespace ns_CollectQualifyingSubgraphsHelperData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4493,12 +4446,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hknpShape_dtor(self);
     if (flags & 1) {
@@ -4526,12 +4473,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -18,6 +18,8 @@
 #include <math.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/NiColorA.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x14039ddc0
 namespace ns_TESObjectLAND_AdjustTextureArrays {
@@ -156,13 +158,6 @@ void TESObjectLAND::AdjustTextureArrays() {
 namespace ns_TESObjectLAND_SetNewDefaultTexture {
 class TESLandTexture;
 class TESObjectCELL;
-
-// src: PC_PDB_2019 (TESChildCell: an interface with a vtable, 8 bytes)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
 
 // src: PC_PDB_2019 (TESObjectLAND : TESForm, TESChildCell; 0x48 bytes)
 class TESObjectLAND : public TESForm, public TESChildCell
@@ -834,12 +829,6 @@ struct OBJ_LAND
     unsigned int iFlags;
 };
 
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();   // vftable slot 0 (scalar deleting destructor 0x1403aa210)
-};
-
 struct COORD_DATA
 {
     NiPoint2 Cellpoint;
@@ -1212,15 +1201,6 @@ namespace ns_TESObjectLAND_GetLandData {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class TESWorldSpace
 {

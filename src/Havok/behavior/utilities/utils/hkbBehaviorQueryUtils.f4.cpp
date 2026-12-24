@@ -3,6 +3,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbEventBase.h"
 
 // @f4 0x141a7fb80
 namespace ns_hkbBehaviorQueryUtils_getReferencedBundles {
@@ -86,12 +89,9 @@ namespace ns_hkbBehaviorQueryUtils_getReferencedBundles {
 // enums:      hkJobSpuType, hkJobType, hkbBehaviorGraph::VariableMode, hkbNode::CloneState, hkbNodeInfo::Flags, hkbNodeType, hkbStateMachine::StartStateMode, hkbStateMachine::StateMachineSelfTransitionMode (no class record: taken as enums, 4 bytes; enumerators not in the facts)
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
-
 template<class T0, class T1> class hkCachedHashMap;
 class Dummy;
 struct hkJob;
-class hkPseudoRandomGenerator;
-struct hkStringMapOperations;
 struct hkbAssetBundleStringData;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
@@ -103,9 +103,7 @@ class hkbBindableCollector;
 class hkbContext;
 class hkbCustomIdSelector;
 class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
-class hkbEventPayload;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
@@ -288,13 +286,6 @@ public:
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
     float m_nativePlaybackSpeed;   // 0xa4
 };
-// havok/source/behavior/behavior/event/hkbevent.h:22  (size 0x10)
-class hkbEventBase
-{
-public:
-    int m_id;   // 0x0
-    hkbEventPayload* m_payload;   // 0x8
-};
 // havok/source/behavior/behavior/event/hkbevent.h:82  (size 0x18)
 class hkbEvent : public hkbEventBase
 {
@@ -340,13 +331,6 @@ public:
     hkBool m_echoNextUpdate;   // 0x141
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
-};
-// Havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h:15  (size 0x8)
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;   // 0x0
-    unsigned int m_current;   // 0x4
 };
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h:25  (size 0x70)
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -452,10 +436,6 @@ public:
     struct NodeBehaviorPair;
     static void collectNodesLeafFirst(hkbNode * rootNode, hkbBehaviorGraph const * behavior, int flags, hkArray<hkbUtils::NodeBehaviorPair,hkContainerTempAllocator> & nodeInfo);   // callee 0x1418821c0
 };
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {
@@ -471,7 +451,6 @@ public:
     int m_hashMod;   // 0xc
     hkStringMapOperations m_ops;   // 0x10
 };
-
 
 // rebuilt from the listing and PDB layouts (PC_PDB_2019 hkbClipGenerator, hkbUtils::NodeBehaviorPair; nodeinfo struct per projectanarchy_2013 Source/Behavior/Behavior/Utils/hkbUtils.h:52)
 struct hkbUtils::NodeBehaviorPair

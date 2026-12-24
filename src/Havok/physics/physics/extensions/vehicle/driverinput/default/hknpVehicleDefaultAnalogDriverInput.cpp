@@ -5,14 +5,10 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput(const Vector4* vector)
 {

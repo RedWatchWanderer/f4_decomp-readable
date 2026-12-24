@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "shared/hkpVehicleFrictionStatus.h"
 
 // @f4 0x141f964f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -106,7 +107,6 @@ class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
 class hkpVehicleFrictionDescription;
-struct hkpVehicleFrictionStatus;
 class hknpVehicleDriverInput : public hkReferencedObject
 {
 public:
@@ -176,23 +176,6 @@ class hknpUnaryAction : public hknpAction
 {
 public:
 	hknpBodyId m_bodyId;
-};
-struct hkpVehicleFrictionStatus
-{
-	struct AxisStatus;
-	struct AxisStatus
-	{
-		float m_forward_slip_velocity;
-		float m_side_slip_velocity;
-		float m_skid_energy_density;
-		float m_side_force;
-		float m_delayed_forward_impulse;
-		float m_sideRhs;
-		float m_forwardRhs;
-		float m_relativeSideForce;
-		float m_relativeForwardForce;
-	};
-	hkpVehicleFrictionStatus::AxisStatus m_axis[2];
 };
 class hknpVehicleInstance : public hknpUnaryAction
 {

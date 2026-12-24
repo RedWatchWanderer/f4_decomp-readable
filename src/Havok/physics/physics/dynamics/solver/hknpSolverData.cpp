@@ -9,6 +9,9 @@
 #include <windows.h>
 #include <stdint.h>
 #include "havok_base.h"
+#include "shared/HashSlot.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418f42f0
 namespace ns_hknpSolverData_clear {
@@ -1413,18 +1416,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
-};
-
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap
 {
@@ -2183,11 +2174,6 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(uint64_t* head, void
 
 // @f4 0x1418f6390
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

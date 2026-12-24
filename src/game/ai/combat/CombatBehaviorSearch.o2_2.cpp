@@ -4,6 +4,25 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/AStarNode.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "shared/OpNot.h"
 
 // @f4 0x1411b6760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -20,13 +39,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInves
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorSearchInvestigateDoor_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -38,10 +50,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateDo
 
 // @f4 0x1411b67a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateFromCover {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
@@ -122,13 +130,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>:
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorSearchLocation_SaveGame(char* data, Arg* arg);
 
@@ -1128,13 +1129,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1160,12 +1154,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1254,14 +1242,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -1310,31 +1290,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -1443,13 +1398,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1475,12 +1423,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1569,14 +1511,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -1625,37 +1559,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -1748,13 +1651,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -1780,12 +1676,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1874,14 +1764,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -1930,26 +1812,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
 public:
     uint8_t unk00[0x20];
 };
@@ -2040,13 +1902,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2072,12 +1927,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2166,14 +2015,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -2222,32 +2063,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -2332,13 +2147,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2364,12 +2172,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2458,14 +2260,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -2514,31 +2308,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -2631,13 +2400,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -2663,12 +2425,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2757,14 +2513,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -2813,37 +2561,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -3879,12 +3596,6 @@ void CombatBehaviorTreeNodeExecuteFunction_Update(ExecuteNode* self, Thread* apT
 
 // @f4 0x1411b9730
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearch_Update(void* object);
 
@@ -3903,12 +3614,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Upd
 
 // @f4 0x1411b9740
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearchCenter_Update(void* object);
 
@@ -3927,12 +3632,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCent
 
 // @f4 0x1411b9750
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateDoor {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearchInvestigateDoor_Update(void* object);
 
@@ -3951,12 +3650,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSea
 
 // @f4 0x1411b9760
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSearchInvestigateFromCover {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorIdle_Update(void* object);
 
@@ -3975,12 +3668,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorSea
 
 // @f4 0x1411b9770
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearchLocation_Update(void* object);
 
@@ -3999,12 +3686,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLoca
 
 // @f4 0x1411b9780
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearchTakeCover_Update(void* object);
 
@@ -4023,12 +3704,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTake
 
 // @f4 0x1411b9790
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSearchWander_Update(void* object);
 
@@ -4048,10 +3723,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWand
 // @f4 0x1411b97a0
 namespace ns_CombatBehaviorTreeNodeUpdateFunction_Update {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -4084,7 +3755,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class CombatBehaviorContextSearch {};
-struct OpNot {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -5118,16 +4788,6 @@ struct NoOpPreviousValueFunctor {
     uint8_t dummy;
 };
 
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
-};
-
 extern "C" {
 extern uint32_t CombatSearchLockData_GetClassType_local_static_guard;
 extern uint32_t CombatSearchLockData_GetClassType_uiclassType;
@@ -5212,19 +4872,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorSearch()
 
 // @f4 0x142bed140
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorSearch {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -5304,13 +4951,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-};
-
 // Objects that register combat path and creator types while the program starts.
 struct CreatorRegistrations
 {
@@ -5343,13 +4983,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-};
-
 // Objects that register combat path and creator types while the program starts.
 struct CreatorRegistrations
 {
@@ -5380,13 +5013,6 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-};
-
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
 };
 
 // Objects that register combat path and creator types while the program starts.

@@ -32,6 +32,12 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <stddef.h>
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/HandleManager.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140d6ddb0
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -6763,13 +6769,6 @@ class TESActorBase : public TESBoundAnimObject,
 {
 };
 
-// The world locations a guard package watches.
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-};
-
 class BGSAIWorldLocation : public IAIWorldLocation {};
 
 template <class T, class Base>
@@ -6779,12 +6778,6 @@ class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRad
 {
 public:
     static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& arspRef, float afRadius);
-};
-
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 class PackageLocation : public IAIWorldLocationHandle
@@ -15148,10 +15141,6 @@ public:
 };
 extern NiPointer<PlayerCharacter> pPlayer;
 
-class HandleManager
-{
-};
-
 template<class Handle> class BSPointerHandleManager;
 template<>
 class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -15257,7 +15246,6 @@ struct ModelDB
     void Push(ModelEntry* apEntry) { size_t uiSlot = uiPos + 511U; BSResource_EntryQueue_Push_NiNode(&kQueue.kEntries[uiSlot & 511U], apEntry); }   // 0x8b700
 };
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-
 
 class ModelHandle
 {
@@ -30249,7 +30237,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-
 class BSHandleRefObject : public NiRefObject
 {
 public:
@@ -30316,7 +30303,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-
 class MagicTarget
 {
 public:
@@ -30351,13 +30337,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -32586,13 +32565,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 // src: PC_PDB_2019 (BGSChangeFlags, 4 bytes)
 struct BGSChangeFlags
 {
@@ -33044,11 +33016,6 @@ public:
         return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
     }
     void Deallocate(void* allocation, bool aligned);
-};
-
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
 };
 
 class BipedAnim {
@@ -33725,10 +33692,6 @@ template <class T> class BGSObjectInstanceT {
 public:
   T *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
 };
 enum BIPED_OBJECT {};
 enum ENUM_FORM_ID {};
@@ -40526,13 +40489,6 @@ public:
     }
 
     T* pPtr;
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

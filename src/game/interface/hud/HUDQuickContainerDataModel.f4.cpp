@@ -13,6 +13,8 @@
 #include <type_traits>
 #include <cstdint>
 #include "Setting.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/HUDModes.h"
 
 // @f4 0x140a90fb0
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -65,12 +67,6 @@ public:
     void HandleInputEvent(const InputEvent* a_event);
 
     uint8_t unk00[0x10];
-};
-
-struct HUDModes {
-    uint8_t ValidHUDModesA[0x18];           // BSTArray<HUDModeType>
-    uint32_t ePowerArmorHUDVisibilityRule;  // +0x18
-    bool bCanBeVisible;                     // +0x1c
 };
 
 class QuickContainerStateEvent;
@@ -624,12 +620,6 @@ public:
     uint8_t unk00[0x10];
 };
 
-struct HUDModes {
-    uint8_t ValidHUDModesA[0x18];           // BSTArray<HUDModeType>
-    uint32_t ePowerArmorHUDVisibilityRule;  // +0x18
-    bool bCanBeVisible;                     // +0x1c
-};
-
 class QuickContainerStateEvent;
 class RolloverSuppressedEvent;
 class BlockPipboyOpeningEvent;
@@ -716,12 +706,6 @@ public:
     void HandleInputEvent(const InputEvent* a_event);
 
     uint8_t unk00[0x10];
-};
-
-struct HUDModes {
-    uint8_t ValidHUDModesA[0x18];           // BSTArray<HUDModeType>
-    uint32_t ePowerArmorHUDVisibilityRule;  // +0x18
-    bool bCanBeVisible;                     // +0x1c
 };
 
 class QuickContainerStateEvent;
@@ -2330,13 +2314,6 @@ namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ct
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> >, its vtable set by hand.
 struct Unknown_Functor {

@@ -7,6 +7,17 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -140,11 +151,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -158,12 +164,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -718,12 +718,6 @@ public:
 
 class BGSStoryManagerBranchNode;
 
-// The condition list of a form.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
-};
-
 // A node of the story manager tree.  src: PC_PDB_2019 BGSStoryManagerNodeBase
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
 public:
@@ -880,11 +874,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (struct BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PDB 1.10.155 (struct BSTScatterTableEntry: the members)
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry
@@ -969,7 +958,6 @@ public:
     uint32_t uiLastFree;
     Entry* pSentinel;
 };
-
 
 template <class Traits>
 template <class F>
@@ -1438,13 +1426,6 @@ namespace ns_BGSStoryManagerQuestNode_SaveGame {
 
 class TESQuest;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, both SaveData overloads used
 // here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
 // other size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -1826,21 +1807,6 @@ bool BSTScatterTableKernel_GetAt_BGSStoryManagerQuestNode(Table* t, Entry* entri
 
 // @f4 0x1407f6890
 namespace ns_BSTScatterTableBase_KillTable_TESQuest_uint {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1881,21 +1847,6 @@ void BSTScatterTableBase_KillTable_TESQuest_uint(PoolOwner* owner, void (*releas
 
 // @f4 0x1407f6950
 namespace ns_BSTScatterTableBase_KillTable_TESQuest_float {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2169,26 +2120,7 @@ Obj* BSTArray_TESQuest_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1407f7030
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_ctor {
-class TESForm;
 class BGSStoryManagerQuestNode;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2344,26 +2276,7 @@ void BSTScatterTableBase_dtor_TESQuest_float(Collection* object)
 
 // @f4 0x1407f73f0
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_dtor {
-class TESForm;
 class BGSStoryManagerQuestNode;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3204,13 +3117,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -3301,13 +3207,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -3572,22 +3471,6 @@ bool ScatterTable::BSTScatterTableBase_RemoveAtImpl_TESQuest_float(const char* c
 
 // @f4 0x1407f8430
 namespace ns_BSTScatterTableKernel_SetAt_TESQuest_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_uint(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3688,15 +3571,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_float_BSTScatterTable
 
 // @f4 0x1407f86d0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESQuest_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESQuest_uint(HashMap* map);
@@ -3714,15 +3588,6 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_uint_BSTScatterTableHeapAllocator(Ha
 
 // @f4 0x1407f8760
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_float_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESQuest_float_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESQuest_float(HashMap* map);

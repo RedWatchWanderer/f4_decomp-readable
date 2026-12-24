@@ -8,6 +8,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "shared/Matrix3x4.h"
+#include "shared/Member18_Object.h"
+#include "shared/Member28_Object.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1423ec010
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit {
@@ -56,11 +60,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Text_Edit
 // @f4 0x1423ec7f0
 namespace ns_Scaleform_GFx_Text_EditorKit_RestrictParams_ctor {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -4836,11 +4835,6 @@ struct Cls {
     uint8_t flag;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Reset(Cls* self, void* value, bool owned)
 {
     void* old = self->ptr;
@@ -5342,11 +5336,6 @@ void Object::Scaleform_GFx_Text_EditorKit_SetSelection(void* a, void* b)
 namespace ns_Scaleform_GFx_Text_CompositionString_SetText {
 class Object;
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 class Object
 {
 
@@ -5655,11 +5644,6 @@ void Scaleform::GFx::Text::EditorKit::UpdateWideCursor()
 
 // @f4 0x142b364b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Text_EditorKit {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

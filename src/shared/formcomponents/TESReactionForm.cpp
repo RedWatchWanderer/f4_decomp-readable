@@ -5,6 +5,10 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/InstancePool.h"
+#include "shared/ListNode.h"
+#include "shared/PoolState.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x140165180
 namespace ns_GROUP_REACTION_LoadFrom {
@@ -884,11 +888,6 @@ void List::TESReactionForm_RemoveReactionItem(void* key)
 
 // @f4 0x1401660f0
 namespace ns_BSSimpleList_GROUP_REACTION_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -948,16 +947,6 @@ namespace ns_TESReactionForm_scalar_deleting_dtor {
 // the reactions, destroys the reaction list, unwinds to BaseFormComponent, then returns the
 // object to its pool when bit 0 of a_flags asks for it.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -1015,17 +1004,6 @@ TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_dtor(unsigned 
 
 // @f4 0x140166270
 namespace ns_BSSimpleList_GROUP_REACTION_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 

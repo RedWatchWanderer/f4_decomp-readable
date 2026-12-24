@@ -8,6 +8,10 @@
 #include "TESForm.h"
 #include <float.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/Point3.h"
+#include "shared/RefCounted.h"
+#include "shared/ReferenceHandle.h"
 
 // @f4 0x1400dfe30
 namespace ns_TeleportData_lambda_3763db3e_ctor {
@@ -166,11 +170,6 @@ struct ReferencePtr
     }
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct HandleRecord
 {
     void* vtable;
@@ -223,11 +222,6 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 struct Cls {
     uint8_t unk00[8];
     uint32_t unk08;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void* DoorTeleportData_GetTeleportCell(Cls* self)
@@ -686,14 +680,6 @@ TESForm* DoorTeleportData::GetTeleportSpace()
 
 // @f4 0x1400e0220
 namespace ns_DoorTeleportData_SetTeleportPosition {
-// DoorTeleportData_SetTeleportPosition: copies the given three floats (a point) into +0x0C.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint32_t unk08;  // 08
@@ -710,14 +696,6 @@ void Object::DoorTeleportData_SetTeleportPosition(const Point3& a_point)
 
 // @f4 0x1400e0240
 namespace ns_DoorTeleportData_SetTeleportRotation {
-// DoorTeleportData_SetTeleportRotation: copies the given three floats (a point) into +0x18.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1321,13 +1299,6 @@ bool TeleportData_lambda_6736db25_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1400e09d0
 namespace ns_TeleportData_lambda_a96b4eef_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1348,13 +1319,6 @@ bool TeleportData_lambda_a96b4eef_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1400e0a20
 namespace ns_TeleportData_lambda_a96b4eef_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

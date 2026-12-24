@@ -4,6 +4,8 @@
 #include <new>
 #include <stdarg.h>
 #include <string.h>
+#include "shared/Member28_Object.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142318690
 namespace ns_Scaleform_HashSet_Add_FixedSizeHash {
@@ -164,11 +166,6 @@ void HashSetUInt32::Add(void* heapAddr, const uint32_t& key, uint64_t hashValue)
 namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
@@ -182,11 +179,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(Object
 // @f4 0x142318a80
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSlot* slot, void* replacement)
 {
@@ -982,11 +974,6 @@ struct Object;
 struct Member10_Object
 {
 	char data[0x18];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object

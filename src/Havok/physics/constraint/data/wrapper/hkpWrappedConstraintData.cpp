@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/ConstructedObject.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x1419c8a50
 namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData {
@@ -16,17 +21,7 @@ struct Object
     void* m18; // +0x18
 };
 
-
 extern unsigned char hkpWrappedConstraintData_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -59,12 +54,6 @@ void* hkpWrappedConstraintData_ctor_hkpConstraintData(Object* apArg1, void* apAr
 
 // @f4 0x1419c8ab0
 namespace ns_hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -303,15 +292,6 @@ struct hkpWrappedConstraintData
     void* m18; // +0x18
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -374,27 +354,6 @@ namespace ns_hkpWrappedConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkpWrappedConstraintData_operator_delete(GameObject* object, uint64_t index)
 {

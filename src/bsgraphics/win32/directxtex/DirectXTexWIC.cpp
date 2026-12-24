@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <xmmintrin.h>
 #include <new>
+#include "shared/ScopedObject.h"
 
 // @f4 0x141d3ce10
 namespace ns_DirectX_GetMetadataFromWICMemory {
@@ -1365,17 +1366,6 @@ inline WICBitmapDitherType GetWICDither(unsigned long flags)  // src: reasoned
   }
 }
 
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
-
 long DirectX_DecodeSingleFrame(unsigned long flags, const DirectX::TexMetadata& metadata, const GUID& convertGUID,
                    IWICBitmapFrameDecode* frame, DirectX::ScratchImage& image)
 {
@@ -1732,17 +1722,6 @@ void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DX
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const XMVECTOR* pSource, size_t count);
 }
 
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
-
 inline int GetWICDither(unsigned long flags)  // src: reasoned
 {
   switch (flags & 0xF0000) {
@@ -2028,17 +2007,6 @@ IWICImagingFactory* _GetWIC();
 // _EncodeImage (file-static)
 long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICBitmapFrameEncode* frame,
                    IPropertyBag2* props);
-
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
 
 long DirectX_EncodeMultiframe(const DirectX::Image* images, size_t nimages, unsigned long flags, const GUID& guidContainerFormat,
                    IStream* stream)

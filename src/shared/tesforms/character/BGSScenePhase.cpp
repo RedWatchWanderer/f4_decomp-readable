@@ -9,15 +9,23 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x14059ec90
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -40,15 +48,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -467,11 +466,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -485,12 +479,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -601,7 +589,6 @@ public:
         }
     }
 };
-
 
 class BGSScenePhase;
 
@@ -925,12 +912,6 @@ int BGSScenePhase_lambda_c5a9fa57_helper_func_cdecl(Closable221* self)
 
 // @f4 0x14059f910
 namespace ns_BGSScenePhase_lambda_6f7afdf1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -971,15 +952,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -998,13 +970,6 @@ bool BGSScenePhase_lambda_35707c0f_operator_call(void* unused, Record** recordSl
 
 // @f4 0x14059fa70
 namespace ns_BGSScenePhase_lambda_35707c0f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1176,21 +1141,6 @@ bool BSTScatterTableKernel_GetAt_BGSScenePhase(Table* t, Entry* entries, uint32_
 
 // @f4 0x14059fce0
 namespace ns_BSTScatterTableBase_KillTable_BGSScenePhase {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1312,14 +1262,6 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPrevious
 
 // @f4 0x14059ff10
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSScenePhase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2126,15 +2068,6 @@ uintptr_t BSTScatterTableKernel_Remove_BGSScenePhase(void* self, void* a, void* 
 
 // @f4 0x1405a0a80
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -2232,22 +2165,6 @@ bool Object::ScenePhaseResultsCallBack_Save(Storage* a_storage)
 
 // @f4 0x1405a0be0
 namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2286,15 +2203,6 @@ bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTa
 
 // @f4 0x1405a0d30
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSScenePhase(HashMap* map);
@@ -2570,17 +2478,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScenePhase()
 
 // @f4 0x142b6e020
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScenePhase {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

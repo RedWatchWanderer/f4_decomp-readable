@@ -3,6 +3,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "shared/CombatBehaviorNode.h"
 
 // @f4 0x1410c3700
 namespace ns_CombatBehaviorSequence_SaveGame {
@@ -32,11 +33,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     unsigned int unk00;             // 0x00
-};
-
-// Base of the behaviour tree nodes.
-class CombatBehaviorNode
-{
 };
 
 // One node of a behaviour tree: its vtable, then its name.

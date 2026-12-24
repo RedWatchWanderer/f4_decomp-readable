@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/BSISoundOutputModel.h"
 
 // @f4 0x140b81e90
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -464,7 +465,6 @@ public:
 };
 
 // src: PDB 1.10.155 (members, the constructor); Play, Pause and Stop
-class BSISoundOutputModel;
 
 class BSSoundHandle
 {
@@ -492,13 +492,6 @@ public:
     struct ExtraResolutionData;
 
     virtual ~BSISoundDescriptor();
-};
-
-// src: PDB 1.10.155 (the output model interface)
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();
 };
 
 // src: PDB 1.10.155 (bases)

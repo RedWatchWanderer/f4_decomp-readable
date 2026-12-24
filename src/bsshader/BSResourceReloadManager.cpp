@@ -7,6 +7,9 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/Member18_Object.h"
+#include "shared/Member20_Object.h"
+#include "shared/PoolState.h"
 
 // @f4 0x14289a860
 namespace ns_BSResourceReloadManager_ctor {
@@ -38,7 +41,6 @@ uint64_t BSResourceReloadManager_ctor(uint8_t* a0)
 
 // @f4 0x14289a8b0
 namespace ns_BSResourceReloadManager_dtor {
-struct PoolState { int state; };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -74,16 +76,6 @@ void Mgr::BSResourceReloadManager_dtor() {
 // @f4 0x14289a9b0
 namespace ns_BSResourceReloadManager_Shutdown {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140346fb0
 namespace ns_TESObjectTREE_lambda_3763db3e_ctor {
@@ -731,15 +735,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -758,13 +753,6 @@ bool TESObjectTREE_lambda_c47cfe90_operator_call(void* unused, Record** recordSl
 
 // @f4 0x1403479d0
 namespace ns_TESObjectTREE_lambda_c47cfe90_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -810,26 +798,7 @@ bool TESObjectTREE_lambda_be13b403_helper_func_cdecl(void** handle)
 
 // @f4 0x140347aa0
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_ctor {
-class TESForm;
 class TESObjectTREE;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -904,26 +873,7 @@ void NiMatrix3Array::BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140347b90
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_dtor {
-class TESForm;
 class TESObjectTREE;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

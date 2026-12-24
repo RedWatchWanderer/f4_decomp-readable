@@ -6,6 +6,8 @@
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include <math.h>
+#include "shared/BSTPointDefaultOps.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x141c94140
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -20,12 +22,6 @@ class NiPlane {
 public:
   NiPoint3 m_kNormal;
   float m_fConstant;
-};
-
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
 };
 
 class NiCamera : public NiAVObject {
@@ -146,8 +142,6 @@ public:
   void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
   void Deallocate(void *apMem);
 };
-
-template <class T> class BSTPointDefaultOps {};
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {
 public:
@@ -330,8 +324,6 @@ public:
   void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
   void Deallocate(void *apMem);
 };
-
-template <class T> class BSTPointDefaultOps {};
 
 template <class T, class Ops = BSTPointDefaultOps<T>> class BSTPoint2 {
 public:

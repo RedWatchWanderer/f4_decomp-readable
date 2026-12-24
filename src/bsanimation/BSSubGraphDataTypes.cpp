@@ -3,13 +3,10 @@
 #include <string>
 #include <vector>
 #include <ostream>
+#include "shared/Pointer.h"
 
 // @f4 0x1414a5ba0
 namespace ns_SubgraphHandle_ctor_BSSubGraphDataTypes {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* SubgraphHandle_ctor_BSSubGraphDataTypes(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -24,10 +21,6 @@ void* SubgraphHandle_ctor_uint64(void** self, void* value) { *self = value; retu
 
 // @f4 0x1414a5bd0
 namespace ns_SubgraphIdentifier_ctor_BSSubGraphDataTypes {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* SubgraphIdentifier_ctor_BSSubGraphDataTypes(Pointer* ptr)
 {
     ptr->ptr = nullptr;

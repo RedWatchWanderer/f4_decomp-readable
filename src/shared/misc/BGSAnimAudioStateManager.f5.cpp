@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x14016cc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -112,10 +113,6 @@ public:
     TSmartPtrTarget* operator->() const { return pPtr; }
 
     TSmartPtrTarget* pPtr;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template<class TLookup>
@@ -244,7 +241,6 @@ public:
         this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_AnimSoundEntry);
         this->pTable = 0;
     }
-
 
     template<class TFunctor>
     bool CallSetAt(EntryType* apTable, unsigned int auiHash, const KeyType& arKey, const ValueType& arValue, TFunctor& arFunctor)

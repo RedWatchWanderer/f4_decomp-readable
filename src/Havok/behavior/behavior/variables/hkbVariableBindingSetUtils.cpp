@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1418d1690
 namespace ns_hkbSyncVariableSetup_setRootBehavior {
@@ -1363,12 +1365,6 @@ template void hkbVariableBindingSetUtils::VariableToMemberCopier<signed char, fl
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_signed_char_copy {
 // src: PC_PDB_2019 0x1418d27c0
 
-class hkbVariableValue
-{
-public:
-    int m_value;
-};
-
 struct hkbVariableBounds
 {
     hkbVariableValue m_min;
@@ -1579,12 +1575,6 @@ namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_signed_char_c
 struct hkbVariableInfo;
 struct hkbVariableValueSet;
 
-struct hkbVariableBounds
-{
-    int m_min;
-    int m_max;
-};
-
 struct hkbSyncVariableSetup
 {
     hkbVariableValueSet* m_variableValues;          // 0x00
@@ -1598,12 +1588,6 @@ struct hkbSyncVariableSetup
     int m_numCharacterPropertyInfos;                // 0x3c
     int m_numMinMaxVariableValues;                  // 0x40
     bool m_hasEnableChanged;                        // 0x44
-};
-
-class hkbVariableValue
-{
-public:
-    int m_value;
 };
 
 namespace hkbVariableBindingSetUtils
@@ -1773,12 +1757,6 @@ namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_int_float_copy {
 struct hkbVariableInfo;
 struct hkbVariableValueSet;
 
-struct hkbVariableBounds
-{
-    int m_min;
-    int m_max;
-};
-
 struct hkbSyncVariableSetup
 {
     hkbVariableValueSet* m_variableValues;          // 0x00
@@ -1792,12 +1770,6 @@ struct hkbSyncVariableSetup
     int m_numCharacterPropertyInfos;                // 0x3c
     int m_numMinMaxVariableValues;                  // 0x40
     bool m_hasEnableChanged;                        // 0x44
-};
-
-class hkbVariableValue
-{
-public:
-    int m_value;
 };
 
 namespace hkbVariableBindingSetUtils

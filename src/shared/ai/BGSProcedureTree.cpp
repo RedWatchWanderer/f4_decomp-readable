@@ -10,6 +10,15 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <atomic>
+#include "shared/BGSTypedItem.h"
+#include "shared/FactoryCreator.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IProcedureTreeItem.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140705700
 namespace ns_BGSProcedureTree_lambda_3763db3e_ctor {
@@ -66,12 +75,6 @@ unsigned int* BGSProcedureTree_lambda_3917b636_ctor(unsigned int* self, const un
 
 // @f4 0x140705770
 namespace ns_BGSProcedureTree_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -2104,12 +2107,6 @@ public:
     uint32_t uiFlags;                       // 28
 };
 
-// src: symbol map (BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>)
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
 // src: symbol map (`anonymous namespace'::ApplyFlagOverrides)
 void ApplyFlagOverrides(BGSProcessContext& arContext, const IProcedureTreeItem* apItem);
 
@@ -2661,7 +2658,6 @@ namespace ns_BGSProcedureTreeSimultaneous_Process {
 class TESForm;
 class TESPackage;
 class BGSPackageFlagOverrides;
-class IProcedureTreeExecState;
 class BGSProcessContext;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2875,12 +2871,6 @@ public:
     bool bNodeComplete;                   // 10
     bool bNodeSucceeded;                  // 11
     bool bUnk12;                          // 12
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class TESFile;
@@ -3660,12 +3650,6 @@ public:
     uint32_t uiFlags;                       // 28
 };
 
-// src: symbol map (BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>)
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
 // src: symbol map (`anonymous namespace'::ApplyFlagOverrides)
 void ApplyFlagOverrides(BGSProcessContext& arContext, const IProcedureTreeItem* apItem);
 
@@ -3767,11 +3751,6 @@ template <class T> inline void SwapElements(BSTArray<T>& arA, unsigned int a, un
 typedef BSTArray<unsigned int> UIntArray;
 
 bool BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(UIntArray* apArray, unsigned int auiSize);
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 class ProcedureTreeRandomExecState : public IProcedureTreeExecState {
 public:
@@ -4514,13 +4493,6 @@ public:
     static T& QInstance();
 };
 
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
 // src: reasoned name (creates a procedure tree item of a registered type)
@@ -4574,12 +4546,6 @@ bool BGSProcedureTree_lambda_5f1b2852_operator_call(const uint32_t& key, void* c
 
 // @f4 0x140708470
 namespace ns_BGSProcedureTree_lambda_345dd3f5_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4621,13 +4587,6 @@ bool BGSProcedureTree_lambda_79f84ad8_helper_func_cdecl(void* const& item)
 
 // @f4 0x140708570
 namespace ns_BGSProcedureTree_lambda_f476a6e2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4648,13 +4607,6 @@ bool BGSProcedureTree_lambda_f476a6e2_operator_call(void* context, ManagedObject
 
 // @f4 0x1407085c0
 namespace ns_BGSProcedureTree_lambda_f476a6e2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4675,12 +4627,6 @@ bool BGSProcedureTree_lambda_f476a6e2_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x140708660
 namespace ns_BGSProcedureTree_lambda_9eba01d5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4714,12 +4660,6 @@ int BGSProcedureTree_lambda_1e0fe45d_operator_call(void* apArg1)
 
 // @f4 0x1407086e0
 namespace ns_BGSProcedureTree_lambda_2d1a45b4_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5233,13 +5173,6 @@ void BSTArray_ConstructDefaultItems_BGSProcedureTreeSimultaneousExecState(Contai
 namespace ns_BSTCreateFactoryManager_BSFixedString_IProcedureTreeItem_32_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeItem();
 FactoryCreator* BSTFactoryManager_GetFactory_IProcedureTreeItem(FactoryManager* manager, const BSFixedString& name);
@@ -6023,19 +5956,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureTree()
 
 // @f4 0x142bbbd90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTree {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

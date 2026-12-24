@@ -7,6 +7,9 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <cstdint>
+#include "shared/ByteBuffer.h"
+#include "shared/ValueBuffer.h"
+#include "shared/Vector4.h"
 
 // @f4 0x1418852c0
 namespace ns_hkMath_quadReciprocal_hkaSkeletonUtils {
@@ -21,11 +24,6 @@ __m128 hkMath_quadReciprocal_hkaSkeletonUtils(const __m128* values)
 
 // @f4 0x1418852e0
 namespace ns_hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkaSkeletonUtils(const Vector4* vector)
 {
@@ -1382,12 +1380,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkArray_hkBool_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -1416,13 +1408,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkBitFieldBase_hkBitFieldInplaceStorage_8_dtor(ValueBuffer* buffer)
@@ -2314,12 +2299,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkArray_hkBool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {

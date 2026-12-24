@@ -5,6 +5,10 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkRefObj.h"
 
 // @f4 0x141de29d0
 namespace ns_finishLoadedObjecthkbEventRangeData {
@@ -16,35 +20,6 @@ void finishLoadedObjecthkbEventRangeData() {
 // @f4 0x141de29e0
 namespace ns_cleanupLoadedObjecthkbEventRangeData {
 // src: PC_PDB_2019 0x141de29e0
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
 
 struct hkbClipTrigger {
     uint8_t unk00[0x10];
@@ -335,35 +310,6 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 namespace ns_hkbEventRangeData_dtor {
 // src: PC_PDB_2019 0x141de2ca0
 
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
 struct hkbClipTrigger {
     uint8_t unk00[0x10];
     hkRefObj* m_pntr;
@@ -400,27 +346,6 @@ namespace ns_hkbEventRangeDataArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbEventRangeDataArray_operator_delete(GameObject* object, uint64_t index)
 {

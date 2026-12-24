@@ -10,6 +10,16 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
+#include "shared/BucketNode.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x140055000
 namespace ns_BGSSoundTagComponent_ctor {
@@ -787,20 +797,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x140055be0
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSSoundTagComponent(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -877,11 +873,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSSoundTagComponent(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -917,19 +908,6 @@ void BSTScatterTableBase_KillTable_BGSSoundTagComponent(unsigned char* table, vo
 
 // @f4 0x140055f20
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1042,14 +1020,6 @@ void HashMap::BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent(const uint64_t&
 
 // @f4 0x140056120
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_BGSSoundTagSet_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSoundTagComponent(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1268,24 +1238,12 @@ void FreeAllocatorEntry(void*, void* allocation)
 
 // @f4 0x140056610
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BGSSoundTagComponent_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1561,14 +1519,6 @@ void HashMap::BSTScatterTableBase_Rehash_BGSSoundTagComponent()
 
 // @f4 0x140056980
 namespace ns_BSTHashMapBase_Remove_BGSSoundTagComponent {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 struct ScatterHolder {
     uint64_t field_0;
     ScatterTable table;
@@ -1670,14 +1620,6 @@ void BSTScatterTableBase_RemoveAtImpl_BGSSoundTagComponent(S* self, uint64_t* b,
 
 // @f4 0x140056ae0
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 struct Key {
     uint32_t value;
 };
@@ -1698,22 +1640,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent(ScatterTable* table, co
 
 // @f4 0x140056b50
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1752,15 +1678,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(HashTable* table, HashEn
 
 // @f4 0x140056ca0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSoundTagComponent(HashMap* map);

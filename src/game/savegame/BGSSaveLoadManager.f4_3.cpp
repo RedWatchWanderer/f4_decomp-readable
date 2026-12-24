@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140cec640
 namespace ns_BGSSaveLoadManager_ctor {
@@ -264,10 +266,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -275,11 +273,6 @@ struct BSTScatterTableDefaultHashPolicy
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

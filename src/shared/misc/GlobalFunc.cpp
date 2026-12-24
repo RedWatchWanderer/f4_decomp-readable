@@ -12,6 +12,10 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1401ce9f0
 namespace ns_GlobalFunc_lambda_3763db3e_ctor {
@@ -2175,13 +2179,6 @@ bool GlobalFunc_lambda_3abe72d7_helper_func_cdecl(void** handle)
 
 // @f4 0x1401d0960
 namespace ns_GlobalFunc_lambda_a3d253e7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2202,13 +2199,6 @@ bool GlobalFunc_lambda_a3d253e7_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x1401d09b0
 namespace ns_GlobalFunc_lambda_a3d253e7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2229,21 +2219,6 @@ bool GlobalFunc_lambda_a3d253e7_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1401d0a50
 namespace ns_BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int CullChildMarkersFunctor_operator_call_GlobalFunc(TraversalVisitor* visitor, TraversalNode* node);
@@ -2274,21 +2249,6 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(Trave
 
 // @f4 0x1401d0b20
 namespace ns_BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int EditorMarkerRemover_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -2959,10 +2919,6 @@ uint64_t NiFrustumPlanes_ctor(uint64_t arg1)
 // @f4 0x1401d1270
 namespace ns_NiProperty_ctor {
 extern char NiProperty_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void NiObjectNET_ctor(VtableObject* object);
 

@@ -20,6 +20,15 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <intrin.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/InstancePool.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PoolState.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1404e05e0
 namespace ns_TESScript_lambda_3763db3e_ctor {
@@ -100,15 +109,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -4353,15 +4353,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -4380,13 +4371,6 @@ bool TESScript_lambda_569fe8d0_operator_call(void* unused, Record** recordSlot) 
 
 // @f4 0x1404e5830
 namespace ns_TESScript_lambda_569fe8d0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4417,15 +4401,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -4444,13 +4419,6 @@ bool TESScript_lambda_18903b99_operator_call(void* unused, Record** recordSlot) 
 
 // @f4 0x1404e5920
 namespace ns_TESScript_lambda_18903b99_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4642,11 +4610,6 @@ NamedEntry* NamedEntry::SCRIPT_REFERENCED_OBJECT_ctor(const NamedEntry& other)
 
 // @f4 0x1404e5bb0
 namespace ns_BSSimpleList_ACTION_OBJECT_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -4675,16 +4638,6 @@ void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
 namespace ns_BSSimpleList_SCRIPT_LOCAL_dtor {
 // BSSimpleList_SCRIPT_LOCAL_dtor: clears a singly linked list, unlinking and freeing every node after the head
 // to the pool, then empties the head item.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -4721,11 +4674,6 @@ void SimpleListNode::BSSimpleList_SCRIPT_LOCAL_dtor()
 
 // @f4 0x1404e5cf0
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -4752,11 +4700,6 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
 
 // @f4 0x1404e5d90
 namespace ns_BSSimpleList_ScriptVariable_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -5175,17 +5118,6 @@ BufferOwner* BufferOwner::ScriptVariable_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1404e63a0
 namespace ns_BSSimpleList_ACTION_OBJECT_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -6744,17 +6676,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESScript()
 
 // @f4 0x142b6c480
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

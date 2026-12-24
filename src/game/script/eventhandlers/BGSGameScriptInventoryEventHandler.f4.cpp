@@ -8,6 +8,11 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <functional>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/VarType.h"
 
 // @f4 0x141326bb0
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
@@ -639,10 +644,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -666,19 +667,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 };
 
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -837,7 +825,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -927,7 +914,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -1034,10 +1020,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 class TESForm;
 
 namespace BSScript
@@ -1138,10 +1120,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1165,19 +1143,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 };
 
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -1336,7 +1301,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -1426,7 +1390,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -2138,10 +2101,6 @@ public:
     }
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <typename T>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2374,13 +2333,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

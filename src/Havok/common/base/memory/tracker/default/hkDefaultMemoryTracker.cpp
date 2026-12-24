@@ -9,6 +9,8 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include "shared/hkDefaultMemoryTrackerAllocator.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141ac3630
 namespace ns_hkDefaultMemoryTracker_ClassAlloc_operator_eq {
@@ -720,10 +722,6 @@ namespace hkString
     void memCpy(void* dst, const void* src, int n);
 }
 
-struct hkStringMapOperations
-{
-};
-
 struct hkDefaultMemoryTrackerAllocator
 {
 };
@@ -1115,7 +1113,6 @@ void hkStringMap_getIterator_hkMemoryTracker(void)
 // @f4 0x141ac4490
 namespace ns_hkCachedHashMap_getKey {
 struct hkStringMapOperations {};
-struct hkDefaultMemoryTrackerAllocator {};
 template <class Ops, class Allocator>
 class hkCachedHashMap {
 public:
@@ -1143,7 +1140,6 @@ typedef size_t hkUlong;
 class Dummy;
 
 struct hkStringMapOperations {};
-struct hkDefaultMemoryTrackerAllocator {};
 
 template <typename OPS, typename Allocator>
 class hkCachedHashMap {
@@ -1277,7 +1273,6 @@ hkStringMap<const hkMemoryTracker::TypeDefinition*, hkDefaultMemoryTrackerAlloca
 // @f4 0x141ac45a0
 namespace ns_hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator {
 struct hkStringMapOperations {};
-struct hkDefaultMemoryTrackerAllocator {};
 
 struct hkResult {
     enum Result { HK_SUCCESS = 0, HK_FAILURE = 1 };

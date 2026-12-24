@@ -3,6 +3,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1422dd480
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
@@ -1766,24 +1767,6 @@ void Scaleform_HashSet_dtor_FontManager(LocalHashSet* p)
 
 // @f4 0x1422de790
 namespace ns_Scaleform_HashSetBase_dtor_FontManager {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -1854,24 +1837,6 @@ HashSetBase<GFx::FontManager::NodePtr, GFx::FontManager::NodePtrHashOp, GFx::Fon
 
 // @f4 0x1422de7f0
 namespace ns_Scaleform_HashSetLH_dtor_GFx {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap

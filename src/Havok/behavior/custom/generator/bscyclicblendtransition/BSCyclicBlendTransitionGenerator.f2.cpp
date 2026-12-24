@@ -3,6 +3,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141f63e60
 namespace ns_BSCyclicBlendTransitionGenerator_update {
@@ -59,10 +60,6 @@ public:
     enum { FLAG_PARAMETRIC_BLEND = 0x10 };
     unsigned short m_flags;
     hkArray<hkbBlenderGeneratorChild*> m_children;
-};
-struct hkbEventProperty {
-    int m_id;
-    void* m_payload;
 };
 class BSCyclicBlendTransitionGenerator : public hkbGenerator {
     char generatorAlignment[8];

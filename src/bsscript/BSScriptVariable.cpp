@@ -11,6 +11,9 @@
 #include <atomic>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "shared/BlockTree.h"
+#include "shared/FixedString.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x1426eee40
 namespace ns_BSScript_Variable_SetToNone {
@@ -1760,23 +1763,6 @@ void BSTBTreePolicy_SetAtImpl_uint64_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d)
 
 // @f4 0x1426f1d90
 namespace ns_BSTBTree_ctor_uint64_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1972,9 +1958,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_ctor {
 // vftable of BSScript::Internal::CachedErrorMessageImpl<lambda>.  src: RTTI
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_4db643e3_vftable[];
 
-struct FixedString {
-    const char* data;
-};
 // BSFixedString default constructor.
 void BSFixedString_ctor(FixedString* string);
 

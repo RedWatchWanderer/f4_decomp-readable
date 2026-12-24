@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Less.h"
 
 // @f4 0x1417c24d0
 namespace ns_hknpSparseCompactMapUtil_sort {
@@ -10,10 +11,6 @@ namespace ns_hknpSparseCompactMapUtil_sort {
 // src: reasoned name
 
 struct SubTask
-{
-};
-
-struct Less
 {
 };
 
@@ -33,10 +30,6 @@ namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry {
 // src: reasoned name
 
 struct SubTask
-{
-};
-
-struct Less
 {
 };
 

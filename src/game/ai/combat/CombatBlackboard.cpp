@@ -7,6 +7,18 @@
 #include <string.h>
 #include <type_traits>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BucketNode.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashMapEntry.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141001360
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -482,10 +494,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -495,19 +503,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -656,7 +651,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -682,7 +676,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -1043,20 +1036,6 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard(TableHeader* table, TableEntry
 
 // @f4 0x1410021b0
 namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1086,21 +1065,6 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode*
 
 // @f4 0x141002220
 namespace ns_BSTScatterTableBase_KillTable_CombatBlackboardMemberBase_uint {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1346,14 +1310,6 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableKern
 
 // @f4 0x141002650
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1673,12 +1629,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBlackboard_3(TableEntry
 
 // @f4 0x141002ed0
 namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1710,14 +1660,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBlackboard_4(TableEntry
 // @f4 0x141002f30
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBlackboardFlag {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -2061,13 +2003,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -2191,13 +2126,6 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardFlag_BSTScatterTableHeapAllocat
 
 // @f4 0x141003610
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2248,16 +2176,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_BSTSca
 
 // @f4 0x141003760
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatBlackboardFlag(HashMap* map);
@@ -2282,15 +2200,6 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableHeap
 
 // @f4 0x1410037f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase(HashMap* map);

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include <stddef.h>
+#include "shared/TESPackageData.h"
 
 // @f4 0x140722df0
 namespace ns_TESEatPackageData_ctor {
@@ -38,12 +39,6 @@ public:
 
 EatRecord* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(EatRecord* record, EatRecord* source, int32_t flags);
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 class TESEatPackageData : public TESPackageData
 {
@@ -99,12 +94,6 @@ class AF50Location
     bool PackageLocation_Compare(AF50Location* pkOther);
 };
 
-class TESPackageData
-{
-  public:
-    virtual ~TESPackageData();
-};
-
 class TESEatPackageData : public TESPackageData
 {
   public:
@@ -113,7 +102,6 @@ class TESEatPackageData : public TESPackageData
 
     AF50Location* m_pkLocation;
 };
-
 
 bool TESEatPackageData::Compare(TESPackageData* pkOtherData)
 {

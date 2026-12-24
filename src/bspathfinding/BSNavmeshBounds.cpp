@@ -10,6 +10,9 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/ArrayCount.h"
+#include "shared/InitializedOwner.h"
+#include "shared/LookupKey.h"
 
 // @f4 0x142510190
 namespace ns_BSNavmeshBounds_dtor {
@@ -1875,10 +1878,6 @@ int Find_EditorNavMeshBoundsTriangle_ArrayEqualFunctor_BSScrapArrayAllocator(con
 
 // @f4 0x142513640
 namespace ns_Find_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_BSTArray {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -1920,10 +1919,6 @@ int32_t Find_EditorNavMeshBoundsVertex_ArrayEqualFunctor_BSScrapArrayAllocator(c
 
 // @f4 0x1425136e0
 namespace ns_Find_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_BSTArray {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -1995,7 +1990,6 @@ bool BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle(Stream* st
 
 // @f4 0x1425137b0
 namespace ns_BSScrapArray_EditorNavMeshBoundsTriangle_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_EditorNavMeshBoundsTriangle_ctor(InitializedOwner* self)
@@ -2033,7 +2027,6 @@ PointerListB* BSScrapArray_EditorNavMeshBoundsVertex_ctor(PointerListB* self)
 
 // @f4 0x142513810
 namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -2048,7 +2041,6 @@ InitializedOwner* BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_cto
 
 // @f4 0x142513840
 namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -2078,11 +2070,6 @@ char* EditorNavMeshBoundsVertex_ctor(char* object)
 
 // @f4 0x1425138b0
 namespace ns_BSScrapArray_EditorNavMeshBoundsTriangle_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2109,11 +2096,6 @@ void AllocatorArray::BSScrapArray_EditorNavMeshBoundsTriangle_dtor()
 
 // @f4 0x1425138e0
 namespace ns_BSScrapArray_EditorNavMeshBoundsVertex_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2140,11 +2122,6 @@ void AllocatorArray::BSScrapArray_EditorNavMeshBoundsVertex_dtor()
 
 // @f4 0x142513910
 namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2171,11 +2148,6 @@ void AllocatorArray::BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_
 
 // @f4 0x142513940
 namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

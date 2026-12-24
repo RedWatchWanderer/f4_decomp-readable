@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "TESForm.h"
+#include "shared/BSISoundOutputModel.h"
 
 // @f4 0x140ec58c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -44,11 +45,6 @@ template <class T> struct NiTObjectArray {
 class NiNode : public NiAVObject {
 public:
     NiTObjectArray<NiPointer<NiAVObject> > m_children;
-};
-
-class BSISoundOutputModel {
-public:
-    virtual ~BSISoundOutputModel();
 };
 
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {};

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "shared/AllocInfo.h"
 
 // @f4 0x1421aadb0
 namespace ns_Scaleform_HashSetBase_GetAlt_ASStringKey {
@@ -3891,10 +3892,6 @@ ASStringNode* ASConstString::TruncateWhitespaceNode() const
 
 // @f4 0x1421ace40
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ASStringNode_ASStringNodeHashFunc {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

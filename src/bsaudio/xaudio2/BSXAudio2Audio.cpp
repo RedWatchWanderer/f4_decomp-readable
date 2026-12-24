@@ -18,6 +18,10 @@
 #include <xapobase.h>
 #include <xapo.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ArrayCount.h"
+#include "shared/ChainTarget.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141af1270
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -835,7 +839,6 @@ AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Audio, BSAudio >, BSTCreateFactor
 
 // @f4 0x141af2490
 namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_ctor(InitializedOwner* self)
@@ -1132,11 +1135,6 @@ ReverbSendData::ReverbSendData()
 
 // @f4 0x141af28d0
 namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1163,11 +1161,6 @@ void AllocatorArray::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor()
 
 // @f4 0x141af2900
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2032,16 +2025,6 @@ void SmallArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear(bo
 
 // @f4 0x141af34b0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSAudio {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -3002,13 +2985,6 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float duration)
 
 // @f4 0x141af47a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

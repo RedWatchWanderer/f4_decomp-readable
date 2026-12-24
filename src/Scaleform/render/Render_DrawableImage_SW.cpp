@@ -5,6 +5,8 @@
 #include <math.h>
 #include <stdint.h>
 #include <new>
+#include "shared/Matrix3x4.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1423fb420
 namespace ns_Scaleform_Alg_Lerp_unsigned_char_float {
@@ -17,13 +19,6 @@ int64_t Scaleform_Alg_Lerp_unsigned_char_float(uint8_t base, uint8_t offset, flo
 
 // @f4 0x1423fb450
 namespace ns_Scaleform_Array_ctor_Render {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -36,13 +31,6 @@ extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 
 // @f4 0x1423fb470
 namespace ns_Scaleform_ArrayBase_ctor_Point {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -55,13 +43,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 
 // @f4 0x1423fb490
 namespace ns_Scaleform_ArrayData_ctor_Point {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -74,13 +55,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 
 // @f4 0x1423fb4b0
 namespace ns_Scaleform_ArrayDataBase_ctor_Point {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -3536,11 +3510,6 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
 
 // @f4 0x142b365b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_SW {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

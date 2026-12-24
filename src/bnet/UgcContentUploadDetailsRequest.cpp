@@ -1,5 +1,6 @@
 // Functions of bnet/UgcContentUploadDetailsRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x14262a5c0
 namespace ns_bnet_UgcContentUploadDetailsRequest_ctor {
@@ -71,7 +72,6 @@ UgcContentUploadDetailsRequest::UgcContentUploadDetailsRequest(const void* optio
 namespace ns_bnet_UgcContentUploadDetailsRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -85,7 +85,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint8_t data[0x230];
@@ -115,11 +114,6 @@ struct BNetResponseData {
     uint8_t pad11[7];
     BNetScopedData data;
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {
@@ -154,7 +148,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_UgcUploadDetails(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_bnet_UgcUploadDetails(this, p);

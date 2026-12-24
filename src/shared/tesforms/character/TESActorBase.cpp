@@ -11,15 +11,19 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/Collector.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1405a24c0
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -42,15 +46,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -893,12 +888,6 @@ bool TESActorBase_lambda_6b663f30_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1405a2d20
 namespace ns_TESActorBase_lambda_1cea00ad_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -949,15 +938,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -976,13 +956,6 @@ bool TESActorBase_lambda_b317bde4_operator_call(void* unused, Record** recordSlo
 
 // @f4 0x1405a2e70
 namespace ns_TESActorBase_lambda_b317bde4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1003,18 +976,6 @@ bool TESActorBase_lambda_b317bde4_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1405a2f10
 namespace ns_TESActorBase_lambda_dde97562_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1052,11 +1013,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -1087,10 +1043,6 @@ extern char MobIterOperator_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1378,17 +1330,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESActorBase()
 
 // @f4 0x142b6e170
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActorBase {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

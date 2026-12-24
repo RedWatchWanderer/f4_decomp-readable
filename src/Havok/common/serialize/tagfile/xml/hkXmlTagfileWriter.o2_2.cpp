@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "shared/ByteBuffer.h"
 
 // @f4 0x1417f1070
 namespace ns_hkMath_max2_int_int_hkXmlTagfileWriter {
@@ -191,12 +192,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void Indenter_dtor_hkXmlTagfileWriter(ByteBuffer* buffer)
 {

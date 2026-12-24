@@ -4,14 +4,10 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x1418f2370
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpCollidePipeline {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCollidePipeline(const Vector4* vector)
 {

@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <stdlib.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1404c4980
 namespace ns_Expression_lambda_3763db3e_ctor {
@@ -558,15 +561,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -585,13 +579,6 @@ bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** recordSlot)
 
 // @f4 0x1404c5f10
 namespace ns_Expression_lambda_28ce16ee_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

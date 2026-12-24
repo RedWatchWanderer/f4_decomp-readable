@@ -14,15 +14,23 @@
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Part.h"
+#include "shared/PointerPair.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -45,13 +53,6 @@ bool PlayerControls_lambda_3917b636_operator_call(HandleOwner* owner, void** han
 
 // @f4 0x140f42230
 namespace ns_PlayerControls_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1021,13 +1022,6 @@ namespace ns_PlayerControls_SaveGame {
 // src: PC_PDB_2019 0x140f43e60 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts, the save helpers' layering)
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -1847,11 +1841,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1873,13 +1862,6 @@ bool PlayerControls_lambda_397c4bca_operator_call(void* context, Entry** item)
 
 // @f4 0x140f467b0
 namespace ns_PlayerControls_lambda_397c4bca_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1900,13 +1882,6 @@ bool PlayerControls_lambda_397c4bca_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140f46830
 namespace ns_PlayerControls_lambda_9e891d3c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1927,13 +1902,6 @@ bool PlayerControls_lambda_9e891d3c_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140f46880
 namespace ns_PlayerControls_lambda_9e891d3c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2004,12 +1972,6 @@ bool PlayerControls_lambda_30167f07_helper_func_cdecl(void* entry)
 
 // @f4 0x140f469c0
 namespace ns_PlayerControls_lambda_bc01fd13_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2065,11 +2027,6 @@ struct TESObjectWEAP {
     char type;
 };
 
-struct BGSObjectInstance {
-    void* pObject;
-    void* spInstanceData;
-};
-
 struct EquippedItem {
     BGSObjectInstance Item;
     const void* pEquipSlot;
@@ -2096,11 +2053,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2828,17 +2780,6 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_d7ee3
 
 // @f4 0x140f47300
 namespace ns_AIProcess_ForEachEquippedItem_lambda_e75f3b23 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2983,10 +2924,6 @@ bool IsInArray(BSTEventSinkSpellAttack_EventPtrArray& array, BSTEventSinkSpellAt
 namespace ns_BSTGlobalEvent_Notify_MeleeAttackJustReleasedEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -5097,23 +5034,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5255,23 +5175,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -5430,10 +5333,6 @@ void* UserEvents_QAutoMove()
 
 // @f4 0x140f4be40
 namespace ns_UserEvents_QDualAttack {
-struct FixedString {
-    const char* data;
-};
-
 // The function-local static BSFixedString "DualAttack" and its guard bits.
 extern FixedString UserEvents_QDualAttack_DualAttackStr;
 extern uint32_t UserEvents_QDualAttack_local_static_guard;
@@ -7509,17 +7408,6 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerControls()
 
 // @f4 0x142be57f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

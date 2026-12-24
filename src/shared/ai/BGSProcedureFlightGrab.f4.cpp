@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406d8ba0
 namespace ns_BGSProcedureFlightGrab_UpdateExecState {
@@ -742,12 +743,6 @@ public:
     void* pPackageData;                     // +0x10
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 class FlightGrabExecState : public IProcedureTreeExecState
 {
 public:
@@ -1213,11 +1208,6 @@ extern const float real_7f7fffff;
 struct BGSProcessParams {
     Actor* pActor;       // 00
     void* pPackage;      // 08
-};
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState {

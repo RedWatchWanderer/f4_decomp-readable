@@ -6,6 +6,7 @@
 #include "BSPathingLocation.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x14077cb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -79,7 +80,6 @@ public:
 
 typedef BSTSmallArray<Node *, 1> Connections;
 
-struct BSTObjectArenaHeapAlloc {};
 struct BSTObjectArenaScrapAllocBase {
   void *pScrapHeap;
   BSTObjectArenaScrapAllocBase();

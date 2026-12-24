@@ -22,6 +22,7 @@
 #include <atomic>
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "shared/Point3.h"
 
 // @f4 0x140fe3670
 namespace ns_VATS_GetTargetPos {
@@ -1103,13 +1104,6 @@ void SpendCriticalCharge()
 
 // @f4 0x140fe8190
 namespace ns_VATSUtils_HandleDeferredPath {
-struct Point3
-{
-	float x;
-	float y;
-	float z;
-};
-
 class NiPoint3A
 {
 public:
@@ -1127,7 +1121,6 @@ struct BSPathingSolution
 	uint32_t pointCount;
 	uint32_t GetCount() const { return pointCount; }
 };
-
 
 struct CurveHandle
 {

@@ -15,6 +15,8 @@
 #include "BSTArray_inst.h"
 #include "Setting.h"
 #include <new>
+#include "shared/CombatBlackboardKey.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x1409b97a0
 namespace ns_CombatTunnelPathController_dtor {
@@ -351,13 +353,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -428,7 +423,6 @@ public:
     }
 };
 
-
 // Combat handles can cache a raw pointer or own a reference resolved from a handle.
 template<class T> class CombatHandlePtr {
 public:
@@ -470,8 +464,6 @@ public:
     float fDuration;   // inferred
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
 };
-
-template <class T> class CombatBlackboardKey {};
 
 class CombatBlackboard {
 public:
@@ -813,13 +805,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,

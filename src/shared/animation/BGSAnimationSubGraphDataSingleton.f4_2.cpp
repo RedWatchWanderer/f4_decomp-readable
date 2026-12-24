@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <new>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x140030140
 namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
@@ -292,13 +293,6 @@ namespace ns_BSTArray_ConstructItems_RaceSubGraphData {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, its vtable set by hand.
 struct Unknown_Functor {

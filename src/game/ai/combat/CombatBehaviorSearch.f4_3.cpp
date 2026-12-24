@@ -9,6 +9,7 @@
 #include "AITimer.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/CombatRange.h"
 
 // @f4 0x1411994d0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -167,10 +168,6 @@ public:
     float fRadius;
     CombatFlagsT<int> Flags;
     CombatSearchLocation() { fTimeStamp.fTimeStamp = real_ff7fffff; }
-};
-class CombatRange {
-public:
-    float fMinRange, fMaxRange;
 };
 class CombatCoverSearchData {
 public:

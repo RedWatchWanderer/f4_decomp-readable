@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "shared/IFormFactory.h"
+#include "shared/Vector3.h"
 
 // @f4 0x14039a040
 namespace ns_TESImageSpaceModifier_ClearCachedModifiers {
@@ -332,13 +334,6 @@ void TESImageSpaceModifier::ClearData() {
 
 // @f4 0x14039b510
 namespace ns_TESImageSpaceModifier_SetupDefaultInterpolators {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct ObjectSlots
 {
     void* vtable;
@@ -484,26 +479,7 @@ extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
 
 // @f4 0x14039bb40
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_ctor {
-class TESForm;
 class TESImageSpaceModifier;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -573,26 +549,7 @@ Data* Data::NiFloatData_ctor() {
 
 // @f4 0x14039bcb0
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_dtor {
-class TESForm;
 class TESImageSpaceModifier;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

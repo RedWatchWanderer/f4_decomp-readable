@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/StreamingInstallMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140bc6090
 namespace ns_StreamingInstallMenu_UpdateVideoPlaylist {
@@ -93,11 +94,6 @@ namespace Scaleform
     }
 }
 
-// src: PDB 1.10.155 (class): the string's memory policy base, empty at offset 0
-class DynamicMemoryManagementPol
-{
-};
-
 // src: PDB 1.10.155 (class template, layout, methods Set / operator+= / QString)
 template <class CharType, int MaxLength, class MemoryManagementPol>
 class BSStringT : private MemoryManagementPol
@@ -112,7 +108,6 @@ public:
     uint16_t sLen;
     uint16_t sMaxLen;
 };
-
 
 // src: PDB 1.10.155 (array member type and index access; the shared header's allocator buffer at 0 and size at 0x10)
 template <class T, class TAllocator>

@@ -3,10 +3,10 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x142110090
 namespace ns_SWFToCodeFunctionHandler_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char Scaleform_GFx_FunctionHandler_vftable[];
 void Scaleform_RefCountImplCore_dtor(DispatchObject* self);
 

@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSSpinLock.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1404c19a0
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -34,15 +40,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -476,15 +473,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -503,13 +491,6 @@ bool BGSStandardSoundDef_lambda_38ec23ed_operator_call(void* unused, Record** re
 
 // @f4 0x1404c26d0
 namespace ns_BGSStandardSoundDef_lambda_38ec23ed_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -733,10 +714,6 @@ extern char BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -765,10 +742,6 @@ extern char BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1265,17 +1238,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 
 // @f4 0x142b6bff0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStandardSoundDef {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

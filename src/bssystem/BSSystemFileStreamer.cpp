@@ -14,6 +14,10 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include <atomic>
+#include "shared/BSEventFlag.h"
+#include "shared/BSSystemFile.h"
+#include "shared/Bucket.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141b48000
 namespace ns_BSSystemFileStreamer_Enable {
@@ -159,12 +163,6 @@ bool BSSystemFileStreamer::RequestAt(const BSSystemFile* apFile, const ID& arID,
 
 // @f4 0x141b481e0
 namespace ns_BSSystemFileStreamer_ReadAt {
-class BSEventFlag
-{
-public:
-    void* hEvent;
-};
-
 class BSSystemFile
 {
 public:
@@ -177,7 +175,6 @@ public:
     unsigned int uiFlags;
     void* hFile;
 };
-
 
 class BSFixedString;
 class BSTDefaultScatterTable;
@@ -413,13 +410,6 @@ public:
 
     uint32_t uiFlags;
     void* hFile;
-};
-
-// src: PC_PDB_2019 (layout)
-class BSEventFlag
-{
-public:
-    void* hEvent;
 };
 
 template <class T>
@@ -2978,11 +2968,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer();
 
@@ -5024,17 +5009,6 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEve
 
 // @f4 0x141b4d1c0
 namespace ns_BSSystemFileStreamer_Streamer_RequestAt {
-class BSSystemFile {
-public:
-    unsigned int uiFlags;
-    void* hFile;
-};
-
-class BSEventFlag {
-public:
-    void* hEvent;
-};
-
 class BSFixedString;
 class BSTDefaultScatterTable;
 
@@ -6251,13 +6225,6 @@ unsigned int BSSystemFileStreamer_Streamer_ServiceRequestsFromCache(FileStreamer
 
 // @f4 0x141b4e3b0
 namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

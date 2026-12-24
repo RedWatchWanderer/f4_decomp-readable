@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTEventSink.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -910,13 +911,6 @@ class Actor : public TESObjectREFR
 {
 public:
     uint8_t unknown110[0x380];
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (base, the virtual destructor and slots, ExpandBuffer, SaveDataEndian, SaveFormID and their parameters, the

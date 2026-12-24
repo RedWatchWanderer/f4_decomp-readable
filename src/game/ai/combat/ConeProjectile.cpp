@@ -18,6 +18,10 @@
 #include <string.h>
 #include <cstdlib>
 #include <cstring>
+#include "shared/HkReferencedObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Resource.h"
+#include "shared/ResourceSlot.h"
 
 // @f4 0x140fa7660
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
@@ -34,13 +38,6 @@ bool ConeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140fa76b0
 namespace ns_ConeProjectile_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -318,15 +315,6 @@ extern "C" void Projectile_dtor(void*);
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(Object2*);
 extern "C" void BSTArrayHeapAllocator_dtor(Object2*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1174,13 +1162,6 @@ bool ConeProjectile_lambda_bb934852_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140fa9710
 namespace ns_ConeProjectile_lambda_188b4273_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1201,13 +1182,6 @@ bool ConeProjectile_lambda_188b4273_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140fa9760
 namespace ns_ConeProjectile_lambda_188b4273_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1745,20 +1719,6 @@ void init_bhkConvert_vHk2BSScaleSC_ConeProjectile()
 
 // @f4 0x142be84b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile {
-struct Resource
-{
-    virtual void Detach() = 0;
-    virtual void DeleteThis() = 0;
-
-    long referenceFlags;
-};
-
-struct ResourceSlot
-{
-    Resource* resource;
-    uint64_t key;
-};
-
 extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile()

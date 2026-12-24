@@ -15,6 +15,26 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/Collector.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/Member28_Object.h"
+#include "shared/Member40_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
+#include "shared/ValueChainNode.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -31,13 +51,6 @@ bool AIProcess_lambda_3917b636_operator_call(unsigned int* apValue, void** appOb
 
 // @f4 0x140e27f10
 namespace ns_AIProcess_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -331,13 +344,6 @@ namespace ns_AIProcess_GetCurrentPackageLocation {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Owner
 {
@@ -3505,8 +3511,6 @@ class TESAmmo;
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
-
 class TESObjectWEAP : public TESBoundObject {
 public:
     class InstanceData : public TBO_InstanceData {
@@ -5679,12 +5683,6 @@ extern "C" int AIProcess_lambda_0eda5ac6_operator_call(void* self, Cls* arg)
 
 // @f4 0x140e31ee0
 namespace ns_AIProcess_lambda_e5990f63_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -5720,13 +5718,6 @@ bool AIProcess_lambda_50ecf553_operator_call(unsigned int* apValue, void** appOb
 
 // @f4 0x140e32010
 namespace ns_AIProcess_lambda_7b11403a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5747,13 +5738,6 @@ bool AIProcess_lambda_7b11403a_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140e32060
 namespace ns_AIProcess_lambda_7b11403a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5799,12 +5783,6 @@ bool AIProcess_lambda_63305786_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e32190
 namespace ns_AIProcess_lambda_406ffd19_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5914,11 +5892,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -5993,11 +5966,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSScrapArrayAllocator>(
 
 // @f4 0x140e32560
 namespace ns_ArrayQuickSortRecursive_TESPackage {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESPackage(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -6170,7 +6138,6 @@ uint32_t FindDwordKeyAt18Stride28FromIndex(const BSTArrayHeapAllocator* entries,
 namespace ns_FindFirstGreaterEqualSorted_EquippedItem {
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance { void* pObject; void* spInstanceData; };
 struct BGSEquipIndex { unsigned int iIndex; };
 class EquippedItem
 {
@@ -6246,10 +6213,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -6289,7 +6252,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     arbFoundExact = false;
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-
 
 class TESBoundObject;
 class BGSInstanceData;
@@ -6366,20 +6328,6 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0eda5ac6(EntryArr
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3296a5ad {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_3296a5ad(PointerList* list, MatchContext* context) {
@@ -6541,11 +6489,6 @@ uint32_t BSTArray_ForEach_AIProcessPriv(EntryArray* entries, void* context)
 
 // @f4 0x140e32c10
 namespace ns_BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -6608,11 +6551,6 @@ uint32_t BSTArray_ForEach_BuildMultiTargetObjectListFunctor(EntryArray* entries,
 
 // @f4 0x140e32cd0
 namespace ns_BGSInventoryList_ForEach_BuildMultiTargetObjectListFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -6692,11 +6630,6 @@ int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(VisitState* visitor)
 
 // @f4 0x140e32dc0
 namespace ns_BGSInventoryList_ForEach_EvaluateInventoryFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -6984,12 +6917,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_f9601594(RecordList* list, H
 
 // @f4 0x140e332f0
 namespace ns_QuickSort_TESPackage {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESPackage(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_TESPackage(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -7089,7 +7016,6 @@ template unsigned SortedInsert(BSTArray<EquippedItem, BSTArrayHeapAllocator>&, c
 
 // @f4 0x140e33450
 namespace ns_BSScrapArray_ObjectstoAcquire_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_ObjectstoAcquire_ctor(InitializedOwner* self)
@@ -7165,11 +7091,6 @@ Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void*
 namespace ns_EvaluateForAcquire_Results_ctor {
 struct Object;
 
-struct Member40_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -7205,11 +7126,6 @@ Object* EvaluateForAcquire_Results_ctor(Object* apThis)
 // @f4 0x140e33630
 namespace ns_EvaluateGenericLocation_Results_ctor {
 struct Object;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -7255,11 +7171,6 @@ void BSScrapArray_ObjectstoAcquire_dtor(void* apArg1)
 
 // @f4 0x140e33720
 namespace ns_BSSimpleList_ObjectstoAcquire_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -7768,17 +7679,6 @@ uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(ScrapEntryArray* se
 
 // @f4 0x140e33fc0
 namespace ns_BSSimpleList_ObjectstoAcquire_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -8611,17 +8511,6 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess()
 
 // @f4 0x142bdf3b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

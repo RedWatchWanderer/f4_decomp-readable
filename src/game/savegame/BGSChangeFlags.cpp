@@ -6,6 +6,9 @@
 #include <new>
 #include <cstdint>
 #include "MemoryManager.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140cd6a60
 namespace ns_BGSChangeFlags_GetFlagName {
@@ -321,12 +324,6 @@ void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* a2, void* a3, void* 
 
 // @f4 0x140cd7810
 namespace ns_BGSChangeFlags_lambda_bc4bdd05_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -393,11 +390,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -419,13 +411,6 @@ bool BGSChangeFlags_lambda_4af20bfe_operator_call(void* context, Entry** item)
 
 // @f4 0x140cd79e0
 namespace ns_BGSChangeFlags_lambda_4af20bfe_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

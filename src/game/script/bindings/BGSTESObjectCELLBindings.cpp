@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <utility>
 #include <new>
+#include "shared/PapyrusVariable.h"
 
 // @f4 0x1413f7b70
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
@@ -1388,23 +1389,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0(ItemSource* s
 
 // @f4 0x1413f9b90
 namespace ns_BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();

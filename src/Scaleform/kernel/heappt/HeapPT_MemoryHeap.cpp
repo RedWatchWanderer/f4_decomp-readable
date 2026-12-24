@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <stdint.h>
+#include "shared/Member10_Object.h"
 
 // @f4 0x142120000
 namespace ns_Scaleform_MemoryHeapPT_ctor {
@@ -161,11 +162,6 @@ void Scaleform_MemoryHeapPT_ArenaIsEmpty()
 // @f4 0x142120420
 namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

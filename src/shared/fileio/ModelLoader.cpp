@@ -22,6 +22,28 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/Collector.h"
+#include "shared/EntryNode.h"
+#include "shared/FixedString.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashMap.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member18_Object.h"
+#include "shared/PoolState.h"
+#include "shared/Position.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/StreamRequest.h"
+#include "shared/StreamRequestKey.h"
+#include "shared/TESModel.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x1400e0d10
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -54,13 +76,6 @@ bool ModelLoader_lambda_1b9035d8_operator_call(void*, void** handle)
 
 // @f4 0x1400e0da0
 namespace ns_ModelLoader_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3306,12 +3321,6 @@ public:
     uint8_t formType;               // 0x1a
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-};
-
 class BGSModelMaterialSwap : public TESModel
 {
 public:
@@ -3590,13 +3599,6 @@ bool ModelLoader_lambda_8ee4341f_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x1400e6ce0
 namespace ns_ModelLoader_lambda_afa1dcd5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3617,13 +3619,6 @@ bool ModelLoader_lambda_afa1dcd5_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1400e6d30
 namespace ns_ModelLoader_lambda_afa1dcd5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3644,13 +3639,6 @@ bool ModelLoader_lambda_afa1dcd5_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1400e6db0
 namespace ns_ModelLoader_lambda_99dc8adb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3671,13 +3659,6 @@ bool ModelLoader_lambda_99dc8adb_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1400e6e00
 namespace ns_ModelLoader_lambda_99dc8adb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3723,13 +3704,6 @@ bool ModelLoader_lambda_fa7d36d4_helper_func_cdecl(void** handle)
 
 // @f4 0x1400e6f30
 namespace ns_ModelLoader_lambda_aa872151_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -3750,13 +3724,6 @@ bool ModelLoader_lambda_aa872151_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1400e6f80
 namespace ns_ModelLoader_lambda_aa872151_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -3777,18 +3744,6 @@ bool ModelLoader_lambda_aa872151_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1400e7060
 namespace ns_ModelLoader_lambda_14d9952c_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -3824,11 +3779,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4006,8 +3956,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -4478,27 +4426,6 @@ uint32_t QueuedResourceList::DrainPending() {
 
 // @f4 0x1400e7b80
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader(TreeNode** root, TreeNode* node);
 
@@ -4558,27 +4485,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e7cc0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_2 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2(TreeNode** root, TreeNode* node);
 
@@ -4638,27 +4544,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e7e00
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_3 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_6(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3(TreeNode** root, TreeNode* node);
 
@@ -4718,27 +4603,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e7f40
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_4 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TreeNode** root, TreeNode* node);
 
@@ -4798,27 +4662,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8080
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_5 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TreeNode** root, TreeNode* node);
 
@@ -4878,27 +4721,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e81c0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_6 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_6(TreeNode** root, TreeNode* node);
 
@@ -4958,26 +4780,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8300
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5050,26 +4852,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8450
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_2 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5142,26 +4924,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e85a0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_3 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_3(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5234,26 +4996,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e86f0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_4 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_4(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5326,26 +5068,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8840
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_5 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_5(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5418,26 +5140,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8990
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_6 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_ModelLoader_6(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -7290,12 +6992,6 @@ namespace ns_BSTSmartPointer_dtor_CoordData {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
-
 void BSFaceGenDB_FG_CoordData_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
@@ -8349,11 +8045,6 @@ struct Arg1
 	Member10_Arg1 k10;
 };
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned int u0;
@@ -8395,11 +8086,6 @@ struct Arg1
 {
 	char pad00[0x18];
 	Member18_Arg1 k18;
-};
-
-struct Member18_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -9663,9 +9349,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
 
@@ -10854,14 +10537,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -10897,14 +10572,6 @@ struct Page
 {
     unsigned char data[0x30];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer
@@ -11380,16 +11047,6 @@ void BSResource_REntryCache_Destroy_Data(void* unused, void* object)
 namespace ns_BSResource_REntryCache_Destroy_ModelDB {
 // BSResource_REntryCache_Destroy_ModelDB: deleter for pooled entries. Destroys the entry's data member, then the entry
 // itself, and returns the block to the pool.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -13776,23 +13433,10 @@ extern bool BSTScatterTableKernel_SetAt_ModelLoader_2(unsigned char* table, void
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
@@ -14003,10 +13647,6 @@ namespace BSResource
 
 // @f4 0x1400f1340
 namespace ns_BSResource_EntryDBBase_Release_ModelDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ModelDB(void* apQueue, EntryNode* apEntry);
 
@@ -14047,10 +13687,6 @@ void EntryDBBase::Release(EntryNode* apEntry) {
 
 // @f4 0x1400f1390
 namespace ns_BSResource_EntryDBBase_Release_TRI {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_TRI(void* apQueue, EntryNode* apEntry);
 
@@ -14091,10 +13727,6 @@ void EntryDBBase::Release(EntryNode* apEntry) {
 
 // @f4 0x1400f1480
 namespace ns_BSResource_RHandleType_Release_ModelDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ModelDB(void* apQueue, EntryNode* apEntry);
 
@@ -14138,10 +13770,6 @@ void ReleaseHandle(EntryNode* apEntry) {
 
 // @f4 0x1400f14e0
 namespace ns_BSResource_RHandleType_Release_TRI {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_TRI(void* apQueue, EntryNode* apEntry);
 
@@ -14185,10 +13813,6 @@ void ReleaseHandle(EntryNode* apEntry) {
 
 // @f4 0x1400f1540
 namespace ns_BSResource_RHandleType_Release_NiTexture {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
 
@@ -16200,27 +15824,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_ModelDB {
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_ModelDB;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_ModelDB(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);
@@ -16258,27 +15863,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_TRI {
 // src: PC_PDB_2019 0x1400f3160
 // src: public symbol name, PC_PDB_2019 0x1400f3160
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_TRI;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_TRI(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);
@@ -16316,27 +15902,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_NiTexture {
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiTexture;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_NiTexture(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);
@@ -16427,16 +15994,6 @@ bool BSTScatterTableKernel_SetAt_ModelLoader_2(ScatterTable* table, ScatterEntry
 
 // @f4 0x1400f3440
 namespace ns_BSTScatterTableBase_SetAtImpl_ModelLoader_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ModelLoader(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_QueuedReference(HashMap* map);

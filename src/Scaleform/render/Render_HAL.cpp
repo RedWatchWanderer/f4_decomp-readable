@@ -10,6 +10,8 @@
 #include <atomic>
 #include <windows.h>
 #include <math.h>
+#include "shared/Matrix.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14232fd40
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
@@ -1107,11 +1109,6 @@ void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -7548,9 +7545,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_HAL()
 
 // @f4 0x142b249e0
 namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_HAL {
-struct Matrix {
-    float m[4][4];
-};
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity (the same code as init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage).

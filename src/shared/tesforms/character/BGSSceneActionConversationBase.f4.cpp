@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x1402c1420
 namespace ns_BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget {
@@ -292,21 +293,6 @@ public:
     uint64_t unk98;                     // 98
     uint64_t unka0;                     // a0
     TESQuest* pParentQuest;     // a8
-};
-
-// src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-
-    unsigned int iActorID;          // 08
-    unsigned short iStartPhase;     // 0c
-    unsigned short iEndPhase;       // 0e
-    unsigned int iFlags;            // 10
-    bool bActive : 1;               // 14
-    bool bActionComplete : 1;       // 14
-    unsigned int iUniqueID : 30;    // 18
 };
 
 // src: PC_PDB_2019 (BSTArray<unsigned int,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)

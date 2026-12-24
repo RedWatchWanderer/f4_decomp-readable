@@ -18,6 +18,14 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "shared/ArrayCount.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/HashSlot.h"
+#include "shared/InitObject.h"
+#include "shared/LookupKey.h"
+#include "shared/ScatterTable.h"
+#include "shared/Vector3.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141d8bbc0
 namespace ns_hkProductFeatures_initialize {
@@ -439,13 +447,6 @@ void bhkUtilFunctions_AddVelocity_hkVector4f(ActionContext* context, uint64_t ha
 namespace ns_bhkUtilFunctions_AddVelocity_NiPoint3 {
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Vector4
 {
     float x;
@@ -494,13 +495,6 @@ void bhkUtilFunctions_AddAngularVelocity_hkVector4f(void* object, void* value, b
 // @f4 0x141d8cf80
 namespace ns_bhkUtilFunctions_AddAngularVelocity_NiPoint3 {
 extern float fBS2HkScaleSC_bhkUtilFunctions;
-
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Vector4
 {
@@ -3500,10 +3494,6 @@ int32_t Owner::Find_bhkPhysicsSystem(void* const& item, uint32_t start)
 
 // @f4 0x141d90d90
 namespace ns_Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3908,14 +3898,6 @@ void BSTScatterTableBase_KillTable_MaterialData(Map* m, DestroyFn fn, bool freeM
 
 // @f4 0x141d913f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MaterialData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5307,26 +5289,6 @@ Entry* BSTDefaultScrapScatterTable_MaterialData_unsigned_short_ctor(Entry* entry
 
 // @f4 0x141d932a0
 namespace ns_BSTHashMapBase_ctor_MaterialData {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_MaterialData;
@@ -5447,26 +5409,6 @@ void* BSTScatterTableScrapAllocator_ctor_MaterialData(void* apArg1)
 
 // @f4 0x141d93460
 namespace ns_BSTScrapHashMap_MaterialData_unsigned_short_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_MaterialData;
@@ -5702,11 +5644,6 @@ hknpShapeInstance::hknpShapeInstance(const hknpShape* shape, const hkTransformf&
 
 // @f4 0x141d93740
 namespace ns_BSScrapArray_bhkPhysicsSystem_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5733,11 +5670,6 @@ void AllocatorArray::BSScrapArray_bhkPhysicsSystem_dtor()
 
 // @f4 0x141d93770
 namespace ns_BSScrapArray_AVLevel_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5764,11 +5696,6 @@ void AllocatorArray::BSScrapArray_AVLevel_dtor()
 
 // @f4 0x141d937a0
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5795,11 +5722,6 @@ void AllocatorArray::BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor()
 
 // @f4 0x141d937d0
 namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6560,12 +6482,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -7884,11 +7800,6 @@ void hkArrayBase_hknpShapeInstance_pushBack(BigEntryArray* array, void* lock, co
 
 // @f4 0x141d95570
 namespace ns_hkArrayBase_hknpBSMaterial_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

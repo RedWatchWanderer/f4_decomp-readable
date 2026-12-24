@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x142142040
 namespace ns_Scaleform_Render_Renderer2D_dtor {
@@ -366,16 +367,6 @@ void Scaleform_Render_Renderer2D_FinishFrame(Object* apArg1)
 
 // @f4 0x142142290
 namespace ns_Scaleform_Render_Renderer2D_GetContextNotify {
-// Scaleform_Render_Renderer2D_GetContextNotify: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_Render_Renderer2D_GetContextNotify(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

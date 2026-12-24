@@ -2,18 +2,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x14002ab20
 namespace ns_IAIWorldLocationSaveLoadUtils_SaveGame {
 // src: PC_PDB_2019 0x14002ab20 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here and
 // SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other size to
@@ -192,14 +187,6 @@ public:
     virtual void Unk_17() = 0;                                           // 17
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const = 0;    // 18
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) = 0;      // 19
-};
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
 };
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSFixedString, const IBSTCreator<T>*>)

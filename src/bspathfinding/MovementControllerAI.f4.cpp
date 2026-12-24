@@ -16,6 +16,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1424ec480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -970,7 +972,6 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x1424ed550 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and local names, layouts, prototypes)
 
-
 namespace BSContainer {
 enum ForEachResult
 {
@@ -1104,7 +1105,6 @@ public:
     const ElementType& operator[](unsigned int index) const { return ((const ElementType*)BSTSmallArrayHeapAllocator<ElementCount * sizeof(ElementType)>::QBuffer())[index]; }
 };
 
-class IMovementControllerRegisterInterface;
 class MovementControllerAI;
 
 // A private stand-in until include/ has it; the buffer, cursor and size are read from the description elements in the game copy.
@@ -1144,12 +1144,6 @@ struct MovementControllerActiveSetDescription
 
 class MovementArbiter;
 class MovementAgent;
-
-class IMovementControllerRegisterInterface
-{
-public:
-    virtual ~IMovementControllerRegisterInterface();
-};
 
 class IMovementControllerDataTracker;
 
@@ -1839,21 +1833,6 @@ struct BSTTuple {
 };
 
 typedef BSTTuple<unsigned int, unsigned int> IndexPair;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

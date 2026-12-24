@@ -8,6 +8,12 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <atomic>
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c3f7f0
 namespace ns_PipboySpecialData_lambda_3917b636_operator_call {
@@ -24,13 +30,6 @@ bool PipboySpecialData_lambda_3917b636_operator_call(unsigned int* apValue, void
 
 // @f4 0x140c3f840
 namespace ns_PipboySpecialData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -51,16 +50,6 @@ bool PipboySpecialData_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140c3f890
 namespace ns_PipboySpecialData_ctor {
-struct PipboyObject;
-struct PipboyDataGroupArg_PipboyDataGroup_ctor;
-
-class PipboyDataGroup {
-public:
-    PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
-    virtual ~PipboyDataGroup();
-    char groupData[0x90];
-};
-
 template <class Event> struct BSTEventSource;
 template <class Event> class BSTEventSink {
 public:
@@ -511,12 +500,6 @@ void InitSpecialActorValuePointers_PipboySpecialData()
 
 // @f4 0x140c400f0
 namespace ns_PipboySpecialData_lambda_00d55c77_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -587,11 +570,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -613,13 +591,6 @@ bool PipboySpecialData_lambda_4b061c22_operator_call(void* context, Entry** item
 
 // @f4 0x140c402c0
 namespace ns_PipboySpecialData_lambda_4b061c22_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1031,19 +1002,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboySpecialData()
 
 // @f4 0x142bd40a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

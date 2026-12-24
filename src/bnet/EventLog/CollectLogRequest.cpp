@@ -5,6 +5,8 @@
 #include <string.h>
 #include <algorithm>
 #include <new>
+#include "shared/Input.h"
+#include "shared/WideStringStorage.h"
 
 // @f4 0x14260b570
 namespace ns_bnet_EventLog_CollectLogRequest_ctor {
@@ -111,12 +113,6 @@ namespace bnet
 
 // @f4 0x14260d4e0
 namespace ns_bnet_EventLog_CollectLogRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];
@@ -206,17 +202,6 @@ Url bnet::EventLog::CollectLogRequest::BuildUrl(const char* signatureHash)
 
 // @f4 0x14260e880
 namespace ns_bnet_EventLog_CollectLogRequest_GetEndpoint {
-struct WideStringStorage
-{
-    wchar_t* begin;
-    wchar_t* end;
-    wchar_t* limit;
-    size_t unk18;
-    wchar_t inlineBuffer[1];
-
-    ptrdiff_t capacity() const { return limit - begin; }
-};
-
 struct RequestStorage
 {
     unsigned char unk00[0x22668];

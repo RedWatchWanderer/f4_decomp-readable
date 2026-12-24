@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "shared/Point3.h"
 
 // @f4 0x141c3aac0
 namespace ns_NiFloatsExtraDataPoint3Controller_CopyMembers {
@@ -282,12 +283,6 @@ extern float NiInterpController_INVALID_TIME;
 
 struct TargetObject {
     void** vtable;
-};
-
-struct Point3 {
-    float x;
-    float y;
-    float z;
 };
 
 struct PointArray {

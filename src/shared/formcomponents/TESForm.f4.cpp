@@ -8,6 +8,9 @@
 #include <cstring>
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140151e30
 namespace ns_TESForm_ctor {
@@ -27,9 +30,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-// The parts of a scatter table's type.  src: PC_PDB_2019 (class names)
-struct BSTScatterTableDefaultKVStorage {
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     // src: reasoned
@@ -39,9 +39,6 @@ struct BSTScatterTableDefaultHashPolicy {
         BSCRC32::GenerateCRC(uiCRC, arKey, 0);
         return uiCRC;
     }
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -595,7 +592,6 @@ struct FormMapKernel;
 struct AlwaysMatchExtractValueFunctor {
   TESForm **value;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(FormMapKernel *self, FormMapEntry *apTable, unsigned int auiHashValue, unsigned int const &arKey,
                           AlwaysMatchExtractValueFunctor &arFunctor);
 extern bool BSTScatterTableKernel_SetAt_TESForm(FormMapKernel *self, FormMapEntry *apTable, unsigned int auiHashValue, unsigned int const &aKey,

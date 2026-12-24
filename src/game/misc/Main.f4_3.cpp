@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <string.h>
 #include <intrin.h>
+#include "shared/BSTMessageQueue.h"
 
 // @f4 0x140d35c10
 namespace ns_Main_ctor {
@@ -79,16 +80,6 @@ public:
 
 struct BSPackedTask {
     char data[0x80];
-};
-
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage);
-    virtual bool TryPush(const T& arMessage);
-    virtual bool Pop(T& arMessage);
-    virtual bool TryPop(T& arMessage);
 };
 
 template <class T>

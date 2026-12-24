@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "shared/HashMap.h"
 
 // @f4 0x1422e5860
 namespace ns_BSScaleformImageLoader_ctor {
@@ -1889,16 +1890,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
 
 // @f4 0x1422e7070
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSScaleformImageLoader_TextureEntry_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScaleformImageLoader_TextureEntry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSScaleformImageLoader(HashMap* map);

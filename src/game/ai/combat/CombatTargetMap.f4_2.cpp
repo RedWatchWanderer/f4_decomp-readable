@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x141095360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -235,13 +236,6 @@ struct BSAutoLockReadLockPolicy
 {
 	static void Lock(T& arLock) { arLock.LockForRead(); }
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -496,13 +490,6 @@ struct BSAutoLockReadLockPolicy
 {
 	static void Lock(T& arLock) { arLock.LockForRead(); }
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -802,13 +789,6 @@ struct BSAutoLockReadLockPolicy
 {
 	static void Lock(T& arLock) { arLock.LockForRead(); }
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 extern char MemoryManager_Instance_cbuffer[];

@@ -11,15 +11,16 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "shared/DispatchObject.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140723fd0
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -485,7 +486,6 @@ Object* UseWeaponActorPackageData_ctor(Object* apThis)
 
 // @f4 0x140724b40
 namespace ns_UseWeaponActorPackageData_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char UseWeaponActorPackageData_vftable[];
 void ActorPackageData_dtor(DispatchObject* self);
 
@@ -610,12 +610,6 @@ int PackageDataUseWeapon_lambda_374ded76_operator_call(Target** slot)
 
 // @f4 0x140724c10
 namespace ns_PackageDataUseWeapon_lambda_dccd8acd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -630,12 +624,6 @@ bool PackageDataUseWeapon_lambda_dccd8acd_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140724c90
 namespace ns_PackageDataUseWeapon_lambda_9aa8a799_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -654,11 +642,6 @@ namespace ns_PackageDataUseWeapon_lambda_8dac12c0_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -682,13 +665,6 @@ bool PackageDataUseWeapon_lambda_8dac12c0_operator_call(void* context, Entry** i
 
 // @f4 0x140724d90
 namespace ns_PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -736,12 +712,6 @@ bool PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl(void* const& item)
 
 // @f4 0x140724e80
 namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -775,12 +745,6 @@ int PackageDataUseWeapon_lambda_54e3f174_operator_call(void* apArg1)
 
 // @f4 0x140724f00
 namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1122,17 +1086,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x142bbccd0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

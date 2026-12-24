@@ -14,6 +14,26 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/ActorHandle.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/DispatchObject.h"
+#include "shared/EventObjectHandle.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ObjectPtr.h"
+#include "shared/PointerList.h"
+#include "shared/Registrant.h"
+#include "shared/SourceStruct.h"
+#include "shared/ThreadStateOwner.h"
 
 // @f4 0x1411646d0
 namespace ns_CombatBehaviorMelee_lambda_3763db3e_ctor {
@@ -83,13 +103,6 @@ bool CombatBehaviorMelee_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x141164790
 namespace ns_CombatBehaviorMelee_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -324,8 +337,6 @@ public:
     T* m_pObject;
 };
 
-class CombatBehaviorContextBase {};
-
 template <class T, class Base>
 class CombatBehaviorStaticBlackboardBase {};
 
@@ -488,12 +499,6 @@ public:
 
     TESForm* pObject;
     TBO_InstanceData* pInstanceData;
-};
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 class CombatBehaviorContextBase
@@ -685,12 +690,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: RTTI (Actor)
 class Actor : public TESObjectREFR
 {
-};
-
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -1594,13 +1593,6 @@ bool CombatBehaviorMelee_lambda_e1abca71_helper_func_cdecl(void* entry)
 
 // @f4 0x141168f10
 namespace ns_CombatBehaviorMelee_lambda_6f5396b8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1621,13 +1613,6 @@ bool CombatBehaviorMelee_lambda_6f5396b8_operator_call(void* context, ManagedObj
 
 // @f4 0x141168f60
 namespace ns_CombatBehaviorMelee_lambda_6f5396b8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2405,20 +2390,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_c6af1097
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_82cba00a_lambda_e3f12d5f(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_c6af1097(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -2703,10 +2674,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMeleeDebugData;
@@ -3045,7 +3012,6 @@ ContextNode* CombatBehaviorTreeCreateContextNode2_ctor_CombatBehaviorMelee(Conte
 
 // @f4 0x14116a4b0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3059,7 +3025,6 @@ DispatchObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_c
 
 // @f4 0x14116a4e0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttack_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorAttack_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3073,7 +3038,6 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorAttack_ctor(DispatchO
 
 // @f4 0x14116a510
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorRetargetAttack_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRetargetAttack_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3147,7 +3111,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x14116a5d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -3425,11 +3388,6 @@ CombatStaticBlackboardMemberBase::CombatStaticBlackboardMemberBase() : value(0)
 
 // @f4 0x14116a860
 namespace ns_BSScrapArray_BSTTuple_CombatAttackData_float_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3456,11 +3414,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_CombatAttackData_float_dtor()
 
 // @f4 0x14116a890
 namespace ns_BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3567,18 +3520,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextMelee_dtor(void* object) {
@@ -3656,18 +3597,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMelee(void* object) {
@@ -3689,18 +3618,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(void* object);
 
 void CombatStaticBlackboard_dtor_CombatBehaviorContextMelee(void* object) {
@@ -3720,14 +3637,6 @@ namespace ns_CombatBehaviorAttack_dtor {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
-
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -3752,12 +3661,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3785,14 +3688,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -3816,12 +3711,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -4736,12 +4625,6 @@ void* ScalarDeletingDestructor(CombatStaticBlackboardMemberBase* object, unsigne
 
 // @f4 0x14116b6c0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMelee_Abort(void* object);
 
@@ -5073,10 +4956,6 @@ namespace ns_BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -5464,11 +5343,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Exit
 
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
 extern "C" void CombatBehaviorContextMelee_dtor(void* apObject);
-
-struct ObjectPtr {
-    void* p0;
-    void* p1;
-};
 
 struct CombatBehaviorStackLayout {
     char*    pBase;     // +0
@@ -6071,13 +5945,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Save
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorContextMelee_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -6092,13 +5959,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame {
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorAttack_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -6112,13 +5972,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame(Context* con
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_SaveGame {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorAttack_SaveGame(char* data, Arg* arg);
 
@@ -6290,12 +6143,6 @@ bool DynArray::BSTArray_CombatMeleeDebugData_AttackData_BSTArrayHeapAllocator_Se
 
 // @f4 0x14116cb80
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAttack_Update(void* object);
 
@@ -6314,12 +6161,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_Upd
 
 // @f4 0x14116cb90
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAttack_Update(void* object);
 
@@ -6338,12 +6179,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAt
 
 // @f4 0x14116cba0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorSpecialAttack_Update(void* object);
 
@@ -6464,13 +6299,6 @@ void* BSTArray_CombatAttackData_BSTArrayHeapAllocator_begin(Source* self, void* 
 
 // @f4 0x14116cc40
 namespace ns_BSTArray_CombatAttackData_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_CombatAttackData_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -6569,10 +6397,6 @@ extern "C" uint32_t init_CombatEventT_CombatMotionStateChangeEvent_uiEventID_Com
 // @f4 0x142abe4c0
 namespace ns_init_CombatLastAnimationDrivenAttackTimeStampKey {
 extern char str_LastAnimationDrivenAttackTimeStamp;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatLastAnimationDrivenAttackTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
@@ -6814,17 +6638,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMelee()
 
 // @f4 0x142beca70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

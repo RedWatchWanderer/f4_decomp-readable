@@ -12,21 +12,24 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member38_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/RefBase.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140834e20
 namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -46,13 +49,6 @@ bool AttractionObjectLOS_lambda_3917b636_operator_call(const RegistryKey* key, R
 
 // @f4 0x140834e70
 namespace ns_AttractionObjectLOS_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -118,11 +114,6 @@ struct Object;
 struct Member10_Object
 {
 	char data[0x28];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -286,17 +277,6 @@ void AttractionObjectLOSManager::Clear()
 namespace ns_AttractionObjectLOS_lambda_81dd6ffd_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -316,17 +296,6 @@ bool AttractionObjectLOS_lambda_81dd6ffd_operator_call(const RegistryKey* key, R
 // @f4 0x140835b70
 namespace ns_AttractionObjectLOS_lambda_248191de_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -372,13 +341,6 @@ bool AttractionObjectLOS_lambda_9182a2a1_helper_func_cdecl(void* const& item)
 
 // @f4 0x140835c70
 namespace ns_AttractionObjectLOS_lambda_21799a7c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -399,13 +361,6 @@ bool AttractionObjectLOS_lambda_21799a7c_operator_call(void* context, ManagedObj
 
 // @f4 0x140835cc0
 namespace ns_AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -456,8 +411,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -780,14 +733,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x140836200
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -820,19 +765,6 @@ Obj* BSTArray_ctor_AttractionObjectLOSUtils(Obj* self)
 
 // @f4 0x140836580
 namespace ns_BSTArray_dtor_AttractionObjectLOSUtils {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -946,13 +878,6 @@ void Table::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() throw()
 
 // @f4 0x1408367d0
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1128,19 +1053,6 @@ void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAlloca
 
 // @f4 0x140836a40
 namespace ns_BSTArray_Clear_AttractionObjectLOSUtils {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -1278,12 +1190,6 @@ bool BSTHashMapBase_GetAt_AttractionObjectLOSUtils(TableOwner* owner, void* cons
 
 // @f4 0x140836c30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1554,13 +1460,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -1660,12 +1559,6 @@ namespace ns_BSTScatterTableKernel_Remove_AttractionObjectLOSUtils {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -1678,15 +1571,6 @@ bool BSTScatterTableKernel_Remove_AttractionObjectLOSUtils(ScatterTable64* table
 
 // @f4 0x1408370a0
 namespace ns_BSTScatterTableBase_RemoveImpl_AttractionObjectLOSUtils {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1788,15 +1672,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_N
 
 // @f4 0x140837280
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_AttractionObjectLOSUtils(HashMap* map);
@@ -2093,17 +1968,6 @@ void init_bhkConvert_vHk2BSScaleSC_AttractionObjectLOS()
 
 // @f4 0x142bc36a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AttractionObjectLOS {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -9,6 +9,12 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Collector.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140f5bb50
 namespace ns_TrespassPackage_lambda_3917b636_operator_call {
@@ -25,13 +31,6 @@ bool TrespassPackage_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140f5bba0
 namespace ns_TrespassPackage_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -473,13 +472,6 @@ bool TrespassPackage_lambda_bb4fedf1_helper_func_cdecl(void* entry)
 
 // @f4 0x140f5c2f0
 namespace ns_TrespassPackage_lambda_7e657b3c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -500,13 +492,6 @@ bool TrespassPackage_lambda_7e657b3c_operator_call(void* context, ManagedObject*
 
 // @f4 0x140f5c340
 namespace ns_TrespassPackage_lambda_7e657b3c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -527,12 +512,6 @@ bool TrespassPackage_lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140f5c3c0
 namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -573,11 +552,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -976,23 +950,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -1521,17 +1478,6 @@ void init_bhkConvert_vHk2BSScaleSC_TrespassPackage()
 
 // @f4 0x142be6a90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -14,6 +14,17 @@
 #include <stdint.h>
 #include <cstring>
 #include "BSFixedString.h"
+#include "shared/DispatchView.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1401c9f70
 namespace ns_BSClonePools_ctor {
@@ -1199,10 +1210,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x1401cb110
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr;
 extern "C" {
 void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(RefObj* obj);
@@ -1295,14 +1302,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x1401cb2d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSClonePools(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1321,12 +1320,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
 
 // @f4 0x1401cb360
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1795,12 +1788,6 @@ bool BSTHashMapBase_GetAt_BSClonePools(TableOwner* owner, void* const& key, void
 
 // @f4 0x1401cbcc0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1902,7 +1889,6 @@ Unsigned___int64BSTSmartPointerBSClonePools_ClonePoolBSTSmartPointerIntrusiveRef
 
 // @f4 0x1401cbe60
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1949,23 +1935,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPoi
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSClonePools(unsigned char* table)
@@ -2016,11 +1989,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     volatile long refCount;
@@ -2212,22 +2180,6 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast(Container* c
 
 // @f4 0x1401cc2e0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSClonePools(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2266,15 +2218,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x1401cc430
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSClonePool(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSClonePools(HashMap* map);

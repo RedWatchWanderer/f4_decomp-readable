@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ConstructedObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140b9daf0
 namespace ns_PipboySpecialMenu_lambda_3917b636_operator_call {
@@ -37,13 +39,6 @@ bool ResourceVisitor::PipboySpecialMenu_lambda_3917b636_operator_call(ResourceEn
 
 // @f4 0x140b9db40
 namespace ns_PipboySpecialMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -64,12 +59,6 @@ bool PipboySpecialMenu_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140b9db90
 namespace ns_PipboySpecialMenu_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void PipboySubMenu_ctor(ConstructedObject* object);
 
@@ -141,13 +130,6 @@ bool PipboySpecialMenu_lambda_1cca686d_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b9e2d0
 namespace ns_PipboySpecialMenu_lambda_1b68f48c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -168,13 +150,6 @@ bool PipboySpecialMenu_lambda_1b68f48c_operator_call(void* context, ManagedObjec
 
 // @f4 0x140b9e320
 namespace ns_PipboySpecialMenu_lambda_1b68f48c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -17,6 +17,7 @@
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
+#include "shared/IAnimationStreamWrite.h"
 
 // @f4 0x1405186b0
 namespace ns_Script_TriggerPipboyEffect {
@@ -3141,8 +3142,6 @@ public:
     virtual ~BSTEventSinkBase();
 };
 
-class IAnimationStreamWrite;
-
 namespace {
     class ForceReloadLoadingTask;
 }
@@ -3286,11 +3285,6 @@ public:
     BGSLoadGameSubBuffer(BGSSaveFormBuffer& arBuffer);
 
     char* pBuffer;
-};
-
-class IAnimationStreamWrite {
-public:
-    virtual ~IAnimationStreamWrite();
 };
 
 class AnimationStreamSaveGame : public IAnimationStreamWrite {

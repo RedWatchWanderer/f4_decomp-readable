@@ -22,6 +22,10 @@
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSingletonSDM.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x141117180
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
@@ -456,13 +460,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-class CombatInventory
-{
-public:
-	uint8_t pad00[0x1b0];
-	float fMaxRange1b0;
-};
-
 class CombatController
 {
 public:
@@ -522,7 +519,6 @@ public:
 		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
 	};
 };
-
 
 extern const float real_3f800000;
 
@@ -731,14 +727,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -817,7 +805,6 @@ public:
 class CombatTargetLocation : public RefCounted
 {
 };
-
 
 class CombatObjectBase
 {
@@ -4345,17 +4332,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

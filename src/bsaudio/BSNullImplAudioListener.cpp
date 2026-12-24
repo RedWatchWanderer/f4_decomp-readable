@@ -5,15 +5,10 @@
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141af5010
 namespace ns_BSNullImplAudioListener_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSAudioListener_ctor(ConstructedObject* object);
 

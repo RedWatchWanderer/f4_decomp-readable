@@ -40,6 +40,15 @@
 #include <type_traits>
 #include <utility>
 #include "BSTArray_inst.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x1403eb950
 namespace ns_TESObjectREFR_Predestroy {
@@ -1533,10 +1542,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1546,19 +1551,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -3690,10 +3682,6 @@ public:
     void AddItem(TESBoundObject* apObj, const BGSInventoryItem::Stack& arStack, unsigned int* apuiOldCount, unsigned int* apuiNewCount);
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class BGSObjectInstance {
 public:
@@ -4823,10 +4811,6 @@ void TESObjectREFR::RemoveAllObjectsWorn()
 namespace ns_TESObjectREFR_GetBestArmor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> class InventoryIterator : public BSTArrayIteratorBase {
   T *current;
 
@@ -5209,12 +5193,6 @@ public:
     };                               // 0x08
 };
 
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T, unsigned int COUNT>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * COUNT>, public BSTArrayBase
 {
@@ -5423,10 +5401,6 @@ TESAmmo* TESObjectREFR::GetBestAmmo(unsigned int* apuiCount) const
 namespace ns_TESObjectREFR_GetBestWeapon {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> class InventoryIterator : public BSTArrayIteratorBase {
   T *current;
 
@@ -5821,12 +5795,6 @@ public:
         void* pHeapBuffer;
         char cLocalBuffer[BUFFER_SIZE];
     };                               // 0x08
-};
-
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T, unsigned int COUNT>
@@ -10358,12 +10326,6 @@ public:
     char pad00[0x30];
 };
 
-class BSPathingLockData
-{
-public:
-    virtual ~BSPathingLockData();
-};
-
 class PathingLockData : public BSPathingLockData
 {
 public:
@@ -12098,19 +12060,6 @@ public:
     char pad11c[0x4];
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;                // 0x08
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;   // 0x12
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
 class NiNode : public NiAVObject
 {
 public:
@@ -12219,13 +12168,6 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(NiAVObject* apRoot, bool abDe
 
 // @f4 0x140411730
 namespace ns_TESObjectREFR_SetBoneCulled {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
 
 struct Registry;

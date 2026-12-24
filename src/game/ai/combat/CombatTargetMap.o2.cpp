@@ -1,6 +1,8 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x142aba9f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTargetMap {
@@ -282,17 +284,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetMap()
 
 // @f4 0x142beacb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetMap {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

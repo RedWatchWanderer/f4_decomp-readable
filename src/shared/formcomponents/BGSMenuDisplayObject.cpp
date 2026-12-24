@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1401420f0
 namespace ns_BGSMenuDisplayObject_ctor {
@@ -270,13 +271,6 @@ bool BGSMenuDisplayObject_lambda_6ab2d663_helper_func_cdecl(void* const& item)
 
 // @f4 0x140142440
 namespace ns_BGSMenuDisplayObject_lambda_17c98b57_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -297,13 +291,6 @@ bool BGSMenuDisplayObject_lambda_17c98b57_operator_call(void* context, ManagedOb
 
 // @f4 0x140142490
 namespace ns_BGSMenuDisplayObject_lambda_17c98b57_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

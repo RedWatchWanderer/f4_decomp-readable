@@ -9,6 +9,13 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSTArray.h"
+#include "shared/BSScriptStackFrame.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/Sink.h"
 
 // @f4 0x141448cb0
 namespace ns_BGSTESQuestBindings_lambda_3917b636_operator_call {
@@ -25,13 +32,6 @@ bool BGSTESQuestBindings_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x141448d00
 namespace ns_BGSTESQuestBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -603,18 +603,6 @@ void QuestWaitTask::GameScript_mem_Quest_Stop(unsigned int a_stackID, StoppedQue
 
 // @f4 0x141449960
 namespace ns_GameScript_BindTESQuestTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -1374,11 +1362,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1400,13 +1383,6 @@ bool BGSTESQuestBindings_lambda_310c7095_operator_call(void* context, Entry** it
 
 // @f4 0x14144ae40
 namespace ns_BGSTESQuestBindings_lambda_310c7095_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2725,23 +2701,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBinding
 
 // @f4 0x14144c0b0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESQuest {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -2783,23 +2742,6 @@ bool CallNativeFunction_14144c0b0(void* stack, NativeFunction14144c0b0 function,
 
 // @f4 0x14144c1b0
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESQuest {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -3128,13 +3070,6 @@ void* BSScript_TypeTraits_BGSBaseAlias_CreateVarFromValue(void* apThis)
 
 // @f4 0x14144c710
 namespace ns_BSScript_TypeTraits_TESGlobal_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -4459,17 +4394,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings()
 
 // @f4 0x142bfaea0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESQuestBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

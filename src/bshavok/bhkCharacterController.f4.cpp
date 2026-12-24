@@ -20,6 +20,8 @@
 #include "NiPoint3A.h"
 #include "NiAVObject.h"
 #include "NiTransform.h"
+#include "shared/CFilter.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141d96170
 #pragma push_macro("g_vectorfConstants")
@@ -583,13 +585,6 @@ public:
     float m_convexRadius;         // 0x14
     hkUint64 m_userData;          // 0x18
     void* m_properties;           // 0x20
-};
-
-// src: PC_PDB_2019 (CFilter, 4 bytes)
-class CFilter
-{
-public:
-    unsigned int uiFilter;   // 0x0
 };
 
 // src: PC_PDB_2019 (hknpCollisionFilter, 0x18 bytes)
@@ -1905,8 +1900,6 @@ template <class Entry> struct ScatterTable {
   void *allocator;
   Entry *entries;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &crc, unsigned int data, unsigned int initial);

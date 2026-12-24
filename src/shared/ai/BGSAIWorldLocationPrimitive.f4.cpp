@@ -10,6 +10,9 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 #include "NiRefObject.h"
+#include "shared/BGSAIWorldLocation.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BGSTypedItem.h"
 
 // @f4 0x140008b10
 namespace ns_BGSAIWorldLocationPrimitive_Clone {
@@ -29,7 +32,6 @@ public:
 
     uint32_t uiRefCount;
 };
-
 
 class TESObjectCELL;
 class TESBoundObject;
@@ -204,7 +206,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -253,11 +254,6 @@ public:
 
 // src: PC_PDB_2019 BGSAIWorldLocation
 class BGSAIWorldLocation : public IAIWorldLocation {
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 // Makes objects of one kind.  src: PC_PDB_2019 IBSTCreator
@@ -657,7 +653,6 @@ public:
     bool CanBeMoved();
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -794,17 +789,6 @@ public:
     int eType;
     NiPoint3 Radii;
     void* spNode;
-};
-
-// A location the AI can be sent to.  src: PC_PDB_2019 BGSAIWorldLocation
-class BGSAIWorldLocation {
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 class TESWorldSpace;
@@ -943,7 +927,6 @@ public:
     bool CanBeMoved();
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -1080,17 +1063,6 @@ public:
     int eType;
     NiPoint3 Radii;
     void* spNode;
-};
-
-// A location the AI can be sent to.  src: PC_PDB_2019 BGSAIWorldLocation
-class BGSAIWorldLocation {
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 class TESWorldSpace;
@@ -1322,7 +1294,6 @@ public:
     bool CanBeMoved();
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -1459,17 +1430,6 @@ public:
     int eType;
     NiPoint3 Radii;
     void* spNode;
-};
-
-// A location the AI can be sent to.  src: PC_PDB_2019 BGSAIWorldLocation
-class BGSAIWorldLocation {
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 class TESWorldSpace;
@@ -1653,13 +1613,6 @@ private:
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template

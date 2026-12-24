@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c71ff0
 namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone {
@@ -135,7 +136,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
 
 // @f4 0x141c72200
 namespace ns_NiPSysFieldMagnitudeCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldMagnitudeCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/HandleOwner.h"
 
 // @f4 0x1428b0b80
 namespace ns_Umbra_QueryState_ctor_caller {
@@ -440,12 +441,6 @@ unsigned BSShaderPropertyLightData::CreateActiveLightList(BSLight** const apLigh
 
 // @f4 0x1428b9d80
 namespace ns_BSShaderPropertyLightData_lambda_2ce9f3be_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

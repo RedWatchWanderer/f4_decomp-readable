@@ -15,6 +15,17 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/Collector.h"
+#include "shared/FixedString.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
+#include "shared/PointerPair.h"
+#include "shared/ReferenceHandle.h"
 
 // @f4 0x140f673a0
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -45,13 +56,6 @@ bool LocalVisitor::AnimationEventHandlers_lambda_3917b636_operator_call(void* co
 
 // @f4 0x140f673f0
 namespace ns_AnimationEventHandlers_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6051,12 +6055,6 @@ struct ActorProcess;
 struct ActorPackage;
 struct ObjectReference;
 
-struct ReferenceHandle
-{
-    uint32_t value;
-
-};
-
 struct ActorProcess { const ReferenceHandle* AIProcess_GetCurrentProcessIdleTarget(ReferenceHandle* result); };
 
 struct ReferenceCounted
@@ -7012,13 +7010,6 @@ namespace BSAnimationGraphEventUtils
     const BSFixedString& QStateEnterPayload();
     const BSFixedString& QStateExitPayload();
 }
-
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 extern const BGSEquipIndex BGSEquipIndex_INVALID; // no particular equip index
 
@@ -8933,12 +8924,6 @@ bool KnockdownTargetHandler::executeHandler(Actor& arActor, const BSFixedString&
 namespace ns_SyncDeferDeathHandler_executeHandler {
 struct Actor;
 
-// Interned engine string (BSFixedString: one pointer into the string pool, compared by identity).
-struct FixedString
-{
-    const char* data;
-};
-
 const FixedString* BSAnimationGraphEventUtils_QStateEnterPayload();
 const FixedString* BSAnimationGraphEventUtils_QStateExitPayload();
 void Actor_StartDeferredKill(Actor* actor, bool value);
@@ -10532,12 +10517,6 @@ void Object::HandleSneakingEvent(LocalId* id)
 
 // @f4 0x140f70df0
 namespace ns_AnimationEventHandlers_lambda_4357d07f_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -10637,13 +10616,6 @@ bool AnimationEventHandlers_lambda_4a618095_helper_func_cdecl(void* entry)
 
 // @f4 0x140f71110
 namespace ns_AnimationEventHandlers_lambda_ec7c26de_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -10664,13 +10636,6 @@ bool AnimationEventHandlers_lambda_ec7c26de_operator_call(void* context, Managed
 
 // @f4 0x140f71160
 namespace ns_AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -10691,13 +10656,6 @@ bool AnimationEventHandlers_lambda_ec7c26de_helper_func_cdecl(ManagedObject* con
 
 // @f4 0x140f71200
 namespace ns_AnimationEventHandlers_lambda_b9970e79_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -10718,13 +10676,6 @@ bool AnimationEventHandlers_lambda_b9970e79_operator_call(void* context, Managed
 
 // @f4 0x140f71250
 namespace ns_AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -10795,12 +10746,6 @@ bool AnimationEventHandlers_lambda_dbfea667_helper_func_cdecl(void* entry)
 
 // @f4 0x140f713c0
 namespace ns_AnimationEventHandlers_lambda_3428d281_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -10841,11 +10786,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -10976,20 +10916,6 @@ int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a4d3b907(PointerList* list, MatchContext* context) {
@@ -11480,17 +11406,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3b39c898_lambda_8ee686d9(ItemList* 
 
 // @f4 0x140f71e90
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a3010043 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -11526,17 +11441,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_a3010043(void* object, FlagValue f
 
 // @f4 0x140f71f40
 namespace ns_AIProcess_ForEachEquippedItem_lambda_fd800ed5 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -13411,10 +13315,6 @@ namespace ns_AutoRegisterCreator_ctor_AttackWinStartHandler {
 extern const void* const AutoRegisterFactory_vftable_AttackWinStartHandler[];
 extern const void* const AutoRegisterCreator_vftable_AttackWinStartHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -13963,10 +13863,6 @@ namespace ns_AutoRegisterCreator_ctor_BowReleaseHandler {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_BowReleaseHandler[];
 extern const void* const AutoRegisterCreator_vftable_BowReleaseHandler[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -15385,10 +15281,6 @@ namespace ns_AutoRegisterCreator_ctor_EndSummonAnimationHandler {
 extern const void* const AutoRegisterFactory_vftable_EndSummonAnimationHandler[];
 extern const void* const AutoRegisterCreator_vftable_EndSummonAnimationHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -16630,10 +16522,6 @@ namespace ns_AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_HeadTrackingRotationOffHandler[];
 extern const void* const AutoRegisterCreator_vftable_HeadTrackingRotationOffHandler[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -19145,10 +19033,6 @@ namespace ns_AutoRegisterCreator_ctor_RagdollStartHandler {
 extern const void* const AutoRegisterFactory_vftable_RagdollStartHandler[];
 extern const void* const AutoRegisterCreator_vftable_RagdollStartHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -20132,10 +20016,6 @@ namespace ns_AutoRegisterCreator_ctor_StartFloatingHandler {
 extern const void* const AutoRegisterFactory_vftable_StartFloatingHandler[];
 extern const void* const AutoRegisterCreator_vftable_StartFloatingHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -20607,10 +20487,6 @@ namespace ns_AutoRegisterCreator_ctor_UncullFurnitureBoneHandler {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_UncullFurnitureBoneHandler[];
 extern const void* const AutoRegisterCreator_vftable_UncullFurnitureBoneHandler[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -21449,10 +21325,6 @@ namespace ns_AutoRegisterCreator_ctor_WeaponFireHandler {
 extern const void* const AutoRegisterFactory_vftable_WeaponFireHandler[];
 extern const void* const AutoRegisterCreator_vftable_WeaponFireHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -21560,10 +21432,6 @@ namespace ns_AutoRegisterCreator_ctor_WeaponSwingHandler {
 extern const void* const AutoRegisterFactory_vftable_WeaponSwingHandler[];
 extern const void* const AutoRegisterCreator_vftable_WeaponSwingHandler[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -21597,10 +21465,6 @@ namespace ns_AutoRegisterCreator_ctor_ZeroPitchHandler {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_ZeroPitchHandler[];
 extern const void* const AutoRegisterCreator_vftable_ZeroPitchHandler[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00

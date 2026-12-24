@@ -15,15 +15,12 @@
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "Setting.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
 namespace ns_LooksMenu_ctor {
 class BGSChargenUtils;
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
 class BSInputDeviceManager;
 class BSInputEnableManager;
 class BSKeyboardDevice;
@@ -545,10 +542,6 @@ class BSInputEventUser {
 public:
     virtual bool ShouldHandleEvent(const InputEvent *);
     virtual ~BSInputEventUser() {}
-};
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:

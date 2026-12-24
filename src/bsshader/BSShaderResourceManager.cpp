@@ -19,6 +19,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x1428e0740
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
@@ -1433,12 +1434,6 @@ unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, c
 
 // @f4 0x1428e1a60
 namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

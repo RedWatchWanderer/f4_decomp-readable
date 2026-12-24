@@ -8,6 +8,16 @@
 #include <stddef.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/AttenIndexPair.h"
+#include "shared/BlockPool.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/NodeQueue.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1426ea270
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
@@ -164,12 +174,6 @@ void BSTScatterTableKernel_DestructEntry_MergedBoundScript(BSFixedStringTarget* 
 
 // @f4 0x1426ea450
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -200,12 +204,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2(Ta
 
 // @f4 0x1426ea500
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTScatterTableScrapAllocator {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -670,12 +668,6 @@ struct AttenIndexArray
 {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
-};
-
-struct AttenIndexPair
-{
-    uint32_t uiIndex;
-    float fVolume;
 };
 
 struct ScrapFunctor
@@ -1490,23 +1482,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& a_key, voi
 
 // @f4 0x1426eb110
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -1542,15 +1517,6 @@ void BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(No
 
 // @f4 0x1426eb190
 namespace ns_BSTScatterTableBase_RemoveImpl_BSTSmallSharedArray_BoundScript {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy_2(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1565,24 +1531,6 @@ bool BSTScatterTableBase_RemoveImpl_BSTSmallSharedArray_BoundScript(HashMap* a_m
 
 // @f4 0x1426eb1e0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -1642,13 +1590,6 @@ void Array::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSi
 
 // @f4 0x1426eb380
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1943,15 +1884,6 @@ void ScriptTable::BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2(const
 
 // @f4 0x1426eb9f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_3 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_MergedBoundScript(HashMap* map);
@@ -1969,15 +1901,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_
 
 // @f4 0x1426eba80
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_4 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SimpleValue(HashMap* map);
@@ -1995,15 +1918,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_
 
 // @f4 0x1426ebb10
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript(HashMap* map);
@@ -2032,10 +1946,6 @@ bool __fastcall BSScrapArrayAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 void __fastcall BSTArray_DestructItems_BSScript_BoundScript(void*, uint32_t, uint32_t);
 }
-
-struct RefObj {
-    volatile long refCount;
-};
 
 struct SmartPtr {
     RefObj* ptr;

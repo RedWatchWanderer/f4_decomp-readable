@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418c0d80
 namespace ns_hkbWorld_ctor {
@@ -547,9 +548,6 @@ class hkbSharedEventQueue
 };
 static_assert(sizeof(hkbSharedEventQueue::QueueEntry) == 40, "shared event entry size");
 static_assert(sizeof(hkbSharedEventQueue) == 56, "shared event queue size");
-struct hkStringMapOperations
-{
-};
 template <class Operations, class Allocator> class hkCachedHashMap
 {
   public:
@@ -1776,9 +1774,6 @@ class hkbCharacter : public hkReferencedObject
   private:
     friend class hkbWorld;
     void getOutputSetupInternal(hkbGeneratorOutput::OutputSetup &) const;
-};
-struct hkStringMapOperations
-{
 };
 template <class Operations, class Allocator> class hkCachedHashMap
 {

@@ -12,6 +12,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -637,13 +638,6 @@ struct CommandedActorData
 {
     unsigned int hCommandedActor;      // 0x00 BSPointerHandle<Actor>
     CommandedActorState* pState;       // 0x08
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

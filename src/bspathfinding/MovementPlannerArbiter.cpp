@@ -10,6 +10,11 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementArbiter.h"
+#include "shared/Position.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x14253afe0
 namespace ns_MovementPlannerArbiter_ctor {
@@ -1504,16 +1509,6 @@ namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor {
 extern void* AutoRegisterFactory_vftable_MovementPlannerArbiter;
 extern void* AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementArbiter(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
 void MovementArbiter_RegisterSaveType(bool flag, void* manager);
@@ -2628,14 +2623,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -2832,10 +2819,6 @@ namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy {
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
 #define MovementArbiter_DESTRUCTOR_DECLARED
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
 #endif
 
 void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
@@ -3322,10 +3305,6 @@ void IMovementPlannerAgentPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIn
 namespace ns_BSTSingletonImplicit_QInstance_IMovementPlannerAgent {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct StaticObject {
-    void* vtable;
-};
-
 extern int BSTSingletonImplicit_initBarrier_IMovementPlannerAgent;
 extern uint32_t BSTSingletonImplicit_local_static_guard_IMovementPlannerAgent;
 extern StaticObject BSTSingletonImplicit_instance_IMovementPlannerAgent;
@@ -3459,14 +3438,6 @@ struct Page
 {
     unsigned char data[0x1500];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

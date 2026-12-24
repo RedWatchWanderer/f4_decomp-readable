@@ -22,6 +22,8 @@
 #include "BSTArray_inst.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
 #include <xmmintrin.h>
+#include "shared/BSIRagdollDriver.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -94,12 +96,6 @@ public:
     BSIntrusiveRefCounted() : uiRefCount(0) {}
 
     unsigned int uiRefCount;
-};
-
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
 };
 
 template <class T>
@@ -729,12 +725,6 @@ public:
     int m_effectiveCapabilities;
 };
 
-// src: PC_PDB_2019 BShkbAnimationGraph (base BSIRagdollDriver)
-class BSIRagdollDriver {
-public:
-    virtual ~BSIRagdollDriver();
-};
-
 // src: PC_PDB_2019 BShkbAnimationGraph (base BSIntrusiveRefCounted)
 struct BSIntrusiveRefCounted {
     uint32_t uiRefCount;
@@ -1354,12 +1344,6 @@ public:
 
 extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 
-// Bases and members of BShkbAnimationGraph (layout from the 2019 PC symbols; unmodelled members are opaque storage).
-class BSIRagdollDriver {
-public:
-    virtual ~BSIRagdollDriver();
-};
-
 struct BSIntrusiveRefCounted {
     unsigned int refCount;
 };
@@ -1622,12 +1606,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
-// src: PDB 1.10.155
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 
 // src: PDB 1.10.155
 template <class T1, class T2>
@@ -6698,13 +6676,6 @@ class BSIntrusiveRefCounted
 {
 public:
     long uiRefCount;
-};
-
-// src: PC_PDB_2019 (BSIRagdollDriver)
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
 };
 
 // src: PC_PDB_2019 (BShkbAnimationGraph)

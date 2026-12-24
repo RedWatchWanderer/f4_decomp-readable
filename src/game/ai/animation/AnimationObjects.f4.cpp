@@ -25,6 +25,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/TESModel.h"
 
 // @f4 0x140f8c8f0
 namespace ns_AnimationObject_dtor {
@@ -451,12 +453,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-class TESModel
-{
-public:
-    virtual ~TESModel();
 };
 
 class TESObjectANIO : public TESForm, public TESModel
@@ -1387,12 +1383,6 @@ public:
 
     operator T*() const { return pPtr; }
     T* operator->() const { return pPtr; }
-};
-
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;   // 0x00
 };
 
 class BGSSaveGameBuffer

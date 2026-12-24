@@ -1,6 +1,10 @@
 // Functions of Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/Condition.h"
+#include "shared/ConstructedObject.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1422abaa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
@@ -255,12 +259,6 @@ void ThunkFunc1<Instances::fl_vec::Vector_String, 1, const Value, unsigned long>
 
 // @f4 0x1422abd30
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_String_2 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -572,12 +570,6 @@ void ThunkFunc1<Instances::fl_vec::Vector_object, 1, const Value, unsigned long>
 
 // @f4 0x1422ac040
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_object_2 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1277,12 +1269,6 @@ void ThunkFunc1<Instances::fl_vec::Vector_int, 1, const Value, unsigned long>::F
 
 // @f4 0x1422ac5c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_int_2 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1594,12 +1580,6 @@ void ThunkFunc1<Instances::fl_vec::Vector_uint, 1, const Value, unsigned long>::
 
 // @f4 0x1422ac8d0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_uint_2 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -9032,12 +9012,6 @@ UnboxArgV2<long, double, long>::UnboxArgV2(VM& vm, Value& result, unsigned int a
 
 // @f4 0x1422b93e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -10261,11 +10235,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -10305,11 +10274,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Vector_double {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -10353,11 +10317,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -10397,11 +10356,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Vector_object {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -10655,11 +10609,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -10699,11 +10648,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Vector_double {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -10747,11 +10691,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -10793,11 +10732,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -10837,11 +10771,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_vec_Vector_uint_Value {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -14288,18 +14217,6 @@ void* Scaleform_GFx_AS3_VectorBase_ValuePtrCollector_scalar_deleting_dtor_Value(
 
 // @f4 0x1422bc970
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14364,18 +14281,6 @@ void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x1422bca20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_String_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14519,18 +14424,6 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_scalar_deleting_dtor(Obje
 
 // @f4 0x1422bcb60
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_double_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14677,18 +14570,6 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_scalar_deleting_dtor(Obje
 
 // @f4 0x1422bccb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_int_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14988,18 +14869,6 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_scalar_deleting_dtor(Obje
 
 // @f4 0x1422bcf10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_uint_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);

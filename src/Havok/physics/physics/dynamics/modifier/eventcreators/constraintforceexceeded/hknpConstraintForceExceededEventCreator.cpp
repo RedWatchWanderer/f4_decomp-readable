@@ -1,16 +1,10 @@
 // Functions of Havok/physics/physics/dynamics/modifier/eventcreators/constraintforceexceeded/hknpConstraintForceExceededEventCreator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1417890e0
 namespace ns_hknpConstraintForceExceededEventCreator_postConstraintExport {
-class hkpSolverResults
-{
-public:
-    float m_impulseApplied;       // 0x00
-    float m_internalSolverData;   // 0x04
-};
-
 struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -105,7 +99,6 @@ public:
 };
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
-
 
 struct hkSlot;
 template <class P, class I, int B> struct hkPtrAndInt { unsigned long long m_ptrAndInt; };
@@ -411,7 +404,6 @@ class hknpInplaceTriangleShape
 public:
     __declspec(align(16)) unsigned char m_buffer[240];
 };
-
 
 class hknpSimulationThreadContext
 {

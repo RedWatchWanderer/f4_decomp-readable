@@ -19,6 +19,8 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1406788d0
 namespace ns_BSFaceGenManager_GetFaceGenModel {
@@ -384,14 +386,6 @@ public:
     unsigned int uiUnknown28; // meaning unknown
     unsigned int uiUnknown2C; // meaning unknown
     unsigned int uiUnknown30; // meaning unknown
-};
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial
@@ -1978,21 +1972,6 @@ namespace ns_BSTArray_AppendTo_TESNPC {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESNPC;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

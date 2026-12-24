@@ -32,6 +32,11 @@
 #include "MagicTarget.h"
 #include "AIProcess.h"
 #include "NiObject.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/Point3.h"
 
 // @f4 0x140da6680
 namespace ns_Actor_HasPerkEntries {
@@ -7533,7 +7538,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class BGSAction;
 
 class ActorState;
 struct ActionQueue;
@@ -7596,13 +7600,7 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
-
 
 class TESIdleForm : public TESForm {
 public:
@@ -16233,7 +16231,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -16294,11 +16291,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 class bhkCharacterController {
@@ -16431,7 +16423,6 @@ template <class T, class P> class BSTSmartPointer;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P> class BSTSmartPointer { public: T* pPtr; };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
 class TESObjectWEAP { public: char pad[0x2cf]; unsigned char weaponType; };
 class Actor;
 class AIProcess {
@@ -17447,13 +17438,6 @@ void CopyDwordMinus58To0AndMinus54To4AndMinus50To8(const uint32_t* src, uint32_t
 // @f4 0x140dc3110
 namespace ns_Actor_DoGetMovementRotation {
 struct ActorProcess;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Actor
 {
@@ -20203,13 +20187,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -20275,13 +20252,6 @@ namespace ns_ActorKill_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -20429,11 +20399,6 @@ struct ArrayStorage
     uint32_t capacity;
 };
 
-struct ArrayCount
-{
-    uint32_t size;
-};
-
 struct WorkArray
 {
     ArrayStorage storage;
@@ -20529,13 +20494,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -20591,13 +20549,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -20652,13 +20603,6 @@ namespace ns_GrandTheftHorse_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {

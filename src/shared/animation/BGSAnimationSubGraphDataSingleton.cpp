@@ -11,6 +11,19 @@
 #include <stdint.h>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/Container.h"
+#include "shared/CountedList.h"
+#include "shared/Cursor.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SearchValue.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/SortedRange.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1400301a0
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -1485,10 +1498,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
-
 struct SubGraphData {
     SubgraphIdentifier Identifier;
     char pad08[0x68];
@@ -1772,13 +1781,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_137640e9_operator_call(const uint3
 
 // @f4 0x140032a80
 namespace ns_BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1799,13 +1801,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_operator_call(void* conte
 
 // @f4 0x140032ad0
 namespace ns_BGSAnimationSubGraphDataSingleton_lambda_5e24ded8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1853,13 +1848,6 @@ bool BGSAnimationSubGraphDataSingleton_lambda_b2f1c61a_helper_func_cdecl(void** 
 namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator {
 class BGSKeyword;
 class ScrapHeap;
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
@@ -2130,11 +2118,6 @@ template unsigned int ArrayPartitionRecursive<SubGraphData, lambda_7168b5c1b6bf5
 
 // @f4 0x140033510
 namespace ns_ArrayQuickSortRecursive_SubGraphData {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_SubGraphData(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_SubGraphData(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -2597,11 +2580,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 int Find_BGSAnimationSubGraphDataSingleton(SearchArray* array, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = array->count;
@@ -2623,11 +2601,6 @@ struct SearchArray
     void** entries;
     uint8_t unknown010[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAnimationSubGraphDataSingleton(SearchArray* array, SearchValue* target)
@@ -2883,11 +2856,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2923,13 +2891,6 @@ void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(unsigned ch
 
 // @f4 0x140034520
 namespace ns_QuickSort_SubGraphData_lambda_7168b5c1_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_SubGraphData(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_SubGraphData(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -4282,24 +4243,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSAnimationSubGraphDataSingleton(vo
 
 // @f4 0x140035a20
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5011,23 +4954,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(unsi
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char* table)
@@ -5479,21 +5409,6 @@ void BSFixedStringArrayScrap::SetAllocSize(uint32_t newSize)
 
 // @f4 0x140036ba0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -5548,16 +5463,6 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton_2(SetTable* t
 
 // @f4 0x140036d30
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(HashMap* map);
@@ -5655,24 +5560,6 @@ void BSTArrayInternal_SwapItems_SubGraphData_112_Swap(void* a, void* b)
 
 // @f4 0x140036fa0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

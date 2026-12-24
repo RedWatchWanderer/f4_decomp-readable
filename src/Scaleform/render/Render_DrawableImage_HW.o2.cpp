@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "shared/Matrix3x4.h"
 
 // @f4 0x1423f67b0
 namespace ns_Scaleform_Render_DICommand_Draw_ExecuteDiscard {
@@ -581,11 +582,6 @@ void Scaleform_Render_Size_float_SetWidth(FloatHolder* object, float value)
 
 // @f4 0x142b36570
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage_HW {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

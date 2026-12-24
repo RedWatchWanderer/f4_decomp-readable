@@ -11,6 +11,8 @@
 #include <type_traits>
 #include <stddef.h>
 #include <chrono>
+#include "shared/HttpResp.h"
+#include "shared/RawBody.h"
 
 // @f4 0x14260ca10
 namespace ns_bnet_HttpRequest_AddUserAgentHeader_bnet_std {
@@ -88,11 +90,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -103,11 +100,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x20];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -237,11 +229,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -252,11 +239,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -386,11 +368,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -401,11 +378,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -535,11 +507,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -550,11 +517,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x20];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -684,11 +646,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -699,11 +656,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -833,11 +785,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -848,11 +795,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -982,11 +924,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -997,11 +934,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1131,11 +1063,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1146,11 +1073,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1280,11 +1202,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1295,11 +1212,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1429,11 +1341,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1444,11 +1351,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1578,11 +1480,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1593,11 +1490,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1727,11 +1619,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1742,11 +1629,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -1876,11 +1758,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -1891,11 +1768,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2025,11 +1897,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2040,11 +1907,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2181,11 +2043,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2196,11 +2053,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2330,11 +2182,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2345,11 +2192,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x350];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2479,11 +2321,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2494,11 +2331,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x20];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2628,11 +2460,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2643,11 +2470,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2777,11 +2599,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2792,11 +2609,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -2926,11 +2738,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -2941,11 +2748,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3075,11 +2877,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3090,11 +2887,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3224,11 +3016,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3239,11 +3026,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3373,11 +3155,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3388,11 +3165,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x810];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3522,11 +3294,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3537,11 +3304,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3671,11 +3433,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3686,11 +3443,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x7e0];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3820,11 +3572,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3835,11 +3582,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -3969,11 +3711,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -3984,11 +3721,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4118,11 +3850,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4133,11 +3860,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4267,11 +3989,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4282,11 +3999,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x40];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4416,11 +4128,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4431,11 +4138,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4565,11 +4267,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4580,11 +4277,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4714,11 +4406,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4729,11 +4416,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x28];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -4863,11 +4545,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -4878,11 +4555,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5012,11 +4684,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5027,11 +4694,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5161,11 +4823,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5176,11 +4833,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5310,11 +4962,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5325,11 +4972,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5459,11 +5101,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5474,11 +5111,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5608,11 +5240,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5623,11 +5250,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5757,11 +5379,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5772,11 +5389,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0xa48];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -5906,11 +5518,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -5921,11 +5528,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -6055,11 +5657,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -6070,11 +5667,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x68];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {
@@ -6204,11 +5796,6 @@ struct FixedStr {
     }
 };
 
-struct RawBody {
-    uint64_t a;
-    uint64_t b;
-};
-
 struct ErrorBlock {
     uint32_t statusCode;
     uint32_t errorCode;
@@ -6219,11 +5806,6 @@ struct ErrorBlock {
 struct ResultObj {
     uint8_t pad[0x30];
     ErrorBlock err;
-};
-
-struct HttpResp {
-    uint32_t pad0;
-    uint32_t statusCode;
 };
 
 struct ReqHandler {

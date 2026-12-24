@@ -8,6 +8,9 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashMap.h"
 
 // @f4 0x140cd7f70
 namespace ns_BGSSaveLoadChangesMap_ctor {
@@ -56,11 +59,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -74,12 +72,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -357,11 +349,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -375,12 +362,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1541,16 +1522,6 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(Set
 
 // @f4 0x140cd9cc0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSFormChanges(HashMap* map);

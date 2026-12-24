@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/TESCondition.h"
 
 // @f4 0x14059f060
 namespace ns_BGSScenePhase_RunEndScript {
@@ -115,12 +116,6 @@ struct PhaseTableEntry
 extern unsigned int AllQuestStageDataMap_uiSize;        // bucket count
 extern PhaseTableEntry* AllQuestStageDataMap_pTerminator;    // end-of-chain sentinel
 extern PhaseTableEntry* AllQuestStageDataMap_pTable;    // entries
-
-class TESCondition
-{
-public:
-    void* pHead;
-};
 
 class TESForm
 {

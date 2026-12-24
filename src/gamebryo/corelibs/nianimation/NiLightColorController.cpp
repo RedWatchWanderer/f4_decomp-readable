@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c3c200
 namespace ns_NiLightColorController_CopyMembers {
@@ -450,36 +451,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(Stream* a
 
 // @f4 0x141c3c720
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLightColorController {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:

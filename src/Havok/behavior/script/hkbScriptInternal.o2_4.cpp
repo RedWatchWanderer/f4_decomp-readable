@@ -7,19 +7,10 @@
 #include <emmintrin.h>
 #include <math.h>
 #include <stdint.h>
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x141a5b430
 namespace ns_hkbInternal_hks_FrequencyProfiler_opcodeFrequency {
-// hkbInternal_hks_FrequencyProfiler_opcodeFrequency: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkbInternal_hks_FrequencyProfiler_opcodeFrequency(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

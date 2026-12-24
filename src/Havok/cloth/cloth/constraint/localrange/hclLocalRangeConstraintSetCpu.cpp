@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "shared/NoOffsetCalc.h"
+#include "shared/hclFloatVectorAccessor.h"
 
 // @f4 0x141f85330
 namespace ns_hclLocalRangeConstraintSet_ctor_hclLocalRangeConstraintSetCpu {
@@ -2465,7 +2467,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyF
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-
 struct hclVectorBuffer
 {
     void* m_bufferStart;
@@ -2493,7 +2494,6 @@ public:
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
 };
-
 
 enum hclConstraintSetType
 {
@@ -2533,10 +2533,6 @@ public:
     float m_stiffness;
     hkEnum<ShapeType, unsigned int> m_shapeType;
     hkBool m_applyNormalComponent;
-};
-
-struct hclFloatVectorAccessor
-{
 };
 
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
@@ -2716,7 +2712,6 @@ namespace ns_hclLocalRangeConstraintSet_applyCpu_P_hclSimdVectorAccessor_EmptyFu
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-
 struct hclVectorBuffer
 {
     void* m_bufferStart;
@@ -2744,7 +2739,6 @@ public:
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
 };
-
 
 enum hclConstraintSetType
 {
@@ -2784,10 +2778,6 @@ public:
     float m_stiffness;
     hkEnum<ShapeType, unsigned int> m_shapeType;
     hkBool m_applyNormalComponent;
-};
-
-struct hclFloatVectorAccessor
-{
 };
 
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
@@ -2993,14 +2983,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-struct hclFloatVectorAccessor
-{
-};
-
-struct NoOffsetCalc
-{
-};
-
 class hclConstraintSet : public hkReferencedObject
 {
 public:
@@ -3184,18 +3166,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 
     unsigned int m_currentShadowIndex;
-
-};
-
-struct hclFloatVectorAccessor
-
-{
-
-};
-
-struct NoOffsetCalc
-
-{
 
 };
 
@@ -3470,14 +3440,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-struct hclFloatVectorAccessor
-{
-};
-
-struct NoOffsetCalc
-{
-};
-
 class hclConstraintSet : public hkReferencedObject
 {
 public:
@@ -3640,14 +3602,6 @@ public:
     hkMatrix4f m_worldFromMesh;
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
-};
-
-struct hclFloatVectorAccessor
-{
-};
-
-struct NoOffsetCalc
-{
 };
 
 class hclConstraintSet : public hkReferencedObject
@@ -3814,14 +3768,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-struct hclFloatVectorAccessor
-{
-};
-
-struct NoOffsetCalc
-{
-};
-
 class hclConstraintSet : public hkReferencedObject
 {
 public:
@@ -3984,10 +3930,6 @@ public:
     hkMatrix4f m_worldFromMesh;
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
-};
-
-struct hclFloatVectorAccessor
-{
 };
 
 struct hclSimdVectorAccessor
@@ -4167,14 +4109,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-struct hclFloatVectorAccessor
-{
-};
-
-struct NoOffsetCalc
-{
-};
-
 class hclConstraintSet : public hkReferencedObject
 {
 public:
@@ -4337,10 +4271,6 @@ public:
     hkMatrix4f m_worldFromMesh;
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
-};
-
-struct hclFloatVectorAccessor
-{
 };
 
 struct hclSimdVectorAccessor

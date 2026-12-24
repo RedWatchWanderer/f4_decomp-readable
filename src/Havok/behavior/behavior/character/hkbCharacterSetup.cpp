@@ -3,6 +3,11 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <cstdint>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkRefObj.h"
 
 // @f4 0x141879250
 namespace ns_hkbCharacterSetup_setData {
@@ -749,27 +754,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbCharacterSetup_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -919,35 +903,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 namespace ns_hkRefPtr_hkaSkeletonMapper_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x141879c00
 
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
 struct hkRefPtr {
     hkRefObj* m_pntr;
 };
@@ -976,12 +931,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

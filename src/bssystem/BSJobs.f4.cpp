@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <io.h>
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b503d0
 namespace ns_BSJobs_JobList_AddJob {
@@ -697,12 +698,6 @@ class BSTAtomicValue
 {
 public:
     T value;
-};
-
-class BSEventFlag
-{
-public:
-    void* hEvent;
 };
 
 namespace BSJobs {

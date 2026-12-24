@@ -7,6 +7,9 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141883f70
 namespace ns_AnimationSpeedInformationUtils_SetupGraphForSpeedInformation {
@@ -128,12 +131,6 @@ void CleanUpSubgraphFromSpeedInformation(hkbBehaviorGraph& arSubGraphRoot)
 
 // @f4 0x1418840b0
 namespace ns_AnimationSpeedInformationUtils_lambda_86f5e395_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -162,11 +159,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -188,13 +180,6 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_operator_call(void* context,
 
 // @f4 0x141884190
 namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

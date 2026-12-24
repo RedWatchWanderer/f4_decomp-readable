@@ -9,6 +9,9 @@
 #include <cstring>
 #include <math.h>
 #include "hkPlanarPrelude.h"
+#include "shared/MovieDefRootNode.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x142145990
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -163,11 +166,6 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* 
 namespace ns_Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
@@ -182,11 +180,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectS
 namespace ns_Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -199,11 +192,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(Objec
 // @f4 0x142145e90
 namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -270,11 +258,6 @@ Scaleform::Ptr<Scaleform::Render::RenderTarget>::Ptr(Scaleform::Render::RenderTa
 // @f4 0x142145f70
 namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -5896,16 +5879,6 @@ unsigned __int64 Scaleform_ArrayConstPolicy_0_8_1_GetCapacity(const ArrayConstPo
 
 // @f4 0x14214c6e0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_BlendStackEntry {
-// Scaleform_ArrayDataBase_GetCapacity_BlendStackEntry: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_BlendStackEntry(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -5914,16 +5887,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_BlendStackEntry(Scaleform_ArrayData
 
 // @f4 0x14214c6f0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_RenderTargetEntry {
-// Scaleform_ArrayDataBase_GetCapacity_RenderTargetEntry: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_RenderTargetEntry(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -8983,11 +8946,6 @@ bool Scaleform_ConstructorMov_IsMovable_HAL()
 // @f4 0x14214da60
 namespace ns_Scaleform_List_IsNull_HALNotify {
 // src: PC_PDB_2019 0x14214da60
-
-struct MovieDefRootNode
-{
-    void* m_pValue; // 0x00
-};
 
 // A list node wrapper: the node it wraps sits just before the list object.
 class List

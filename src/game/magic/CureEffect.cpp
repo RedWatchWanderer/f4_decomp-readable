@@ -4,6 +4,9 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c58f60
 namespace ns_CureEffect_lambda_3917b636_operator_call {
@@ -281,13 +284,6 @@ bool CureEffect_lambda_ef5a3b1c_helper_func_cdecl(void* apArg)
 
 // @f4 0x140c595c0
 namespace ns_CureEffect_lambda_bcc02ac3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -308,13 +304,6 @@ bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140c59610
 namespace ns_CureEffect_lambda_bcc02ac3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -593,17 +582,6 @@ void init_bhkConvert_vHk2BSScaleSC_CureEffect()
 
 // @f4 0x142bd4c00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

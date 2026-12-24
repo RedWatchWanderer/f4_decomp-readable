@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x1427bb720
 namespace ns_BSShaderProperty_CreateClone {
@@ -1299,12 +1300,6 @@ unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const un
 
 // @f4 0x1427bca20
 namespace ns_BSShaderProperty_lambda_dd3b4e01_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

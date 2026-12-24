@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <algorithm>
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1417c4720
 namespace ns_hkClassMember_getArrayType {
@@ -145,16 +146,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getClass()
 
 // @f4 0x1417c4cd0
 namespace ns_hkClassMember_getEnumClass {
-// hkClassMember_getEnumClass: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkClassMember_getEnumClass(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -189,16 +180,6 @@ int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
 
 // @f4 0x1417c4cf0
 namespace ns_hkClassMember_getEnumType {
-// hkClassMember_getEnumType: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkClassMember_getEnumType(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

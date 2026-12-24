@@ -1,6 +1,7 @@
 // Functions of bnet/UgcBrowseRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142621ca0
 namespace ns_bnet_UgcBrowseRequest_ctor_UgcBrowseInfo {
@@ -169,7 +170,6 @@ UgcBrowseRequest::UgcBrowseRequest(
 namespace ns_bnet_UgcBrowseRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -183,7 +183,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint64_t f0;
@@ -245,11 +244,6 @@ struct BNetResponseData {
     uint64_t statusCode;
 };
 
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
-};
-
 struct BNetHandler {
     virtual void v0();
     virtual void v1();
@@ -284,7 +278,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcPagedContentListResult(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(this, p);

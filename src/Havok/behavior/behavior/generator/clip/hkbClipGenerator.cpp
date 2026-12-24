@@ -12,6 +12,16 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/Alloc.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkRefObj.h"
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 // @f4 0x1418aa030
 namespace ns_hkbClipTrigger_ctor_hkFinishLoadedObjectFlag {
@@ -923,7 +933,6 @@ struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkClass;
 class hkCriticalSection;
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkSemaphore;
 class hkaAnimatedReferenceFrame;
 class hkaAnimation;
@@ -938,7 +947,6 @@ class hkaDefaultAnimationControl;
 class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData;
 struct hkaJobDoneNotifier;
-class hkaRaycastInterface;
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkaSkeletonMapperData;
@@ -987,7 +995,6 @@ class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbReferencedGeneratorSyncInfo;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
@@ -1521,15 +1528,6 @@ public:
     hkBool m_hasActivateBeenCalled;   // 0x2a
     hkBool m_isModifierEnabled;   // 0x2b
 };
-class hkaRaycastInterface
-{
-public:
-    virtual ~hkaRaycastInterface();   // the vptr at 0 (declared only)
-};
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
-};
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
 {
 public:
@@ -1579,12 +1577,6 @@ public:
     hkBool m_echoNextUpdate;   // 0x141
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
-};
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;   // 0x0
-    unsigned int m_current;   // 0x4
 };
 class hkbBehaviorGraphData : public hkReferencedObject
 {
@@ -3046,15 +3038,6 @@ struct Object2
     unsigned char m1a; // +0x1a
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -3136,15 +3119,6 @@ struct Object2
     int m0;
     uint8_t pad4[0x4];
     void* m8;
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
 };
 
 static inline void HkAddReference(void* p)
@@ -3564,35 +3538,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbClipTrigger_dtor {
 // src: PC_PDB_2019 0x1418af370
 
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
 struct hkbClipTrigger {
     uint8_t unk00[0x10];
     hkRefObj* m_pntr;
@@ -3791,27 +3736,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -3828,27 +3752,6 @@ namespace ns_hkbClipGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
 {
@@ -3884,27 +3787,6 @@ namespace ns_hkbClipTriggerArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
 {
@@ -4138,15 +4020,6 @@ struct Object2
     unsigned char m1a; // +0x1a
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -4326,12 +4199,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4947,14 +4814,6 @@ void hkArrayBase<hkbClipTrigger>::clear()
 
 // @f4 0x1418b04f0
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {

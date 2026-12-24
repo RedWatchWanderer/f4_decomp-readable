@@ -1,6 +1,8 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/DispatchObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141df1a70
 namespace ns_finishLoadedObjecthkpCallbackConstraintMotor {
@@ -56,7 +58,6 @@ void* hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor(void* val
 
 // @f4 0x141df1ac0
 namespace ns_hkpCallbackConstraintMotor_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hkpCallbackConstraintMotor_vftable[];
 
 DispatchObject* hkpCallbackConstraintMotor_ctor(DispatchObject* self)
@@ -191,12 +192,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

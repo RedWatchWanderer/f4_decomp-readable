@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140bbba70
 namespace ns_StartMenuBase_ctor {
@@ -67,24 +69,11 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A movie object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
-
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
     uint32_t refCount;
-};
-
-// The input side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
 };
 
 // What a menu does while it is open.  src: modding community (CommonLibF4 UI_MENU_FLAGS)
@@ -271,24 +260,11 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A movie object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
-
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
     uint32_t refCount;
-};
-
-// The input side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
 };
 
 // What a menu does while it is open.  src: modding community (CommonLibF4 UI_MENU_FLAGS)

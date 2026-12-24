@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/ManagedObject.h"
+#include "shared/Part.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -26,13 +30,6 @@ bool TESProduceForm_lambda_3917b636_operator_call(const uint32_t& key, void* con
 
 // @f4 0x140161e10
 namespace ns_TESProduceForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -873,13 +870,6 @@ bool TESProduceForm_lambda_5663f41e_operator_call(const uint32_t& key, void* con
 
 // @f4 0x140162c80
 namespace ns_TESProduceForm_lambda_e7f54d15_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -900,13 +890,6 @@ bool TESProduceForm_lambda_e7f54d15_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140162cd0
 namespace ns_TESProduceForm_lambda_e7f54d15_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1210,10 +1193,6 @@ bool IsInArray_BSTEventSink_PickRefStateChangedEvent(BSTEventSinkPickRefStateCha
 namespace ns_BSTGlobalEvent_Notify_PickRefStateChangedEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -1969,10 +1948,6 @@ extern char BaseFormComponent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2243,23 +2218,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2401,23 +2359,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

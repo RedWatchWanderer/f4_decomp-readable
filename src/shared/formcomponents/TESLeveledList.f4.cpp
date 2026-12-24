@@ -15,6 +15,7 @@
 #include "ENUM_FORM_ID.h"
 #include "TESFileContainer.h"
 #include <new>
+#include "shared/BGSLocalizedStringDL.h"
 
 // @f4 0x14015bb10
 namespace ns_TESLeveledList_AddLeveledObject {
@@ -458,11 +459,6 @@ public:
 struct BGSLocalizedString
 {
     BSFixedString cString;
-};
-
-struct BGSLocalizedStringDL
-{
-    uint32_t uiID;
 };
 
 class TESFullName : public BaseFormComponent

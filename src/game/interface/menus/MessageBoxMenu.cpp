@@ -6,6 +6,11 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/Interface.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1412ad040
 namespace ns_MessageMenuManager_ctor {
@@ -752,13 +757,6 @@ bool MessageBoxMenu_lambda_2d7773e0_operator_call(const uint32_t* key, Entry* co
 
 // @f4 0x1412aec60
 namespace ns_MessageBoxMenu_lambda_5d3e0a15_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -779,13 +777,6 @@ bool MessageBoxMenu_lambda_5d3e0a15_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1412aecb0
 namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1340,11 +1331,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(
 
 // @f4 0x1412af650
 namespace ns_BSContainer_ArrayElementDeleter_MessageBoxData_operator_call {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -1477,23 +1463,6 @@ void* MessageBoxData_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1412af770
 namespace ns_MessageBoxMenu_scalar_deleting_dtor {
 extern "C" void MessageBoxMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -1678,17 +1647,6 @@ void init_g_MessageBoxMenuFactory()
 
 // @f4 0x142bf51d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

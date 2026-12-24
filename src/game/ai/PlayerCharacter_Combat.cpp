@@ -13,14 +13,19 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/Collector.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/RefCounted.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140efaff0
 namespace ns_PlayerCharacter_Combat_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -79,12 +84,6 @@ Pair* PlayerCharacter_Combat_lambda_3917b636_ctor(Pair* self, Pair* other)
 
 // @f4 0x140efb080
 namespace ns_PlayerCharacter_Combat_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -107,13 +106,6 @@ bool PlayerCharacter_Combat_lambda_3917b636_operator_call(HandleOwner* owner, vo
 
 // @f4 0x140efb0d0
 namespace ns_PlayerCharacter_Combat_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2240,11 +2232,6 @@ extern "C" uint8_t PlayerCoverSoundWeaponAOut;
 extern "C" uint8_t PlayerCoverSoundWeaponDefaultIn;
 extern "C" uint8_t PlayerCoverSoundWeaponDefaultOut;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void PlayCoverSound(uint8_t flag)
 {
     void* out[2];
@@ -2281,12 +2268,6 @@ extern "C" void PlayCoverSound(uint8_t flag)
 
 // @f4 0x140f00140
 namespace ns_PlayerCharacter_Combat_lambda_14007028_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2347,13 +2328,6 @@ bool PlayerCharacter_Combat_lambda_1eb3a4ea_helper_func_cdecl(void* entry)
 
 // @f4 0x140f002c0
 namespace ns_PlayerCharacter_Combat_lambda_cefb49e7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2374,13 +2348,6 @@ bool PlayerCharacter_Combat_lambda_cefb49e7_operator_call(void* context, Managed
 
 // @f4 0x140f00310
 namespace ns_PlayerCharacter_Combat_lambda_cefb49e7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2401,12 +2368,6 @@ bool PlayerCharacter_Combat_lambda_cefb49e7_helper_func_cdecl(ManagedObject* con
 
 // @f4 0x140f003f0
 namespace ns_PlayerCharacter_Combat_lambda_356736ee_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2447,11 +2408,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3006,20 +2962,6 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_33a1f69a(const
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_5cd76efe {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_5cd76efe(PointerList* list, MatchContext* context) {
@@ -3608,17 +3550,6 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerCharacter_Combat()
 
 // @f4 0x142be3a40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

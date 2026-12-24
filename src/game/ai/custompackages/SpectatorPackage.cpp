@@ -14,6 +14,14 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "shared/ActorHandle.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x140f588e0
 namespace ns_SpectatorPackage_lambda_3763db3e_ctor {
@@ -83,13 +91,6 @@ bool SpectatorPackage_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140f589a0
 namespace ns_SpectatorPackage_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -494,12 +495,6 @@ void SpectatorThreatInfo::Update() throw() {
 namespace ns_SpectatorThreatInfo_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -642,11 +637,6 @@ struct Local8;
 struct Member4_Object
 {
 	char data[0x4];
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Member18_Object
@@ -1934,11 +1924,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1960,13 +1945,6 @@ bool SpectatorPackage_lambda_a10e5c3e_operator_call(void* context, Entry** item)
 
 // @f4 0x140f5b110
 namespace ns_SpectatorPackage_lambda_a10e5c3e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1987,12 +1965,6 @@ bool SpectatorPackage_lambda_a10e5c3e_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x140f5b1f0
 namespace ns_SpectatorPackage_lambda_fc80deaa_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2033,11 +2005,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2867,19 +2834,6 @@ void init_bhkConvert_vHk2BSScaleSC_SpectatorPackage()
 
 // @f4 0x142be6990
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpectatorPackage {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -4,6 +4,9 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c5a5d0
 namespace ns_DetectLifeEffect_lambda_3917b636_operator_call {
@@ -20,13 +23,6 @@ bool DetectLifeEffect_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140c5a620
 namespace ns_DetectLifeEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -98,13 +94,6 @@ bool DetectLifeEffect_lambda_2c730d12_helper_func_cdecl(void* apArg)
 
 // @f4 0x140c5a800
 namespace ns_DetectLifeEffect_lambda_6684f2bd_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -125,13 +114,6 @@ bool DetectLifeEffect_lambda_6684f2bd_operator_call(void* context, ManagedObject
 
 // @f4 0x140c5a850
 namespace ns_DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -491,17 +473,6 @@ void init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect()
 
 // @f4 0x142bd4db0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

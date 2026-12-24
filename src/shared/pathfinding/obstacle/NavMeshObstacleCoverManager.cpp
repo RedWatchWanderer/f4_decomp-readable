@@ -7,6 +7,19 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
+#include "shared/RefBase.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140286940
 namespace ns_NavMeshObstacleCoverManager_dtor {
@@ -179,13 +192,6 @@ bool NavMeshObstacleCoverManager_lambda_250d9c28_operator_call(const uint32_t& k
 
 // @f4 0x140287120
 namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -206,13 +212,6 @@ bool NavMeshObstacleCoverManager_lambda_2a5fec15_operator_call(void* context, Ma
 
 // @f4 0x140287170
 namespace ns_NavMeshObstacleCoverManager_lambda_2a5fec15_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -293,19 +292,6 @@ unsigned int BSTArray_Add_BSNavmeshObstacleCoverData(RefArray* array, RefCounted
 
 // @f4 0x1402872e0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void NiPointer_BSNavmeshObstacleCoverDataArray_operator_assign_NavMeshObstacleCoverManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -548,14 +534,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x140287650
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -704,19 +682,6 @@ Object* BSNavmeshObstacleCoverDataArray_ctor(Object* apThis)
 
 // @f4 0x1402879a0
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1183,16 +1148,6 @@ namespace ns_PathingStreamMasterFileRead_scalar_deleting_dtor {
 // destructor). Unwinds to the BSPathingStreamRead base, then returns the object to its pool
 // when bit 0 of a_flags asks for it, setting the pool up first if needed.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -1288,19 +1243,6 @@ void* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryAllocator::BSTSc
 
 // @f4 0x1402880f0
 namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -1407,12 +1349,6 @@ void BSTArray_DestructItems_BSNavmeshObstacleCoverData(RefCounted*** apThis, uns
 
 // @f4 0x140288320
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1443,12 +1379,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 
 // @f4 0x140288380
 namespace ns_BSTScatterTableBase_GetAtImpl_BSNavmeshObstacleCoverDataArray {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -1549,23 +1479,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPo
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(unsigned char* table)
@@ -1647,22 +1564,6 @@ void NiPointer_BSNavmeshObstacleCoverDataArray_Release(ObjectCollection* collect
 
 // @f4 0x140288700
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSNavmeshObstacleCoverDataArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1701,15 +1602,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_N
 
 // @f4 0x140288850
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSNavmeshObstacleCoverDataArray(HashMap* map);

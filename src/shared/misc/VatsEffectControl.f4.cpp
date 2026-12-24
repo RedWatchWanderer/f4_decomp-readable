@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x1401e8040
 namespace ns_VatsEffectControl_InitSDM {
@@ -321,11 +323,6 @@ public:
     operator T *() const { return ptr; }
 
     T *ptr;
-};
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 template <class T>
@@ -1064,21 +1061,6 @@ public:
 };
 
 typedef BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> TargetPointer;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x141939870
 namespace ns_hkDataObjectToNative_findClassOf {
@@ -1472,12 +1473,6 @@ namespace ns_hkDataObjectToNative_CopyInfoOut_addPointer {
 
 typedef unsigned int hkUint32;
 typedef hkUint32 hkBool32;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 class hkDataObjectImpl
 {

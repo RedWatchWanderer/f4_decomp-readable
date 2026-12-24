@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSPathingSearchParameters.h"
 
 // @f4 0x1424cc940
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -323,14 +324,6 @@ class BSPathingAvoidNodeArray;
 struct BSPathingRestrictions {
     BSPathingAvoidNodeArray* spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
-};
-
-// How a search weighs its paths.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
 };
 
 // A request for a path, up to the actor's size.  src: PC_PDB_2019 BSPathingRequest (layout)

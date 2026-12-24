@@ -9,6 +9,12 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
+#include "shared/BSStream.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/OwnedObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
@@ -1285,13 +1291,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -1449,13 +1448,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingSolution_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BSPathingSolution();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingSolution(FactoryManager* manager, const BSFixedString& name);
 
@@ -1477,11 +1469,6 @@ struct Cls {
     void** data;
     uint8_t unk10[8];
     uint32_t count;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void** key, void** out)
@@ -1783,26 +1770,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution {
 // src: PC_PDB_2019 0x140f413a0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingSolution>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSPathingSolution;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingSolution;
@@ -1886,13 +1856,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 
 // @f4 0x140f414f0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingRequest {
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
-
 struct PathingObj {
     void (**vtbl)(void);
     volatile long refCount;

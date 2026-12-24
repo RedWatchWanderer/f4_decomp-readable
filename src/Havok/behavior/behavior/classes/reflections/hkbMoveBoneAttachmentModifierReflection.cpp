@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de5a00
 namespace ns_finishLoadedObjecthkbMoveBoneAttachmentModifier {
@@ -78,17 +79,6 @@ void init_hkbMoveBoneAttachmentModifierClass()
 
 // @f4 0x142afe0f0
 namespace ns_init_hkbMoveBoneAttachmentModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbMoveBoneAttachmentModifierTypeInfo;
 const void* getVtablehkbMoveBoneAttachmentModifier();
 void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* object, int finishing);

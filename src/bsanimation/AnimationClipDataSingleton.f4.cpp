@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <utility>
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x14160e050
 namespace ns_AnimationClipDataSingleton_ctor {
@@ -151,13 +152,6 @@ public:
 
     unsigned int uiWriterThread;          // name is a guess
     volatile unsigned int uiLockCount;    // name is a guess
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 template <class K, class V> struct BSTScatterTableDefaultKVStorage
@@ -661,12 +655,6 @@ template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& arLock) { arLock.LockForRead(); }
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 template <class Key, class Value>

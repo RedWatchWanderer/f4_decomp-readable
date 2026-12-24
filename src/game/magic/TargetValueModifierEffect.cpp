@@ -9,6 +9,13 @@
 #include <stddef.h>
 #include "Setting.h"
 #include <atomic>
+#include "shared/Collector.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c87da0
 namespace ns_TargetValueModifierEffect_lambda_3763db3e_ctor {
@@ -82,11 +89,6 @@ namespace ns_TargetValueModifierEffect_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1271,13 +1273,6 @@ bool TargetValueModifierEffect_lambda_241f5de3_operator_call(unsigned int* apVal
 
 // @f4 0x140c88730
 namespace ns_TargetValueModifierEffect_lambda_0b06d84e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1298,13 +1293,6 @@ bool TargetValueModifierEffect_lambda_0b06d84e_operator_call(void* context, Mana
 
 // @f4 0x140c88780
 namespace ns_TargetValueModifierEffect_lambda_0b06d84e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1356,11 +1344,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1382,13 +1365,6 @@ bool TargetValueModifierEffect_lambda_dbb60543_operator_call(void* context, Entr
 
 // @f4 0x140c888c0
 namespace ns_TargetValueModifierEffect_lambda_dbb60543_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1409,12 +1385,6 @@ bool TargetValueModifierEffect_lambda_dbb60543_helper_func_cdecl(ManagedObject* 
 
 // @f4 0x140c88940
 namespace ns_TargetValueModifierEffect_lambda_97e3bcfe_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1455,11 +1425,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1507,7 +1472,6 @@ CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
 
 // @f4 0x140c88ab0
 namespace ns_CalmEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CalmEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -1521,7 +1485,6 @@ DispatchObject* CalmEffect_ctor(DispatchObject* self)
 
 // @f4 0x140c88ae0
 namespace ns_DemoralizeEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char DemoralizeEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -1535,7 +1498,6 @@ DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
 
 // @f4 0x140c88b30
 namespace ns_FrenzyEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char FrenzyEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -1549,7 +1511,6 @@ DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
 
 // @f4 0x140c88b60
 namespace ns_RallyEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char RallyEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -1563,7 +1524,6 @@ DispatchObject* RallyEffect_ctor(DispatchObject* self)
 
 // @f4 0x140c88b90
 namespace ns_TargetValueModifierEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char TargetValueModifierEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -1577,7 +1537,6 @@ DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
 
 // @f4 0x140c88bc0
 namespace ns_TurnUndeadEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char TurnUndeadEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -2115,17 +2074,6 @@ void init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect()
 
 // @f4 0x142bd6330
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TargetValueModifierEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

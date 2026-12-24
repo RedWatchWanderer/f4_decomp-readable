@@ -7,21 +7,13 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c7d160
 namespace ns_BSStripPSysData_CopyMembers {
 void* NiMalloc(size_t uiSize);
 
 class NiCloningProcess;
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiBound
 {

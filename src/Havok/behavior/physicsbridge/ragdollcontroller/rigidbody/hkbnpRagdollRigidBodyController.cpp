@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <new>
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1419c1230
 namespace ns_hkbnpRagdollRigidBodyController_ctor {
@@ -157,13 +159,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_Output(ValueBuffer* buffer)
@@ -475,12 +470,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

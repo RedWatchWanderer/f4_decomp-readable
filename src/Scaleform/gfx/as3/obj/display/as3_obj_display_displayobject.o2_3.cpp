@@ -1,21 +1,19 @@
 // Functions of Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "shared/CallbackBaseFirst.h"
+#include "shared/CallbackBaseSecond.h"
+#include "shared/FirstBase.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/SecondBase.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x142b1f060
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_8 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -34,8 +32,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_8()
 
 // @f4 0x142b1f090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_fullScreenHeightGet(void* event);
@@ -51,18 +47,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_10() {
 
 // @f4 0x142b1f0c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -81,8 +65,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_0()
 
 // @f4 0x142b1f0f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_mouseChildrenGet(void* event);
@@ -98,8 +80,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_16() {
 
 // @f4 0x142b1f120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NativeWindow {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_nativeWindowGet(void* event);
@@ -115,8 +95,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NativeWindow() {
 
 // @f4 0x142b1f150
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_numChildrenGet(void* event);
@@ -132,18 +110,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19() {
 
 // @f4 0x142b1f180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -162,8 +128,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_20()
 
 // @f4 0x142b1f1b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_21 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_qualityGet(void* event);
@@ -179,18 +143,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_21() {
 
 // @f4 0x142b1f1e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_23 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -209,8 +161,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_23()
 
 // @f4 0x142b1f210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_showDefaultContextMenuGet(void* event);
@@ -226,18 +176,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_25() {
 
 // @f4 0x142b1f240
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_27 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -256,18 +194,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_27()
 
 // @f4 0x142b1f270
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -286,18 +212,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29()
 
 // @f4 0x142b1f2a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -316,8 +230,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_31()
 
 // @f4 0x142b1f2d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_tabChildrenGet(void* event);
@@ -333,8 +245,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_33() {
 
 // @f4 0x142b1f300
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_35_TextSnapshot {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_textSnapshotGet(void* event);
@@ -350,18 +260,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_35_TextSnapshot() {
 
 // @f4 0x142b1f330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_36 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -380,8 +278,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_36()
 
 // @f4 0x142b1f360
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate(void* event);
@@ -397,8 +293,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_44() {
 
 // @f4 0x142b1f390
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_isFocusInaccessible(void* event);
@@ -414,8 +308,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_45() {
 
 // @f4 0x142b1f3c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_11_Rectangle {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_fullScreenSourceRectGet(void* event);
@@ -431,8 +323,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_11_Rectangle() {
 
 // @f4 0x142b1f3f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_fullScreenWidthGet(void* event);
@@ -448,18 +338,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_13() {
 
 // @f4 0x142b1f420
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -478,18 +356,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_14()
 
 // @f4 0x142b1f450
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_BitmapData {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -508,18 +374,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_BitmapData()
 
 // @f4 0x142b1f480
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -538,8 +392,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_3()
 
 // @f4 0x142b1f4b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_smoothingSet(void* event);
@@ -555,18 +407,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Bitmap_5() {
 
 // @f4 0x142b1f4e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -585,18 +425,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7()
 
 // @f4 0x142b1f510
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -615,18 +443,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_18()
 
 // @f4 0x142b1f540
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Vector_uint {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -645,18 +461,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Vector_uint()
 
 // @f4 0x142b1f570
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -675,8 +479,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_Object()
 
 // @f4 0x142b1f5a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_34 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_unlock(void* event);
@@ -692,8 +494,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_34() {
 
 // @f4 0x142b1f5d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_accessibility {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_accessibilityPropertiesSet(void* event);
@@ -709,8 +509,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_accessibility() {
 
 // @f4 0x142b1f600
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_alphaSet(void* event);
@@ -726,18 +524,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_3() {
 
 // @f4 0x142b1f630
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -756,8 +542,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_5()
 
 // @f4 0x142b1f660
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_cacheAsBitmapSet(void* event);
@@ -773,18 +557,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_7() {
 
 // @f4 0x142b1f690
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_9_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -803,18 +575,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_9_Array()
 
 // @f4 0x142b1f6c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -833,8 +593,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_18()
 
 // @f4 0x142b1f6f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_opaqueBackgroundSet(void* event);
@@ -850,8 +608,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_20() {
 
 // @f4 0x142b1f720
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_24 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationSet(void* event);
@@ -867,8 +623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_24() {
 
 // @f4 0x142b1f750
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationXSet(void* event);
@@ -884,8 +638,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_26() {
 
 // @f4 0x142b1f780
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_28 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationYSet(void* event);
@@ -901,8 +653,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_28() {
 
 // @f4 0x142b1f7b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_30 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_rotationZSet(void* event);
@@ -918,18 +668,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_30() {
 
 // @f4 0x142b1f7e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_32_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -948,8 +686,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_32_Rectangle()
 
 // @f4 0x142b1f810
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_34 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleXSet(void* event);
@@ -965,8 +701,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_34() {
 
 // @f4 0x142b1f840
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_36 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleYSet(void* event);
@@ -982,8 +716,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_36() {
 
 // @f4 0x142b1f870
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_38 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scaleZSet(void* event);
@@ -999,18 +731,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_38() {
 
 // @f4 0x142b1f8a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_40_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1029,18 +749,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_40_Rectangle()
 
 // @f4 0x142b1f8d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_43_Transform {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1059,8 +767,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_43_Transform()
 
 // @f4 0x142b1f900
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_45 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_visibleSet(void* event);
@@ -1076,8 +782,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_45() {
 
 // @f4 0x142b1f930
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_47 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_widthSet(void* event);
@@ -1093,8 +797,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_47() {
 
 // @f4 0x142b1f960
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_49 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_xSet(void* event);
@@ -1110,8 +812,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_49() {
 
 // @f4 0x142b1f990
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_51 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ySet(void* event);
@@ -1127,8 +827,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_51() {
 
 // @f4 0x142b1f9c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_53 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_zSet(void* event);
@@ -1144,18 +842,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_53() {
 
 // @f4 0x142b1f9f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_54_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1174,18 +860,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_54_Rectangle()
 
 // @f4 0x142b1fa20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_55_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1204,18 +878,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_55_Rectangle()
 
 // @f4 0x142b1fa50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_56_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1234,18 +896,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_56_Point()
 
 // @f4 0x142b1fa80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_57_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1264,18 +914,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_57_Vector3D()
 
 // @f4 0x142b1fab0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_58 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1294,18 +932,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_58()
 
 // @f4 0x142b1fae0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_60_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1324,18 +950,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_60_Point()
 
 // @f4 0x142b1fb10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_61_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1354,8 +968,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_61_Vector3D()
 
 // @f4 0x142b1fb40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_heightSet(void* event);
@@ -1371,18 +983,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_11() {
 
 // @f4 0x142b1fb70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1401,8 +1001,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObject_14()
 
 // @f4 0x142b1fba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenSet(void* event);
@@ -1418,18 +1016,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_1() {
 
 // @f4 0x142b1fbd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1448,18 +1034,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_4()
 
 // @f4 0x142b1fc00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1478,8 +1052,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_6()
 
 // @f4 0x142b1fc30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_areInaccessibleObjectsUnderPoint(void* event);
@@ -1495,18 +1067,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_8() {
 
 // @f4 0x142b1fc60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1525,18 +1085,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_9()
 
 // @f4 0x142b1fc90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1555,18 +1103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10()
 
 // @f4 0x142b1fcc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1585,18 +1121,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_11()
 
 // @f4 0x142b1fcf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1615,18 +1139,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_12()
 
 // @f4 0x142b1fd20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1645,18 +1157,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_Array()
 
 // @f4 0x142b1fd50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1675,9 +1175,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_15()
 
 // @f4 0x142b1fd80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Graphics {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawGraphicsData();
@@ -1693,18 +1190,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Graphics()
 
 // @f4 0x142b1fdb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GraphicsPath {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1723,18 +1208,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GraphicsPath()
 
 // @f4 0x142b1fde0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1753,18 +1226,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_1()
 
 // @f4 0x142b1fe10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1783,18 +1244,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_3()
 
 // @f4 0x142b1fe40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1813,8 +1262,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_5()
 
 // @f4 0x142b1fe70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_mouseEnabledSet(void* event);
@@ -1830,18 +1277,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_7() {
 
 // @f4 0x142b1fea0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1860,18 +1295,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_9()
 
 // @f4 0x142b1fed0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1890,9 +1313,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_InteractiveObject_11()
 
 // @f4 0x142b1ff00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Loader {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Loader_unloadAndStop();
@@ -1908,8 +1328,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Loader()
 
 // @f4 0x142b1ff30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_getLoaderInfoByDefinition(void* event);
@@ -1925,8 +1343,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_0() {
 
 // @f4 0x142b1ff60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_childSandboxBridgeSet(void* event);
@@ -1942,8 +1358,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_7() {
 
 // @f4 0x142b1ff90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parentSandboxBridgeSet(void* event);
@@ -1959,8 +1373,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_LoaderInfo_17() {
 
 // @f4 0x142b1ffc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_enabledSet(void* event);
@@ -1976,8 +1388,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_6() {
 
 // @f4 0x142b1fff0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_trackAsMenuSet(void* event);
@@ -1993,18 +1403,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MovieClip_11() {
 
 // @f4 0x142b20020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_DisplayObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2023,8 +1421,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_DisplayObject()
 
 // @f4 0x142b20050
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_enabledSet();
@@ -2039,18 +1435,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_3()
 
 // @f4 0x142b20080
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2069,18 +1453,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_5()
 
 // @f4 0x142b200b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2099,8 +1471,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_7()
 
 // @f4 0x142b200e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_fl_media {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_soundTransformSet();
@@ -2115,8 +1485,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_fl_media()
 
 // @f4 0x142b20110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_11 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_trackAsMenuSet();
@@ -2131,18 +1499,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_11()
 
 // @f4 0x142b20140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2161,8 +1517,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_13()
 
 // @f4 0x142b20170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorSet();
@@ -2177,8 +1531,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SimpleButton_15()
 
 // @f4 0x142b201a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_1 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_buttonModeSet();
@@ -2193,18 +1545,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_1()
 
 // @f4 0x142b201d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2223,8 +1563,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_5()
 
 // @f4 0x142b20200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_fl_media {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_soundTransformSet();
@@ -2239,8 +1577,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_fl_media()
 
 // @f4 0x142b20230
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_9 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorSet();
@@ -2255,8 +1591,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_9()
 
 // @f4 0x142b20260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_13 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_stopTouchDrag();
@@ -2271,18 +1605,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Sprite_13()
 
 // @f4 0x142b20290
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2301,8 +1623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_1()
 
 // @f4 0x142b202c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_5 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_displayStateSet();
@@ -2317,18 +1637,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_5()
 
 // @f4 0x142b202f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_InteractiveObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2347,8 +1655,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_InteractiveObject()
 
 // @f4 0x142b20320
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_9 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateSet();
@@ -2363,8 +1669,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_9()
 
 // @f4 0x142b20350
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_mouseChildrenSet();
@@ -2379,8 +1683,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_17()
 
 // @f4 0x142b20380
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_qualitySet();
@@ -2395,18 +1697,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_22()
 
 // @f4 0x142b203b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_24 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2425,8 +1715,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_24()
 
 // @f4 0x142b203e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_26 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_showDefaultContextMenuSet();
@@ -2441,8 +1729,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_26()
 
 // @f4 0x142b20410
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_28 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectSet();
@@ -2457,8 +1743,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_28()
 
 // @f4 0x142b20440
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_30 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightSet();
@@ -2473,8 +1757,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_30()
 
 // @f4 0x142b20470
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_32 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthSet();
@@ -2489,8 +1771,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_32()
 
 // @f4 0x142b204a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_34 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_tabChildrenSet();
@@ -2505,8 +1785,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_34()
 
 // @f4 0x142b204d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_37 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_widthSet();
@@ -2521,8 +1799,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_37()
 
 // @f4 0x142b20500
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_38 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_SPtr();
@@ -2537,8 +1813,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_38()
 
 // @f4 0x142b20530
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_Event {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_dispatchEvent();
@@ -2553,8 +1827,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_Event()
 
 // @f4 0x142b20560
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_43 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_hasEventListener();
@@ -2569,8 +1841,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_43()
 
 // @f4 0x142b20590
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_SPtr();
@@ -2585,8 +1855,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46()
 
 // @f4 0x142b205c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_49 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_setOrientation();
@@ -2601,8 +1869,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_49()
 
 // @f4 0x142b205f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_51 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_willTrigger();
@@ -2617,8 +1883,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_51()
 
 // @f4 0x142b20620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_12 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_fullScreenSourceRectSet();
@@ -2633,8 +1897,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_12()
 
 // @f4 0x142b20650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_heightSet();
@@ -2649,12 +1911,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_15()
 
 // @f4 0x142b20680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ColorTransform {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_colorTransform();
@@ -2671,12 +1927,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ColorTransform()
 
 // @f4 0x142b206b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixel();
@@ -2693,12 +1943,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_16()
 
 // @f4 0x142b206e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_17 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixel32();
@@ -2715,12 +1959,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_17()
 
 // @f4 0x142b20710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_23 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_merge();
@@ -2737,12 +1975,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_23()
 
 // @f4 0x142b20740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_25 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_paletteMap();
@@ -2759,12 +1991,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_25()
 
 // @f4 0x142b20770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_26 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_perlinNoise();
@@ -2781,12 +2007,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_26()
 
 // @f4 0x142b207a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_28 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_scroll();
@@ -2803,12 +2023,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_28()
 
 // @f4 0x142b207d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_31_ByteArray {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_setPixels();
@@ -2825,12 +2039,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_31_ByteArray()
 
 // @f4 0x142b20800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_32_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_setVector();
@@ -2847,12 +2055,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_32_Rectangle()
 
 // @f4 0x142b20830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_33 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_threshold();
@@ -2869,12 +2071,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_BitmapData_33()
 
 // @f4 0x142b20860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_12_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_fillRect();
@@ -2891,12 +2087,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_12_Rectangle()
 
 // @f4 0x142b20890
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_SPtr();
@@ -2913,12 +2103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_filters()
 
 // @f4 0x142b208c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr();
@@ -2935,12 +2119,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_7()
 
 // @f4 0x142b208f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildren();
@@ -2957,12 +2135,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_16()
 
 // @f4 0x142b20920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_17 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex();
@@ -2979,12 +2151,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_17()
 
 // @f4 0x142b20950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_18 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildren();
@@ -3001,12 +2167,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_18()
 
 // @f4 0x142b20980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_19 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt();
@@ -3023,12 +2183,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_19()
 
 // @f4 0x142b209b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChild();
@@ -3045,12 +2199,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectContainer_14()
 
 // @f4 0x142b209e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginFill();
@@ -3067,12 +2215,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_1()
 
 // @f4 0x142b20a10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginGradientFill();
@@ -3089,12 +2231,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_2()
 
 // @f4 0x142b20a40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_moveTo_Value();
@@ -3111,12 +2247,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16()
 
 // @f4 0x142b20a70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_11 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawRoundRectComplex();
@@ -3133,12 +2263,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_11()
 
 // @f4 0x142b20aa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_13 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_lineGradientStyle();
@@ -3155,12 +2279,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_13()
 
 // @f4 0x142b20ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_lineStyle();
@@ -3177,12 +2295,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_14()
 
 // @f4 0x142b20b00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_lineTo();
@@ -3199,12 +2311,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15()
 
 // @f4 0x142b20b30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_lineTo();
@@ -3221,12 +2327,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4()
 
 // @f4 0x142b20b60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_moveTo();
@@ -3243,12 +2343,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5()
 
 // @f4 0x142b20b90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideLineTo();
@@ -3265,12 +2359,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6()
 
 // @f4 0x142b20bc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_wideMoveTo();
@@ -3287,12 +2375,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7()
 
 // @f4 0x142b20bf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Loader_load();
@@ -3309,12 +2391,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_3()
 
 // @f4 0x142b20c20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_fl_system {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Loader_loadBytes();
@@ -3331,12 +2407,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Loader_fl_system()
 
 // @f4 0x142b20c50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_12 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_addFrameScript();
@@ -3353,12 +2423,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_12()
 
 // @f4 0x142b20c80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay();
@@ -3375,12 +2439,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_13()
 
 // @f4 0x142b20cb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndStop();
@@ -3397,12 +2455,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_MovieClip_14()
 
 // @f4 0x142b20ce0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Sprite_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_startDrag();
@@ -3419,12 +2471,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Sprite_Rectangle()
 
 // @f4 0x142b20d10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_39 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_SPtr();
@@ -3441,12 +2487,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_39()
 
 // @f4 0x142b20d40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_41 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_assignFocus();
@@ -3463,12 +2503,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_41()
 
 // @f4 0x142b20d70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_48 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_setChildIndex();
@@ -3485,12 +2519,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_48()
 
 // @f4 0x142b20da0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_50 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_swapChildrenAt();
@@ -3507,12 +2535,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Stage_50()
 
 // @f4 0x142b20dd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_29 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_setPixel();
@@ -3529,12 +2551,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_29()
 
 // @f4 0x142b20e00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_30 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_setPixel32();
@@ -3551,12 +2567,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_30()
 
 // @f4 0x142b20e30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_13 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_floodFill();
@@ -3573,12 +2583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_BitmapData_13()
 
 // @f4 0x142b20e60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getColorBoundsRect();
@@ -3595,12 +2599,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_15_Rectangle()
 
 // @f4 0x142b20e90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_hitTestPoint();
@@ -3617,12 +2615,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_DisplayObject_59()
 
 // @f4 0x142b20ec0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawCircle();
@@ -3639,12 +2631,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5()
 
 // @f4 0x142b20ef0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_vec {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawPath();
@@ -3661,12 +2647,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_vec()
 
 // @f4 0x142b20f20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_startTouchDrag();
@@ -3683,12 +2663,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Sprite_12()
 
 // @f4 0x142b20f50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Stage {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeEventListener();
@@ -3705,12 +2679,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Stage()
 
 // @f4 0x142b20f80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_applyFilter();
@@ -3727,12 +2695,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Rectangle()
 
 // @f4 0x142b20fb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_curveTo_Value();
@@ -3749,12 +2711,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_4()
 
 // @f4 0x142b20fe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawEllipse();
@@ -3771,12 +2727,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_6()
 
 // @f4 0x142b21010
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_9 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawRect();
@@ -3793,12 +2743,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Graphics_9()
 
 // @f4 0x142b21040
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_Matrix {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginBitmapFill();
@@ -3815,12 +2759,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_Matrix()
 
 // @f4 0x142b21070
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc4_Method_GraphicsPath {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_curveTo();
@@ -3837,12 +2775,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_GraphicsPath()
 
 // @f4 0x142b210a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Rectangle {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyChannel();
@@ -3859,12 +2791,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Rectangle()
 
 // @f4 0x142b210d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_hitTest();
@@ -3881,12 +2807,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_20_Point()
 
 // @f4 0x142b21100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_noise();
@@ -3903,12 +2823,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_BitmapData_24()
 
 // @f4 0x142b21130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Stage {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_addEventListener();
@@ -3925,12 +2839,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Stage()
 
 // @f4 0x142b21160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_9_Point {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyPixels();
@@ -3947,12 +2855,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_9_Point()
 
 // @f4 0x142b21190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_long {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_pixelDissolve();
@@ -3969,12 +2871,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_long()
 
 // @f4 0x142b211c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Object {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_draw();
@@ -3991,12 +2887,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_Object()
 
 // @f4 0x142b211f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_Graphics {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_Graphics_drawRoundRect();
@@ -4013,12 +2903,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc6_Method_Graphics()
 
 // @f4 0x142b21220
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc6_Method_GraphicsPath {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_cubicCurveTo();

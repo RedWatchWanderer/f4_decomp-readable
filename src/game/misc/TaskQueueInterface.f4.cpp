@@ -18,6 +18,8 @@
 #include <windows.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Hazard.h"
 
 // @f4 0x140d586f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -182,12 +184,6 @@ struct BSTScatterTableEntry : protected Storage<StoredKey, StoredValue>
     void Set(const StoredKey& aKey, const StoredValue& aValue, BSTScatterTableEntry* apNext);
 
     BSTScatterTableEntry* pNext;
-};
-
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits)
@@ -2643,12 +2639,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
-class Hazard {
-public:
-    uint8_t unk00[0x28];
-    uint32_t handleRefCount;   // +0x28
-};
-
 template <class T, class H>
 class BSPointerHandle {
 public:
@@ -2735,12 +2725,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
-class Hazard {
-public:
-    uint8_t unk00[0x28];
-    uint32_t handleRefCount;   // +0x28
-};
-
 template <class T, class H>
 class BSPointerHandle {
 public:
@@ -2826,12 +2810,6 @@ namespace ns_TaskQueueInterface_QueueUpdateHazardLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-
-class Hazard {
-public:
-    uint8_t unk00[0x28];
-    uint32_t handleRefCount;   // +0x28
-};
 
 template <class T, class H>
 class BSPointerHandle {
@@ -2921,12 +2899,6 @@ namespace ns_TaskQueueInterface_QueueDetachHazardLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-
-class Hazard {
-public:
-    uint8_t unk00[0x28];
-    uint32_t handleRefCount;   // +0x28
-};
 
 template <class T, class H>
 class BSPointerHandle {

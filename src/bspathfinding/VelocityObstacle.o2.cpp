@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x1425639f0
 namespace ns_VelocityObstacle_Polygon_Read {
@@ -58,15 +59,6 @@ void VelocityObstacle::Polygon::Read(BSPathingStreamRead& arStream)
 
 // @f4 0x142563af0
 namespace ns_VelocityObstacle_Polygon_CreateDebugGeometry {
-class NiColorA
-{
-public:
-	float r;
-	float g;
-	float b;
-	float a;
-};
-
 class BSGeometryConstructor
 {
 public:

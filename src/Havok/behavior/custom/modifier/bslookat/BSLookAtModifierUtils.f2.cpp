@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x14200a250
 namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetFwd {
@@ -163,13 +164,6 @@ public:
 	uint64_t unk40;
 	uint64_t unk48;
 	uint64_t unk50;
-};
-
-// stand-in for the event property: an event id and its payload
-struct hkbEventProperty
-{
-	int m_id;                          // 0x00
-	void* m_payload;                   // 0x08
 };
 
 class BSLookAtModifier : public hkbModifier

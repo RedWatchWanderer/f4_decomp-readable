@@ -3,13 +3,10 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Pointer.h"
 
 // @f4 0x1414b0100
 namespace ns_hkStringPtr_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkStringPtr_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;

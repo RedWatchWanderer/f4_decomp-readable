@@ -10,6 +10,8 @@
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
+#include "shared/ManagedObject.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1416fcb70
 namespace ns_BSBehaviorGraphSwapUtils_InitSDM {
@@ -245,11 +247,6 @@ bool TargetHolder::BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState() co
 
 // @f4 0x1416fcd20
 namespace ns_BSBehaviorGraphSwapUtils_GetIDForContext {
-struct SubgraphIdentifier // src: PC_PDB_2019 0x1416fcd20
-{
-    unsigned __int64 ulIdentifier; // 0x0
-};
-
 struct BehaviorGraphProjectData // src: PDB 1.10.155
 {
     char pad00[0x138];
@@ -404,13 +401,6 @@ bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValu
 
 // @f4 0x1416fcf20
 namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -431,13 +421,6 @@ bool BSBehaviorGraphSwapUtils_lambda_d3ba6af6_operator_call(void* context, Manag
 
 // @f4 0x1416fcf70
 namespace ns_BSBehaviorGraphSwapUtils_lambda_d3ba6af6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -5,6 +5,14 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "shared/BoundFlags.h"
+#include "shared/CapsuleShape.h"
+#include "shared/PointShape.h"
+#include "shared/QueryFlags.h"
+#include "shared/Segment.h"
+#include "shared/SegmentSource.h"
+#include "shared/SphereShape.h"
+#include "shared/Vector3.h"
 
 // @f4 0x14099c190
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_6 {
@@ -4140,13 +4148,6 @@ namespace CombatMathUtilities
 
 // @f4 0x1409a00b0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -4159,13 +4160,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_AABB_Sph
 
 // @f4 0x1409a0220
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -4178,14 +4172,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Box_Sphe
 
 // @f4 0x1409a0250
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -4198,20 +4184,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule(
 
 // @f4 0x1409a03b0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
@@ -4225,27 +4197,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_
 
 // @f4 0x1409a03e0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
@@ -4258,13 +4209,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Capsule_
 
 // @f4 0x1409a0560
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -4277,27 +4221,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Cone_Sph
 
 // @f4 0x1409a0870
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Point_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
@@ -5473,13 +5396,6 @@ bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDis
 
 // @f4 0x1409a1710
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_AABB {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -5574,29 +5490,6 @@ bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_
 
 // @f4 0x1409a1950
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3(void* context, Segment* segment);
 
@@ -5629,29 +5522,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
 
 // @f4 0x1409a1b30
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3(void* context, Segment* segment);
 
@@ -5805,30 +5675,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a20d0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3(void* context, Segment* segment);
 
@@ -5921,30 +5767,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a2490
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
 
@@ -6037,30 +5859,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a2850
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Box_Sphere_2 {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6(void* context, Segment* segment);
 
@@ -6139,30 +5937,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a2e80
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2 {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(void* context, Segment* segment);
 
@@ -6195,29 +5969,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
 
 // @f4 0x1409a3060
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(void* context, Segment* segment);
 
@@ -6250,29 +6001,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
 
 // @f4 0x1409a32d0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_AABB(Segment* segment);
 
@@ -6305,29 +6033,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3380
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box(Segment* segment);
 
@@ -6360,29 +6065,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3430
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Capsule {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape(Segment* segment);
 
@@ -6415,29 +6097,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a34e0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone(Segment* segment);
 
@@ -6470,29 +6129,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3590
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace(Segment* segment);
 
@@ -6525,29 +6161,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3640
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point(Segment* segment);
 
@@ -6580,29 +6193,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a36f0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Sphere(Segment* segment);
 
@@ -6635,13 +6225,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a37a0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_2 {
-// A three-component vector used by the pathing code.
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 // The path query handed to the path builder: a start point, the segment
 // direction and its squared length, plus the radius of the search.
 struct PathingLocation {
@@ -6691,29 +6274,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3850
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Box_2(Segment* segment);
 
@@ -6746,29 +6306,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3a40
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Cone_2(Segment* segment);
 
@@ -6801,29 +6338,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3af0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(Segment* segment);
 
@@ -6856,29 +6370,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3ba0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Point_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2(Segment* segment);
 
@@ -6911,29 +6402,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3c50
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_AABB_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_AABB(Segment* segment);
 
@@ -6966,29 +6434,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3d00
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_Box(Segment* segment);
 
@@ -7097,29 +6542,6 @@ bool CheckIntersectionDispatcher3<SweptShape<Sphere>, Capsule>::CheckIntersectio
 
 // @f4 0x1409a3e80
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Cone_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_Cone(Segment* segment);
 
@@ -7152,29 +6574,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a3f30
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_HalfSpace_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CheckIntersection_Capsule_HalfSpace(Segment* segment);
 
@@ -7311,29 +6710,6 @@ bool CheckIntersectionDispatcher3<SweptShape<Sphere>, Point>::CheckIntersection(
 
 // @f4 0x1409a41c0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_AABB_Capsule(void* context, Segment* segment);
 
@@ -7366,13 +6742,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB
 
 // @f4 0x1409a42f0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -7385,29 +6754,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_AABB_Sph
 
 // @f4 0x1409a4400
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_Box_Capsule(void* context, Segment* segment);
 
@@ -7440,13 +6786,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_
 
 // @f4 0x1409a4500
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -7459,14 +6798,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Box_Sphe
 
 // @f4 0x1409a4530
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -7479,20 +6810,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule(
 
 // @f4 0x1409a4750
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
@@ -7506,27 +6823,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_
 
 // @f4 0x1409a4780
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
@@ -7539,29 +6835,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Capsule_
 
 // @f4 0x1409a48a0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_Cone_Capsule(void* context, Segment* segment);
 
@@ -7594,13 +6867,6 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone
 
 // @f4 0x1409a49a0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -7613,29 +6879,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Cone_Sph
 
 // @f4 0x1409a4ab0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_HalfSpace_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CheckIntersection_HalfSpace_Capsule(void* context, Segment* segment);
 
@@ -7756,27 +6999,6 @@ bool CheckIntersectionDispatcher3<Point, SweptShape<Sphere> >::CheckIntersection
 
 // @f4 0x1409a4e00
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the point lies inside the capsule.
@@ -7789,13 +7011,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Point_Ca
 
 // @f4 0x1409a4f20
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_AABB {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -7826,27 +7041,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_B
 
 // @f4 0x1409a4f90
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the sphere and the capsule overlap.
@@ -9468,40 +8662,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -9634,40 +8794,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -9803,40 +8929,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -9974,40 +9066,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -10142,40 +9200,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -10305,40 +9329,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -10471,40 +9461,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -10633,40 +9589,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -10817,40 +9739,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -10981,40 +9869,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -11148,40 +10002,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -11312,40 +10132,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -11471,40 +10257,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -11703,14 +10455,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11780,14 +10524,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11856,14 +10592,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a73f0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -11935,14 +10663,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12011,14 +10731,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a7620
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12089,14 +10801,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12165,14 +10869,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a7840
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12243,14 +10939,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12319,14 +11007,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a7a60
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12398,14 +11078,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12474,14 +11146,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a7c80
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12552,14 +11216,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12629,14 +11285,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12705,14 +11353,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a7fb0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Sphere_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12867,14 +11507,6 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12945,14 +11577,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -13022,14 +11646,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a8370
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -13192,14 +11808,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -13269,14 +11877,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a86d0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -13348,14 +11948,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -13425,14 +12017,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a8910
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -13725,14 +12309,6 @@ bool CheckIntersectionDispatcher<SweptShape<SweptShape<Cone> >, SweptShape<Box> 
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -14024,14 +12600,6 @@ bool CheckIntersectionDispatcher<SweptShape<SweptShape<Cone> >, SweptShape<Cone>
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -14102,14 +12670,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -14179,14 +12739,6 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 // @f4 0x1409a8fd0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -14551,14 +13103,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 // @f4 0x1409a9360
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2_address;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {

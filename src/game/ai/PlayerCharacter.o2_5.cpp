@@ -17,6 +17,19 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "shared/BSIRagdollDriver.h"
+#include "shared/BucketNode.h"
+#include "shared/Collector.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
+#include "shared/PointerPair.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -1169,11 +1182,6 @@ extern "C" void* sPoisoned_uValue_str;
 struct Cls {
     uint8_t unk00[0x38];
     uint32_t unk38;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Holder {
@@ -6350,12 +6358,6 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 
 // @f4 0x140ec8890
 namespace ns_PlayerCharacter_lambda_cbfdd822_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6455,13 +6457,6 @@ bool PlayerCharacter_lambda_a65e0e57_helper_func_cdecl(void* apArg)
 
 // @f4 0x140ec8b90
 namespace ns_PlayerCharacter_lambda_bd1639cd_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6482,13 +6477,6 @@ bool PlayerCharacter_lambda_bd1639cd_operator_call(void* context, ManagedObject*
 
 // @f4 0x140ec8be0
 namespace ns_PlayerCharacter_lambda_bd1639cd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6509,13 +6497,6 @@ bool PlayerCharacter_lambda_bd1639cd_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140ec8c60
 namespace ns_PlayerCharacter_lambda_4310a0a2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6536,13 +6517,6 @@ bool PlayerCharacter_lambda_4310a0a2_operator_call(void* context, ManagedObject*
 
 // @f4 0x140ec8cb0
 namespace ns_PlayerCharacter_lambda_4310a0a2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6613,12 +6587,6 @@ bool PlayerCharacter_lambda_f598849e_helper_func_cdecl(void* apArg)
 
 // @f4 0x140ec8e10
 namespace ns_PlayerCharacter_lambda_af2fce2c_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -6918,11 +6886,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -7555,7 +7518,6 @@ namespace ns_BSTArray_Add_BSTEventSource_BSMovementDataChangedEvent {
 
 class BSMovementDataChangedEvent;
 
-
 // src: PC_PDB_2019 (BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator>, layout only)
 class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -7574,13 +7536,6 @@ public:
 };
 
 class BSActiveGraphIfInactiveEvent;
-
-// src: PC_PDB_2019 (BSIRagdollDriver + BSIntrusiveRefCounted, the leading bases of BShkbAnimationGraph)
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
-};
 
 class BSIntrusiveRefCounted
 {
@@ -10584,11 +10539,6 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e
 
 // @f4 0x140ece000
 namespace ns_BGSInventoryList_ForEach_lambda_6dd04e6c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10799,20 +10749,6 @@ int BSTArray_ForEach_lambda_9c36b870(ElementList* list, void* context)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a34b04ad {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a34b04ad(PointerList* list, MatchContext* context) {
@@ -11143,11 +11079,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(Entr
 
 // @f4 0x140ece6f0
 namespace ns_BGSInventoryList_ForEach_lambda_f1ce30c4 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11350,11 +11281,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x140ece9c0
 namespace ns_BGSInventoryList_ForEach_StatInventoryVisitor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -12053,17 +11979,6 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_65b6c220(const A
 
 // @f4 0x140ecf8d0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_8f10229b {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -12687,20 +12602,6 @@ void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_093ec977<Work093ec977>
 
 // @f4 0x140ed1090
 namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -12808,20 +12709,6 @@ bool BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor(HashT
 
 // @f4 0x140ed11c0
 namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_PlayerCharacter_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {

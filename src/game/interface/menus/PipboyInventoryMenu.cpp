@@ -8,6 +8,13 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <utility>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -28,11 +35,6 @@ namespace ns_PipboyInventoryMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -57,10 +59,6 @@ bool PipboyInventoryMenu_lambda_4b841932_operator_call(void* context, Entry** it
 // @f4 0x140b8d590
 namespace ns_PipboyInventoryMenu_ctor {
 extern char PipboyInventoryMenu_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PipboySubMenu_ctor(VtableObject* object);
 
@@ -1296,11 +1294,6 @@ int PipboyInventoryMenu_lambda_566e73e7_operator_call(Target** slot)
 
 // @f4 0x140b90f10
 namespace ns_PipboyInventoryMenu_lambda_c6399665_operator_call {
-struct FixedString
-{
-    const char* data;
-};
-
 struct MovieInterface;
 
 struct MovieValue
@@ -1460,7 +1453,6 @@ inline void ReleaseManaged(MovieValue& value)
     if (static_cast<uint8_t>(value.type >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.object);
 }
-
 
 void PipboySubMenu_UpdateCSStringDataEntryIfPresent(ArgumentTable*,const FixedString*,const FixedString*,MovieValue*);
 unsigned PipboyValue_GetId(ArgumentTable*);
@@ -1778,12 +1770,6 @@ bool PriorityVisitor::PipboyInventoryMenu_lambda_7b706946_operator_call(Resource
 
 // @f4 0x140b91f00
 namespace ns_PipboyInventoryMenu_lambda_d59a570e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1851,11 +1837,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1877,13 +1858,6 @@ bool PipboyInventoryMenu_lambda_f7036093_operator_call(void* context, Entry** it
 
 // @f4 0x140b92160
 namespace ns_PipboyInventoryMenu_lambda_f7036093_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1904,13 +1878,6 @@ bool PipboyInventoryMenu_lambda_f7036093_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140b921c0
 namespace ns_PipboyInventoryMenu_lambda_c04efd60_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1931,13 +1898,6 @@ bool PipboyInventoryMenu_lambda_c04efd60_operator_call(void* context, ManagedObj
 
 // @f4 0x140b92210
 namespace ns_PipboyInventoryMenu_lambda_c04efd60_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2045,12 +2005,6 @@ bool PipboyInventoryMenu_lambda_6ed4ea95_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b923c0
 namespace ns_PipboyInventoryMenu_lambda_28d687ca_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2084,12 +2038,6 @@ int PipboyInventoryMenu_lambda_04407c21_operator_call(void* apArg1)
 
 // @f4 0x140b92460
 namespace ns_PipboyInventoryMenu_lambda_47259300_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2195,13 +2143,6 @@ uint32_t ItemArray::BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_a
 
 // @f4 0x140b92590
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68 {
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

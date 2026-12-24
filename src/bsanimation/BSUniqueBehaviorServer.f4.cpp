@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141717890
 namespace ns_UniqueBehaviorServer_KillSDM {
@@ -635,7 +636,6 @@ struct GraphArray {
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_hkbBehaviorGraph_NoOpPreviousValueFunctor(void *, void *, unsigned, hkbBehaviorGraph *const &,
                           hkbBehaviorGraph *const &,
                           NoOpPreviousValueFunctor &);
@@ -925,7 +925,6 @@ template <class V> struct BehaviorMap {
 };
 typedef BehaviorMap<BehaviorGraphCounts> GraphTable;
 typedef GraphTable::Slot GraphEntry;
-struct NoOpPreviousValueFunctor {};
 // Entry allocation receives the kernel and its slot array. Growth takes the kernel alone.
 extern GraphEntry *BSTScatterTableKernel_GetNewEntry_UniqueBehaviorServerHelper(GraphTable *, GraphEntry *);
 extern void BSTScatterTableBase_Rehash_UniqueBehaviorServerHelper(GraphTable *);

@@ -8,6 +8,11 @@
 #include "BSSpinLock.h"
 #include <stdarg.h>
 #include <windows.h>
+#include "shared/AllocInfo.h"
+#include "shared/Matrix3x4.h"
+#include "shared/Pointer.h"
+#include "shared/TableType.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x14242ff30
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
@@ -565,13 +570,6 @@ intptr_t VGHash::findIndexCore<VectorGlyphKey>(const VectorGlyphKey& key, size_t
 
 // @f4 0x142431380
 namespace ns_Scaleform_ArrayBase_ctor_uchar {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_uchar(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -584,13 +582,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_uchar(TargetStruct* self)
 
 // @f4 0x1424313a0
 namespace ns_Scaleform_ArrayBase_ctor_float {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -625,13 +616,6 @@ PointerTriple* PointerTriple::Scaleform_ArrayData_ctor_uchar()
 
 // @f4 0x1424313e0
 namespace ns_Scaleform_ArrayData_ctor_float {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -644,13 +628,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_float(TargetStruct* self)
 
 // @f4 0x142431400
 namespace ns_Scaleform_ArrayDataBase_ctor_uchar {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_uchar(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -663,13 +640,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_uchar(TargetStruct* self)
 
 // @f4 0x142431420
 namespace ns_Scaleform_ArrayDataBase_ctor_float {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_float(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -682,13 +652,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_float(TargetStruct* self)
 
 // @f4 0x142431440
 namespace ns_Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayDefaultPolicy_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayDefaultPolicy_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -701,13 +664,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_POD_unsigned_char_75_Scaleform_ArrayD
 
 // @f4 0x142431460
 namespace ns_Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPolicy_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_POD_float_2_Scaleform_ArrayDefaultPolicy_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -764,13 +720,6 @@ extern "C" TargetStruct* Scaleform_ArrayPagedLH_POD_ctor(TargetStruct* self)
 
 // @f4 0x1424314c0
 namespace ns_Scaleform_ArrayUnsafeBase_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayUnsafeBase_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -783,13 +732,6 @@ extern "C" TargetStruct* Scaleform_ArrayUnsafeBase_ctor(TargetStruct* self)
 
 // @f4 0x1424314e0
 namespace ns_Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_UpdateDesc_2_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_UpdateDesc_2_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -802,10 +744,6 @@ extern "C" TargetStruct* Scaleform_ArrayUnsafeLH_POD_Scaleform_Render_Texture_Up
 
 // @f4 0x142431500
 namespace ns_Scaleform_HashSet_ctor_VectorGlyphShape {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_VectorGlyphShape(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -815,10 +753,6 @@ Pointer* Scaleform_HashSet_ctor_VectorGlyphShape(Pointer* ptr)
 
 // @f4 0x142431510
 namespace ns_Scaleform_HashSetBase_ctor_VectorGlyphShape {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_VectorGlyphShape(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -828,10 +762,6 @@ Pointer* Scaleform_HashSetBase_ctor_VectorGlyphShape(Pointer* ptr)
 
 // @f4 0x142431520
 namespace ns_Scaleform_HashSetLH_ctor_Ptr {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetLH_ctor_Ptr(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -9613,10 +9543,6 @@ void Scaleform_Render_GlyphCache_recursiveBlur(FilterContext* context, Surface* 
 
 // @f4 0x14243a600
 namespace ns_Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 struct MemoryHeap {
     virtual void v0();
     virtual void v1();
@@ -9665,11 +9591,6 @@ struct Entry {
         if (Value.pObject) { Value.pObject->refBase.Release(); }
         NextInChain = -2;
     }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -9764,11 +9685,6 @@ void init_Scaleform_Render_RasterGlyphVertex_Format()
 
 // @f4 0x142b37ea0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_GlyphCache {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

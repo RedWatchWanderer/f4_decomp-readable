@@ -7,6 +7,7 @@
 #include "MagicTarget.h"
 #include "Setting.h"
 #include "TESFileContainer.h"
+#include "shared/IMenu.h"
 
 // @f4 0x140b42670
 namespace ns_LooksMenu_ComputeWeightPoint {
@@ -597,10 +598,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class LooksMenu : public IMenu {

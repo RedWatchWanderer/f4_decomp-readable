@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include <string.h>
 #include <new>
+#include "shared/TESRegionList.h"
 
 // @f4 0x14010e450
 namespace ns_TESDataHandler_dtor {
@@ -131,11 +132,6 @@ public:
 class TESObjectCELL;
 class BGSAddonNode;
 class TESObjectList;
-
-class TESRegionList {
-public:
-    virtual ~TESRegionList();
-};
 
 class TESRegionDataManager {
 public:

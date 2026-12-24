@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141353a70
 namespace ns_GameScript_SavePatcher_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char GameScript_SavePatcher_vftable[];
 void BSScript_ISavePatcherInterface_dtor(DispatchObject* self);
 

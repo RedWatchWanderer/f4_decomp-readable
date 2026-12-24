@@ -10,6 +10,15 @@
 #include <atomic>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BucketNode.h"
+#include "shared/ChainTarget.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141cc0a30
 namespace ns_BSAttachTechniques_AttachTechniqueInput_dtor {
@@ -202,10 +211,6 @@ namespace BSAttachTechniques {
     class BSAttachTechnique;
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -366,27 +371,10 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
 {
     return a_lhs.pData == a_rhs.pData;
 }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -486,20 +474,6 @@ BSAttachTechniques::BSAttachTechnique* BSAttachTechniques::GetTechnique(BSFixedS
 
 // @f4 0x141cc0d50
 namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -627,14 +601,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterEntry* 
 
 // @f4 0x141cc0f30
 namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -708,16 +674,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques(ArrayAllocator*, 
 
 // @f4 0x141cc10c0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSAttachTechniques {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -733,12 +689,6 @@ void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target
 
 // @f4 0x141cc1120
 namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -938,13 +888,6 @@ void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table)
 
 // @f4 0x141cc1410
 namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

@@ -15,6 +15,7 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141bcdab0
 namespace ns_NiSkinInstance_CreateClone {
@@ -1971,13 +1972,6 @@ void NiSkinInstance_operator_delete(void* block)
 
 // @f4 0x141bcee70
 namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2034,13 +2028,6 @@ RefCell42a* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(RefCell42a* se
 
 // @f4 0x141bceef0
 namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -23,21 +23,29 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <type_traits>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14080bea0
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -57,13 +65,6 @@ bool BGSSynchronizedAnimationManager_lambda_3917b636_operator_call(const Registr
 
 // @f4 0x14080bef0
 namespace ns_BGSSynchronizedAnimationManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1865,10 +1866,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1878,11 +1875,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 template <>
@@ -1897,19 +1889,6 @@ struct BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>
 };
 
 inline bool operator==(const SubgraphIdentifier& arLhs, const SubgraphIdentifier& arRhs) { return arLhs.ulIdentifier == arRhs.ulIdentifier; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -2057,7 +2036,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -2124,7 +2102,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -2537,17 +2514,6 @@ int BGSSynchronizedAnimationManager_lambda_7be37b06_operator_call(Holder* holder
 namespace ns_BGSSynchronizedAnimationManager_lambda_45a9deeb_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -2567,17 +2533,6 @@ bool BGSSynchronizedAnimationManager_lambda_45a9deeb_operator_call(const Registr
 // @f4 0x140814380
 namespace ns_BGSSynchronizedAnimationManager_lambda_0bb2ccd4_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -2629,11 +2584,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2655,13 +2605,6 @@ bool BGSSynchronizedAnimationManager_lambda_85f37cfc_operator_call(void* context
 
 // @f4 0x1408144d0
 namespace ns_BGSSynchronizedAnimationManager_lambda_85f37cfc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2682,12 +2625,6 @@ bool BGSSynchronizedAnimationManager_lambda_85f37cfc_helper_func_cdecl(ManagedOb
 
 // @f4 0x1408145b0
 namespace ns_BGSSynchronizedAnimationManager_lambda_977fa0c9_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2724,12 +2661,6 @@ uint32_t BGSSynchronizedAnimationManager_lambda_8736ed3c_operator_call(VisitedIt
 
 // @f4 0x140814630
 namespace ns_BGSSynchronizedAnimationManager_lambda_17f6302a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3296,15 +3227,8 @@ static inline unsigned int SceneEventHash(BSFixedString const& aKey)
     return hash;
 }
 
-struct BSTScatterTableDefaultKVStorage {
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 template <class Key, class Value, class Storage>
@@ -3999,21 +3923,6 @@ bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrap
 
 // @f4 0x140815900
 namespace ns_BSTScatterTableBase_KillTable_uint_SyncData {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4054,21 +3963,6 @@ void BSTScatterTableBase_KillTable_uint_SyncData(PoolOwner* owner, void (*releas
 
 // @f4 0x1408159c0
 namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4350,19 +4244,6 @@ bool BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(HashTable* ta
 
 // @f4 0x140815dc0
 namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -4546,14 +4427,6 @@ void BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableKernel(Object* o
 
 // @f4 0x140816130
 namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4572,14 +4445,6 @@ void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKe
 
 // @f4 0x1408161c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5842,12 +5707,6 @@ void SyncData_dtor(Record* record)
 
 // @f4 0x140817b60
 namespace ns_BSTSmartPointer_operator_assign_BGSSynchronizedAnimationInstance {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -6145,10 +6004,6 @@ extern char BSTEventSink_BSTransformDeltaEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSTransformDeltaEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6469,10 +6324,6 @@ extern char ISynchronizedAnimationSingleton_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ISynchronizedAnimationSingleton_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8166,12 +8017,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Su
 
 // @f4 0x140819e20
 namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -8404,13 +8249,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_uint_SyncData(Entry* entr
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -8443,13 +8281,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 // @f4 0x14081a160
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSynchronizedAnimationManager {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -9086,13 +8917,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -9183,13 +9007,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -10237,16 +10054,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManage
 
 // @f4 0x14081ba10
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_SyncData(HashMap* map);
@@ -10271,15 +10078,6 @@ void BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableHeapAllocator(Ha
 
 // @f4 0x14081baa0
 namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(HashMap* map);
@@ -10297,15 +10095,6 @@ void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableHe
 
 // @f4 0x14081bb30
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager(HashMap* map);

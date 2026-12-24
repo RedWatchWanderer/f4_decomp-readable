@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2e480
 namespace ns_NiPosKey_RegisterLoader {
@@ -266,11 +267,6 @@ void NiPosKey_FillDerivedVals()
 namespace ns_NiPosKey_Interpolate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:
@@ -291,11 +287,6 @@ void NiPosKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKey*
 namespace ns_NiPosKey_InterpolateD1 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:
@@ -316,11 +307,6 @@ void NiPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* /*startKe
 namespace ns_NiPosKey_InterpolateD2 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <new>
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
 
 // @f4 0x14252ea00
 namespace ns_MovementPathManagerAgentStaticAvoider_AddRestrictionsForRepath {
@@ -210,16 +212,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

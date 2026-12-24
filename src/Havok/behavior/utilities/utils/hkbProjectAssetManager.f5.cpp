@@ -2,6 +2,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14198e890
 #pragma push_macro("HKB_DECLARE_NON_REF_ALLOCATOR")
@@ -41,10 +42,6 @@ extern "C" const hkClass hkbCharacterDataClass;
 
 extern "C" int __cdecl hkError_messageWarning(int id, const char* description, const char* file, int line);
 extern "C" void __cdecl hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(void* map, Dummy* it, hkUlong val);
-
-struct hkStringMapOperations
-{
-};
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
 class hkCachedHashMap

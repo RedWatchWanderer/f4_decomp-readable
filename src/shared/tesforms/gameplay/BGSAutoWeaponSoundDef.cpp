@@ -8,6 +8,9 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -1355,10 +1358,6 @@ extern char BSISoundDescriptor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundDescriptor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1923,26 +1922,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BGSSoundDescriptor {
 // src: PC_PDB_2019 0x1402ccd30
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BGSSoundDescriptor;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BGSSoundDescriptor;

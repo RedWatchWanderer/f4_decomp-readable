@@ -5,6 +5,10 @@
 #include <new>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140370730
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -65,22 +69,6 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(S
 
 // @f4 0x140370880
 namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFadeNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -190,16 +178,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
 
 // @f4 0x140370b30
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiPointer_NiNode(HashMap* map);
@@ -224,15 +202,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllo
 
 // @f4 0x140370bc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFadeNode(HashMap* map);
@@ -1200,11 +1169,6 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_
 struct Cls {
     uint8_t unk00[0x60480];
     void* unk60480;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct RefCounted2 {

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include <memory>
 #include "TESForm.h"
+#include "shared/IMenu.h"
 
 // @f4 0x140c00ab0
 namespace ns_Workshop_CaravanMenu_ctor {
@@ -1589,10 +1590,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class Workshop_CaravanMenu : public IMenu {

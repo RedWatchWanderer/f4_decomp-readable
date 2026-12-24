@@ -15,6 +15,18 @@
 #include <stddef.h>
 #include <string.h>
 #include <float.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/NullPtr_.h"
+#include "shared/Range2_.h"
+#include "shared/Range2_b.h"
+#include "shared/Zero_.h"
 
 // @f4 0x141107740
 namespace ns_CombatBehaviorContextFindAttackLocation_Enter {
@@ -221,11 +233,6 @@ struct BSTScatterTableEntry;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 
@@ -477,7 +484,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: PC_PDB_2019 CombatBehaviorContext<T>
 template <class T>
@@ -1355,8 +1361,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -1635,10 +1639,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -1668,13 +1668,6 @@ public:
     char data[0xb8];
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -2224,18 +2217,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
-
 template <class T>
 class BSTSingletonImplicit {
 public:
@@ -2436,13 +2417,6 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 };
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -2529,10 +2503,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
 };
 
 // Finds a place to attack from near an ally.  src: PC_PDB_2019 CombatBehaviorFindAllyAttackLocation
@@ -2629,13 +2599,6 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 };
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -2722,10 +2685,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
 };
 
 // Finds a place to attack from while holding a position.  src: PC_PDB_2019 CombatBehaviorFindHoldPositionAttackLocation

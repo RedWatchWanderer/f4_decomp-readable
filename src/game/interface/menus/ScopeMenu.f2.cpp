@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x140bb6df0
 namespace ns_ScopeMenu_ctor {
@@ -54,10 +55,6 @@ protected:
   unsigned inputState, platform;
   unsigned char ucDepthPriority;
   int eInputContext;
-};
-class BSGFxShaderFXTarget {
-public:
-  virtual ~BSGFxShaderFXTarget();
 };
 struct ShaderTargets : public BSTArrayHeapAllocator, public BSTArrayBase {
   void Append(BSGFxShaderFXTarget *target) {

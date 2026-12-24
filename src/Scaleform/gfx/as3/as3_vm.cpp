@@ -6,6 +6,13 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <atomic>
+#include "shared/ConstructedObject.h"
+#include "shared/Less.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member28_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/Pointer.h"
+#include "shared/TableType.h"
 
 // @f4 0x142050370
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -2367,9 +2374,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Object 
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_Object(void* a_first, void* a_last, Less a_pred)
@@ -2384,9 +2388,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Classes_UserDefined 
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Class(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Classes_UserDefined(void* a_first, void* a_last, Less a_pred)
@@ -2400,9 +2401,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_XMLList
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_XMLList: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -2510,9 +2508,6 @@ namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_CheckTypeTF {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_PickUnsafe_CheckTypeTF(void* a_first, void* a_last, Less a_pred)
@@ -2526,9 +2521,6 @@ namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_Func
 // Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_Instances_Function: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_PickUnsafe_Function. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_PickUnsafe_Function(void* a_first, void* a_last, Less a_pred);
 
@@ -2611,9 +2603,6 @@ namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_UserDefinedFun
 // Scaleform_GFx_AS3_Value_PickUnsafe_Scaleform_GFx_AS3_UserDefinedFunction: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_PickUnsafe_FunctionBase. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_PickUnsafe_FunctionBase(void* a_first, void* a_last, Less a_pred);
 
@@ -3484,8 +3473,6 @@ struct Entry {
         NextInChain = -2;
     }
 };
-
-struct TableType { uintptr_t EntryCount; uintptr_t SizeMask; };
 
 struct HashSetBase {
     TableType* pTable;
@@ -4602,11 +4589,6 @@ struct Entry {
     template<class K>
     __forceinline Entry(const K& k, intptr_t next) : NextInChain(next), Value(k) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -5779,11 +5761,6 @@ struct Entry {
     template<class K>
     __forceinline Entry(const K& k, intptr_t next) : NextInChain(next), Value(k) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -7383,11 +7360,6 @@ struct Entry {
     template<class K>
     __forceinline Entry(const K& k, intptr_t next) : NextInChain(next), Value(k) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -10653,11 +10625,6 @@ TargetObject* Scaleform_ArrayLH_POD_ctor_uint64(TargetObject* self, SourceObject
 namespace ns_Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor {
 struct Object;
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -10683,12 +10650,6 @@ Object* Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor(Object*
 
 // @f4 0x14205a8a0
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_ContextData_ImplMixin {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(ConstructedObject* object);
 
@@ -11713,10 +11674,6 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Abc_AS3_All_2(uint64_t arg1, uint64_t a
 
 // @f4 0x14205b3a0
 namespace ns_Scaleform_HashSet_ctor_ParagraphFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_ParagraphFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11726,10 +11683,6 @@ Pointer* Scaleform_HashSet_ctor_ParagraphFormat(Pointer* ptr)
 
 // @f4 0x14205b3b0
 namespace ns_Scaleform_HashSet_ctor_TextFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_TextFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11739,10 +11692,6 @@ Pointer* Scaleform_HashSet_ctor_TextFormat(Pointer* ptr)
 
 // @f4 0x14205b3c0
 namespace ns_Scaleform_HashSet_ctor_AutoPtr {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_AutoPtr(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11752,10 +11701,6 @@ Pointer* Scaleform_HashSet_ctor_AutoPtr(Pointer* ptr)
 
 // @f4 0x14205b3d0
 namespace ns_Scaleform_HashSet_ctor_Function {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_Function(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11765,10 +11710,6 @@ Pointer* Scaleform_HashSet_ctor_Function(Pointer* ptr)
 
 // @f4 0x14205b3e0
 namespace ns_Scaleform_HashSet_ctor_int64 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_int64(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11778,10 +11719,6 @@ Pointer* Scaleform_HashSet_ctor_int64(Pointer* ptr)
 
 // @f4 0x14205b3f0
 namespace ns_Scaleform_HashSet_ctor_WeakProxy {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_WeakProxy(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11805,10 +11742,6 @@ Scaleform_HashSet_ctor_MovieDefImpl_Object* Scaleform_HashSet_ctor_MovieDefImpl(
 
 // @f4 0x14205b410
 namespace ns_Scaleform_HashSet_ctor_Object {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_Object(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11818,10 +11751,6 @@ Pointer* Scaleform_HashSet_ctor_Object(Pointer* ptr)
 
 // @f4 0x14205b420
 namespace ns_Scaleform_HashSet_ctor_AbcMultinameHash {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_AbcMultinameHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11831,10 +11760,6 @@ Pointer* Scaleform_HashSet_ctor_AbcMultinameHash(Pointer* ptr)
 
 // @f4 0x14205b430
 namespace ns_Scaleform_HashSet_ctor_ulong_ASStringNodePtrHashFunc {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_ulong_ASStringNodePtrHashFunc(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11844,10 +11769,6 @@ Pointer* Scaleform_HashSet_ctor_ulong_ASStringNodePtrHashFunc(Pointer* ptr)
 
 // @f4 0x14205b440
 namespace ns_Scaleform_HashSet_ctor_ASString {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_ASString(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11857,10 +11778,6 @@ Pointer* Scaleform_HashSet_ctor_ASString(Pointer* ptr)
 
 // @f4 0x14205b450
 namespace ns_Scaleform_HashSet_ctor_Abc {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_Abc(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11870,10 +11787,6 @@ Pointer* Scaleform_HashSet_ctor_Abc(Pointer* ptr)
 
 // @f4 0x14205b460
 namespace ns_Scaleform_HashSet_ctor_HashsetEntry {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_HashsetEntry(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11883,10 +11796,6 @@ Pointer* Scaleform_HashSet_ctor_HashsetEntry(Pointer* ptr)
 
 // @f4 0x14205b470
 namespace ns_Scaleform_HashSet_ctor_SPtr_GASRefCountBase {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_SPtr_GASRefCountBase(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11896,10 +11805,6 @@ Pointer* Scaleform_HashSet_ctor_SPtr_GASRefCountBase(Pointer* ptr)
 
 // @f4 0x14205b480
 namespace ns_Scaleform_HashSet_ctor_GlobalObjectScript {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_GlobalObjectScript(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11909,10 +11814,6 @@ Pointer* Scaleform_HashSet_ctor_GlobalObjectScript(Pointer* ptr)
 
 // @f4 0x14205b490
 namespace ns_Scaleform_HashSetBase_ctor_ParagraphFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_ParagraphFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11922,10 +11823,6 @@ Pointer* Scaleform_HashSetBase_ctor_ParagraphFormat(Pointer* ptr)
 
 // @f4 0x14205b4a0
 namespace ns_Scaleform_HashSetBase_ctor_TextFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_TextFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11935,10 +11832,6 @@ Pointer* Scaleform_HashSetBase_ctor_TextFormat(Pointer* ptr)
 
 // @f4 0x14205b4b0
 namespace ns_Scaleform_HashSetBase_ctor_AutoPtr {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_AutoPtr(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11948,10 +11841,6 @@ Pointer* Scaleform_HashSetBase_ctor_AutoPtr(Pointer* ptr)
 
 // @f4 0x14205b4c0
 namespace ns_Scaleform_HashSetBase_ctor_Function {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_Function(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11961,10 +11850,6 @@ Pointer* Scaleform_HashSetBase_ctor_Function(Pointer* ptr)
 
 // @f4 0x14205b4d0
 namespace ns_Scaleform_HashSetBase_ctor_int64 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_int64(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11974,10 +11859,6 @@ Pointer* Scaleform_HashSetBase_ctor_int64(Pointer* ptr)
 
 // @f4 0x14205b4e0
 namespace ns_Scaleform_HashSetBase_ctor_WeakProxy {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_WeakProxy(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -11987,10 +11868,6 @@ Pointer* Scaleform_HashSetBase_ctor_WeakProxy(Pointer* ptr)
 
 // @f4 0x14205b4f0
 namespace ns_Scaleform_HashSetBase_ctor_MovieDefImpl {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_MovieDefImpl(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12000,10 +11877,6 @@ Pointer* Scaleform_HashSetBase_ctor_MovieDefImpl(Pointer* ptr)
 
 // @f4 0x14205b500
 namespace ns_Scaleform_HashSetBase_ctor_Object {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_Object(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12013,10 +11886,6 @@ Pointer* Scaleform_HashSetBase_ctor_Object(Pointer* ptr)
 
 // @f4 0x14205b510
 namespace ns_Scaleform_HashSetBase_ctor_AbcMultinameHash {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_AbcMultinameHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12026,10 +11895,6 @@ Pointer* Scaleform_HashSetBase_ctor_AbcMultinameHash(Pointer* ptr)
 
 // @f4 0x14205b520
 namespace ns_Scaleform_HashSetBase_ctor_ClassTraits {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_ClassTraits(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12039,10 +11904,6 @@ Pointer* Scaleform_HashSetBase_ctor_ClassTraits(Pointer* ptr)
 
 // @f4 0x14205b530
 namespace ns_Scaleform_HashSetBase_ctor_bool {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_bool(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12052,10 +11913,6 @@ Pointer* Scaleform_HashSetBase_ctor_bool(Pointer* ptr)
 
 // @f4 0x14205b540
 namespace ns_Scaleform_HashSetBase_ctor_ulong_ASStringNodePtrHashFunc {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_ulong_ASStringNodePtrHashFunc(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12065,10 +11922,6 @@ Pointer* Scaleform_HashSetBase_ctor_ulong_ASStringNodePtrHashFunc(Pointer* ptr)
 
 // @f4 0x14205b550
 namespace ns_Scaleform_HashSetBase_ctor_MovieImpl {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_MovieImpl(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12078,10 +11931,6 @@ Pointer* Scaleform_HashSetBase_ctor_MovieImpl(Pointer* ptr)
 
 // @f4 0x14205b560
 namespace ns_Scaleform_HashSetBase_ctor_Value_ASStringHashFunctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_Value_ASStringHashFunctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12091,10 +11940,6 @@ Pointer* Scaleform_HashSetBase_ctor_Value_ASStringHashFunctor(Pointer* ptr)
 
 // @f4 0x14205b570
 namespace ns_Scaleform_HashSetBase_ctor_Abc {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_Abc(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12104,10 +11949,6 @@ Pointer* Scaleform_HashSetBase_ctor_Abc(Pointer* ptr)
 
 // @f4 0x14205b580
 namespace ns_Scaleform_HashSetBase_ctor_HashsetEntry {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_HashsetEntry(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12117,10 +11958,6 @@ Pointer* Scaleform_HashSetBase_ctor_HashsetEntry(Pointer* ptr)
 
 // @f4 0x14205b590
 namespace ns_Scaleform_HashSetBase_ctor_SPtr_GASRefCountBase {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_SPtr_GASRefCountBase(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12130,10 +11967,6 @@ Pointer* Scaleform_HashSetBase_ctor_SPtr_GASRefCountBase(Pointer* ptr)
 
 // @f4 0x14205b5a0
 namespace ns_Scaleform_HashSetBase_ctor_GlobalObjectScript {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_GlobalObjectScript(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12143,10 +11976,6 @@ Pointer* Scaleform_HashSetBase_ctor_GlobalObjectScript(Pointer* ptr)
 
 // @f4 0x14205b5b0
 namespace ns_Scaleform_HashSetBase_ctor_ASString_AllocatorDH {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_ASString_AllocatorDH(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12216,10 +12045,6 @@ LinkAndValue* LinkAndValue::Scaleform_HashSetDH_ctor_ASString(void* a_value)
 
 // @f4 0x14205b5f0
 namespace ns_Scaleform_HashSetLH_ctor_ParagraphFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetLH_ctor_ParagraphFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12229,10 +12054,6 @@ Pointer* Scaleform_HashSetLH_ctor_ParagraphFormat(Pointer* ptr)
 
 // @f4 0x14205b600
 namespace ns_Scaleform_HashSetLH_ctor_TextFormat {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetLH_ctor_TextFormat(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12242,10 +12063,6 @@ Pointer* Scaleform_HashSetLH_ctor_TextFormat(Pointer* ptr)
 
 // @f4 0x14205b610
 namespace ns_Scaleform_HashSetLH_ctor_GASRefCountBase {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetLH_ctor_GASRefCountBase(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12255,10 +12072,6 @@ Pointer* Scaleform_HashSetLH_ctor_GASRefCountBase(Pointer* ptr)
 
 // @f4 0x14205b620
 namespace ns_Scaleform_HashSetLH_ctor_Instances {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetLH_ctor_Instances(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12268,10 +12081,6 @@ Pointer* Scaleform_HashSetLH_ctor_Instances(Pointer* ptr)
 
 // @f4 0x14205b630
 namespace ns_Scaleform_HashSetUncachedLH_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetUncachedLH_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12281,10 +12090,6 @@ Pointer* Scaleform_HashSetUncachedLH_ctor(Pointer* ptr)
 
 // @f4 0x14205b640
 namespace ns_Scaleform_HashUncachedLH_ctor_int {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashUncachedLH_ctor_int(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12294,10 +12099,6 @@ Pointer* Scaleform_HashUncachedLH_ctor_int(Pointer* ptr)
 
 // @f4 0x14205b650
 namespace ns_Scaleform_HashUncachedLH_ctor_int64 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashUncachedLH_ctor_int64(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12307,10 +12108,6 @@ Pointer* Scaleform_HashUncachedLH_ctor_int64(Pointer* ptr)
 
 // @f4 0x14205b660
 namespace ns_Scaleform_HashUncachedLH_ctor_MovieDefImpl {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashUncachedLH_ctor_MovieDefImpl(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12320,10 +12117,6 @@ Pointer* Scaleform_HashUncachedLH_ctor_MovieDefImpl(Pointer* ptr)
 
 // @f4 0x14205b670
 namespace ns_Scaleform_HashUncachedLH_ctor_Ptr {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashUncachedLH_ctor_Ptr(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12333,10 +12126,6 @@ Pointer* Scaleform_HashUncachedLH_ctor_Ptr(Pointer* ptr)
 
 // @f4 0x14205b680
 namespace ns_Scaleform_HashUncachedLH_ctor_ASString {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashUncachedLH_ctor_ASString(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -12714,11 +12503,6 @@ uint64_t* CopyQword0To0And8To8And10To10And18To18(uint64_t* dest, const uint64_t*
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_int64 {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -12739,11 +12523,6 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_Object_DynAttrsKe
 // @f4 0x14205b8c0
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_NodeRef {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -13368,11 +13147,6 @@ extern "C" Src* Scaleform_HashsetNodeEntry_ctor_GFx_MovieDefImpl_AS3_All(Src* se
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_int64 {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -13392,11 +13166,6 @@ Object* Scaleform_HashsetNodeEntry_ctor_GFx_ASString_AS3_Value_ASStringHashFunct
 // @f4 0x14205bf20
 namespace ns_Scaleform_HashsetNodeEntry_ctor_ASString_Value_ASStringHashFunctor_NodeRef {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -19102,11 +18871,6 @@ struct Arg1
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
-};
-
-struct Member10_Object
-{
-	char data[0x8];
 };
 
 struct Object

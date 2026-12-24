@@ -2,17 +2,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c518b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiStepPosKey_Interpolate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:

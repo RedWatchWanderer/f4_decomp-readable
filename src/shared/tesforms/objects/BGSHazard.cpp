@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
 
 // @f4 0x1402ee370
 namespace ns_BGSHazard_lambda_3763db3e_ctor {
@@ -77,13 +80,6 @@ bool BGSHazard_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1402ee430
 namespace ns_BGSHazard_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -828,13 +824,6 @@ bool BGSHazard_lambda_4ddbb828_helper_func_cdecl(void** handle)
 
 // @f4 0x1402ef220
 namespace ns_BGSHazard_lambda_55c80bbc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -855,13 +844,6 @@ bool BGSHazard_lambda_55c80bbc_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1402ef270
 namespace ns_BGSHazard_lambda_55c80bbc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -882,13 +864,6 @@ bool BGSHazard_lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1402ef2f0
 namespace ns_BGSHazard_lambda_c4b19af5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -909,13 +884,6 @@ bool BGSHazard_lambda_c4b19af5_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1402ef340
 namespace ns_BGSHazard_lambda_c4b19af5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1103,16 +1071,6 @@ namespace ns_BGSHazard_scalar_deleting_dtor {
 // BGSHazard_scalar_deleting_dtor: BGSHazard, virtual function slot 0 (the deleting
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <stddef.h>
+#include "shared/IOTask.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -2027,18 +2028,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_MID,
     IO_TASK_PRIORITY_LOW,
     IO_TASK_PRIORITY_VERY_LOW
-};
-
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint32_t uiState;
-    uint8_t pad0C[3];
-    uint8_t ePriority;
-    uint8_t pad10[0x20];
-    volatile long iRefCount;
-    uint8_t pad34[0xc];
 };
 
 class QueuedFile : public IOTask {

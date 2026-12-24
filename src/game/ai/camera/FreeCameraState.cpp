@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/Member38_Object.h"
 
 // @f4 0x1412452b0
 namespace ns_FreeCameraState_dtor {
@@ -153,11 +154,6 @@ struct Localm38
 struct Member34_Object
 {
 	char data[0x4];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object

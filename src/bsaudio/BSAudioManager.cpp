@@ -15,6 +15,38 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "shared/ArenaPage.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BlockTree.h"
+#include "shared/BucketNode.h"
+#include "shared/CategoryFadeDesc.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/FactoryCreator.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapCtl.h"
+#include "shared/InitializedOwner.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member18_Object.h"
+#include "shared/Member20_Object.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ObjectArena.h"
+#include "shared/OwnedObject.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Sound.h"
+#include "shared/TreeBlock.h"
+#include "shared/Visitor.h"
 
 // @f4 0x141ac8b60
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -1117,9 +1149,6 @@ class BSISoundOutputModel;     // src: PDB 1.10.155
 
 // CRC of the object pointer, written to apCRC.  src: PC_PDB_2019 0x141b10830
 void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, NiAVObject const* apValue, unsigned int auiSeed);
-
-// Value functor that drops the value it replaced.  src: PC_PDB_2019
-struct NoOpPreviousValueFunctor {};
 
 // Stores aKey/aValue in the entry the hash selects.  src: PC_PDB_2019 0x141ada930
 char BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_NoOpPreviousValueFunctor(void* apKernel, void* apEntries, unsigned int auiHash,
@@ -4629,12 +4658,6 @@ uint32_t Visitor::BSAudioManager_lambda_3aa5bda0_operator_call(uint64_t key, Ent
 
 // @f4 0x141ad44f0
 namespace ns_BSAudioManager_lambda_971cc72a_operator_call {
-// src: reasoned layout: a float at +0xa4
-struct Sound {
-    char unk00[0xa4];
-    float volume;  // a4
-};
-
 void BSGameSound_SetVolume(void* sound, float value);
 
 // src: reasoned; reapplies the sound +0xa4 value through BSGameSound_SetVolume; returns 1 (a visitor). Name unknown.
@@ -4647,12 +4670,6 @@ int BSAudioManager_lambda_971cc72a_operator_call(void* unused, Sound* sound)
 
 // @f4 0x141ad4520
 namespace ns_BSAudioManager_lambda_971cc72a_helper_func_cdecl {
-// src: reasoned layout: a float at +0xa4
-struct Sound {
-    char unk00[0xa4];
-    float volume;  // a4
-};
-
 void BSGameSound_SetVolume(void* sound, float value);
 
 // src: reasoned; reapplies the sound +0xa4 value through BSGameSound_SetVolume; returns 1. Name unknown.
@@ -5132,12 +5149,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
-
 namespace BSCRC32
 {
     // src: PDB 1.10.155 (function templates CRC: the four-byte form, the eight-byte form and the one that picks by size)
@@ -5460,12 +5471,6 @@ int BSAudioManager_lambda_523efaab_operator_call(const Visitor* visitor, void* i
 
 // @f4 0x141ad5120
 namespace ns_BSAudioManager_lambda_9a9c7dad_operator_call {
-// src: reasoned layout: a float at +0xa4
-struct Sound {
-    char unk00[0xa4];
-    float volume;  // a4
-};
-
 void BSGameSound_SetVolume(void* sound, float value);
 
 // src: reasoned; reapplies the sound +0xa4 value through BSGameSound_SetVolume; returns 1 (a visitor, third argument). Name unknown.
@@ -5478,12 +5483,6 @@ int BSAudioManager_lambda_9a9c7dad_operator_call(void* unused0, void* unused1, S
 
 // @f4 0x141ad5150
 namespace ns_BSAudioManager_lambda_9a9c7dad_helper_func_cdecl {
-// src: reasoned layout: a float at +0xa4
-struct Sound {
-    char unk00[0xa4];
-    float volume;  // a4
-};
-
 void BSGameSound_SetVolume(void* sound, float value);
 
 // src: reasoned; reapplies the sound +0xa4 value through BSGameSound_SetVolume; returns 1 (a second visitor). Name unknown.
@@ -6138,10 +6137,6 @@ extern "C" {
     void __fastcall SyncedSeekInfo_scalar_deleting_dtor(void* p, uint32_t flags);
 }
 
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
 
@@ -6238,10 +6233,6 @@ extern "C" {
     void __fastcall MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
     void __fastcall BSTScatterTableKernel_DestructEntry_VolumeFadeDesc(void* entry);
 }
-
-struct RefObj {
-    volatile long refCount;
-};
 
 struct SmartPtr {
     RefObj* ptr;
@@ -6707,11 +6698,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& crc, unsigned int key, unsigned int seed);
 }
 
-struct CategoryFadeDesc
-{
-    long refCount;
-};
-
 struct CategoryFadePtr
 {
     CategoryFadeDesc* ptr;
@@ -7059,11 +7045,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-struct CategoryFadeDesc
-{
-    long refCount;
 };
 
 struct CategoryFadePtr
@@ -7417,11 +7398,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-struct CategoryFadeDesc
-{
-    long refCount;
 };
 
 struct CategoryFadePtr
@@ -8380,10 +8356,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int BSAudioManager_lambda_09be600c_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -8542,10 +8514,6 @@ struct EntryTable {
     uint64_t field_10;
     uint64_t field_18;
     Entry* entries;
-};
-
-struct Visitor {
-    uint64_t field_00;
 };
 
 int BSAudioManager_lambda_1be2ce7b_operator_call(Visitor* visitor, int key, void* value);
@@ -8754,10 +8722,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -8767,19 +8731,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -8934,7 +8885,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 // src: reasoned names (only the id halves at +0x48/+0x50 and the flags at +0x98 are used here)
 class BSGameSound
@@ -9153,10 +9103,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -9166,19 +9112,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -9333,7 +9266,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 // src: reasoned names (only the owner at +0x78 and the flags at +0x98 are used here)
 class BSGameSound
@@ -9642,20 +9574,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x141ad7fc0
 namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_4 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSAudioManager_4(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -9777,13 +9695,6 @@ namespace ns_BSTScatterTableKernel_GetAt_BSAudioManager_7 {
 struct Value
 {
 	void BSTSmartPointer_operator_assign_BSAudioManager(const uint64_t* a_source);
-};
-
-struct HashEntry
-{
-	uint64_t key;     // 00
-	uint64_t value;   // 08
-	HashEntry* next;  // 10
 };
 
 struct HashTable
@@ -10366,21 +10277,6 @@ template BSContainer::ForEachResult SoundSetPolicy::IterateNode<BSTScrapSet<BSGa
 
 // @f4 0x141ad89c0
 namespace ns_BSTScatterTableBase_KillTable_uint_BSGameSound {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10421,21 +10317,6 @@ void BSTScatterTableBase_KillTable_uint_BSGameSound(PoolOwner* owner, void (*rel
 
 // @f4 0x141ad8a80
 namespace ns_BSTScatterTableBase_KillTable_uint_BSMultisound {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10476,21 +10357,6 @@ void BSTScatterTableBase_KillTable_uint_BSMultisound(PoolOwner* owner, void (*re
 
 // @f4 0x141ad8b40
 namespace ns_BSTScatterTableBase_KillTable_uint_BSSoundInfo {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10942,21 +10808,6 @@ void BSTScatterTableBase_KillTable_BSISoundOutputModel_float(EntryTable* table, 
 
 // @f4 0x141ad92d0
 namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSISoundOutputModel {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -11718,10 +11569,6 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
 
 // @f4 0x141ad9ed0
 namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11828,10 +11675,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x141ada0b0
 namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_2 {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr;
 extern "C" {
 void SyncedSeekInfo_scalar_deleting_dtor(RefObj* obj, uint32_t flags);
@@ -11926,10 +11769,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x141ada270
 namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_3 {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -12140,10 +11979,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x141ada620
 namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_4 {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -12303,19 +12138,6 @@ bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunc
 
 // @f4 0x141ada930
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSISoundOutputModel(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -12391,10 +12213,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel
 
 // @f4 0x141adac40
 namespace ns_BSTScatterTableKernel_SetAt_BSAudioManager_5 {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -12741,14 +12559,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiAVObject_BSTScatterTableKern
 
 // @f4 0x141adb2c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSAudioManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSISoundCategory(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAudioManager_4(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -12767,14 +12577,6 @@ void BSTScatterTableBase_SetAtImpl_BSAudioManager(ScatterTable* table, const uin
 
 // @f4 0x141adb350
 namespace ns_BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSISoundOutputModel_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSISoundOutputModel_float_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -12793,14 +12595,6 @@ void BSTScatterTableBase_SetAtImpl_BSISoundOutputModel_float_BSTScatterTableKern
 
 // @f4 0x141adb3e0
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiAVObject_BSISoundOutputModel(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BSISoundOutputModel_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -12819,14 +12613,6 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_BSISoundOutputModel_BSTScatterTabl
 
 // @f4 0x141adb470
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPoint3_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiAVObject_NiPoint3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -12901,7 +12687,6 @@ BSGameSoundPtrScrapArray* BSGameSoundPtrScrapArray::BSScrapArray(uint32_t count)
 
 // @f4 0x141adb620
 namespace ns_BSScrapArray_BSISoundDescriptor_Resolution_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSISoundDescriptor_Resolution_ctor(InitializedOwner* self)
@@ -13163,23 +12948,6 @@ PointerListB* BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_ctor(
 
 // @f4 0x141adba30
 namespace ns_BSTBTree_ctor_BSGameSound {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -13201,23 +12969,6 @@ BlockTree* BSTBTree_ctor_BSGameSound(BlockTree* tree)
 
 // @f4 0x141adba80
 namespace ns_BSTBTreePolicy_ctor_BSGameSound {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -13294,23 +13045,6 @@ Object* Object::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_ctor()
 
 // @f4 0x141adbfc0
 namespace ns_BSTHashMapBase_ctor_BSGameSound {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -13363,23 +13097,6 @@ void* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 
 // @f4 0x141adcae0
 namespace ns_BSTScrapSet_BSGameSound_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -13552,12 +13269,6 @@ BSAudioManagerThread::BSAudioManagerThread() : bExit(false), bSuspended(true), i
 
 // @f4 0x141adcf00
 namespace ns_BSNullImplAudio_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSAudio_ctor(ConstructedObject* object);
 
@@ -13657,11 +13368,6 @@ struct Arg1
 	unsigned int u8;
 	char pad0c[0x4];
 	Member10_Arg1 k10;
-};
-
-struct Member10_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -13796,11 +13502,6 @@ VolumeFadeDesc::VolumeFadeDesc(
 
 // @f4 0x141add530
 namespace ns_BSScrapArray_BSGameSound_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -13917,11 +13618,6 @@ void SmallArray::BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_dtor()
 
 // @f4 0x141add630
 namespace ns_BSTArray_BSGameSound_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -14337,25 +14033,6 @@ void BSTList_BSGameSound_BSTListHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x141adddf0
 namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -16309,16 +15986,6 @@ struct Arg1
 	unsigned char u4a;
 };
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -16477,12 +16144,6 @@ int BSContainer_HashMapDeleter_unsigned_int_BSSoundInfo_operator_call(void* apAr
 
 // @f4 0x141ae00a0
 namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_971cc72a_operator_call {
-// src: reasoned layout: a float at +0xa4
-struct Sound {
-    char unk00[0xa4];
-    float volume;  // a4
-};
-
 void BSGameSound_SetVolume(Sound* sound, float value);
 
 // src: reasoned; reapplies the +0xa4 value of the sound the argument points to; returns 1. Name unknown.
@@ -16683,13 +16344,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSSoundInfo {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -16738,11 +16392,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SndCallbackEntry(Object* apObjec
 
 // @f4 0x141ae0570
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CategoryChangeCrossfade {
-// A reference-counted block whose count is the first dword.  src: reasoned name
-struct RefCountedBlock {
-    volatile long refCount;  // +0x00
-};
-
 // The object holding the block and a slot cleared on destruction.
 // src: reasoned name
 struct RefOwner {
@@ -17874,12 +17523,6 @@ template class BSTArray<PendingAudioIO, BSTArrayHeapAllocator>;
 
 // @f4 0x141ae1460
 namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -18392,24 +18035,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSISoundCategoryUtils(ArrayAllocator
 
 // @f4 0x141ae1c30
 namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -18957,13 +18582,6 @@ void BSTBTreePolicy_ClearImpl_BSGameSound(void* self, bool freeNodes)
 namespace ns_BSTCreateFactoryManager_BSFixedString_BSAudio_4_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_BSAudio();
 FactoryCreator* BSTFactoryManager_GetFactory_BSAudio(FactoryManager* manager, const BSFixedString& name);

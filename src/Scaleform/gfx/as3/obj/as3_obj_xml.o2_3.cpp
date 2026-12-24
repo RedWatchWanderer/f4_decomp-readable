@@ -7,6 +7,9 @@
 #include <windows.h>
 #include <math.h>
 #include <cmath>
+#include "shared/AllocInfo.h"
+#include "shared/FirstBase.h"
+#include "shared/SecondBase.h"
 
 // @f4 0x14219ae30
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
@@ -15807,10 +15810,6 @@ void Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCSet(Scaleform::GFx::AS3::Inst
 
 // @f4 0x1421a7640
 namespace ns_Scaleform_HashSetBase_setRawCapacity_NamespaceInstanceFactory {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -15938,10 +15937,6 @@ void NsHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x1421a7760
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ConstStringKey {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -18169,12 +18164,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_All()
 
 // @f4 0x142b16130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Array_AS3pop();
@@ -18218,12 +18207,6 @@ void InitHavokCreateEntry()
 
 // @f4 0x142b16190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Array_AS3shift();
@@ -18240,12 +18223,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7()
 
 // @f4 0x142b161c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_ulong {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Array_lengthGet_ulong();
@@ -18262,12 +18239,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Array_ulong()
 
 // @f4 0x142b161f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toString();
@@ -18284,12 +18255,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_2()
 
 // @f4 0x142b16220
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString();
@@ -18306,12 +18271,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_3()
 
 // @f4 0x142b16250
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toTimeString();
@@ -18328,12 +18287,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_4()
 
 // @f4 0x142b16280
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_5 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleString();
@@ -18350,12 +18303,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_5()
 
 // @f4 0x142b162b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleDateString();
@@ -18372,12 +18319,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_6()
 
 // @f4 0x142b162e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleTimeString();
@@ -18394,12 +18335,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_7()
 
 // @f4 0x142b16310
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_8 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3toUTCString();
@@ -18416,12 +18351,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_8()
 
 // @f4 0x142b16340
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_9 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCFullYear();
@@ -18438,12 +18367,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_9()
 
 // @f4 0x142b16370
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_10 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth();
@@ -18460,12 +18383,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_10()
 
 // @f4 0x142b163a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_0 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf();
@@ -18482,12 +18399,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_0()
 
 // @f4 0x142b163d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMilliseconds();
@@ -18504,12 +18415,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_16()
 
 // @f4 0x142b16400
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_17 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getFullYear();
@@ -18526,12 +18431,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_17()
 
 // @f4 0x142b16430
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_18 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMonth();
@@ -18548,12 +18447,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_18()
 
 // @f4 0x142b16460
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_19 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getDate();
@@ -18570,12 +18463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_19()
 
 // @f4 0x142b16490
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_20 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getDay();
@@ -18592,12 +18479,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_20()
 
 // @f4 0x142b164c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_21 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getHours();
@@ -18614,12 +18495,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_21()
 
 // @f4 0x142b164f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_22 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMinutes();
@@ -18636,12 +18511,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_22()
 
 // @f4 0x142b16520
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_23 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getSeconds();
@@ -18658,12 +18527,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_23()
 
 // @f4 0x142b16550
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_24 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getMilliseconds();
@@ -18680,12 +18543,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_24()
 
 // @f4 0x142b16580
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_25 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getTimezoneOffset();
@@ -18702,12 +18559,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_25()
 
 // @f4 0x142b165b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_26 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getTime();
@@ -18724,12 +18575,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_26()
 
 // @f4 0x142b165e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_41 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_fullYearGet();
@@ -18746,12 +18591,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_41()
 
 // @f4 0x142b16610
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_43 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_monthGet();
@@ -18768,12 +18607,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_43()
 
 // @f4 0x142b16640
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_45 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_dateGet();
@@ -18790,12 +18623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_45()
 
 // @f4 0x142b16670
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_47 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_hoursGet();
@@ -18812,12 +18639,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_47()
 
 // @f4 0x142b166a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_49 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_minutesGet();
@@ -18834,12 +18655,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_49()
 
 // @f4 0x142b166d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_51 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_secondsGet();
@@ -18856,12 +18671,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_51()
 
 // @f4 0x142b16700
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_53 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsGet();
@@ -18878,12 +18687,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_53()
 
 // @f4 0x142b16730
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_55 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_fullYearUTCGet();
@@ -18900,12 +18703,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_55()
 
 // @f4 0x142b16760
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_57 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_monthUTCGet();
@@ -18922,12 +18719,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_57()
 
 // @f4 0x142b16790
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_59 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_dateUTCGet();
@@ -18944,12 +18735,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_59()
 
 // @f4 0x142b167c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_61 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_hoursUTCGet();
@@ -18966,12 +18751,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_61()
 
 // @f4 0x142b167f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_63 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCGet();
@@ -18988,12 +18767,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_63()
 
 // @f4 0x142b16820
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_65 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCGet();
@@ -19010,12 +18783,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_65()
 
 // @f4 0x142b16850
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_67 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCGet();
@@ -19032,12 +18799,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_67()
 
 // @f4 0x142b16880
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_69 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_timeGet();
@@ -19054,12 +18815,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_69()
 
 // @f4 0x142b168b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_71 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_timezoneOffsetGet();
@@ -19076,12 +18831,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_71()
 
 // @f4 0x142b168e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_72 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_dayGet();
@@ -19098,12 +18847,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_72()
 
 // @f4 0x142b16910
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_73 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_dayUTCGet();
@@ -19120,12 +18863,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_73()
 
 // @f4 0x142b16940
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_11 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCDate();
@@ -19142,12 +18879,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_11()
 
 // @f4 0x142b16970
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_12 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCDay();
@@ -19164,12 +18895,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_12()
 
 // @f4 0x142b169a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_13 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCHours();
@@ -19186,12 +18911,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_13()
 
 // @f4 0x142b169d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes();
@@ -19208,12 +18927,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_14()
 
 // @f4 0x142b16a00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_15 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCSeconds();
@@ -19230,12 +18943,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Date_15()
 
 // @f4 0x142b16a30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Domain {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet();
@@ -19252,12 +18959,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Domain()
 
 // @f4 0x142b16a60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Domain_1 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Domain_parentDomainGet();
@@ -19274,12 +18975,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Domain_1()
 
 // @f4 0x142b16a90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_1 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Error_getStackTrace();
@@ -19296,12 +18991,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_1()
 
 // @f4 0x142b16ac0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Error_toStringProto();
@@ -19318,12 +19007,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_2()
 
 // @f4 0x142b16af0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_long {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_Error_errorIDGet();
@@ -19340,12 +19023,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Error_long()
 
 // @f4 0x142b16b20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FunctionBase {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_FunctionBase_lengthGet();
@@ -19362,12 +19039,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FunctionBase()
 
 // @f4 0x142b16b50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_getTimer();
@@ -19384,12 +19055,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP()
 
 // @f4 0x142b16b80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Math {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_Math_random();
@@ -19429,12 +19094,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_1()
 
 // @f4 0x142b16be0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_QName_AS3valueOf();
@@ -19451,12 +19110,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_2()
 
 // @f4 0x142b16c10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_QName_AS3toString();
@@ -19473,12 +19126,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_3()
 
 // @f4 0x142b16c40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_0 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_QName_localNameGet();
@@ -19495,12 +19142,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_QName_0()
 
 // @f4 0x142b16c70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_globalGet();
@@ -19517,12 +19158,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_1()
 
 // @f4 0x142b16ca0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_ignoreCaseGet();
@@ -19539,12 +19174,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_2()
 
 // @f4 0x142b16cd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_multilineGet();
@@ -19561,12 +19190,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_3()
 
 // @f4 0x142b16d00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_lastIndexGet();
@@ -19583,12 +19206,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_4()
 
 // @f4 0x142b16d30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet();
@@ -19605,12 +19222,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_6()
 
 // @f4 0x142b16d60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_RegExp_extendedGet();
@@ -19654,12 +19265,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_0()
 
 // @f4 0x142b16dc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_1_Object {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_XML_settings();
@@ -19676,12 +19281,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_1_Object()
 
 // @f4 0x142b16df0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_4_Object {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_XML_AS3defaultSettings();
@@ -19698,12 +19297,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_4_Object()
 
 // @f4 0x142b16e20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_5_Object {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_XML_defaultSettings();
@@ -19720,12 +19313,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_5_Object()
 
 // @f4 0x142b16e50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_XML_Object {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_XML_AS3settings();
@@ -19742,12 +19329,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_XML_Object()
 
 // @f4 0x142b16e80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3toString();
@@ -19764,12 +19345,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_2()
 
 // @f4 0x142b16eb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_8_XMLList {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3attributes_SPtr();
@@ -19786,12 +19361,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_8_XMLList()
 
 // @f4 0x142b16ee0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3childIndex();
@@ -19808,12 +19377,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10()
 
 // @f4 0x142b16f10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_0_XMLList {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_prototypeGet_SPtr();
@@ -19854,12 +19417,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_17()
 
 // @f4 0x142b16f70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_18 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3hasSimpleContent();
@@ -19876,12 +19433,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_18()
 
 // @f4 0x142b16fa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_Array {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3inScopeNamespaces_SPtr();
@@ -19898,12 +19449,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_Array()
 
 // @f4 0x142b16fd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3length();
@@ -19920,12 +19465,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22()
 
 // @f4 0x142b17000
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_23 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3localName();
@@ -19942,12 +19481,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_23()
 
 // @f4 0x142b17030
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_24_QName {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3name_SPtr();
@@ -19990,12 +19523,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_26_Array()
 
 // @f4 0x142b17090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_27 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3nodeKind();
@@ -20012,12 +19539,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_27()
 
 // @f4 0x142b170c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_28 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3normalize();
@@ -20034,12 +19555,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_28()
 
 // @f4 0x142b170f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3parent();
@@ -20056,12 +19571,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29()
 
 // @f4 0x142b17120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_38 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3text_SPtr();
@@ -20078,12 +19587,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_38()
 
 // @f4 0x142b17150
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_39 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3toXMLString();
@@ -20100,12 +19603,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_39()
 
 // @f4 0x142b17180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3valueOf();
@@ -20122,12 +19619,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_40()
 
 // @f4 0x142b171b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_11 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3children_SPtr();
@@ -20144,12 +19635,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_11()
 
 // @f4 0x142b171e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_12 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr();
@@ -20166,12 +19651,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_12()
 
 // @f4 0x142b17210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3copy();
@@ -20188,12 +19667,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XML_14()
 
 // @f4 0x142b17240
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_long {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3length();
@@ -20210,12 +19683,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_long()
 
 // @f4 0x142b17270
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3toString();
@@ -20232,12 +19699,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_3()
 
 // @f4 0x142b172a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3valueOf();
@@ -20254,12 +19715,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_4()
 
 // @f4 0x142b172d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_8 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3attributes();
@@ -20276,12 +19731,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_8()
 
 // @f4 0x142b17300
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_10 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3children();
@@ -20298,12 +19747,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_10()
 
 // @f4 0x142b17330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_0 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeGet();
@@ -20320,12 +19763,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_0()
 
 // @f4 0x142b17360
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3hasComplexContent();
@@ -20342,12 +19779,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_16()
 
 // @f4 0x142b17390
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_17 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3hasSimpleContent();
@@ -20364,12 +19795,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_17()
 
 // @f4 0x142b173c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_QName {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3name_SPtr();

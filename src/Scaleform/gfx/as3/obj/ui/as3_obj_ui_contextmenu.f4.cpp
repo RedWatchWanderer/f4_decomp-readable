@@ -2,18 +2,13 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "shared/Subject.h"
 
 // @f4 0x142402560
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems {
-
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;
@@ -67,15 +62,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Sub
 
 // @f4 0x1424027a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu {
-
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_ArrayTI;

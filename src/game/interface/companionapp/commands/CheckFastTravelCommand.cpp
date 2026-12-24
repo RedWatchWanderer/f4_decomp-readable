@@ -3,21 +3,17 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1409f7840
 namespace ns_CheckFastTravelCommand_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -43,11 +39,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -70,10 +61,6 @@ bool CheckFastTravelCommand_lambda_4b841932_operator_call(void* context, Entry**
 // @f4 0x1409f78e0
 namespace ns_CheckFastTravelCommand_ctor {
 extern char CheckFastTravelCommand_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PipboyCommand_ctor(VtableObject* object);
 
@@ -150,17 +137,6 @@ Created* CheckFastTravelCommand::DoExecute()
 namespace ns_CheckFastTravelCommand_lambda_00953b5f_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -180,17 +156,6 @@ bool CheckFastTravelCommand_lambda_00953b5f_operator_call(const RegistryKey* key
 // @f4 0x1409f7a80
 namespace ns_CheckFastTravelCommand_lambda_884a78fa_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -235,13 +200,6 @@ bool CheckFastTravelCommand_lambda_07714d0a_helper_func_cdecl(void* object) {
 
 // @f4 0x1409f7b80
 namespace ns_CheckFastTravelCommand_lambda_fe732aaa_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -262,13 +220,6 @@ bool CheckFastTravelCommand_lambda_fe732aaa_operator_call(void* context, Managed
 
 // @f4 0x1409f7bd0
 namespace ns_CheckFastTravelCommand_lambda_fe732aaa_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -493,17 +444,6 @@ void init_bhkConvert_vHk2BSScaleSC_CheckFastTravelCommand()
 
 // @f4 0x142bc71f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

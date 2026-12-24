@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/UIShaderColors.h"
 
 // @f4 0x1420f1770
 namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value {
@@ -125,21 +126,6 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
-
-struct UIShaderColors {
-    UIShaderColors()
-        : horizontalRange(0), verticalRange(0), backgroundRedGreen(0), backgroundBlueAlpha(0),
-          multiplierRedGreen(0), multiplierBlueAlpha(0), alpha(1.0f), flags(0) {}
-
-    uint64_t horizontalRange;
-    uint64_t verticalRange;
-    uint64_t backgroundRedGreen;
-    uint64_t backgroundBlueAlpha;
-    uint64_t multiplierRedGreen;
-    uint64_t multiplierBlueAlpha;
-    float alpha;
-    unsigned int flags;
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -294,21 +280,6 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
-struct UIShaderColors {
-    UIShaderColors()
-        : horizontalRange(0), verticalRange(0), backgroundRedGreen(0), backgroundBlueAlpha(0),
-          multiplierRedGreen(0), multiplierBlueAlpha(0), alpha(1.0f), flags(0) {}
-
-    uint64_t horizontalRange;
-    uint64_t verticalRange;
-    uint64_t backgroundRedGreen;
-    uint64_t backgroundBlueAlpha;
-    uint64_t multiplierRedGreen;
-    uint64_t multiplierBlueAlpha;
-    float alpha;
-    unsigned int flags;
-};
-
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     explicit BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObject);
@@ -462,21 +433,6 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
-struct UIShaderColors {
-    UIShaderColors()
-        : horizontalRange(0), verticalRange(0), backgroundRedGreen(0), backgroundBlueAlpha(0),
-          multiplierRedGreen(0), multiplierBlueAlpha(0), alpha(1.0f), flags(0) {}
-
-    uint64_t horizontalRange;
-    uint64_t verticalRange;
-    uint64_t backgroundRedGreen;
-    uint64_t backgroundBlueAlpha;
-    uint64_t multiplierRedGreen;
-    uint64_t multiplierBlueAlpha;
-    float alpha;
-    unsigned int flags;
-};
-
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     explicit BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObject);
@@ -629,21 +585,6 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent
 
 enum HUDColorTypes { kNoHUDColor };
 enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
-
-struct UIShaderColors {
-    UIShaderColors()
-        : horizontalRange(0), verticalRange(0), backgroundRedGreen(0), backgroundBlueAlpha(0),
-          multiplierRedGreen(0), multiplierBlueAlpha(0), alpha(1.0f), flags(0) {}
-
-    uint64_t horizontalRange;
-    uint64_t verticalRange;
-    uint64_t backgroundRedGreen;
-    uint64_t backgroundBlueAlpha;
-    uint64_t multiplierRedGreen;
-    uint64_t multiplierBlueAlpha;
-    float alpha;
-    unsigned int flags;
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:

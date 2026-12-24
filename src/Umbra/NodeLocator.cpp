@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "shared/Vector3.h"
 
 // @f4 0x1428e2450
 namespace ns_Umbra_NodeLocator_findNode {
@@ -13,13 +14,6 @@ struct KDTree
 
 struct AABB;
 struct TreeTraversal;
-
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" void Umbra_KDTraverseStack_Umbra_NoUserData_init(TreeTraversal*, const KDTree&, const AABB&);
 extern "C" bool Umbra_KDTraversal_Umbra_PointTraverse_1_next(__int64, __int64, __int64);

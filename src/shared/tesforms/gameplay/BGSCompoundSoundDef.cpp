@@ -10,6 +10,17 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSISoundDescriptor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/Counts.h"
+#include "shared/HashMap.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1402cdff0
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -1640,10 +1651,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1655,28 +1662,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1857,7 +1847,6 @@ public:
         this->ForEachImpl(kShim);
     }
 };
-
 
 class TESForm
 {
@@ -2377,14 +2366,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, void* const& key,
 
 // @f4 0x1402cf880
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2458,11 +2439,6 @@ namespace ns_BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolic
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -2803,10 +2779,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_24(PolymorphicObject* object, uint32_t flags)
@@ -3203,11 +3175,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
 
 class BGSSoundCategory;
 class BGSSoundDescriptor : public BSISoundDescriptor {
@@ -3617,23 +3584,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePol
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(unsigned char* table)
@@ -3769,15 +3723,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_BST
 
 // @f4 0x1402d0b70
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSSoundDescriptorForm {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(HashMap* map);

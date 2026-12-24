@@ -5,6 +5,12 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x14192cb80
 #pragma push_macro("HK_FORCE_INLINE")
@@ -228,11 +234,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -408,7 +409,6 @@ public:
     }
 
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -799,27 +799,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkpHingeLimitsData_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -846,12 +825,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

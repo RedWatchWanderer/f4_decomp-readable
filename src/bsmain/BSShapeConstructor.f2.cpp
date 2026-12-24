@@ -8,6 +8,7 @@
 #include <math.h>
 #include <new>
 #include "NiPoint3.h"
+#include "shared/BSShapeConstructor.h"
 
 // @f4 0x141d048a0
 namespace ns_BSOrientedBoxConstructor_CreateTriangleData {
@@ -94,12 +95,6 @@ typedef BSTArray<NiPoint3, BSScrapArrayAllocator> ShapePoints;
 typedef BSTArray<unsigned short, BSScrapArrayAllocator> ShapeIndices;
 typedef BSTArray<bool, BSScrapArrayAllocator> ShapeEdges;
 
-// src: RTTI for BSShapeConstructor and BSOrientedBoxConstructor.
-class BSShapeConstructor
-{
-  public:
-    virtual ~BSShapeConstructor();
-};
 class BSOrientedBoxConstructor : public BSShapeConstructor
 {
   public:
@@ -258,12 +253,6 @@ typedef BSTArray<NiPoint3, BSScrapArrayAllocator> ShapePoints;
 typedef BSTArray<unsigned short, BSScrapArrayAllocator> ShapeIndices;
 typedef BSTArray<bool, BSScrapArrayAllocator> ShapeEdges;
 
-// src: RTTI for BSShapeConstructor and BSOrientedBoxConstructor.
-class BSShapeConstructor
-{
-  public:
-    virtual ~BSShapeConstructor();
-};
 class BSOrientedBoxConstructor : public BSShapeConstructor
 {
   public:
@@ -412,11 +401,6 @@ public:
             new (static_cast<T *>(data) + index) T(static_cast<T>(value));
         return index;
     }
-};
-
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor();
 };
 
 class BSSphereConstructor : public BSShapeConstructor {

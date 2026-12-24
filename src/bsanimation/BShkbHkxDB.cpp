@@ -13,6 +13,25 @@
 #include "BSSpinLock.h"
 #include <cstring>
 #include <stdlib.h>
+#include "shared/BSAnimationDBData.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BucketNode.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/GameObject.h"
+#include "shared/Group.h"
+#include "shared/HandleOwner.h"
+#include "shared/Handler.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/IBSTCreator.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/MapEntry.h"
+#include "shared/QueuedFile.h"
+#include "shared/SlotBlock.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x1414a5c00
 namespace ns_BShkbGlobalTransitionData_dtor {
@@ -1482,12 +1501,6 @@ bool BShkbHkxDB_QueuedHandles_TryCompleteTask(Object* self)
 
 // @f4 0x1414a7c10
 namespace ns_BShkbHkxDB_lambda_b8fc041b_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1546,13 +1559,6 @@ bool BShkbHkxDB_lambda_3c21e231_operator_call(void* visitor, ManagedObject* cons
 
 // @f4 0x1414a7cd0
 namespace ns_BShkbHkxDB_lambda_3c21e231_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1801,18 +1807,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -2024,20 +2018,6 @@ ResourceEntry *Cache::Acquire<lambda_4bc9d576278549ebf2537419c9bbb321>(
 
 // @f4 0x1414a84b0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2083,14 +2063,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// One 24-byte slot of the table: key, value, then the chain link (null while free).
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;  // 0x08
-    MapEntry* next;  // 0x10
-};
-
 // Scatter table on the game heap (BSTHashMap layout).
 struct HeapHashMap
 {
@@ -2104,7 +2076,6 @@ struct HeapHashMap
 
     void BSTScatterTableBase_KillTable_hkbStateMachine(void (*destroy)(uint64_t* key, uint64_t* value), bool releaseStorage);
 };
-
 
 // Destroys every used slot with the given routine and empties the table, freeing the slot storage when asked to.
 void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*destroy)(uint64_t* key, uint64_t* value), bool releaseStorage)
@@ -2337,16 +2308,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -2521,10 +2482,6 @@ namespace ns_AutoRegisterCreator_ctor_ProjectDBData {
 extern const void* const AutoRegisterFactory_vftable_ProjectDBData[];
 extern const void* const AutoRegisterCreator_vftable_ProjectDBData[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -2558,10 +2515,6 @@ namespace ns_AutoRegisterCreator_ctor_hkxDBData {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_hkxDBData[];
 extern const void* const AutoRegisterCreator_vftable_hkxDBData[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -3355,26 +3308,6 @@ StreamAdaptor* BShkbHkxDB_StreamAdaptor_ctor(StreamAdaptor* object, RefCountedSt
 
 // @f4 0x1414a9ce0
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_dtor {
-// The QueuedFile base (vtable ??_7QueuedFile@@6B@ installed by its teardown QueuedFile_dtor): a reference-counted
-// object at +0x48 and an owned allocation at +0x50 are the fields that teardown names.
-class QueuedFile
-{
-public:
-	virtual ~QueuedFile();
-
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
-	void* m_unk38;
-	void* m_unk40;
-	void* m_object;   // 48
-	void* m_buffer;   // 50
-	void* m_unk58;
-};
-
 void QueuedFile_dtor(QueuedFile* a_file);
 
 // The member at +0x60 (0x28 bytes), torn down by BSResource_IEntryDB_PostFlushNotify_dtor.
@@ -4163,27 +4096,6 @@ namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* object, uint64_t index)
 {
@@ -5154,10 +5066,6 @@ namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destro
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-};
 #endif
 
 void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
@@ -5174,10 +5082,6 @@ namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy {
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-};
 #endif
 
 void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
@@ -5565,24 +5469,12 @@ void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1)
 
 // @f4 0x1414ac540
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -5991,28 +5883,10 @@ namespace ns_BSTSingletonImplicit_QInstance_BSAnimationDBData {
 // src: PC_PDB_2019 0x1414ad010
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSAnimationDBData>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSAnimationDBData;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSAnimationDBData;
@@ -6107,13 +5981,6 @@ bool BSTFactoryManager_RegisterFactory_BSAnimationDBData(uint64_t* object, uint6
 
 // @f4 0x1414ad320
 namespace ns_BSTScatterTableBase_Rehash_BSAnimationDBData {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable
 {
     uint32_t unk00;
@@ -6767,11 +6634,6 @@ void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned 
 
 // @f4 0x1414adf60
 namespace ns_BSTObjectArena_Reserve_BSAnimationDBData {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

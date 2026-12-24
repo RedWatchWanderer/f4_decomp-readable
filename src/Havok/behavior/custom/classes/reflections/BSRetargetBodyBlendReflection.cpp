@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSRetargetBodyBlendReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141df22b0
 namespace ns_finishLoadedObjectBSRetargetBodyBlend {
@@ -74,17 +75,6 @@ void init_BSRetargetBodyBlendClass()
 
 // @f4 0x142b08680
 namespace ns_init_BSRetargetBodyBlendTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo BSRetargetBodyBlendTypeInfo;
 const void* getVtableBSRetargetBodyBlend();
 void finishLoadedObjectBSRetargetBodyBlend(void* object, int finishing);

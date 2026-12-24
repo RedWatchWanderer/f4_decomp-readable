@@ -9,6 +9,10 @@
 #include <type_traits>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x140c442d0
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -25,13 +29,6 @@ bool PipboyStatusData_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140c44320
 namespace ns_PipboyStatusData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2861,13 +2858,6 @@ bool PipboyStatusData_lambda_04328f16_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140c462d0
 namespace ns_PipboyStatusData_lambda_a8deb537_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2888,13 +2878,6 @@ bool PipboyStatusData_lambda_a8deb537_operator_call(void* context, ManagedObject
 
 // @f4 0x140c46320
 namespace ns_PipboyStatusData_lambda_a8deb537_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3006,13 +2989,6 @@ char PipboyStatusData_lambda_e10f84fe_operator_call(void* aHandle, ResourceEntry
 
 // @f4 0x140c46490
 namespace ns_PipboyStatusData_lambda_e10f84fe_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3267,11 +3243,6 @@ int ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf
 
 // @f4 0x140c46780
 namespace ns_BGSInventoryList_ForEach_lambda_bf5eea74 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4074,17 +4045,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyStatusData()
 
 // @f4 0x142bd4390
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyStatusData {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

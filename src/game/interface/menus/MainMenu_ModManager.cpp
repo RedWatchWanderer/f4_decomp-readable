@@ -14,6 +14,17 @@
 #include <memory>
 #include <type_traits>
 #include <intrin.h>
+#include "shared/CopyableBlock.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/Interface.h"
+#include "shared/RefStub.h"
+#include "shared/SearchValue.h"
+#include "shared/SourceStruct.h"
+#include "shared/Thunk.h"
+#include "shared/stbi__context.h"
+#include "shared/stbi__png.h"
+#include "shared/stbi_io_callbacks.h"
 
 // @f4 0x140b5f400
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
@@ -70,12 +81,6 @@ unsigned int* MainMenu_ModManager_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x140b5f470
 namespace ns_MainMenu_ModManager_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -102,11 +107,6 @@ namespace ns_MainMenu_ModManager_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -580,40 +580,6 @@ int StartMenuBase_HasModPluginOrderChanged() { return ModManager_ChangedPluginOr
 
 // @f4 0x140b604b0
 namespace ns_stbi_load_from_memory_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 uint8_t* stbi_load_flip_MainMenu_ModManager(stbi__context* s, int* x, int* y, int* comp, int req_comp);  // stbi__load_flip
 
 // stbi__start_mem: reads from a memory buffer.
@@ -717,40 +683,6 @@ char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, 
 
 // @f4 0x140b60680
 namespace ns_stbi_refill_buffer_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__refill_buffer: reads the next block from the callbacks; at end of input, supplies a single zero byte.
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s)
 {
@@ -772,40 +704,6 @@ void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s)
 
 // @f4 0x140b60740
 namespace ns_stbi_png_test_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 int stbi_check_png_header_MainMenu_ModManager(stbi__context* s);  // stbi__check_png_header
 
 // stbi__rewind: back to the start of the input.
@@ -825,40 +723,6 @@ int stbi_png_test_MainMenu_ModManager(stbi__context* s)
 
 // @f4 0x140b60770
 namespace ns_stbi_png_load_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 uint8_t* stbi_do_png_MainMenu_ModManager(stbi__png* p, int* x, int* y, int* comp, int req_comp);  // stbi__do_png
 
 // stbi__png_load
@@ -892,40 +756,6 @@ void* stbi_malloc_MainMenu_ModManager(size_t size)
 
 // @f4 0x140b60800
 namespace ns_stbi_load_main_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
 int stbi_check_png_header_MainMenu_ModManager(stbi__context* s);                                                       // stbi__check_png_header
@@ -965,40 +795,6 @@ uint8_t* stbi_load_main_MainMenu_ModManager(stbi__context* s, int* x, int* y, in
 
 // @f4 0x140b60890
 namespace ns_stbi_load_flip_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern int stbi_vertically_flip_on_load_MainMenu_ModManager;  // stbi__vertically_flip_on_load
 
 uint8_t* stbi_load_main_MainMenu_ModManager(stbi__context* s, int* x, int* y, int* comp, int req_comp);  // stbi__load_main
@@ -1034,40 +830,6 @@ uint8_t* stbi_load_flip_MainMenu_ModManager(stbi__context* s, int* x, int* y, in
 
 // @f4 0x140b60980
 namespace ns_stbi_get8_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s);  // stbi__refill_buffer
 
 // stbi__get8: the next input byte, or 0 past the end.
@@ -1086,40 +848,6 @@ uint8_t stbi_get8_MainMenu_ModManager(stbi__context* s)
 
 // @f4 0x140b609e0
 namespace ns_stbi_skip_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__skip: skips n input bytes (to the end when n is negative).
 void stbi_skip_MainMenu_ModManager(stbi__context* s, int n)
 {
@@ -1144,40 +872,6 @@ void stbi_skip_MainMenu_ModManager(stbi__context* s, int n)
 
 // @f4 0x140b60a40
 namespace ns_stbi_getn_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__getn: reads n bytes into buffer; returns whether all of them were available.
 int stbi_getn_MainMenu_ModManager(stbi__context* s, uint8_t* buffer, int n)
 {
@@ -1207,40 +901,6 @@ int stbi_getn_MainMenu_ModManager(stbi__context* s, uint8_t* buffer, int n)
 
 // @f4 0x140b60b10
 namespace ns_stbi_get16be_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 void stbi_refill_buffer_MainMenu_ModManager(stbi__context* s);  // stbi__refill_buffer
 
 // stbi__get8 (stbi_inline): the next input byte, or 0 past the end.
@@ -2183,14 +1843,6 @@ stbi__pngchunk stbi_get_chunk_header_MainMenu_ModManager(stbi__context* s)
 
 // @f4 0x140b623a0
 namespace ns_stbi_check_png_header_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
 // stb_image decoder input state.  src: stb_image
 struct stbi__context
 {
@@ -2611,40 +2263,6 @@ int stbi_create_png_image_MainMenu_ModManager(Image* image, uint8_t* source, int
 
 // @f4 0x140b63600
 namespace ns_stbi_compute_transparency_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__compute_transparency: clears alpha where the pixel equals the tRNS colour tc.
 int stbi_compute_transparency_MainMenu_ModManager(stbi__png* z, uint8_t tc[3], int out_n)
 {
@@ -2766,40 +2384,6 @@ int stbi_expand_png_palette_MainMenu_ModManager(stbi__png* a, uint8_t* palette, 
 
 // @f4 0x140b637f0
 namespace ns_stbi_de_iphone_MainMenu_ModManager {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern int stbi_unpremultiply_on_load_MainMenu_ModManager;  // stbi__unpremultiply_on_load
 
 // stbi__de_iphone: turns Apple's BGR(A) PNGs into RGB(A), unpremultiplying alpha when asked.
@@ -6796,11 +6380,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 int Find_lambda_e175790a(SearchArray* array, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = array->count;
@@ -8574,15 +8153,6 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_Mod
 
 // @f4 0x140b77820
 namespace ns_std_function_dtor_BSTArray_BSUserContent {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -8612,15 +8182,6 @@ void ObjectStub::std_function_dtor_BSTArray_BSUserContent()
 
 // @f4 0x140b77870
 namespace ns_std_function_dtor_BSPlatform_BSUserContent {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9269,11 +8830,6 @@ void ModManager_StringStringRequest_dtor(uint64_t *argument1)
 
 // @f4 0x140b78320
 namespace ns_BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_ModManager_AsyncModRequest_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -11340,12 +10896,6 @@ void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
 
 // @f4 0x140b79fc0
 namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11376,12 +10926,6 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent(CopyableBl
 
 // @f4 0x140b7a030
 namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11487,12 +11031,6 @@ void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool deallocate)
 
 // @f4 0x140b7a160
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -11501,12 +11039,6 @@ void std_Func_impl_Do_call_Callable_fun_BSTArray_BSUserContent(Thunk* apThis, in
 
 // @f4 0x140b7a180
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSUserContent(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -11600,12 +11132,6 @@ bool NiPointer::std_Func_class_Local_BSPlatform_BSUserContent()
 
 // @f4 0x140b7a200
 namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11636,12 +11162,6 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent(CopyableBl
 
 // @f4 0x140b7a270
 namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSUserContent;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12010,13 +11530,6 @@ void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void*
 
 // @f4 0x140b7a660
 namespace ns_BSTArray_end_MainMenu_ModManager {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_MainMenu_ModManager(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

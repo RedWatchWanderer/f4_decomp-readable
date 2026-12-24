@@ -6,21 +6,20 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PointerPair.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x140842090
 namespace ns_AimModel_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -44,11 +43,6 @@ namespace ns_AimModel_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -552,17 +546,6 @@ uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, Link
 namespace ns_AimModel_lambda_44b991b4_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -582,17 +565,6 @@ bool AimModel_lambda_44b991b4_operator_call(const RegistryKey* key, RegistryItem
 // @f4 0x140843360
 namespace ns_AimModel_lambda_e7434047_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -638,13 +610,6 @@ bool AimModel_lambda_759377ae_helper_func_cdecl(void* const& item)
 
 // @f4 0x140843480
 namespace ns_AimModel_lambda_7186d0a3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -665,13 +630,6 @@ bool AimModel_lambda_7186d0a3_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1408434d0
 namespace ns_AimModel_lambda_7186d0a3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -692,12 +650,6 @@ bool AimModel_lambda_7186d0a3_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140843550
 namespace ns_AimModel_lambda_cd81819d_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -780,12 +732,6 @@ uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, Ref
 
 // @f4 0x140843630
 namespace ns_AimModel_lambda_87045905_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1004,17 +950,6 @@ template BSContainer::ForEachResult BSTArray<EquippedItem>::ForEach<lambda_40d6f
 
 // @f4 0x140843870
 namespace ns_AIProcess_ForEachEquippedItem_lambda_2024637e {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1167,11 +1102,6 @@ void BSTTupleFloatFloatArrayScrap::BSScrapArray_BSTTuple_float_float_dtor()
 
 // @f4 0x140843ae0
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1507,19 +1437,6 @@ void init_bhkConvert_vHk2BSScaleSC_AimModel()
 
 // @f4 0x142bc46f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

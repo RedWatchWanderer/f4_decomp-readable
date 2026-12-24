@@ -10,6 +10,13 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorFunc.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/NodeData.h"
 
 // @f4 0x14118b1d0
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
@@ -212,10 +219,6 @@ public:
                                    bool abFlag);
 
     void* pUnknown40;
-};
-
-template <class T>
-class CombatBehaviorContext {
 };
 
 class CombatBehaviorContextRangedMovement : public CombatBehaviorContext<CombatBehaviorContextRangedMovement> {
@@ -470,11 +473,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
 struct BSTScatterTableTraits
@@ -701,7 +699,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
 // CombatController's stance change, under the placeholder name the pack resolves by address.
 void CombatController_ChangeStance(CombatController* apController, int aiStance);
 
@@ -711,7 +708,6 @@ public:
     static float GetAttackerTargetExtents(const TESObjectREFR* apAttacker, const TESObjectREFR* apTarget);
     static float CalculateDistanceSquared(const TESObjectREFR* apRefA, const TESObjectREFR* apRefB);
 };
-
 
 struct CheckDistanceProxy
 {
@@ -910,7 +906,6 @@ private:
     NiPointer(const NiPointer&);
 };
 
-
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
 // address is not in the shared symbol map, so it keeps its placeholder name.  The bound an unarmed
@@ -1041,13 +1036,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-// src: PC_PDB_2019 BGSEquipIndex  (game/bgsequipindex.h)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 // The equip index an attack from cover is started with.  Its address is not in the shared symbol
 // map, so it keeps its placeholder name.
 extern const BGSEquipIndex BGSEquipIndex_INVALID;
@@ -1123,7 +1111,6 @@ public:
     virtual void Queue();
 };
 
-
 class CombatController
 {
 public:
@@ -1181,7 +1168,6 @@ public:
     NiPointer<Actor> spCachedTarget;                 // +0x180
     bool bFirstUpdate;                               // +0x188
 };
-
 
 class CombatBehaviorController;
 
@@ -1679,12 +1665,6 @@ public:
     CombatBehaviorMemberFunc(F f) : func(f) {}
     F func;
 };
-template <class F>
-class CombatBehaviorFunc {
-public:
-    CombatBehaviorFunc(F f) : func(f) {}
-    F func;
-};
 template <class F, class A>
 class CombatBehaviorFunc1 {
 public:
@@ -1944,12 +1924,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -2167,17 +2141,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

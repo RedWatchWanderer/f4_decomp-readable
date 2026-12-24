@@ -10,15 +10,22 @@
 #include <string.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "shared/Counts.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x1407ee510
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,13 +40,6 @@ bool BGSStoryManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x1407ee560
 namespace ns_BGSStoryManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1085,12 +1085,6 @@ uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSStoryManager_lambd
 
 // @f4 0x1407ef3f0
 namespace ns_BGSStoryManager_lambda_9787774a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1105,12 +1099,6 @@ bool BGSStoryManager_lambda_9787774a_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x1407ef470
 namespace ns_BGSStoryManager_lambda_196a008e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1152,13 +1140,6 @@ bool BGSStoryManager_lambda_00bb58af_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407ef570
 namespace ns_BGSStoryManager_lambda_ab6103e6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1179,13 +1160,6 @@ bool BGSStoryManager_lambda_ab6103e6_operator_call(void* context, ManagedObject*
 
 // @f4 0x1407ef5c0
 namespace ns_BGSStoryManager_lambda_ab6103e6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1458,21 +1432,6 @@ void BSTScatterTableBase_KillTable_TESQuest_BSTSetKeyValuePolicy(EntryTable* tab
 
 // @f4 0x1407ef920
 namespace ns_BSTScatterTableBase_KillTable_BGSRegisteredStoryEvent {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1513,19 +1472,6 @@ void BSTScatterTableBase_KillTable_BGSRegisteredStoryEvent(PoolOwner* owner, voi
 
 // @f4 0x1407ef9e0
 namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1837,11 +1783,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -2101,13 +2042,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePolicy(vo
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRegisteredStoryEvent {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -2764,13 +2698,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -2878,15 +2805,6 @@ uintptr_t BSTScatterTableKernel_Remove_BGSRegisteredStoryEvent(void* self, void*
 
 // @f4 0x1407f0ef0
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSRegisteredStoryEvent {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSRegisteredStoryEvent(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -2901,22 +2819,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSRegisteredStoryEvent(HashMap* a_map, void
 
 // @f4 0x1407f0f50
 namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2955,15 +2857,6 @@ bool BSTScatterTableKernel_SetAt_BGSStoryManager_2(HashTable* table, HashEntry* 
 
 // @f4 0x1407f10a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRegisteredStoryEvent {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSStoryManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSRegisteredStoryEvent(HashMap* map);
@@ -3152,19 +3045,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryManager()
 
 // @f4 0x142bc1f40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

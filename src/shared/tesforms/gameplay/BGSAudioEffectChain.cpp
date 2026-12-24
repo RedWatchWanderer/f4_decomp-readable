@@ -7,6 +7,11 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "shared/BSIAudioEffectChain.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402c9b20
 namespace ns_BGSAudioEffectChain_ctor {
@@ -593,26 +598,7 @@ Obj* BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1402ca640
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_ctor {
-class TESForm;
 class BGSAudioEffectChain;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -761,26 +747,7 @@ void __fastcall BSTScatterTableBase_dtor_BSIAudioEffectParameters(BSTScatterTabl
 
 // @f4 0x1402ca8b0
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_dtor {
-class TESForm;
 class BGSAudioEffectChain;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -805,13 +772,6 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory()
 
 // @f4 0x1402ca968
 namespace ns_BGSAudioEffectChain_vector_deleting_dtor {
-// src: reasoned from the secondary destructor slot following TESForm
-class BSIAudioEffectChain
-{
-public:
-    virtual ~BSIAudioEffectChain();
-};
-
 // src: RTTI BGSAudioEffectChain
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain
 {
@@ -1125,13 +1085,6 @@ void BSIAudioEffectParametersPtrArray::Clear(bool freeMemory)
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 FactoryCreator* BSTFactoryManager_GetFactory_BSIAudioEffectParameters(FactoryManager* manager, const BSFixedString& name);
@@ -1488,26 +1441,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters {
 // src: PC_PDB_2019 0x1402cb120
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSIAudioEffectParameters;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSIAudioEffectParameters;

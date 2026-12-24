@@ -1,6 +1,7 @@
 // Functions of game/savegame/buffers/BGSUnloadedFormBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d0abd0
 namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer {
@@ -42,15 +43,6 @@ namespace BGSSaveLoadUtilities {
 bool DecompressBuffer(void* source, unsigned int sourceSize, void* destination, unsigned int destinationSize,
     bool resetDictionary);
 }
-
-class ScrapHeap;
-
-class BGSSaveLoadScrapBuffer {
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
 
 class BGSLoadGameBuffer {
 public:

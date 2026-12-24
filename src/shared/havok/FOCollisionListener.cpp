@@ -9,6 +9,11 @@
 #include <atomic>
 #include "BSSpinLock.h"
 #include <string.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140630aa0
 namespace ns_FOCollisionListener_lambda_3763db3e_ctor {
@@ -76,12 +81,6 @@ unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x140630b30
 namespace ns_FOCollisionListener_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -104,15 +103,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -177,11 +167,6 @@ inline SingletonStandIn::SingletonStandIn(FOCollisionListener* self) {
 // @f4 0x140630c30
 namespace ns_FOCollisionListener_dtor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -832,12 +817,6 @@ bool FOCollisionListener_lambda_744f803c_operator_call(const uint32_t& key, void
 
 // @f4 0x1406316f0
 namespace ns_FOCollisionListener_lambda_295e3406_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -888,15 +867,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -915,13 +885,6 @@ bool FOCollisionListener_lambda_c60bbe2b_operator_call(void* unused, Record** re
 
 // @f4 0x140631840
 namespace ns_FOCollisionListener_lambda_c60bbe2b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

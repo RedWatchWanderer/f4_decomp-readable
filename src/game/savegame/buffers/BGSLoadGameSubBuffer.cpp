@@ -8,6 +8,20 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -28,11 +42,6 @@ namespace ns_BGSLoadGameSubBuffer_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -867,11 +876,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -893,13 +897,6 @@ bool BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call(void* context, Entry** i
 
 // @f4 0x140d08140
 namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -920,12 +917,6 @@ bool BGSLoadGameSubBuffer_lambda_2c846b4e_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x140d081c0
 namespace ns_BGSLoadGameSubBuffer_lambda_0eb4a25b_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -965,11 +956,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1047,21 +1033,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x140d08390
 namespace ns_BSTScatterTableBase_KillTable_TESForm_BGSLoadGameSubBuffer {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1295,19 +1266,6 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(HashMap* map, Entr
 
 // @f4 0x140d08600
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1383,14 +1341,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_N
 
 // @f4 0x140d08770
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1652,13 +1602,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSLoadGameSubBuffer(void*, void* b
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -1778,13 +1721,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -1949,13 +1885,6 @@ void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* arg0, void* a
 
 // @f4 0x140d09090
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2006,15 +1935,6 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHea
 
 // @f4 0x140d091e0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSLoadGameSubBuffer(HashMap* map);
@@ -2216,13 +2136,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSLoadGameSubBuffer()
 
 // @f4 0x142a9dc50
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLoadGameSubBuffer {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern float fHk2BSScaleSC_BGSLoadGameSubBuffer;
 extern Vector3 vHk2BSScaleSC_BGSLoadGameSubBuffer;
 
@@ -2237,19 +2150,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSLoadGameSubBuffer()
 
 // @f4 0x142bd8a60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadGameSubBuffer {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

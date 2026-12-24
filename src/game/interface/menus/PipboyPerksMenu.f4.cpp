@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyPerksMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/MemberValue.h"
 
 // @f4 0x140b98930
 namespace ns_PipboyPerksMenu_lambda_9e60007a_operator_call {
@@ -14,12 +15,6 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 struct FixedText
 {
     const char* data;
-};
-
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
 };
 
 template <class T>
@@ -81,7 +76,6 @@ struct ObjectWithValue28
     uint8_t        pad00[0x18];
     PipboyObject** items;        // 18
 };
-
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);

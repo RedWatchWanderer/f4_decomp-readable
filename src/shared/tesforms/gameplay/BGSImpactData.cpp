@@ -11,6 +11,7 @@
 #include <DirectXMath.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404ab820
 namespace ns_BGSImpactData_lambda_b4f61d57_operator_call {
@@ -885,26 +886,7 @@ bool TESForm_InitItemTT_BGSHazard_TESForm_DefaultFormIDResolver_BGSHazard(FormRe
 
 // @f4 0x1404ac350
 namespace ns_ConcreteFormFactory_BGSImpactData_103_ctor {
-class TESForm;
 class BGSImpactData;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -929,26 +911,7 @@ ConcreteFormFactory<BGSImpactData, 103>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1404ac3c0
 namespace ns_ConcreteFormFactory_BGSImpactData_103_dtor {
-class TESForm;
 class BGSImpactData;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

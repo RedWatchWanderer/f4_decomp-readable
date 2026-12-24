@@ -7,6 +7,13 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryFlight.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementQueryState.h"
+#include "shared/IMovementSetState.h"
 
 // @f4 0x14253fb90
 namespace ns_MovementAgentPathFollowerFlight_ctor {
@@ -19,14 +26,6 @@ private:
     unsigned int agentFlags;
     const void* movementState;
 };
-
-class IMovementSetState { public: virtual ~IMovementSetState(); };
-class IMovementQueryState { public: virtual ~IMovementQueryState(); };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
-class IMovementHandlerAgent { public: virtual ~IMovementHandlerAgent(); };
-class IMovementQueryPathFollowing { public: virtual ~IMovementQueryPathFollowing(); };
-class IMovementQueryFlight { public: virtual ~IMovementQueryFlight(); };
 
 class BSPathingRequest;
 class BSPathingSolution;
@@ -366,13 +365,6 @@ protected:
     uint32_t refCount;
     const IMovementState* movementState;
 };
-
-class IMovementSetState { public: virtual ~IMovementSetState(); };
-class IMovementQueryState { public: virtual ~IMovementQueryState(); };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
-class IMovementHandlerAgent { public: virtual ~IMovementHandlerAgent(); };
-class IMovementQueryFlight { public: virtual ~IMovementQueryFlight(); };
 
 class IMovementQueryPathFollowing {
 public:

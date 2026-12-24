@@ -15,6 +15,27 @@
 #include <type_traits>
 #include "BSScrapArray.h"
 #include <stddef.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/Collector.h"
+#include "shared/CountedList.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerEntry.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefBase.h"
+#include "shared/RemovedEntry.h"
+#include "shared/SearchValue.h"
+#include "shared/SortedRange.h"
+#include "shared/Writer.h"
 
 // @f4 0x14103d5e0
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
@@ -35,11 +56,6 @@ namespace ns_CombatInventory_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -581,15 +597,6 @@ void CombatEquipment_Clear(Object* apArg1)
 
 // @f4 0x14103db00
 namespace ns_CombatEquipment_SaveGame {
-struct Writer
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
-};
-
 struct List
 {
     void** items;
@@ -4344,12 +4351,6 @@ unsigned int* CombatInventory_lambda_28fddbdb_ctor(unsigned int* self, const uns
 
 // @f4 0x1410462c0
 namespace ns_CombatInventory_lambda_28fddbdb_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4423,13 +4424,6 @@ bool CombatInventory_lambda_893f1f1f_helper_func_cdecl(void* entry)
 
 // @f4 0x1410464c0
 namespace ns_CombatInventory_lambda_289479c9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4450,13 +4444,6 @@ bool CombatInventory_lambda_289479c9_operator_call(void* context, ManagedObject*
 
 // @f4 0x141046510
 namespace ns_CombatInventory_lambda_289479c9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4483,11 +4470,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -4509,13 +4491,6 @@ bool CombatInventory_lambda_31dc6f37_operator_call(void* context, Entry** item)
 
 // @f4 0x1410465e0
 namespace ns_CombatInventory_lambda_31dc6f37_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4536,7 +4511,6 @@ bool CombatInventory_lambda_31dc6f37_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x141046660
 namespace ns_CombatInventory_lambda_28f2ea9a_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatInventory_lambda_28f2ea9a_operator_call(const EntryFilter* self, const void* const* entry)
@@ -4675,11 +4649,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4922,11 +4891,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x141046c50
 namespace ns_ArrayQuickSortRecursive_CombatInventoryItem {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_CombatInventoryItem(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_CombatInventoryItem(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -5198,11 +5162,6 @@ struct SearchArray
     SearchEntry* entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_FindEquippedItemFunctor(SearchArray* object, SearchValue* target, uint32_t startIndex)
@@ -5731,11 +5690,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_259552b6
 
 // @f4 0x141047b10
 namespace ns_BGSInventoryList_ForEach_lambda_259552b6 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -5768,20 +5722,6 @@ void Collection::BGSInventoryList_ForEach_lambda_259552b6(void* argument)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_33d822d6 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_2a4da8b5_lambda_6415bff6(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_33d822d6(PointerList* list, MatchContext* context) {
@@ -5925,11 +5865,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(List
 
 // @f4 0x141047d60
 namespace ns_BGSInventoryList_ForEach_lambda_a09df840 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -5962,20 +5897,6 @@ void Collection::BGSInventoryList_ForEach_lambda_a09df840(void* argument)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b5521025 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachSlot_lambda_b98759fa_lambda_ea74cc97(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b5521025(PointerList* list, MatchContext* context) {
@@ -7117,13 +7038,6 @@ void CombatObjectT_Load_CombatInventoryItem(void* apThis, RefCounted** apOut)
 
 // @f4 0x141048fc0
 namespace ns_QuickSort_CombatInventoryItem {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_CombatInventoryItem(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatInventoryItem(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -7594,7 +7508,6 @@ ScrapArray* BSScrapArray_CombatInventoryItem_ctor(ScrapArray* array, uint32_t ca
 
 // @f4 0x141049700
 namespace ns_BSScrapArray_BSTTuple_float_CombatInventoryItem_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSTTuple_float_CombatInventoryItem_ctor(InitializedOwner* self)
@@ -7609,7 +7522,6 @@ InitializedOwner* BSScrapArray_BSTTuple_float_CombatInventoryItem_ctor(Initializ
 
 // @f4 0x141049730
 namespace ns_BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_ctor(InitializedOwner* self)
@@ -7681,7 +7593,6 @@ Holder* Holder::BSTArray_ctor_CombatInventoryItem()
 
 // @f4 0x141049800
 namespace ns_BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -7696,7 +7607,6 @@ InitializedOwner* BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAlloca
 
 // @f4 0x141049830
 namespace ns_BSTArray_ctor_CombatInventoryResourceManager {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_CombatInventoryResourceManager(InitializedOwner* self)
@@ -7711,12 +7621,6 @@ InitializedOwner* BSTArray_ctor_CombatInventoryResourceManager(InitializedOwner*
 
 // @f4 0x141049860
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -7879,10 +7783,6 @@ class BGSObjectInstance
 public:
     void* pForm;
     void* pInstanceData;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -8163,7 +8063,6 @@ Object* CombatInventoryItemDataMap_ctor(Object* object, Source* source)
 
 // @f4 0x141049fe0
 namespace ns_CombatSortedInventoryItemArray_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* CombatSortedInventoryItemArray_ctor(InitializedOwner* self)
@@ -8178,11 +8077,6 @@ InitializedOwner* CombatSortedInventoryItemArray_ctor(InitializedOwner* self)
 
 // @f4 0x14104a030
 namespace ns_BSScrapArray_CombatInventoryItem_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8209,11 +8103,6 @@ void AllocatorArray::BSScrapArray_CombatInventoryItem_dtor()
 
 // @f4 0x14104a060
 namespace ns_BSScrapArray_BSTTuple_float_CombatInventoryItem_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8240,11 +8129,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_float_CombatInventoryItem_dtor()
 
 // @f4 0x14104a090
 namespace ns_BSScrapArray_CombatInventoryResourceManager_ActorValueEntry_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8271,11 +8155,6 @@ void AllocatorArray::BSScrapArray_CombatInventoryResourceManager_ActorValueEntry
 
 // @f4 0x14104a0c0
 namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8328,11 +8207,6 @@ void BSTArray_dtor_CombatInventoryItem(Object* object)
 
 // @f4 0x14104a130
 namespace ns_BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8393,19 +8267,6 @@ void ScrapHeapArray::BSTArray_dtor_CombatInventoryResourceManager()
 
 // @f4 0x14104a190
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -8444,19 +8305,6 @@ void ScrapArr::BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14104a200
 namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; };
 
 struct ScrapArr {
@@ -8726,11 +8574,6 @@ void BSTSmallArray_BSTTuple_float_CombatInventoryItem_128_dtor(Object* object)
 
 // @f4 0x14104a680
 namespace ns_CombatInventoryResourceManager_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8818,11 +8661,6 @@ void Functor::CombatMagicItemData_dtor()
 
 // @f4 0x14104a730
 namespace ns_CombatSortedInventoryItemArray_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -9590,19 +9428,6 @@ void NiPointerCombatInventoryItemArray::Clear(bool freeMemory)
 
 // @f4 0x14104b240
 namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -10341,13 +10166,6 @@ Entry* BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_uint(Table* t, Entry*
 // @f4 0x14104bc30
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -11412,12 +11230,6 @@ namespace ns_BSTScatterTableKernel_Remove_BGSObjectInstance {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -12380,19 +12192,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatInventory()
 
 // @f4 0x142bea510
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventory {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

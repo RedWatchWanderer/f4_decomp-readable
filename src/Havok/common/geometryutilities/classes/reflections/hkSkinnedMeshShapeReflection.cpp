@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141defd40
 namespace ns_hkSkinnedMeshShape_staticClass {
@@ -338,18 +339,8 @@ struct Object3
     virtual void vf2(Object*, int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

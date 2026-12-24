@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x14175dab0
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
@@ -854,11 +855,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

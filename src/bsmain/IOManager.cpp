@@ -13,6 +13,12 @@
 #include <xmmintrin.h>
 #include <Windows.h>
 #include "Setting.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTaskManagerTaskCycleComleteEvent.h"
+#include "shared/Bucket.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x141ca21b0
 namespace ns_BSTaskThread_ctor {
@@ -483,12 +489,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_WAIT_TASK = 1,
     BSTM_WA_PAUSE_MANAGER = 2,
     BSTM_WA_RESUME_MANAGER = 3
-};
-
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
 };
 
 // src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
@@ -1594,12 +1594,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
-
 class IOManagerThread;
 class IOSystemTask;
 
@@ -1897,12 +1891,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_WAIT_TASK = 1,
     BSTM_WA_PAUSE_MANAGER = 2,
     BSTM_WA_RESUME_MANAGER = 3
-};
-
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
 };
 
 class IOManagerThread;
@@ -2452,12 +2440,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
-
 // src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
 struct IOManagerScheduleAccess
 {
@@ -2776,12 +2758,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
-
 // src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
 struct IOManagerScheduleAccess
 {
@@ -2872,7 +2848,6 @@ public:
     bool bTasksPaused;
     unsigned char unknown1439[0x47];
 };
-
 
 // src: PC_PDB_2019 0x141ca4880
 bool IOManager::UnscheduleTask(IOTask* apTask)
@@ -3420,12 +3395,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
-
 class lambda_15ebfcc2adbc6197d977024eab38e4a6;
 
 // src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
@@ -3904,27 +3873,6 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
 
 // @f4 0x141ca55e0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** root, TreeNode* node);
 
@@ -3984,27 +3932,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 
 // @f4 0x141ca5720
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -4064,26 +3991,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 
 // @f4 0x141ca5860
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4156,26 +4063,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
 
 // @f4 0x141ca59b0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -5104,11 +4991,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear();
 
@@ -5313,23 +5195,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5471,23 +5336,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

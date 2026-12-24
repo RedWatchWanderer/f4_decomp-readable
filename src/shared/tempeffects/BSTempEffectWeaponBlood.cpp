@@ -7,6 +7,12 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/AlwaysMatch.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashMap.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140738da0
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -136,10 +142,6 @@ struct WeaponBloodEntry
     NiAVObject* weapon;
     BSTempEffectWeaponBlood* effect;
     WeaponBloodEntry* next;
-};
-
-struct AlwaysMatchFunctor
-{
 };
 
 struct WeaponBloodTable
@@ -295,12 +297,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* pNext;    // 10 null: the slot is free
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -545,8 +541,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1099,13 +1093,6 @@ void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(Table* apThis)
 
 // @f4 0x140739e70
 namespace ns_NiPointer_BSTempEffectWeaponBlood_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1500,13 +1487,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -1616,15 +1596,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood(void* self, void*
 
 // @f4 0x14073a5e0
 namespace ns_BSTScatterTableBase_RemoveImpl_BSTempEffectWeaponBlood {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1701,15 +1672,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObje
 
 // @f4 0x14073a790
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood(HashMap* map);

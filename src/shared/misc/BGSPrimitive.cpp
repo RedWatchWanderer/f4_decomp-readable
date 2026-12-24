@@ -10,6 +10,8 @@
 #include "BSSpinLock.h"
 #include "Actor.h"
 #include <emmintrin.h>
+#include "shared/NiColorA.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x1401bbb90
 namespace ns_BGSPrimitive_Copy {
@@ -146,22 +148,10 @@ void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 // Thread's memory-context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct SavedContext {
-    uint32_t value;
-};
-
 class NiPoint2 {
 public:
     float x;
     float y;
-};
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class BSFadeNode;

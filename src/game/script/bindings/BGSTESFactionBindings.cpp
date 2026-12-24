@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include <utility>
 #include "MemoryManager.h"
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/ManagedObject.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/RefObject.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413e9df0
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -23,13 +29,6 @@ bool BGSTESFactionBindings_lambda_3917b636_operator_call(unsigned int* apValue, 
 
 // @f4 0x1413e9e40
 namespace ns_BGSTESFactionBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1112,18 +1111,6 @@ void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* vm, uin
 
 // @f4 0x1413ea790
 namespace ns_GameScript_BindTESFactionTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -1547,13 +1534,6 @@ bool BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl(void* entry)
 
 // @f4 0x1413eb820
 namespace ns_BGSTESFactionBindings_lambda_9b229e82_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1574,13 +1554,6 @@ bool BGSTESFactionBindings_lambda_9b229e82_operator_call(void* context, ManagedO
 
 // @f4 0x1413eb870
 namespace ns_BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1601,7 +1574,6 @@ bool BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x1413eb8f0
 namespace ns_BGSTESFactionBindings_lambda_0814f81a_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int BGSTESFactionBindings_lambda_0814f81a_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1637,11 +1609,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2257,12 +2224,6 @@ void SendPlayerToJailFunctorFactory_Destruct(SendPlayerToJailFunctorFactory* fac
 
 // @f4 0x1413ec3d0
 namespace ns_GameScript_SendPlayerToJailFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -2708,23 +2669,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBin
 
 // @f4 0x1413ecbe0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();

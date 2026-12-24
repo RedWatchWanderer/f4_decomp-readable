@@ -26,6 +26,9 @@
 #include <cstring>
 #include <xmemory0>
 #include <xmemory>
+#include "shared/CallbackBase.h"
+#include "shared/CallbackStub.h"
+#include "shared/DeleterPtrStub.h"
 
 // @f4 0x1425eeca0
 namespace ns_bnet_Callback_SetData_BNetErrorResult {
@@ -688,30 +691,6 @@ void EntryHolder::bnet_Callback_SetStatus_UgcChunkUploadResult(const EntryInfo* 
 
 // @f4 0x142619160
 namespace ns_bnet_Callback_DefaultData_CdpFileInfoResult {
-// src: placeholder name bnet_Callback_DefaultData_CdpFileInfoResult (no PDB entry for this address)
-// A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
-// deleter into a local, release the pointer through the deleter, and let the local's destructor run the
-// deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {
@@ -719,11 +698,6 @@ inline T Take(T &slot)
 	slot = 0;
 	return taken;
 }
-
-struct CallbackStub {
-	char pad[0x18];
-	DeleterPtrStub owned;
-};
 
 void bnet_Callback_DefaultData_CdpFileInfoResult(CallbackStub *self)
 {
@@ -824,14 +798,6 @@ void bnet_Callback_SetData_FileChunk(Outer* self, Inner* other)
 
 // @f4 0x14261b570
 namespace ns_bnet_Callback_dtor_CdpFileInfoResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -2709,14 +2675,6 @@ void bnet_Callback_DefaultData_BeamUserData(CallbackStub *self)
 
 // @f4 0x1426527a0
 namespace ns_bnet_Callback_dtor_BeamUserData {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -2962,14 +2920,6 @@ void bnet_Callback_DefaultData_BeamAuthResult(CallbackStub *self)
 
 // @f4 0x142657610
 namespace ns_bnet_Callback_dtor_BeamAuthResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -3210,14 +3160,6 @@ void bnet_Callback_DefaultData_UpgradeTokenResult(CallbackStub *self)
 
 // @f4 0x14265beb0
 namespace ns_bnet_Callback_dtor_UpgradeTokenResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -3769,14 +3711,6 @@ void Target::bnet_Callback_SetData_ExternalAccountInfo(MovePair* other) {
 
 // @f4 0x142661c80
 namespace ns_bnet_Callback_dtor_ExternalAccountInfo {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -5207,14 +5141,6 @@ extern "C" void bnet_Callback_dtor_FixedString(Callback* self)
 
 // @f4 0x1426bec00
 namespace ns_bnet_Callback_dtor_CdpAuthenticationResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };

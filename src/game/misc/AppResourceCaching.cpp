@@ -12,6 +12,12 @@
 #include <ctype.h>
 #include <windows.h>
 #include "BSSpinLock.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140d0cbb0
 namespace ns_AppResourceCaching_CacheESMOp_NotifyCached {
@@ -761,12 +767,6 @@ void* BSTSmallArray_BSTTuple_BSFixedString_BSResource_LooseFileLocation_4_ctor(v
 
 // @f4 0x140d0de40
 namespace ns_AppResourceCaching_CacheESMOp_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSResource_CacheDrive_Op_ctor(ConstructedObject* object);
 
@@ -1112,11 +1112,6 @@ struct Cls {
     uint8_t unk_12d;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void AppResourceCaching_Manager_dtor(Cls* self)
 {
     self->vtbl00 = AppResourceCaching_Manager_vftable_NameFoundEvent;
@@ -1222,12 +1217,6 @@ Op::~Op() throw()
 
 // @f4 0x140d0e660
 namespace ns_BSTSmartPointer_operator_assign_Task {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1688,11 +1677,6 @@ void BSTArray_DestructItems_LooseFileLocation(StringArray* object, uint32_t inde
 namespace ns_AppResourceCaching_Manager_Enable {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Member10_Object
 {
 	char data[0x11d];
@@ -2107,13 +2091,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_AppResourceCaching_HPol(HashTable* 
 namespace ns_BSTScatterTableKernel_GetNewEntry_ID_AppResourceCaching {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -2146,13 +2123,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 // @f4 0x140d0f7b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSResource_ID {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -2843,11 +2813,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : public Storage<Key, Value>
 {
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,

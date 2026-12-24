@@ -17,6 +17,7 @@
 #include <type_traits>
 #include <utility>
 #include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14256cc50
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote {
@@ -2837,11 +2838,6 @@ template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArray
 namespace ns_BSTArray_CopyTo_BSStringT {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class Policy>
 class BSStringT
 {
@@ -2947,11 +2943,6 @@ bool BSTArray<BSString, BSTArrayHeapAllocator>::CopyTo<BSString, BSTArrayHeapAll
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BNetImage {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-
-class DynamicMemoryManagementPol
-{
-};
 
 template <class T, int N, class Policy>
 class BSStringT

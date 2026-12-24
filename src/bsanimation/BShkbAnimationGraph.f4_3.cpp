@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 #include <new>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -415,10 +416,6 @@ public:
     void* unknown030;
     unsigned int unknown038;
     unsigned int unknown03c;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <class OperationsType, class MapStoragePolicy>
@@ -944,7 +941,6 @@ namespace BShkbHkxDB
     typedef BSResource::RHandleType<BSResource::Entry<BSAnimationDBData*, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>, BSResource::EntryDB<DBTraits> > AnimationHandle;
     BSResource::ErrorCode Demand(const char* apFilename, AnimationHandle& aHandle, bool abReload, const DBTraits::ArgsType& aArgs);
 }
-
 
 namespace FilePathUtilities
 {

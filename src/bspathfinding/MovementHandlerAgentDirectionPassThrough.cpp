@@ -5,6 +5,9 @@
 #include "NiMatrix3.h"
 #include <DirectXMath.h>
 #include <intrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142548490
 namespace ns_MovementHandlerAgentDirectionPassThrough_ctor {
@@ -367,16 +370,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentDirection
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentDirectionPassThrough;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentDirectionPassThrough;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -600,10 +593,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough 
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentDirectionPassThrough(void*, MovementAgent* product)

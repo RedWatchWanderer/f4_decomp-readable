@@ -13,14 +13,13 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "shared/CbBase.h"
+#include "shared/CbSlot.h"
+#include "shared/Nested.h"
+#include "shared/StandInStruct.h"
 
 // @f4 0x14269dd10
 namespace ns_bnet_HttpRequest_GetBodySize_CdpKeyResult {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_CdpKeyResult(StandInStruct* obj)
 {
     return obj->field;
@@ -90,11 +89,6 @@ void bnet_HttpRequest_SetAdditionalInfo_CdpKeyResult(void* apArg1)
 
 // @f4 0x14269ded0
 namespace ns_bnet_HttpRequest_SetError_CdpKeyResult {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -207,11 +201,6 @@ void* bnet_HttpRequest_GetBody_SessionAuthResult(StandInStruct* obj)
 
 // @f4 0x1426b9dc0
 namespace ns_bnet_HttpRequest_GetBodySize_SessionAuthResult {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_SessionAuthResult(StandInStruct* obj)
 {
     return obj->field;
@@ -392,19 +381,6 @@ struct SmallVec {
     }
 };
 
-struct CbSlot {
-    uint8_t unk00[0x18];
-    ~CbSlot();
-};
-
-struct CbBase {
-    virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual CbSlot Clone() const;
-};
-
 struct Member215d8;
 void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
@@ -535,11 +511,6 @@ void* bnet_HttpRequest_GetBody_LegalDocument(StandInStruct* obj)
 
 // @f4 0x1426bc390
 namespace ns_bnet_HttpRequest_GetBodySize_LegalDocument {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_LegalDocument(StandInStruct* obj)
 {
     return obj->field;
@@ -609,11 +580,6 @@ void bnet_HttpRequest_SetAdditionalInfo_LegalDocument(void* apArg1)
 
 // @f4 0x1426bc400
 namespace ns_bnet_HttpRequest_SetError_LegalDocument {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -829,11 +795,6 @@ void* bnet_HttpRequest_GetBody_BeamUserData(StandInStruct* obj)
 
 // @f4 0x1426c22e0
 namespace ns_bnet_HttpRequest_GetBodySize_BeamUserData {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_BeamUserData(StandInStruct* obj)
 {
     return obj->field;
@@ -903,11 +864,6 @@ void bnet_HttpRequest_SetAdditionalInfo_BeamUserData(void* apArg1)
 
 // @f4 0x1426c2360
 namespace ns_bnet_HttpRequest_SetError_BeamUserData {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -1016,11 +972,6 @@ void* bnet_HttpRequest_GetBody_BeamAuthResult(StandInStruct* obj)
 
 // @f4 0x1426c3320
 namespace ns_bnet_HttpRequest_GetBodySize_BeamAuthResult {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_BeamAuthResult(StandInStruct* obj)
 {
     return obj->field;
@@ -1090,11 +1041,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UniquePtr_BeamAuthResult(void* apArg1)
 
 // @f4 0x1426c33a0
 namespace ns_bnet_HttpRequest_SetError_BeamAuthResult {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -1310,11 +1256,6 @@ void* bnet_HttpRequest_GetBody_UpgradeTokenResult(StandInStruct* obj)
 
 // @f4 0x1426c4790
 namespace ns_bnet_HttpRequest_GetBodySize_UpgradeTokenResult {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_UpgradeTokenResult(StandInStruct* obj)
 {
     return obj->field;
@@ -1384,11 +1325,6 @@ void bnet_HttpRequest_SetAdditionalInfo_UpgradeTokenResult(void* apArg1)
 
 // @f4 0x1426c4890
 namespace ns_bnet_HttpRequest_SetError_UpgradeTokenResult {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -1604,11 +1540,6 @@ void* bnet_HttpRequest_GetBody_ExternalAccountInfo(StandInStruct* obj)
 
 // @f4 0x1426c72c0
 namespace ns_bnet_HttpRequest_GetBodySize_ExternalAccountInfo {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_ExternalAccountInfo(StandInStruct* obj)
 {
     return obj->field;
@@ -1678,11 +1609,6 @@ void bnet_HttpRequest_SetAdditionalInfo_ExternalAccountInfo(void* apArg1)
 
 // @f4 0x1426c7340
 namespace ns_bnet_HttpRequest_SetError_ExternalAccountInfo {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -2007,11 +1933,6 @@ void* bnet_HttpRequest_GetBody_CdpAuthenticationResult(StandInStruct* obj)
 
 // @f4 0x1426dca00
 namespace ns_bnet_HttpRequest_GetBodySize_CdpAuthenticationResult {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_CdpAuthenticationResult(StandInStruct* obj)
 {
     return obj->field;
@@ -2081,11 +2002,6 @@ void bnet_HttpRequest_SetAdditionalInfo_CdpAuthenticationResult(void* apArg1)
 
 // @f4 0x1426dca80
 namespace ns_bnet_HttpRequest_SetError_CdpAuthenticationResult {
-struct Nested {
-    uint8_t unknown000[0x28];
-    void* unknown028;
-};
-
 struct Object {
     uint8_t unknown000[0x22648];
     Nested* unknown22648;
@@ -2307,11 +2223,6 @@ void* bnet_HttpRequest_GetBody_FixedString_40(StandInStruct* obj)
 
 // @f4 0x1426ddb70
 namespace ns_bnet_HttpRequest_GetBodySize_FixedString_40 {
-struct StandInStruct {
-    uint8_t pad0[0x215f0];
-    void* field;
-};
-
 void* bnet_HttpRequest_GetBodySize_FixedString_40(StandInStruct* obj)
 {
     return obj->field;

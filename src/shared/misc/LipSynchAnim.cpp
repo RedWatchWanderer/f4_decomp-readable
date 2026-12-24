@@ -13,6 +13,16 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/Ctrl.h"
+#include "shared/EntryNode.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/SlotBlock.h"
+#include "shared/TreeNode.h"
+#include "shared/VolInt.h"
 
 // @f4 0x1401d5180
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -1184,18 +1194,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1537,27 +1535,6 @@ void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(DoubleBufferedQueue* qu
 
 // @f4 0x1401d7fc0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode* node);
 
@@ -1617,27 +1594,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_Left
 
 // @f4 0x1401d8100
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -1697,26 +1653,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_Righ
 
 // @f4 0x1401d8240
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -2653,13 +2589,6 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
 
 // @f4 0x1401d8fd0
 namespace ns_BSResource_EntryDBBase_dtor_LipSynchAnimDB {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct Entry
 {
     BSFixedString_dtor_ name;
@@ -2925,10 +2854,6 @@ extern char BSExternalAudioIO_ExternalIOInterface_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2957,10 +2882,6 @@ extern char BSExternalAudioIO_ExternalIOInterface_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3043,25 +2964,16 @@ void* BSResource_Streamer_AcquireEntry_LipSynchAnim(uint8_t* begin, uint8_t* nod
 
 // @f4 0x1401d9580
 namespace ns_BSResource_REntryCache_AcquireIfExist_LipSynchAnim {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3090,7 +3002,6 @@ struct Lock {
     // src: PC_PDB_2019 0x1401d9580
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3200,16 +3111,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -3383,10 +3284,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB(void* unk1, Source*
 
 // @f4 0x1401d99c0
 namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnimDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
@@ -3614,12 +3511,6 @@ namespace ns_BSTObjectArena_ClearFront_LipSynchAnim {
 // BSTObjectArena_ClearFront_LipSynchAnim: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -5263,11 +5154,6 @@ void BSResource_Streamer_Reschedule_LipSynchAnim(Streamer* queue, unsigned fromP
 
 // @f4 0x1401dc060
 namespace ns_BSTObjectArena_Reserve_LipSynchAnim {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

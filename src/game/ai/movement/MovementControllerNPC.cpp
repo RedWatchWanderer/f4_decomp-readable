@@ -14,6 +14,19 @@
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "shared/BSStream.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IBSTCreator.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefObject.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -34,11 +47,6 @@ namespace ns_MovementControllerNPC_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3924,11 +3932,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -3950,13 +3953,6 @@ bool MovementControllerNPC_lambda_b4f32f80_operator_call(void* context, Entry** 
 
 // @f4 0x140f2b5e0
 namespace ns_MovementControllerNPC_lambda_b4f32f80_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3977,12 +3973,6 @@ bool MovementControllerNPC_lambda_b4f32f80_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x140f2b680
 namespace ns_MovementControllerNPC_lambda_9f083322_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4023,11 +4013,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -5139,7 +5124,6 @@ bool RemoveMessagesOfType_BSTArrayHeapAllocator(EffectArray* effects, int type, 
 
 // @f4 0x140f2ca30
 namespace ns_BSScrapArray_OptWarpToMessage_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_OptWarpToMessage_ctor(InitializedOwner* self)
@@ -5154,7 +5138,6 @@ InitializedOwner* BSScrapArray_OptWarpToMessage_ctor(InitializedOwner* self)
 
 // @f4 0x140f2ca60
 namespace ns_BSScrapArray_ctor_MovementMessage {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_ctor_MovementMessage(InitializedOwner* self)
@@ -5169,7 +5152,6 @@ InitializedOwner* BSScrapArray_ctor_MovementMessage(InitializedOwner* self)
 
 // @f4 0x140f2ca90
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ctor_MovementControllerNPC_2 {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -5198,7 +5180,6 @@ Obj* BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140f2cae0
 namespace ns_BSTArray_ctor_MovementControllerNPC_2 {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(InitializedOwner* self)
@@ -5752,12 +5733,6 @@ void EffectCollection::BSTScatterTableBase_dtor_MovementArbiter()
 
 // @f4 0x140f2d7a0
 namespace ns_BSTSmartPointer_operator_assign_MovementAgent {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -5782,12 +5757,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_MovementAgent(RefObject* other)
 
 // @f4 0x140f2d7e0
 namespace ns_BSTSmartPointer_operator_assign_MovementArbiter {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -5848,12 +5817,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MovementMessage_BSTS
 
 // @f4 0x140f2d860
 namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -5878,12 +5841,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerI
 
 // @f4 0x140f2d8a0
 namespace ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7276,13 +7233,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_MovementMessage_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 FactoryCreator* BSTFactoryManager_GetFactory_MovementMessage(FactoryManager* manager, const BSFixedString& name);
 
@@ -7302,13 +7252,6 @@ namespace ns_BSTCreateFactoryManager_BSFixedString_MovementAgent_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 FactoryCreator* BSTFactoryManager_GetFactory_MovementAgent(FactoryManager* manager, const BSFixedString& name);
 
@@ -7327,13 +7270,6 @@ void* CreateByName(const BSFixedString& name)
 namespace ns_BSTCreateFactoryManager_BSFixedString_MovementArbiter_32_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 FactoryCreator* BSTFactoryManager_GetFactory_MovementArbiter(FactoryManager* manager, const BSFixedString& name);
@@ -7518,12 +7454,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCre
 
 // @f4 0x140f2f000
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_3 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7554,12 +7484,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 
 // @f4 0x140f2f060
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementControllerNPC_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -8163,26 +8087,9 @@ namespace ns_BSTSingletonImplicit_QInstance_MovementMessage {
 // src: PC_PDB_2019 0x140f2f870
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementMessage>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class MovementMessage;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementMessage;
@@ -8269,28 +8176,10 @@ namespace ns_BSTSingletonImplicit_QInstance_MovementArbiter {
 // src: PC_PDB_2019 0x140f2f950
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementArbiter>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class MovementArbiter;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementArbiter;
@@ -8375,13 +8264,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 // @f4 0x140f2fae0
 namespace ns_BSTPathingFactoryManager_Read_MovementMessage {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
 
 struct PathingObj {
     void (**vtbl)(void);
@@ -9959,19 +9841,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementControllerNPC()
 
 // @f4 0x142be5090
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementControllerNPC {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

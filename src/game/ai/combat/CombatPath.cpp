@@ -27,6 +27,20 @@
 #include <stddef.h>
 #include <string.h>
 #include <float.h>
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/HashMap.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member40_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Pointer.h"
+#include "shared/Registrant.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x1411d8d40
 namespace ns_CombatPath_lambda_3763db3e_ctor {
@@ -90,13 +104,6 @@ bool CombatPath_lambda_3917b636_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x1411d8e00
 namespace ns_CombatPath_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3365,11 +3372,6 @@ void CombatPathRequestWeightedMultiGoal_LoadGame(SavedIDs* saved, RecordReader* 
 
 // @f4 0x1411dc9d0
 namespace ns_CombatPathRequestStraightPath_Build {
-struct BSPathingSolution
-{
-    volatile long refCount;
-};
-
 struct BSPathingRequest
 {
     virtual void vf0(int);
@@ -3512,10 +3514,6 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
 
 // @f4 0x1411dcb80
 namespace ns_CombatPathRequestFlight_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* CombatPathRequestFlight_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -3564,10 +3562,6 @@ void CombatPathRequestFlight_SetupRequest(Outer* object, const Source* source)
 
 // @f4 0x1411dcbe0
 namespace ns_CombatPathRequestOrbit_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* CombatPathRequestOrbit_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -3616,11 +3610,6 @@ extern "C" void CombatPathRequestOrbit_SetupRequest(void* self, void* param_rdx)
 // @f4 0x1411dcd20
 namespace ns_CombatPathRequestOrbit_LoadGame {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -5464,11 +5453,6 @@ void CombatPathDestinationFollowActor_SaveGame(TwoFloatSaveView* object, TwoFloa
 namespace ns_CombatPathDestinationFollowActor_LoadGame {
 struct Object;
 
-struct Member40_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x40];
@@ -5665,7 +5649,6 @@ public:
 };
 
 template <class Key, class Value> struct BSTScatterTableEntry;
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -5692,7 +5675,6 @@ protected:
         : BSTScatterTableKernel<Key, Value>(endEntry), entries(nullptr) {}
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap
     : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
@@ -7066,13 +7048,6 @@ bool CombatPath_lambda_ec1db0d2_helper_func_cdecl(void* entry)
 
 // @f4 0x1411dfb60
 namespace ns_CombatPath_lambda_a1cd91e7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7093,13 +7068,6 @@ bool CombatPath_lambda_a1cd91e7_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x1411dfbb0
 namespace ns_CombatPath_lambda_a1cd91e7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7790,14 +7758,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 
 // @f4 0x1411e0810
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatPath(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -7837,10 +7797,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatAnimatedPath;
@@ -8885,10 +8841,6 @@ namespace ns_BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9014,11 +8966,6 @@ struct Table
     uint32_t capacity;
     uint8_t unknown008[8];
     void* endMarker;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 Entry* BSTScatterTableKernel_GetAt_CombatPath_2(Table* table, Entry* buckets, uint32_t hash, KeyReference* key)
@@ -9625,15 +9572,6 @@ bool ScatterTable::BSTScatterTableKernel_Remove_CombatPath(Entry* table, uint32_
 
 // @f4 0x1411e20b0
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatPath {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPath(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -9814,15 +9752,6 @@ bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BST
 
 // @f4 0x1411e2340
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_CombatPath {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatPath(HashMap* map);
@@ -10384,17 +10313,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPath()
 
 // @f4 0x142bed790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPath {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

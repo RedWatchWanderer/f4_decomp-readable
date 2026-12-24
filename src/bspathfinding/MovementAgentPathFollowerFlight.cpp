@@ -4,6 +4,10 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x14253fca0
 namespace ns_MovementAgentPathFollowerFlight_dtor {
@@ -647,11 +651,6 @@ bool MovementAgentPathFollowerFlight_IsPathing(MovementAgentPathFollowerFlight* 
 
 // @f4 0x1425408b0
 namespace ns_MovementAgentPathFollowerFlight_IsMoving {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -1143,16 +1142,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ct
 extern void* AutoRegisterFactory_vftable_MovementAgentPathFollowerFlight;
 extern void* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1601,10 +1590,6 @@ namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Des
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(void*, MovementAgent* product)

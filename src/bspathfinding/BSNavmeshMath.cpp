@@ -13,6 +13,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <cmath>
+#include "shared/AngleSinCos.h"
 
 // @f4 0x1424c4570
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
@@ -1292,13 +1293,6 @@ struct Sphere
     float fRadius;
 };
 
-// src: PDB 1.10.155 (members; the size, 8): an angle kept as its cosine and sine
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-};
-
 // src: PDB 1.10.155 (class key, ComputeNormalAngleToTangentsFromPoint)
 class BSNavmeshMath
 {
@@ -1693,13 +1687,6 @@ struct Sphere
 {
     NiPoint3 Center;
     float fRadius;
-};
-
-// src: PC_PDB_2019 0x142558790 (AngleSinCos fields)
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
 };
 
 struct AngleSinCosArc

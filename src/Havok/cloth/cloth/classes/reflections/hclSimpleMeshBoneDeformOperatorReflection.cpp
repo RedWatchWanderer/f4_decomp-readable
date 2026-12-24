@@ -6,6 +6,7 @@
 #include <atomic>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141e00d30
 namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair {
@@ -84,13 +85,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hclSimpleMeshBoneDeformOperator(ValueBuffer* buffer)

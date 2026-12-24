@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <vector>
 #include <string.h>
+#include "shared/Input.h"
 
 // @f4 0x14263db70
 namespace ns_bnet_UgcNotificationAcknowledgeRequest_ctor {
@@ -88,12 +89,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x14263dd20
 namespace ns_bnet_UgcNotificationAcknowledgeRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

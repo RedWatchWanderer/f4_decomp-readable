@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <xmmintrin.h>
+#include "shared/Part.h"
 
 // @f4 0x140a91080
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
@@ -312,11 +313,6 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, vo
 // @f4 0x140a918f0
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent {
 struct Source;
-
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
 
 // src: reasoned name
 struct Manager {

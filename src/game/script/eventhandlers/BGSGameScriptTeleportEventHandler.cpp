@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x14146c010
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -154,11 +155,6 @@ void GameScript_TeleportEventHandler_SaveGame(Object* apArg1)
 // @f4 0x14146c130
 namespace ns_GameScript_TeleportEventHandler_LoadGame {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

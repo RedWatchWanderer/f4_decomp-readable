@@ -10,6 +10,10 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -395,11 +399,6 @@ public:
     uint32_t count;
 };
 
-class IMovementControllerRegisterInterface {
-public:
-    virtual ~IMovementControllerRegisterInterface();
-};
-
 class BSIntrusiveRefCounted {
 public:
     long refCount;
@@ -465,11 +464,6 @@ namespace ns_MovementControllerAI_DestroyAllAgents {
 class BSIntrusiveRefCounted {
 public:
     volatile long uiRefCount;
-};
-
-class IMovementControllerRegisterInterface {
-public:
-    virtual ~IMovementControllerRegisterInterface();
 };
 
 class IMovementArbiter : public BSIntrusiveRefCounted {
@@ -2307,11 +2301,6 @@ Object* MovementUpdateDataSmallDelta_ctor(Object* apArg1, float apArg2)
 
 // @f4 0x1424f0dd0
 namespace ns_BSScrapArray_BSTTuple_char_unsigned_int_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2338,11 +2327,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_char_unsigned_int_dtor()
 
 // @f4 0x1424f0e10
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2782,14 +2766,6 @@ public:
 struct BSTArrayBase_dtor_ : public BSTArrayBase
 {
     ~BSTArrayBase_dtor_() throw();
-};
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
 };
 
 class LocalBSTArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
@@ -4634,10 +4610,6 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
 // @f4 0x1424f2bd0
 namespace ns_BSTSingletonImplicit_MovementControllerNullDataTracker_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
 
 extern int BSTSingletonImplicit_initBarrier_MovementControllerNullDataTracker;
 extern uint32_t BSTSingletonImplicit_local_static_guard_MovementControllerNullDataTracker;

@@ -12,15 +12,35 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/ArenaPage.h"
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolBlock.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/QueueNode.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x140618860
 namespace ns_TESTopic_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -43,15 +63,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1866,12 +1877,6 @@ int CompareForms(const SortedForm* lhs, const SortedForm* rhs)
 
 // @f4 0x14061c5e0
 namespace ns_TESTopic_lambda_054a0478_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1912,15 +1917,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1939,13 +1935,6 @@ bool TESTopic_lambda_81c0c0d4_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x14061c740
 namespace ns_TESTopic_lambda_81c0c0d4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2200,13 +2189,6 @@ static inline void PoolFree(void* a_memory)
 	MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, 0);
 }
 
-struct TableEntry
-{
-	uint64_t key;      // 00
-	uint64_t value;    // 08
-	TableEntry* next;  // 10
-};
-
 typedef void (*EntryDestroyer)(uint64_t& a_key, uint64_t& a_value);
 
 struct ScatterTable
@@ -2250,21 +2232,6 @@ void ScatterTable::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer a_
 
 // @f4 0x14061cc50
 namespace ns_BSTScatterTableBase_KillTable_TESTopic_BGSScene {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2386,14 +2353,6 @@ bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(HashTable* ta
 
 // @f4 0x14061ce80
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESTopic_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2443,26 +2402,7 @@ void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 
 // @f4 0x14061d1a0
 namespace ns_ConcreteFormFactory_TESTopic_78_ctor {
-class TESForm;
 class TESTopic;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2539,11 +2479,6 @@ Table* Table::TESTopic_InfoTree_ctor(Item** items, uint32_t count)
 
 // @f4 0x14061d340
 namespace ns_BSSimpleList_TESTopic_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -2570,25 +2505,6 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
 
 // @f4 0x14061d440
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -2743,26 +2659,7 @@ void BSTScatterTableBase_dtor_TESTopic_BGSScene(Collection* object)
 
 // @f4 0x14061d770
 namespace ns_ConcreteFormFactory_TESTopic_78_dtor {
-class TESForm;
 class TESTopic;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2995,12 +2892,6 @@ uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add(PointerArray* array, vo
 
 // @f4 0x14061db30
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -3015,17 +2906,6 @@ uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add(PointerBloc
 
 // @f4 0x14061db60
 namespace ns_BSSimpleList_TESTopic_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3157,24 +3037,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVSto
 
 // @f4 0x14061dd60
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4062,13 +3924,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -4315,23 +4170,6 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(List* self, void (*callback)(vo
 
 // @f4 0x14061ea30
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -4367,15 +4205,6 @@ void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Node
 
 // @f4 0x14061eab0
 namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_uint {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -4390,24 +4219,6 @@ bool BSTScatterTableBase_RemoveImpl_TESTopic_uint(HashMap* a_map, void** a_key)
 
 // @f4 0x14061eb00
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -4439,22 +4250,6 @@ void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool
 
 // @f4 0x14061ebb0
 namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4493,15 +4288,6 @@ bool BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(HashTable
 
 // @f4 0x14061ed00
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESTopic_uint(HashMap* map);
@@ -4519,24 +4305,6 @@ void BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator(Ha
 
 // @f4 0x14061ee60
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4935,17 +4703,6 @@ void atexit_TESTopic_AllTopicInSceneMap() { BSTScatterTableBase_dtor_TESTopic_BG
 
 // @f4 0x142b6f970
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

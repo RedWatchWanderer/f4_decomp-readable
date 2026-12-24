@@ -3,6 +3,12 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x14222c460
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString {
@@ -428,9 +434,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Events_All()
 
 // @f4 0x142b1b180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYGet();
@@ -446,9 +449,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2()
 
 // @f4 0x142b1b1b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_4 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationZGet();
@@ -464,9 +464,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_4()
 
 // @f4 0x142b1b1e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_6 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampGet();
@@ -482,18 +479,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_6()
 
 // @f4 0x142b1b210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -512,18 +497,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event()
 
 // @f4 0x142b1b240
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -542,9 +515,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_9()
 
 // @f4 0x142b1b270
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_0 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXGet();
@@ -560,18 +530,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_0()
 
 // @f4 0x142b1b2a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -590,18 +548,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Event()
 
 // @f4 0x142b1b2d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -653,18 +599,6 @@ void InitMethodPointer()
 
 // @f4 0x142b1b330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -683,18 +617,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_Event()
 
 // @f4 0x142b1b360
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -878,18 +800,6 @@ void InitMethodPointer()
 
 // @f4 0x142b1b480
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -908,18 +818,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_5()
 
 // @f4 0x142b1b4b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -971,18 +869,6 @@ void InitMethodPointer()
 
 // @f4 0x142b1b510
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1100,18 +986,6 @@ void InitMethodPointer()
 
 // @f4 0x142b1b5d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1130,9 +1004,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_12()
 
 // @f4 0x142b1b600
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet();
@@ -1148,18 +1019,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong()
 
 // @f4 0x142b1b630
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_InteractiveObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1178,9 +1037,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_InteractiveObject()
 
 // @f4 0x142b1b660
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeyGet();
@@ -1196,18 +1052,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6()
 
 // @f4 0x142b1b690
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1226,18 +1070,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_Event()
 
 // @f4 0x142b1b6c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1256,9 +1088,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_9()
 
 // @f4 0x142b1b6f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_0 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_directionGet();
@@ -1274,9 +1103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_0()
 
 // @f4 0x142b1b720
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_2 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingGet();
@@ -1292,8 +1118,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_2()
 
 // @f4 0x142b1b750
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracyGet(void* event);
@@ -1309,8 +1133,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_4() {
 
 // @f4 0x142b1b780
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeGet(void* event);
@@ -1326,8 +1148,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_6() {
 
 // @f4 0x142b1b7b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeGet(void* event);
@@ -1343,8 +1163,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_8() {
 
 // @f4 0x142b1b7e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedGet(void* event);
@@ -1360,8 +1178,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_10() {
 
 // @f4 0x142b1b810
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_altitudeGet(void* event);
@@ -1377,18 +1193,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_0() {
 
 // @f4 0x142b1b840
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1407,18 +1211,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_Event()
 
 // @f4 0x142b1b870
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1437,8 +1229,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_17()
 
 // @f4 0x142b1b8a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampGet(void* event);
@@ -1454,8 +1244,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_12() {
 
 // @f4 0x142b1b8d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet(void* event);
@@ -1471,8 +1259,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_14() {
 
 // @f4 0x142b1b900
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeyGet(void* event);
@@ -1488,8 +1274,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2() {
 
 // @f4 0x142b1b930
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeyGet(void* event);
@@ -1505,8 +1289,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4() {
 
 // @f4 0x142b1b960
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeyGet(void* event);
@@ -1522,18 +1304,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_6() {
 
 // @f4 0x142b1b990
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_8 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1552,18 +1322,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_8()
 
 // @f4 0x142b1b9c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1582,8 +1340,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_10()
 
 // @f4 0x142b1b9f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_altKeyGet(void* event);
@@ -1599,8 +1355,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0() {
 
 // @f4 0x142b1ba20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_16 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageXGet(void* event);
@@ -1616,8 +1370,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_16() {
 
 // @f4 0x142b1ba50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_17 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageYGet(void* event);
@@ -1633,18 +1385,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_17() {
 
 // @f4 0x142b1ba80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1663,18 +1403,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_18()
 
 // @f4 0x142b1bab0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_19 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1693,8 +1421,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_19()
 
 // @f4 0x142b1bae0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_updateAfterEvent(void* event);
@@ -1710,18 +1436,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20() {
 
 // @f4 0x142b1bb10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1740,8 +1454,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_12()
 
 // @f4 0x142b1bb40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeyGet(void* event);
@@ -1757,8 +1469,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14() {
 
 // @f4 0x142b1bb70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_toString(void* event);
@@ -1774,8 +1484,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_1() {
 
 // @f4 0x142b1bba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_clone(void* event);
@@ -1791,18 +1499,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event() {
 
 // @f4 0x142b1bbd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1821,18 +1517,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_Event()
 
 // @f4 0x142b1bc00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1851,18 +1535,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_3()
 
 // @f4 0x142b1bc30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1881,8 +1553,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_0()
 
 // @f4 0x142b1bc60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_charCodeGet(void* event);
@@ -1898,8 +1568,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong() {
 
 // @f4 0x142b1bc90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_commandKeyGet(void* event);
@@ -1915,8 +1583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4() {
 
 // @f4 0x142b1bcc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_controlKeyGet(void* event);
@@ -1932,8 +1598,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6() {
 
 // @f4 0x142b1bcf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctrlKeyGet(void* event);
@@ -1949,8 +1613,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8() {
 
 // @f4 0x142b1bd20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeGet(void* event);
@@ -1966,8 +1628,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10() {
 
 // @f4 0x142b1bd50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_altKeyGet(void* event);
@@ -1983,18 +1643,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_0() {
 
 // @f4 0x142b1bd80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2013,18 +1661,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_Event()
 
 // @f4 0x142b1bdb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2043,8 +1679,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_17()
 
 // @f4 0x142b1bde0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_updateAfterEvent(void* event);
@@ -2060,8 +1694,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18() {
 
 // @f4 0x142b1be10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyLocationGet(void* event);
@@ -2077,8 +1709,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12() {
 
 // @f4 0x142b1be40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeyGet(void* event);
@@ -2094,8 +1724,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14() {
 
 // @f4 0x142b1be70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownGet(void* event);
@@ -2111,8 +1739,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2() {
 
 // @f4 0x142b1bea0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clickCountGet(void* event);
@@ -2128,8 +1754,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4() {
 
 // @f4 0x142b1bed0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeyGet(void* event);
@@ -2145,8 +1769,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5() {
 
 // @f4 0x142b1bf00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeyGet(void* event);
@@ -2162,8 +1784,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7() {
 
 // @f4 0x142b1bf30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeyGet(void* event);
@@ -2179,8 +1799,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9() {
 
 // @f4 0x142b1bf60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet(void* event);
@@ -2196,18 +1814,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0() {
 
 // @f4 0x142b1bf90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_InteractiveObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2226,8 +1832,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_InteractiveObject()
 
 // @f4 0x142b1bfc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeyGet(void* event);
@@ -2243,18 +1847,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19() {
 
 // @f4 0x142b1bff0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_21 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2273,18 +1865,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_21()
 
 // @f4 0x142b1c020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2303,18 +1883,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_22()
 
 // @f4 0x142b1c050
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_23 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2333,18 +1901,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_23()
 
 // @f4 0x142b1c080
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_24 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2363,8 +1919,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_24()
 
 // @f4 0x142b1c0b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_updateAfterEvent(void* event);
@@ -2380,8 +1934,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25() {
 
 // @f4 0x142b1c0e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaGet(void* event);
@@ -2397,8 +1949,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11() {
 
 // @f4 0x142b1c110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localXGet(void* event);
@@ -2436,18 +1986,6 @@ void InitCallbackEntry()
 
 // @f4 0x142b1c170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2466,18 +2004,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event()
 
 // @f4 0x142b1c1a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2496,18 +2022,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_3()
 
 // @f4 0x142b1c1d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2526,18 +2040,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Object()
 
 // @f4 0x142b1c200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2556,8 +2058,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_2()
 
 // @f4 0x142b1c230
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageXGet(void* event);
@@ -2573,8 +2073,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_4() {
 
 // @f4 0x142b1c260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageYGet(void* event);
@@ -2590,18 +2088,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_5() {
 
 // @f4 0x142b1c290
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2620,18 +2106,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_Event()
 
 // @f4 0x142b1c2c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2650,18 +2124,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_7()
 
 // @f4 0x142b1c2f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2680,8 +2142,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_0()
 
 // @f4 0x142b1c320
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_bytesTotalGet(void* event);
@@ -2697,18 +2157,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2() {
 
 // @f4 0x142b1c350
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2727,18 +2175,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_Event()
 
 // @f4 0x142b1c380
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2757,8 +2193,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_5()
 
 // @f4 0x142b1c3b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_bytesLoadedGet(void* event);
@@ -2774,18 +2208,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_0() {
 
 // @f4 0x142b1c3e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2804,18 +2226,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_1()
 
 // @f4 0x142b1c410
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2834,18 +2244,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_Event()
 
 // @f4 0x142b1c440
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2864,18 +2262,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_3()
 
 // @f4 0x142b1c470
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2894,18 +2280,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_0()
 
 // @f4 0x142b1c4a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2924,18 +2298,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_2()
 
 // @f4 0x142b1c4d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2954,18 +2316,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_Event()
 
 // @f4 0x142b1c500
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2984,18 +2334,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_5()
 
 // @f4 0x142b1c530
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3014,18 +2352,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_0()
 
 // @f4 0x142b1c560
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3044,18 +2370,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_Event()
 
 // @f4 0x142b1c590
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3074,18 +2388,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_3()
 
 // @f4 0x142b1c5c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3104,8 +2406,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_0()
 
 // @f4 0x142b1c5f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void* event);
@@ -3121,8 +2421,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_1() {
 
 // @f4 0x142b1c620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_updateAfterEvent(void* event);
@@ -3138,8 +2436,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2() {
 
 // @f4 0x142b1c650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_clone_SPtr(void* event);
@@ -3155,8 +2451,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event() {
 
 // @f4 0x142b1c680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeyGet(void* event);
@@ -3172,8 +2466,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2() {
 
 // @f4 0x142b1c6b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeyGet(void* event);
@@ -3189,8 +2481,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4() {
 
 // @f4 0x142b1c6e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeyGet(void* event);
@@ -3206,8 +2496,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6() {
 
 // @f4 0x142b1c710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet(void* event);
@@ -3223,8 +2511,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8() {
 
 // @f4 0x142b1c740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleGet(void* event);
@@ -3240,8 +2526,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10() {
 
 // @f4 0x142b1c770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeyGet(void* event);
@@ -3257,18 +2541,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0() {
 
 // @f4 0x142b1c7a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3287,18 +2559,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_16()
 
 // @f4 0x142b1c7d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_InteractiveObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3317,8 +2577,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_InteractiveObject()
 
 // @f4 0x142b1c800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeyGet(void* event);
@@ -3334,18 +2592,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20() {
 
 // @f4 0x142b1c830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3364,18 +2610,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_22()
 
 // @f4 0x142b1c860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_24 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3394,8 +2628,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_24()
 
 // @f4 0x142b1c890
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageXGet(void* event);
@@ -3411,8 +2643,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_26() {
 
 // @f4 0x142b1c8c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_27 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageYGet(void* event);
@@ -3428,8 +2658,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_27() {
 
 // @f4 0x142b1c8f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet(void* event);
@@ -3445,18 +2673,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28() {
 
 // @f4 0x142b1c920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_30 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3475,18 +2691,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_30()
 
 // @f4 0x142b1c950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_31 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3505,8 +2709,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_31()
 
 // @f4 0x142b1c980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_updateAfterEvent(void* event);
@@ -3522,18 +2724,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32() {
 
 // @f4 0x142b1c9b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3552,18 +2742,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_12()
 
 // @f4 0x142b1c9e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3582,18 +2760,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_14()
 
 // @f4 0x142b1ca10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3612,8 +2778,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_2()
 
 // @f4 0x142b1ca40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationGet(void* event);
@@ -3629,8 +2793,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_4() {
 
 // @f4 0x142b1ca70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXGet(void* event);
@@ -3646,8 +2808,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_6() {
 
 // @f4 0x142b1caa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYGet(void* event);
@@ -3663,18 +2823,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_8() {
 
 // @f4 0x142b1cad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3693,18 +2841,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_Event()
 
 // @f4 0x142b1cb00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3746,8 +2882,6 @@ void InitTransformGestureEventDispatchEntry()
 
 // @f4 0x142b1cb60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXSet(void* event);
@@ -3763,8 +2897,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1() {
 
 // @f4 0x142b1cb90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYSet(void* event);
@@ -3780,8 +2912,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_3() {
 
 // @f4 0x142b1cbc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationZSet(void* event);
@@ -3797,8 +2927,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_5() {
 
 // @f4 0x142b1cbf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampSet(void* event);
@@ -3814,18 +2942,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_7() {
 
 // @f4 0x142b1cc20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_Event {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3844,18 +2960,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_Event()
 
 // @f4 0x142b1cc50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3874,18 +2978,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_2()
 
 // @f4 0x142b1cc80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -3904,8 +2996,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_4()
 
 // @f4 0x142b1ccb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_directionSet(void* event);
@@ -3921,8 +3011,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_1() {
 
 // @f4 0x142b1cce0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeSet(void* event);
@@ -3938,8 +3026,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_3() {
 
 // @f4 0x142b1cd10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_InteractiveObject {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_relatedObjectSet(void* event);
@@ -3955,8 +3041,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_InteractiveObject() {
 
 // @f4 0x142b1cd40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeySet(void* event);
@@ -3972,8 +3056,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_7() {
 
 // @f4 0x142b1cd70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_altitudeSet(void* event);
@@ -3989,8 +3071,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_1() {
 
 // @f4 0x142b1cda0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingSet(void* event);
@@ -4006,8 +3086,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_3() {
 
 // @f4 0x142b1cdd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracySet(void* event);
@@ -4023,8 +3101,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_5() {
 
 // @f4 0x142b1ce00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeSet(void* event);
@@ -4040,8 +3116,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_7() {
 
 // @f4 0x142b1ce30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeSet(void* event);
@@ -4057,8 +3131,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_9() {
 
 // @f4 0x142b1ce60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedSet(void* event);
@@ -4074,8 +3146,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_11() {
 
 // @f4 0x142b1ce90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet(void* event);
@@ -4091,8 +3161,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_13() {
 
 // @f4 0x142b1cec0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_15 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet(void* event);
@@ -4108,8 +3176,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_15() {
 
 // @f4 0x142b1cef0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_altKeySet(void* event);
@@ -4125,8 +3191,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_1() {
 
 // @f4 0x142b1cf20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeySet(void* event);
@@ -4142,8 +3206,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_3() {
 
 // @f4 0x142b1cf50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeySet(void* event);
@@ -4159,8 +3221,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_5() {
 
 // @f4 0x142b1cf80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeySet(void* event);
@@ -4176,18 +3236,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_7() {
 
 // @f4 0x142b1cfb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4206,18 +3254,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_9()
 
 // @f4 0x142b1cfe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4236,18 +3272,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_11()
 
 // @f4 0x142b1d010
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4266,8 +3290,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_13()
 
 // @f4 0x142b1d040
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_15 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeySet(void* event);
@@ -4283,18 +3305,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_15() {
 
 // @f4 0x142b1d070
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_IOErrorEvent {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4313,8 +3323,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_IOErrorEvent()
 
 // @f4 0x142b1d0a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_altKeySet(void* event);
@@ -4330,8 +3338,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_1() {
 
 // @f4 0x142b1d0d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_charCodeSet(void* event);
@@ -4347,8 +3353,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_3() {
 
 // @f4 0x142b1d100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_commandKeySet(void* event);
@@ -4364,8 +3368,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_5() {
 
 // @f4 0x142b1d130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_controlKeySet(void* event);
@@ -4381,8 +3383,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_7() {
 
 // @f4 0x142b1d160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctrlKeySet(void* event);
@@ -4398,8 +3398,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_9() {
 
 // @f4 0x142b1d190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeSet(void* event);
@@ -4415,8 +3413,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_11() {
 
 // @f4 0x142b1d1c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyLocationSet(void* event);
@@ -4432,8 +3428,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_13() {
 
 // @f4 0x142b1d1f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_15 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeySet(void* event);
@@ -4449,8 +3443,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_15() {
 
 // @f4 0x142b1d220
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeySet(void* event);
@@ -4466,8 +3458,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_1() {
 
 // @f4 0x142b1d250
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownSet(void* event);
@@ -4483,8 +3473,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_3() {
 
 // @f4 0x142b1d280
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeySet(void* event);
@@ -4500,8 +3488,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_6() {
 
 // @f4 0x142b1d2b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeySet(void* event);
@@ -4517,8 +3503,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_8() {
 
 // @f4 0x142b1d2e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeySet(void* event);
@@ -4534,9 +3518,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_10() {
 
 // @f4 0x142b1d310
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_16 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localYSet();
@@ -4552,9 +3533,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_16()
 
 // @f4 0x142b1d340
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_18 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_relatedObjectSet();
@@ -4570,9 +3548,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_18()
 
 // @f4 0x142b1d370
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeySet();
@@ -4614,9 +3589,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12()
 
 // @f4 0x142b1d3d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localXSet();
@@ -4632,18 +3604,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14()
 
 // @f4 0x142b1d400
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4662,18 +3622,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent()
 
 // @f4 0x142b1d430
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4692,18 +3640,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_1()
 
 // @f4 0x142b1d460
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4722,9 +3658,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_3()
 
 // @f4 0x142b1d490
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_1 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_bytesLoadedSet();
@@ -4740,9 +3673,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_1()
 
 // @f4 0x142b1d4c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_3 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_bytesTotalSet();
@@ -4758,18 +3688,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_3()
 
 // @f4 0x142b1d4f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4788,18 +3706,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_1()
 
 // @f4 0x142b1d520
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4818,18 +3724,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_3()
 
 // @f4 0x142b1d550
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextEvent {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4848,9 +3742,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextEvent()
 
 // @f4 0x142b1d580
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_1 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeySet();
@@ -4866,9 +3757,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_1()
 
 // @f4 0x142b1d5b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_3 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeySet();
@@ -4884,9 +3772,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_3()
 
 // @f4 0x142b1d5e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_5 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeySet();
@@ -4902,9 +3787,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_5()
 
 // @f4 0x142b1d610
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_7 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeySet();
@@ -4920,9 +3802,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_7()
 
 // @f4 0x142b1d640
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_9 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointSet();
@@ -4938,18 +3817,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_9()
 
 // @f4 0x142b1d670
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4968,9 +3835,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_17()
 
 // @f4 0x142b1d6a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_19 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectSet();
@@ -4986,9 +3850,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_19()
 
 // @f4 0x142b1d6d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_21 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeySet();
@@ -5004,18 +3865,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_21()
 
 // @f4 0x142b1d700
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_23 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5034,18 +3883,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_23()
 
 // @f4 0x142b1d730
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_25 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5064,9 +3901,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_25()
 
 // @f4 0x142b1d760
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_29 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet();
@@ -5082,9 +3916,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_29()
 
 // @f4 0x142b1d790
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_11 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibleSet();
@@ -5100,18 +3931,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_11()
 
 // @f4 0x142b1d7c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5130,18 +3949,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_13()
 
 // @f4 0x142b1d7f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5160,18 +3967,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_15()
 
 // @f4 0x142b1d820
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5190,18 +3985,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_1()
 
 // @f4 0x142b1d850
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5220,9 +4003,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_3()
 
 // @f4 0x142b1d880
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_5 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationSet();
@@ -5238,9 +4018,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_5()
 
 // @f4 0x142b1d8b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_7 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXSet();
@@ -5256,9 +4033,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_7()
 
 // @f4 0x142b1d8e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_9 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYSet();
@@ -5274,18 +4048,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_9()
 
 // @f4 0x142b1d910
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_events {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5304,18 +4066,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_events()
 
 // @f4 0x142b1d940
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5334,18 +4084,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events()
 
 // @f4 0x142b1d970
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

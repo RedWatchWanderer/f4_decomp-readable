@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1228,13 +1229,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

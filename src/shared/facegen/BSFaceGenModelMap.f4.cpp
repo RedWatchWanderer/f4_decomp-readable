@@ -12,6 +12,8 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x14067ff10
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -973,8 +975,6 @@ struct ScatterEntry {
     }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -1091,10 +1091,6 @@ namespace BSFaceGenModelMap {
 class Entry : public NiRefObject {
 };
 }
-
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>

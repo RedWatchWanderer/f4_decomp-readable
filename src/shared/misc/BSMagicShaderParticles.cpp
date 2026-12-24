@@ -9,6 +9,12 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/DispatchView.h"
+#include "shared/ManagedObject.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefBase.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1401cc590
 namespace ns_BSMagicShaderParticles_ctor {
@@ -1376,13 +1382,6 @@ bool BSMagicShaderParticles_lambda_58675fe6_operator_call(const uint32_t& key, v
 
 // @f4 0x1401cd260
 namespace ns_BSMagicShaderParticles_lambda_4b51aa59_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1403,13 +1402,6 @@ bool BSMagicShaderParticles_lambda_4b51aa59_operator_call(void* context, Managed
 
 // @f4 0x1401cd2b0
 namespace ns_BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1617,21 +1609,6 @@ void Handler::Dispatch(void* a2, void* a3) {
 
 // @f4 0x1401cd760
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSMagicShaderParticles_lambda_4d73cf71_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1741,21 +1718,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* object, Visi
 
 // @f4 0x1401cd900
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1800,12 +1762,6 @@ Obj* BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1401cd9f0
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1891,19 +1847,6 @@ void NiPSysMeshEmitterPtrArray::BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator
 
 // @f4 0x1401cdb60
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -2079,19 +2022,6 @@ void NiPSysMeshEmitterPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1401cded0
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -2154,7 +2084,6 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems(RefCount
 
 // @f4 0x1401ce0a0
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 

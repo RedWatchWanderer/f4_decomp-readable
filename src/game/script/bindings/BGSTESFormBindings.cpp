@@ -6,14 +6,20 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/ArenaPage.h"
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1413edcc0
 namespace ns_BGSTESFormBindings_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -761,13 +767,6 @@ bool BGSTESFormBindings_lambda_c8254ab0_operator_call(unsigned int* apValue, voi
 
 // @f4 0x1413eea10
 namespace ns_BGSTESFormBindings_lambda_6e578224_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -788,13 +787,6 @@ bool BGSTESFormBindings_lambda_6e578224_operator_call(void* context, ManagedObje
 
 // @f4 0x1413eea60
 namespace ns_BGSTESFormBindings_lambda_6e578224_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1163,25 +1155,6 @@ Function* BSScript_NativeFunction0_TESForm_bool_ctor(Function* object, void* fir
 
 // @f4 0x1413ef140
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -1369,12 +1342,6 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor(voi
 
 // @f4 0x1413ef560
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -1389,24 +1356,6 @@ uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockP
 
 // @f4 0x1413ef590
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2461,23 +2410,6 @@ template bool NativeFunction1<TESForm, bool, BGSListForm*>::MarshallAndDispatch(
 
 // @f4 0x1413f0050
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -2513,24 +2445,6 @@ void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQu
 
 // @f4 0x1413f00d0
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -2562,24 +2476,6 @@ void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* 
 
 // @f4 0x1413f0170
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

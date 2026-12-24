@@ -14,6 +14,11 @@
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include <intrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/IMovementSetTweener.h"
+#include "shared/MovementArbiter.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424f6470
 namespace ns_MovementTweenerArbiter_ctor {
@@ -618,13 +623,6 @@ public:
     char unk08[0x18 - 0x08];
 };
 
-// src: PC_PDB_2019 (IMovementSetTweener, reduced)
-class IMovementSetTweener
-{
-public:
-    virtual ~IMovementSetTweener();
-};
-
 // src: PC_PDB_2019 (MovementCorrection, reduced; field names reasoned from use)
 struct MovementCorrection
 {
@@ -943,12 +941,6 @@ public:
     virtual void LoadGame(BSPathingStreamRead& arStream);
 
     const IMovementState* pMovementState;
-};
-
-// The interface that sets the tweener.  src: RTTI (IMovementSetTweener)
-class IMovementSetTweener {
-public:
-    virtual ~IMovementSetTweener();
 };
 
 // The interface that queries the tweener.  src: RTTI (IMovementQueryTweener)
@@ -1272,12 +1264,6 @@ public:
 
     uint64_t unknown008;
     const IMovementState* pMovementState;
-};
-
-class IMovementSetTweener
-{
-public:
-    virtual ~IMovementSetTweener();
 };
 
 class IMovementQueryTweener
@@ -1682,16 +1668,6 @@ namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementTweenerArbiter;
 extern void* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_vftable;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementArbiter(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
@@ -2183,10 +2159,6 @@ namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy {
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
 #define MovementArbiter_DESTRUCTOR_DECLARED
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
 #endif
 
 void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
@@ -2223,10 +2195,6 @@ void IMovementTweenerAgentPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIn
 // @f4 0x1424f7da0
 namespace ns_BSTSingletonImplicit_QInstance_IMovementTweenerAgent {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
 
 extern int BSTSingletonImplicit_initBarrier_IMovementTweenerAgent;
 extern uint32_t BSTSingletonImplicit_local_static_guard_IMovementTweenerAgent;

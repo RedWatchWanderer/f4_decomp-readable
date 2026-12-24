@@ -15,6 +15,10 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <new>
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiTFlags.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1410840e0
 namespace ns_CombatManager_ctor {
@@ -378,8 +382,6 @@ public:
 
 extern void BSTScatterTableBase_Rehash_int64(void *);
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
-
-struct NoOpPreviousValueFunctor {};
 
 struct ActorTargetTable {
   struct Entry {
@@ -907,20 +909,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, Value, Storage>)
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableTraits)
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Size>
 struct BSTScatterTableTraits
@@ -1132,8 +1120,6 @@ public:
 
 extern void BSTScatterTableBase_Rehash_int64(void *);
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
-
-struct NoOpPreviousValueFunctor {};
 
 struct ActorTargetTable {
   struct Entry {
@@ -1366,7 +1352,6 @@ public:
     unsigned int uiUnknown08;
     unsigned int uiUnknown0C;
 };
-template <class T, class Owner> class NiTFlags { public: T Flags; };
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -1633,7 +1618,6 @@ public:
         Entry* pNext;
     };
 
-
     static bool IsEmptySlot(const Entry* current, const Entry* last)
     {
         return current < last && !current->pNext;
@@ -1731,7 +1715,6 @@ public:
     BSReadWriteLock CombatGroupLock;
     BSReadWriteLock LocalActorLock;
 };
-
 
 // src: PC_PDB_2019 0x141086030
 unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float afRadius, float afTime,
@@ -2365,7 +2348,6 @@ public:
     unsigned int uiUnknown08; // meaning unknown
     unsigned int uiUnknown0C; // meaning unknown
 };
-template <class T, class Owner> class NiTFlags { public: T Flags; };
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;

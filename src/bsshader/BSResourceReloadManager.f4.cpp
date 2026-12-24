@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x14289a9f0
 namespace ns_BSResourceReloadManager_RegisterTextureForReload {
@@ -393,7 +394,6 @@ class BSShaderData {
 public:
   void ApplyMaterialData(BSGeometry *, bool);
 };
-class BSTListHeapAllocator {};
 namespace BSResource {
 const char *PrepareName(char *, unsigned, const char *, const char *);
 struct ID {

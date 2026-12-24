@@ -9,6 +9,9 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <utility>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/VarType.h"
 
 // @f4 0x14132fea0
 namespace ns_GameScript_LOSEventHandler_Update {
@@ -807,13 +810,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -952,11 +948,6 @@ namespace GameScript
 
 // @f4 0x141330c50
 namespace ns_GameScript_LOSEventHandler_HandleChanged {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -1009,7 +1000,6 @@ namespace GameScript {
 class LOSEventHandler {
 public:
     void HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle);
-
 
     uint8_t unk00[0x18];
     BSSpinLock lock;                                    // +0x18
@@ -2258,13 +2248,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct LocalVariable {

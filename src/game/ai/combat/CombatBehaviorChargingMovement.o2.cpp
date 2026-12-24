@@ -16,6 +16,18 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSPathingLocation.h"
+#include "shared/ArrayCount.h"
+#include "shared/CombatPathRefObject.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/DeletableObject.h"
+#include "shared/EventObjectHandle.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ThreadStateOwner.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -316,11 +328,6 @@ void DestroyIndirectArrayStorage(void* array)
 
 // @f4 0x140861830
 namespace ns_BSTArray_dtor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -833,14 +840,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -859,12 +858,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -891,14 +884,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -917,12 +902,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject10 : public EventObjectFront10, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -984,14 +963,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -1010,12 +981,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -1042,14 +1007,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -1068,12 +1025,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -1100,14 +1051,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -1126,12 +1069,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -1158,14 +1095,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -1184,12 +1113,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3523,11 +3446,6 @@ struct Request;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 void BSPathingSolution_dtor(Request*);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
@@ -3783,13 +3701,6 @@ NiPointer* NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingM
 
 // @f4 0x140863e30
 namespace ns_NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatChargingSearchData_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3945,13 +3856,6 @@ NiPointer* NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorChargin
 
 // @f4 0x140863f70
 namespace ns_NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4039,13 +3943,6 @@ NiPointer* NiPointer_CombatTargetLocation_operator_assign_CombatBehaviorCharging
 
 // @f4 0x140864030
 namespace ns_NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatTargetLocationSearch_operator_assign_CombatBehaviorChargingMovement(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4409,10 +4306,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorCh(PolymorphicObject* object, uint32_t flags)
 {
@@ -4441,10 +4334,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorCh_2(PolymorphicObject* object, uint32_t flags)
@@ -4475,10 +4364,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingM(PolymorphicObject* object, uint32_t flags)
 {
@@ -4508,10 +4393,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingM_2(PolymorphicObject* object, uint32_t flags)
 {
@@ -4540,10 +4421,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorChargingMovement(PolymorphicObject* object, uint32_t flags)
@@ -4614,10 +4491,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatBehaviorCh(PolymorphicObject* object, uint32_t flags)
 {
@@ -4647,10 +4520,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatBehaviorCh_2(PolymorphicObject* object, uint32_t flags)
 {
@@ -4679,10 +4548,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_CombatChargingSearchData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5039,10 +4904,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatCoveredPath(PolymorphicObject* object, uint32_t flags)
 {
@@ -5071,10 +4932,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(PolymorphicObject* object, uint32_t flags)
@@ -5173,10 +5030,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric(PolymorphicObject* object, uint32_t flags)
 {
@@ -5240,10 +5093,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorChargin(PolymorphicObject* object, uint32_t flags)
 {
@@ -5272,10 +5121,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorChargin_2(PolymorphicObject* object, uint32_t flags)
@@ -5306,10 +5151,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorChargin_3(PolymorphicObject* object, uint32_t flags)
 {
@@ -5338,10 +5179,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorChargin_4(PolymorphicObject* object, uint32_t flags)
@@ -5372,10 +5209,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorChargin(PolymorphicObject* object, uint32_t flags)
 {
@@ -5404,10 +5237,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorChargin_2(PolymorphicObject* object, uint32_t flags)
@@ -5438,10 +5267,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorChargingMoveme(PolymorphicObject* object, uint32_t flags)
 {
@@ -5470,10 +5295,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorChargingMoveme_2(PolymorphicObject* object, uint32_t flags)
@@ -5504,10 +5325,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge(PolymorphicObject* object, uint32_t flags)
 {
@@ -5536,10 +5353,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw(PolymorphicObject* object, uint32_t flags)
@@ -5570,10 +5383,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatChargingSearchData(PolymorphicObject* object, uint32_t flags)
 {
@@ -5602,10 +5411,6 @@ extern char IPathBuilderFactoryBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatPathingGoalPolicyCharge(PolymorphicObject* object, uint32_t flags)
@@ -5664,10 +5469,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicyCharge(PolymorphicObject* object, uint32_t flags)
 {
@@ -5696,10 +5497,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicyWithdraw(PolymorphicObject* object, uint32_t flags)
@@ -6098,13 +5895,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatChargingSearchData_Scalar
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatDelegateBase {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -7945,14 +7735,6 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
-
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>.  src: RTTI
 struct CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyWithdraw_SearchPolicyWithdraw_DestinationLocation {
     const void* const* vtable;
@@ -8036,14 +7818,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>.  src: RTTI
 struct CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyWithdraw_SearchPolicyWithdraw_DestinationLocation {
@@ -8129,14 +7903,6 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
-
 // CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>.  src: RTTI
 struct CombatPathT_CoveredPath_RequestGeneric_GoalPolicyWithdraw_SearchPolicyWithdraw_DestinationLocation {
     const void* const* vtable;
@@ -8220,14 +7986,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
 
 // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>.  src: RTTI
 struct CombatPathT_Path_RequestGeneric_GoalPolicyWithdraw_SearchPolicyWithdraw_DestinationLocation {
@@ -8537,21 +8295,6 @@ void* CombatBehaviorAnimate_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x140867f70
 namespace ns_CombatBehaviorBackoff_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8601,21 +8344,6 @@ void* CombatBehaviorChargePast_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140868040
 namespace ns_CombatBehaviorCircle_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8665,21 +8393,6 @@ void* CombatBehaviorContextChargingMovement_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x140868110
 namespace ns_CombatBehaviorFallback_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8798,21 +8511,6 @@ void* CombatBehaviorSprintAway_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140868300
 namespace ns_CombatBehaviorSurround_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13112,10 +12810,6 @@ AStarNode* DefaultConstructNodeHelper::Create() const
 
 // @f4 0x14086d4a0
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyCharge {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -13143,10 +12837,6 @@ void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSe
 
 // @f4 0x14086d4b0
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyWithdraw {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -13899,12 +13589,6 @@ void BSTBTreePolicy_DeleteNode_CombatNavmeshSearchNode(void* apArg1, void* apArg
 
 // @f4 0x14086e9d0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingMovement {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingMovement(DeletableObject* object) const;
@@ -13918,12 +13602,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_Comb
 
 // @f4 0x14086e9f0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingMovement_2 {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingMovement_2(DeletableObject* object) const;
@@ -13937,12 +13615,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_Comb
 
 // @f4 0x14086ea10
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement(DeletableObject* object) const;
@@ -13956,12 +13628,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_Comb
 
 // @f4 0x14086ea30
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement_2 {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement_2(DeletableObject* object) const;
@@ -13975,12 +13641,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_Comb
 
 // @f4 0x14086ea50
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(DeletableObject* object) const;
@@ -13994,12 +13654,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_Comb
 
 // @f4 0x14086ea70
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(DeletableObject* object) const;
@@ -14013,12 +13667,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_Comb
 
 // @f4 0x14086ea90
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge(DeletableObject* object) const;
@@ -14032,12 +13680,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathR
 
 // @f4 0x14086eab0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(DeletableObject* object) const;

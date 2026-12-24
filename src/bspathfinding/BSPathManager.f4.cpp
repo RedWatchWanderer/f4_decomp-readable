@@ -19,6 +19,12 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/BSTMessageQueue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/IPathBuilder.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1424a4660
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -1493,7 +1499,6 @@ struct TaskEntry {
   TaskEntry(BSPathingRequest *const &k, const TaskPtr &v, TaskEntry *n)
       : key(k), value(v), next(n) {}
 };
-struct NoOpPreviousValueFunctor {};
 // Both table operations receive the kernel as their first argument.
 extern TaskEntry *BSTScatterTableKernel_GetNewEntry_PathingTaskData(RequestTable *, TaskEntry *);
 extern void BSTScatterTableBase_Rehash_PathingTaskData(RequestTable *);
@@ -1842,16 +1847,6 @@ public:
 };
 
 extern BSNavmeshRender* BSTSingletonSDMBase_pinstanceS_BSNavmeshRender;
-
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage);
-    virtual bool TryPush(const T& arMessage);
-    virtual bool Pop(T& arMessage);
-    virtual bool TryPop(T& arMessage);
-};
 
 struct Unk40 {
     void* unk00;
@@ -2684,10 +2679,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2721,19 +2712,6 @@ struct BSTScatterTableDefaultHashPolicy<unsigned int>
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2917,7 +2895,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -3007,7 +2984,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -3137,12 +3113,6 @@ public:
     }
 
     BSReadWriteLock* pLock;
-};
-
-class IPathBuilder
-{
-public:
-    virtual ~IPathBuilder();
 };
 
 class BSPathingRequest;

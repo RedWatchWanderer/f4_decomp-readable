@@ -12,6 +12,7 @@
 #include <xmmintrin.h>
 #include "NiMatrix3.h"
 #include "NiPoint3A.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140fcc3b0
 namespace ns_Projectile_Update {
@@ -1771,12 +1772,6 @@ public:
     hknpBSWorld* spWorldNP;
 
     void GetOrigin(NiPoint3& origin) const;
-};
-
-class CFilter
-{
-public:
-    unsigned int uiFilter;
 };
 
 class Projectile;

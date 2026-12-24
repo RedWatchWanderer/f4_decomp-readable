@@ -6,15 +6,11 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/Member10_Object.h"
 
 // @f4 0x141b677a0
 namespace ns_BSListenSocket_ctor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

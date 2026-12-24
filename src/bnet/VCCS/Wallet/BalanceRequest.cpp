@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <vector>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142684ef0
 namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_char {
@@ -184,7 +185,6 @@ bnet::VCCS::Wallet::BalanceRequest::BalanceRequest(const void* requestOptions, c
 namespace ns_bnet_VCCS_Wallet_BalanceRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -198,7 +198,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint64_t f0;
@@ -248,11 +247,6 @@ struct BNetResponseData {
     uint64_t statusCode;
 };
 
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
-};
-
 struct BNetHandler {
     virtual void v0();
     virtual void v1();
@@ -284,7 +278,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_Balance(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_Balance(this, p);

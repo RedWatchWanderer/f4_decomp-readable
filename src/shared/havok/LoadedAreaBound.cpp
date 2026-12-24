@@ -15,15 +15,20 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "shared/Counts.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1406364b0
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -46,15 +51,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1162,12 +1158,6 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 
 // @f4 0x140639520
 namespace ns_LoadedAreaBound_lambda_84b57a48_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1208,15 +1198,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1235,13 +1216,6 @@ bool LoadedAreaBound_lambda_bd01d0ca_operator_call(void* unused, Record** record
 
 // @f4 0x1406396c0
 namespace ns_LoadedAreaBound_lambda_bd01d0ca_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1743,11 +1717,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -1945,17 +1914,6 @@ void LoadedAreaBound_operator_delete(void* block)
 
 // @f4 0x14063a150
 namespace ns_hkRefPtr_hknpConvexShape_operator_assign_LoadedAreaBound {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpConvexShape_operator_assign_LoadedAreaBound(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2394,21 +2352,6 @@ void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(Table_BSTScatter
 
 // @f4 0x14063a840
 namespace ns_BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -2463,16 +2406,6 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTable
 
 // @f4 0x14063a9d0
 namespace ns_BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_hknpBodyId_BSTSetKeyValuePolicy(HashMap* map);
@@ -2984,17 +2917,6 @@ void atexit_LoadedAreaBound_BroadphaseExitSet() { BSTScatterTableBase_dtor_hknpB
 
 // @f4 0x142b70400
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

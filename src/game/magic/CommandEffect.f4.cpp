@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c58050
 namespace ns_CommandEffect_ClearTargetImpl {
@@ -817,7 +818,6 @@ public:
     void CleanupCommandedActor(ActiveEffect* apEffect);
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -941,7 +941,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager> >
 template <class Interface>
 class BSPointerHandleSmartPointer;
@@ -961,12 +960,6 @@ public:
 };
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
@@ -1027,7 +1020,6 @@ public:
     uint16_t usUniqueID;
     MagicSystem::CastingSource eCastingSource;
 };
-
 
 // An effect that makes the target follow the caster's commands.  src: PC_PDB_2019 CommandEffect
 class CommandEffect : public ActiveEffect {

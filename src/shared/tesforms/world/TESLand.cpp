@@ -17,6 +17,14 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiColorA.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x14039c3b0
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -44,15 +52,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -101,12 +100,6 @@ public:
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;
     unsigned char cFormType;
-};
-
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
 };
 
 // The land record's flags (4 bytes, cleared here).
@@ -301,11 +294,6 @@ public:
     uint32_t unk1c;    // 0x1C
 };
 
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
-
 class TESObjectCELL {
 public:
     NiNode* Get3D() const;
@@ -360,7 +348,6 @@ void TESObjectLAND_ClearData(void* apArg1)
 namespace ns_TESObjectLAND_SetAltered {
 // Marks the land altered or not as any form does; when altered, its parent cell is marked altered too.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 class TESFile;
@@ -493,13 +480,6 @@ class TESObjectCELL : public TESForm
 {
 };
 
-// src: RTTI (TESChildCell)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
 // src: RTTI (TESObjectLAND; TESChildCell at +0x20); parentCell after CommonLibF4 TESForms.h
 class TESObjectLAND : public TESForm, public TESChildCell
 {
@@ -587,10 +567,6 @@ public:
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
-};
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 class TESObjectCELL : public TESForm {
 public:
@@ -2778,16 +2754,6 @@ void TESObjectLAND_GetColorA(TerrainObj* self, int32_t y, int32_t x, Color4* out
 
 // @f4 0x1403a4620
 namespace ns_TESObjectLAND_SetColorA {
-// src: PC_PDB_2019 (NiColorA)
-class NiColorA
-{
-public:
-    float r;    // 00
-    float g;    // 04
-    float b;    // 08
-    float a;    // 0c
-};
-
 // src: PC_PDB_2019 (TESObjectLAND, reduced)
 class TESObjectLAND
 {
@@ -4171,15 +4137,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -4198,13 +4155,6 @@ bool TESLand_lambda_baca713c_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x1403a95d0
 namespace ns_TESLand_lambda_baca713c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4368,10 +4318,6 @@ int32_t Find_BGSTextureSet_BSScrapArrayAllocator(const void* self, const uint64_
 
 // @f4 0x1403a9950
 namespace ns_Find_BGSTextureSet_BSScrapArrayAllocator_BGSTextureSet {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -4413,10 +4359,6 @@ int32_t Find_TESGrass(const void* self, const uint64_t* val, uint32_t startIdx) 
 
 // @f4 0x1403a99f0
 namespace ns_Find_TESGrass_BSScrapArrayAllocator_TESGrass {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -4672,11 +4614,6 @@ void TESGrassPtrArrayScrap::BSScrapArray_TESGrass_dtor()
 
 // @f4 0x1403a9d20
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4703,11 +4640,6 @@ void AllocatorArray::BSTArray_BGSTextureSet_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1403a9d50
 namespace ns_BSTArray_TESGrass_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5085,10 +5017,6 @@ extern char TESChildCell_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

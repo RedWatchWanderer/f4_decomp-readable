@@ -4,6 +4,7 @@
 #include <new>
 #include <stdio.h>
 #include <windows.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x141896380
 namespace ns_hkUtf8_strLen {
@@ -436,11 +437,6 @@ template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& 
 
 // @f4 0x141896a70
 namespace ns_hkArrayBase_wchar_t_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

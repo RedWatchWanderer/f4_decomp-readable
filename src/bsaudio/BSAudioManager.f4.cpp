@@ -22,6 +22,8 @@
 #include "Setting.h"
 #include "BSScrapArray.h"
 #include <string.h>
+#include "shared/BSIntToType.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141ac96b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -2424,7 +2426,6 @@ template <class K, class T> struct SoundMapTable {
   }
 };
 typedef SoundMapTable<unsigned, NiPointer<NiAVObject>> MovingSoundTable;
-struct NoOpPreviousValueFunctor {};
 // SetAt takes the embedded kernel first, followed by its entry array and the key and value references.
 extern bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor(MovingSoundTable::Kernel *, MovingSoundTable::Entry *, unsigned,
                           const unsigned &, const NiPointer<NiAVObject> &,
@@ -4262,12 +4263,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

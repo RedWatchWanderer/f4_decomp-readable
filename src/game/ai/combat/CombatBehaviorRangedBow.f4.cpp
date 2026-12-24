@@ -13,6 +13,11 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x141188770
 namespace ns_CombatBehaviorContextBow_DrawBow {
@@ -205,7 +210,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -226,8 +230,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -392,12 +394,6 @@ class CombatBehaviorThread;
 class CombatBehaviorController;
 class CombatState;
 class CombatProjectileAimController;
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 template <class T>
 class NiPointer
@@ -982,17 +978,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

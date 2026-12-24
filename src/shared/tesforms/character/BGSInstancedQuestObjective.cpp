@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140568460
 namespace ns_BGSInstancedQuestObjective_ctor {
@@ -111,13 +112,6 @@ namespace ns_BGSInstancedQuestObjective_SaveGame {
 // layering)
 
 class TESForm;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any

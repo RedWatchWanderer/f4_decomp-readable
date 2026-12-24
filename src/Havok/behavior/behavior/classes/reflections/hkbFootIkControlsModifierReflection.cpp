@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "shared/hkRefObj.h"
 
 // @f4 0x141de3b60
 namespace ns_finishLoadedObjecthkbFootIkControlsModifierLeg {
@@ -16,35 +17,6 @@ void finishLoadedObjecthkbFootIkControlsModifierLeg() {
 // @f4 0x141de3b70
 namespace ns_cleanupLoadedObjecthkbFootIkControlsModifierLeg {
 // src: PC_PDB_2019 0x141de3b70
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
 
 struct hkbClipTrigger {
     uint8_t unk00[0x18];
@@ -120,35 +92,6 @@ void *getVtablehkbFootIkControlsModifier()
 // @f4 0x141de3c40
 namespace ns_hkbFootIkControlsModifier_Leg_dtor {
 // src: PC_PDB_2019 0x141de3c40
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
 
 struct hkbClipTrigger {
     uint8_t unk00[0x18];

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/RefBase.h"
 
 // @f4 0x1402ef740
 namespace ns_BGSLensFlare_ctor {
@@ -344,19 +345,6 @@ BSLensFlareRenderData::BSLensFlareRenderData() : count(0)
 
 // @f4 0x1402efdb0
 namespace ns_BSTArray_dtor_BSLensFlareSpriteRenderData {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -587,19 +575,6 @@ uint32_t BSTArray_AddUninitialized_BSLensFlareSpriteRenderData(BhkNPCollisionObj
 
 // @f4 0x1402f00b0
 namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417e0110
 namespace ns_hkBinaryPackfileWriter_fillSectionTags {
@@ -249,7 +250,6 @@ class hkPackfileSectionHeader;
 class hkPackfileWriter;
 class hkPlatformObjectWriter;
 class hkRelocationInfo;
-struct hkStringMapOperations;
 class hkStructureLayout;
 class hkVtableClassRegistry;
 // Havok/common/serialize/util/hkserializemultimap.h:18  (size 0x28)
@@ -260,10 +260,6 @@ public:
     hkArray<hkSerializeMultiMap<void const *,int,hkPointerMap<void const *,int,hkContainerHeapAllocator> >::Value,hkContainerHeapAllocator> m_valueChain;   // 0x0
     hkPointerMap<void const *,int,hkContainerHeapAllocator> m_indexMap;   // 0x10
     int m_freeChainStart;   // 0x20
-};
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
 };
 // src: Havok 2013.2 Source/Common/Base/Container/StringMap/hkCachedHashMap.h:14  (size 0x18)
 template<class Operations, class Allocator>
@@ -810,11 +806,6 @@ public:
 protected:
 	hkObjectCopier* m_copier;
 	Cache* m_cache;
-};
-
-// Havok 2014.1 hkStringMap.h
-struct hkStringMapOperations
-{
 };
 
 // Havok 2014.1 hkCachedHashMap.h

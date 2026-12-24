@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141fe97b0
 namespace ns_hkMath_countBitsSet_hkcdPlanarGeometryBooleanUtil {
@@ -136,21 +138,11 @@ struct Object2
     void* m20; // +0x20
 };
 
-
 void hkcdPlanarSolid_collapseIdenticalLabels(void*);
 void hkcdPlanarSolid_optimizeStorage(void*);
 void hkcdPlanarSolid_collapseUnknownLabels(void*, void*, unsigned char);
 void hkcdConvexCellsTree3D_removeCellsOfType(void*, int);
 void hkcdPlanarCsgOperand_operator_assign(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1080,15 +1072,6 @@ struct Object2
     int m10; // +0x10
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -1394,11 +1377,6 @@ template class hkArrayBase<hkcdBspBooleanImpl::StackEntry>;
 namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "shared/BSTSmallIndexScatterTableUtil.h"
 
 // @f4 0x141b6f390
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
@@ -3416,7 +3417,6 @@ namespace BSBTreeFile
   Pager* pFPol;PagePtr pRoot;unsigned __int64 uiRootPageIndex;unsigned int uiActive,uiDepth;
  };
 }
-struct BSTSmallIndexScatterTableUtil {};
 template<class KeyPointer,class Access>struct BSTSmallIndexScatterTableTraits
 {
  typedef Access Accessor;
@@ -4460,7 +4460,6 @@ namespace BSBTreeFile
   Pager* pFPol;PagePtr pRoot;unsigned __int64 uiRootPageIndex;unsigned int uiActive,uiDepth;
  };
 }
-struct BSTSmallIndexScatterTableUtil {};
 template<class KeyPointer,class Access>struct BSTSmallIndexScatterTableTraits
 {
  typedef Access Accessor;

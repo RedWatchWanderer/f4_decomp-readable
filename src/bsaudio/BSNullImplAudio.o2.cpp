@@ -10,6 +10,7 @@
 #include <math.h>
 #include <string.h>
 #include "hkPlanarPrelude.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141af1140
 namespace ns_BSNullImplAudio_GetSystemName {
@@ -45,12 +46,6 @@ const void* BGSProcedureRangeExecState::BSNullImplAudio_GetNullImplSystemName() 
 
 // @f4 0x142aebd90
 namespace ns_init_NullAudioName {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString NullAudioName;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);

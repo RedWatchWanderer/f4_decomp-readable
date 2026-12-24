@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "shared/SavedContext.h"
 
 // @f4 0x140348370
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
@@ -855,12 +856,6 @@ extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory contex
 
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
-
-// Saved memory context, restored by hand.
-struct SavedContext
-{
-    uint32_t value;
-};
 
 // 0x30-byte block a target creates on demand and keeps at +0x98.
 struct ExtraData

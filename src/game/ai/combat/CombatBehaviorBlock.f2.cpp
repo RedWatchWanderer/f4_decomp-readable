@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <float.h>
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x1410f22e0
 namespace ns_CombatBehaviorBlockThreat_Update {
@@ -153,10 +154,6 @@ public:
     {
         return AITimer_fTimer - fStartTime >= fDuration;
     }
-};
-
-class CombatBehaviorAction
-{
 };
 
 template <class Context, class Action>

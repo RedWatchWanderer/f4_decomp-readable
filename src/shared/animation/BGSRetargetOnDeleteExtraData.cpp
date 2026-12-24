@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1400371b0
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
@@ -106,13 +107,6 @@ bool BGSRetargetOnDeleteExtraData_lambda_82cea1b7_operator_call(const uint32_t& 
 
 // @f4 0x1400373c0
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -133,13 +127,6 @@ bool BGSRetargetOnDeleteExtraData_lambda_592140a0_operator_call(void* context, M
 
 // @f4 0x140037410
 namespace ns_BGSRetargetOnDeleteExtraData_lambda_592140a0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

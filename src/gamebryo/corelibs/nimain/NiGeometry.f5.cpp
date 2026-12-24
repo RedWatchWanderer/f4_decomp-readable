@@ -20,6 +20,7 @@
 #include <math.h>
 #include <float.h>
 #include <xmmintrin.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141bc7ac0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -80,10 +81,6 @@ struct BSTScatterTableEntry : public KVStorage<Key, Value> {
     void Init(const Key& key, const Value& value, BSTScatterTableEntry* next) {
         new (this) BSTScatterTableEntry(key, value, next);
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 template <class Key, class Value, template <class, class> class KVStorage, class HashPolicy, class Allocator, unsigned int N>

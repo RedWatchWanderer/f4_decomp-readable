@@ -4,6 +4,18 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/AutoRegisterFactory.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1406e1a80
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -60,12 +72,6 @@ unsigned int* BGSProcedureGuard_lambda_3917b636_ctor(unsigned int* self, const u
 
 // @f4 0x1406e1af0
 namespace ns_BGSProcedureGuard_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -522,9 +528,6 @@ public:
     void Assign( const char* text );
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
-
 struct ProcedureFactoryTable; // src: reasoned
 
 extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
@@ -958,9 +961,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -1964,12 +1964,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x1406e2e30
 namespace ns_BGSProcedureGuard_lambda_d71aeccb_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1984,12 +1978,6 @@ bool BGSProcedureGuard_lambda_d71aeccb_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1406e2eb0
 namespace ns_BGSProcedureGuard_lambda_fc7fab7d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2037,11 +2025,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2063,13 +2046,6 @@ bool BGSProcedureGuard_lambda_d5628ab9_operator_call(void* context, Entry** item
 
 // @f4 0x1406e3060
 namespace ns_BGSProcedureGuard_lambda_d5628ab9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2090,12 +2066,6 @@ bool BGSProcedureGuard_lambda_d5628ab9_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x1406e30e0
 namespace ns_BGSProcedureGuard_lambda_d9ca0027_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2129,12 +2099,6 @@ int BGSProcedureGuard_lambda_bee513c8_operator_call(void* apArg1)
 
 // @f4 0x1406e3190
 namespace ns_BGSProcedureGuard_lambda_94075058_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2474,15 +2438,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuard {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureGuard;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -2502,15 +2457,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardArea {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureGuardArea;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -2810,10 +2756,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureGuardArea(PolymorphicObject* object, uint32_t flags)
 {
@@ -2843,10 +2785,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureGuard(PolymorphicObject* object, uint32_t flags)
 {
@@ -2875,10 +2813,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureGuardArea(PolymorphicObject* object, uint32_t flags)
@@ -2954,10 +2888,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureGuardExecState(PolymorphicObject* object, uint32_t flags)
@@ -3152,10 +3082,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy(void*, IProcedure* product)
@@ -3172,10 +3098,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy(void*, IProcedure* product)
@@ -3221,13 +3143,6 @@ bool BGSProcedureGuardArea::GetMentalOnly()
 
 // @f4 0x1406e3c40
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const void*, uint32_t index)
@@ -3238,13 +3153,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardAreaParamTypes(const v
 
 // @f4 0x1406e3c60
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*, uint32_t index)
@@ -3283,13 +3191,6 @@ void* BGSProcedureGuardExecState_QAttackImmediatelyArea(UnkObject* self) {
 
 // @f4 0x1406e3ca0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(const void*, uint32_t index)
@@ -3300,13 +3201,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardAreaParamTypes(c
 
 // @f4 0x1406e3cc0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureGuardParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureGuardParamTypes(const void*, uint32_t index)
@@ -4096,19 +3990,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureGuard()
 
 // @f4 0x142bba7d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureGuard {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

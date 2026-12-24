@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141312bb0
 namespace ns_GameScript_CustomEventHandler_PreSave {
@@ -736,10 +737,6 @@ struct BSTScatterTableEntry
 	Key key;
 	Value value;
 	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>

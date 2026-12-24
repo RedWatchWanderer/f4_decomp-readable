@@ -11,6 +11,12 @@
 #include <new>
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
+#include "shared/HashMap.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x14032dd10
 namespace ns_TESObjectARMA_lambda_3763db3e_ctor {
@@ -83,13 +89,6 @@ bool TESObjectARMA_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x14032ddd0
 namespace ns_TESObjectARMA_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1635,13 +1634,6 @@ bool TESObjectARMA_lambda_23f25ee9_helper_func_cdecl(void** handle)
 
 // @f4 0x14032fbc0
 namespace ns_TESObjectARMA_lambda_2b61371f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1662,13 +1654,6 @@ bool TESObjectARMA_lambda_2b61371f_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14032fc10
 namespace ns_TESObjectARMA_lambda_2b61371f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1689,13 +1674,6 @@ bool TESObjectARMA_lambda_2b61371f_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x14032fc70
 namespace ns_TESObjectARMA_lambda_1e444ad6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1716,13 +1694,6 @@ bool TESObjectARMA_lambda_1e444ad6_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14032fcc0
 namespace ns_TESObjectARMA_lambda_1e444ad6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1743,14 +1714,6 @@ bool TESObjectARMA_lambda_1e444ad6_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x14032fec0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1837,26 +1800,7 @@ NamedPointEntry* BSTScatterTableEntry_ctor_NiPoint3(NamedPointEntry* self,
 
 // @f4 0x1403300e0
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_ctor {
-class TESForm;
 class TESObjectARMA;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1906,26 +1850,7 @@ void TESRacePtrArray::BSTArray_TESRace_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1403301f0
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_dtor {
-class TESForm;
 class TESObjectARMA;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2329,23 +2254,10 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHe
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
@@ -2478,15 +2390,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAlloc
 
 // @f4 0x140330a00
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(HashMap* map);

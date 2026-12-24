@@ -19,6 +19,16 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/ListNode.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x14012d650
 namespace ns_TESPageCache_ctor {
@@ -4736,11 +4746,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -4754,12 +4759,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -5289,11 +5288,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_TESFile(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -5337,11 +5331,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_ENUM_FORM_ID(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -5804,11 +5793,6 @@ template class NiTPrimitiveArray<uint32_t>;
 
 // @f4 0x140134640
 namespace ns_BSSimpleList_char_dtor_TESFile {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -5880,11 +5864,6 @@ void SimpleListNode::BSSimpleList_ULARGE_INTEGER_dtor()
 
 // @f4 0x140134780
 namespace ns_BSSimpleList_FORM_GROUP_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -6483,17 +6462,6 @@ uint32_t TESFile_InteriorCellOffsetDataStructArray::Add(const TESFile_InteriorCe
 
 // @f4 0x140135120
 namespace ns_BSSimpleList_FORM_GROUP_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -7012,14 +6980,6 @@ bool __thiscall NiTMapBase::Lookup(unsigned int key, CombatThreatRecord*& value)
 // @f4 0x140135850
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_TESFile {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -7552,23 +7512,10 @@ extern bool BSTScatterTableKernel_SetAt_TESFile_BSTScatterTableHeapAllocator(uns
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_TESFile(unsigned char* table)
@@ -7626,23 +7573,10 @@ extern bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocato
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_ENUM_FORM_ID(unsigned char* table)
@@ -8371,21 +8305,6 @@ bool BSTScatterTableKernel_SetAt_TESFile_BSTScatterTableHeapAllocator(ScatterTab
 
 // @f4 0x140136bf0
 namespace ns_BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -8565,16 +8484,6 @@ unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >::SetAtGro
 
 // @f4 0x140136f40
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESFile_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFile_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_TESFile(HashMap* map);
@@ -8599,16 +8508,6 @@ void BSTScatterTableBase_SetAtImpl_uint_TESFile_BSTScatterTableHeapAllocator(Has
 
 // @f4 0x140136fd0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_ENUM_FORM_ID_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_ENUM_FORM_ID(HashMap* map);

@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/Member40_Object.h"
 
 // @f4 0x140e91cb0
 namespace ns_CachedValueData_SaveGame {
@@ -73,11 +75,6 @@ struct Object;
 struct Member30_Object
 {
 	char data[0x10];
-};
-
-struct Member40_Object
-{
-	char data[0x8];
 };
 
 struct Member48_Object
@@ -714,13 +711,6 @@ namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
 
 class TESForm;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overloads
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any

@@ -4,6 +4,9 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x1425426b0
 namespace ns_MovementAgentPathFollowerVirtual_ctor {
@@ -1240,16 +1243,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual_c
 extern void* AutoRegisterFactory_vftable_MovementAgentPathFollowerVirtual;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementAgentPathFollowerVirtual;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1463,10 +1456,6 @@ namespace ns_BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_De
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(void*, MovementAgent* product)

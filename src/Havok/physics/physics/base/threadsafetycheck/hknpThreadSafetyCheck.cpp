@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <xmmintrin.h>
+#include "shared/CriticalSection.h"
 
 // @f4 0x1414b2500
 namespace ns_hknpThreadSafetyCheck_acquireReadAccess {
@@ -186,16 +187,6 @@ extern "C" void hkErrStream_ctor(void*, void*, int);
 void hkOstream_operator_shl_char_2(void*, const char*);
 extern "C" int hkError_messageError(int, void*, const char*, int);
 extern "C" void hkErrStream_dtor(void*);
-
-struct CriticalSection
-{
-    void* debugInfo;
-    long lockCount;
-    long recursionCount;
-    void* owningThread;
-    void* lockSemaphore;
-    uintptr_t spinCount;
-};
 
 class hknpThreadSafetyCheck
 {

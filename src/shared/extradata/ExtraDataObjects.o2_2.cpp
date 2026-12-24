@@ -25,6 +25,27 @@
 #include <ctype.h>
 #include "NiObject.h"
 #include <cstdint>
+#include "shared/ArrayEqualFunctor.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BucketNode.h"
+#include "shared/Collector.h"
+#include "shared/CountedList.h"
+#include "shared/EntryNode.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashMapCtl.h"
+#include "shared/InstancePool.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolState.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SortList.h"
+#include "shared/SortedRange.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -492,12 +513,6 @@ struct SimpleAnimationGraphManagerHolder
     IAnimationGraphManagerHolderVtbl* __vftable;  // 00
     void* spAnimationGraphManager;                // 08
     void* spLoadingTask;                          // 10
-};
-
-// A subgraph id, an engine handle for one animation subgraph.  src: PDB 1.10.155
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 // BSTSmallArray<SubgraphIdentifier, 2>: two subgraph ids stored inline before the array spills to the heap.
@@ -1453,13 +1468,6 @@ namespace ExtraAnimSounds
         unsigned int DescriptorID;
     };
 }
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (member, the constructors, members at their offsets, the size, 0x3)
 struct BGSNumericIDIndex
@@ -2438,13 +2446,6 @@ bool ExtraDataObjects_lambda_f4992f9b_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1400caf00
 namespace ns_ExtraDataObjects_lambda_ee788166_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2465,13 +2466,6 @@ bool ExtraDataObjects_lambda_ee788166_operator_call(void* context, ManagedObject
 
 // @f4 0x1400caf50
 namespace ns_ExtraDataObjects_lambda_ee788166_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2517,13 +2511,6 @@ bool ExtraDataObjects_lambda_16083640_helper_func_cdecl(void** handle)
 
 // @f4 0x1400cb060
 namespace ns_ExtraDataObjects_lambda_e8b42530_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2544,13 +2531,6 @@ bool ExtraDataObjects_lambda_e8b42530_operator_call(void* context, ManagedObject
 
 // @f4 0x1400cb0b0
 namespace ns_ExtraDataObjects_lambda_e8b42530_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2571,18 +2551,6 @@ bool ExtraDataObjects_lambda_e8b42530_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1400cb130
 namespace ns_ExtraDataObjects_lambda_cd131225_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2629,11 +2597,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3130,11 +3093,6 @@ unsigned ArrayPartitionRecursive(BSTArray<ExtraLinkedRef::LinkedRef, BSTSmallArr
 
 // @f4 0x1400cbab0
 namespace ns_ArrayQuickSortRecursive_bool {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_bool(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_bool(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -3281,11 +3239,6 @@ public:
     const T& operator[](unsigned index) const {
         return static_cast<const T*>(this->data)[index];
     }
-};
-
-template<class L, class R>
-struct ArrayEqualFunctor {
-    bool operator()(const L& left, const R& right) const { return left == right; }
 };
 
 template<class T, class F, class A, class B>
@@ -3528,11 +3481,6 @@ public:
     }
 };
 
-template<class L, class R>
-struct ArrayEqualFunctor {
-    bool operator()(const L& left, const R& right) const { return left == right; }
-};
-
 template<class T, class F, class A, class B>
 // src: PC_PDB_2019 0x1400cc060
 bool CompareArrays(const BSTArray<T, A>& arArray, const BSTArray<T, B>& arOtherArray, const F& arFunctor) {
@@ -3612,11 +3560,6 @@ public:
     const T& operator[](unsigned index) const {
         return static_cast<const T*>(this->data)[index];
     }
-};
-
-template<class L, class R>
-struct ArrayEqualFunctor {
-    bool operator()(const L& left, const R& right) const { return left == right; }
 };
 
 template<class T, class F, class A, class B>
@@ -5567,20 +5510,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordFor
 
 // @f4 0x1400cea70
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_ExtraDataObjects_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -5787,11 +5716,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSMagicShaderParticles(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -6001,13 +5925,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSVoiceType(void* a_stream, BGSVoiceType** a_
 
 // @f4 0x1400cf5b0
 namespace ns_QuickSort_bool {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_bool(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_bool(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -6030,12 +5947,6 @@ void QuickSort_bool(CountedList* list, void* key) {
 
 // @f4 0x1400cf630
 namespace ns_QuickSort_ExtraLinkedRef {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ExtraLinkedRef(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_ExtraLinkedRef(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -6580,19 +6491,6 @@ void BGSSaveGameBuffer_SaveSimpleData_unsigned_int64(WriteBuffer* buffer, uint64
 
 // @f4 0x1400d0080
 namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -6788,14 +6686,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1400d03c0
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSMagicShaderParticles(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_ExtraDataObjects(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -6814,14 +6704,6 @@ void BSTScatterTableBase_SetAtImpl_ExtraDataObjects(ScatterTable* table, const u
 
 // @f4 0x1400d0450
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ExtraAnimSounds(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_ExtraDataObjects_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -8952,11 +8834,6 @@ void BoolArrayScrap::BSScrapArray_bool_dtor()
 
 // @f4 0x1400d29f0
 namespace ns_BSSimpleList_SayOnceTopicInfos_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -9997,10 +9874,6 @@ void SmallArray::BSTSmallArray_SubgraphIdentifier_2_dtor()
 
 // @f4 0x1400d3810
 namespace ns_BSResource_RHandleType_dtor_LipSynchAnim {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
@@ -10061,13 +9934,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -11095,10 +10961,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_40(PolymorphicObject* object, uint32_t flags)
 {
@@ -11127,10 +10989,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_112(PolymorphicObject* object, uint32_t flags)
@@ -11386,16 +11244,6 @@ namespace ns_BSMagicShaderParticles_scalar_deleting_dtor {
 // BSMagicShaderParticles_scalar_deleting_dtor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -11464,10 +11312,6 @@ extern char BSExtraData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraAcousticParent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -13349,10 +13193,6 @@ extern char BSExtraData_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraPackage_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -13381,10 +13221,6 @@ extern char BSExtraData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraPackageStartLocation_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

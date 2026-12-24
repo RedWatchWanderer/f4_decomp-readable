@@ -11,6 +11,7 @@
 #include <wchar.h>
 #include <math.h>
 #include <stdint.h>
+#include "shared/Part.h"
 
 // @f4 0x14261b9e0
 namespace ns_bnet_DownloadFlow_dtor {
@@ -442,11 +443,6 @@ bool bnet_DownloadFlow_DoIsCompleted(Record* object) {
 
 // @f4 0x14261d280
 namespace ns_bnet_DownloadFlow_EndDecrypt {
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
-
 struct Object {
     char unknown000[0x2f0];
     Part part;

@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x14073acb0
 namespace ns_BSTerrainEffect_ctor {
@@ -1047,13 +1048,6 @@ namespace BSResource
         unsigned int uiDir; // 08
     };
 }
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor and slots 1 to 3, SaveFormID, SaveString, SaveDataEndian, the
 // SaveData overloads for NiQuaternion, NiPoint3 and unsigned int and the member template SaveSimpleData with their

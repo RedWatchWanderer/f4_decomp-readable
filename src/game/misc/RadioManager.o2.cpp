@@ -10,24 +10,12 @@
 #include <string.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "shared/HashMap.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
 
 // @f4 0x140cd52e0
 namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -406,16 +394,6 @@ bool SetAtIfNotPresent(Table* self, const float& key, const float& value)
 
 // @f4 0x140cd5be0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_SceneChannel(HashMap* map);
@@ -440,16 +418,6 @@ void BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocato
 
 // @f4 0x140cd5c70
 namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_float_int(HashMap* map);
@@ -474,16 +442,6 @@ void BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator(HashMa
 
 // @f4 0x140cd5d00
 namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(HashMap* map);
@@ -508,16 +466,6 @@ void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHea
 
 // @f4 0x140cd5d90
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_6 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_RangeInfo(HashMap* map);
@@ -572,16 +520,6 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_RadioManager_7(ScatterTableBase* t
 
 // @f4 0x140cd5eb0
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_8 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData(HashMap* map);
@@ -606,16 +544,6 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_8(HashMap* map, const uint32_t* 
 
 // @f4 0x140cd5f40
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_9 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_TransmitterData(HashMap* map);
@@ -640,16 +568,6 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_9(HashMap* map, const uint32_t* 
 
 // @f4 0x140cd5fd0
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_10 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_Handles(HashMap* map);

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141bc9ca0
 namespace ns_NiTriShape_CreateClone {
@@ -402,7 +403,6 @@ CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor_NiTriShapeData()
 
 // @f4 0x141bca470
 namespace ns_NiTriShape_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiTriShape_vftable[];
 void NiTriBasedGeom_dtor(DispatchObject* self);
 

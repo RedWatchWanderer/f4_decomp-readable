@@ -5,6 +5,13 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Collector.h"
+#include "shared/ConstructedObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryFilter.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1411d7140
 namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor {
@@ -55,12 +62,6 @@ unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, c
 
 // @f4 0x1411d71b0
 namespace ns_CombatBehaviorUsePotion_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -83,13 +84,6 @@ bool CombatBehaviorUsePotion_lambda_3917b636_operator_call(HandleOwner* owner, v
 
 // @f4 0x1411d7200
 namespace ns_CombatBehaviorUsePotion_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -681,13 +675,6 @@ bool CombatBehaviorUsePotion_lambda_76e146c1_helper_func_cdecl(void* entry)
 
 // @f4 0x1411d7d50
 namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -752,13 +739,6 @@ bool CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl(const FormEvent& 
 
 // @f4 0x1411d7e20
 namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -779,13 +759,6 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call(void* context, Manage
 
 // @f4 0x1411d7e70
 namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -806,7 +779,6 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x1411d7ef0
 namespace ns_CombatBehaviorUsePotion_lambda_b2865dc8_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatBehaviorUsePotion_lambda_b2865dc8_operator_call(const EntryFilter* self, const void* const* entry)
@@ -842,11 +814,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1203,12 +1170,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextUsePotion(
 
 // @f4 0x1411d83c0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -1225,7 +1186,6 @@ ConstructedObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUseP
 
 // @f4 0x1411d83f0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorUsePotion_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorUsePotion_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1429,12 +1389,6 @@ void* CombatBehaviorContextUsePotion_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1411d86e0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 

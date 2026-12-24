@@ -9,6 +9,14 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "shared/ChainTarget.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402a2c30
 namespace ns_BGSCharacterMorph_Transform_operator_assign {
@@ -817,14 +825,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_T
 
 // @f4 0x1402a3b10
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSCharacterMorph_TransformMinMax_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TransformMinMax(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -995,16 +995,6 @@ void* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryAllocator::BSTScatterTa
 
 // @f4 0x1402a3e80
 namespace ns_BSTScatterTableKernel_ConstructEntry_TransformMinMax {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -1039,12 +1029,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TransformMinMax(void*, void* block)
 
 // @f4 0x1402a3f50
 namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1178,23 +1162,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BGSC
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TransformMinMax(unsigned char* table)
@@ -1240,22 +1211,6 @@ void BSTScatterTableBase_Rehash_TransformMinMax(unsigned char* table)
 
 // @f4 0x1402a42a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BGSCharacterMorph_TransformMinMax {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1294,15 +1249,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BGSCharacte
 
 // @f4 0x1402a43f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BGSCharacterMorph_TransformMinMax {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TransformMinMax(HashMap* map);

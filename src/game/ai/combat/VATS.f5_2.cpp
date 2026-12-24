@@ -31,6 +31,7 @@
 #include "TESForm.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2594,10 +2595,6 @@ namespace ns_VATSCameraContext_GetDynamicCameraTimes {
 extern const __m128 DirectX_g_XMInfinity;  // Infinity mask for the vector length.
 extern BSFixedString FixedStrings_strReloadEnd; // Clip event name.
 
-class BGSEquipIndex {
-  public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 // VATS camera timing settings.
@@ -3246,10 +3243,6 @@ public:
   float fTimeMultiplier; // 0x78
 };
 
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class TESObjectWEAP {

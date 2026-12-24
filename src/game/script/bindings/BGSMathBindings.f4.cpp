@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413d61d0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
@@ -49,7 +50,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -58,12 +58,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -430,7 +424,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -466,7 +459,6 @@ public:
 };
 
 template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<float, float, true, NativeFunction1<StaticFunctionTag, float, float>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, void*, float), float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings
@@ -517,7 +509,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -526,12 +517,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -898,7 +883,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -934,7 +918,6 @@ public:
 };
 
 template bool NativeFunction2<StaticFunctionTag, float, float, float>::StubHandler<float, float, float, true, NativeFunction2<StaticFunctionTag, float, float, float>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, void*, float, float), float, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings

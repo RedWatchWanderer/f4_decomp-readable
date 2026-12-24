@@ -9,6 +9,19 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Collector.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorFunc1.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/ConstructedObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141184510
 namespace ns_CombatBehaviorMovementTree_lambda_3763db3e_ctor {
@@ -65,12 +78,6 @@ unsigned int* CombatBehaviorMovementTree_lambda_3917b636_ctor(unsigned int* self
 
 // @f4 0x141184580
 namespace ns_CombatBehaviorMovementTree_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -93,13 +100,6 @@ bool CombatBehaviorMovementTree_lambda_3917b636_operator_call(HandleOwner* owner
 
 // @f4 0x1411845d0
 namespace ns_CombatBehaviorMovementTree_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -226,13 +226,6 @@ bool CombatBehaviorMovementTree_lambda_b7713add_helper_func_cdecl(void* item)
 
 // @f4 0x141185e20
 namespace ns_CombatBehaviorMovementTree_lambda_3ca133da_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -253,13 +246,6 @@ bool CombatBehaviorMovementTree_lambda_3ca133da_operator_call(void* context, Man
 
 // @f4 0x141185e70
 namespace ns_CombatBehaviorMovementTree_lambda_3ca133da_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -330,11 +316,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1411,11 +1392,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1429,12 +1405,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1609,20 +1579,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
-};
-
 // src: PC_PDB_2019
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
@@ -1759,12 +1715,6 @@ Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorIdle_SettingT(Object* a
 
 // @f4 0x141187370
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitForCondition_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -2350,16 +2300,6 @@ namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorExp
 // CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorFunc1_Actor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -2923,13 +2863,6 @@ public:
     Right right;
 };
 
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression; // src: reasoned from the stored expression type
-};
-
 // src: RTTI and the node's child and name lookup declarations.
 template <class Item, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3157,23 +3090,8 @@ Actor* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(CombatBehav
 
 struct OpNot;
 
-template <class Function, class Argument>
-class CombatBehaviorFunc1
-{
-public:
-    Function function;
-    Argument argument;
-};
-
 template <class Expression, class Op>
 class CombatBehaviorUnaryExpression
-{
-public:
-    Expression expression;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
 {
 public:
     Expression expression;
@@ -3338,12 +3256,6 @@ void CombatBehaviorComposite_Update_CombatBehaviorTrackTarget(void)
 
 // @f4 0x141188310
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTrackTarget {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorIdle_Update(void* object);
 
@@ -3362,12 +3274,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorTra
 
 // @f4 0x141188320
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorWaitForCondition_Update(void* object);
 
@@ -3520,10 +3426,6 @@ void InitializeMovementFixedString()
 // @f4 0x142abec70
 namespace ns_init_CombatOffNavmeshTimeStampKey {
 extern char str_CombatOffNavmeshTimeStamp;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatOffNavmeshTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;

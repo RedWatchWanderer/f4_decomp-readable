@@ -7,14 +7,16 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/CreatorObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140f3c9d0
 namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -79,11 +81,6 @@ namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -884,13 +881,6 @@ char MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl(void* aHandle) {
 
 // @f4 0x140f3e5d0
 namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -911,13 +901,6 @@ bool MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call(void* context, Manag
 
 // @f4 0x140f3e620
 namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1177,16 +1160,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentWarp;
 extern void* AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_vftable;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -1967,17 +1940,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementPlannerAgentWarp()
 
 // @f4 0x142be54e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

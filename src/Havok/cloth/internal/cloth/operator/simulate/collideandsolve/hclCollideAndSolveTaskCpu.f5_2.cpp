@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclRegularContactHandler.h"
 
 // @f4 0x1420216e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -48,7 +49,6 @@ class hclShape : public hkReferencedObject
 public:
 	int m_type;
 };
-
 
 class hclTaperedCapsuleShape : public hclShape
 {
@@ -211,10 +211,6 @@ public:
 		, m_firstParticle(simClothData->m_minPinchedParticleIndex)
 	{
 	}
-};
-
-class hclRegularContactHandler
-{
 };
 
 void hclSinkParticle(const hclCollidable* pCollidable, hkUint16 particleIndex, float radius, float friction, hclSimClothInstance* simClothInstance, float timestepf, void* contactHandler);
@@ -1403,10 +1399,6 @@ public:
 	hkUint16 m_firstParticle;
 };
 
-class hclRegularContactHandler
-{
-};
-
 void hclSinkParticle(hkUint16 particleIndex, hkReal radius, hkReal friction, hkReal timestep);
 void hclSinkHandler(const hkBool* isPinched, const hkBool* wasContacted, const hkInt8* priorities, const hclPinchedContactData* contactData, hkUint16 firstParticle);
 
@@ -1428,7 +1420,6 @@ void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclRegularContactHan
 		hclSinkParticle(particles[i], radii[i], frictions[i], timestepf);
 	}
 }
-
 
 // src: PC_PDB_2019 0x142031890
 template <typename TShape>

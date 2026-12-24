@@ -7,6 +7,8 @@
 #include <emmintrin.h>
 #include <atomic>
 #include <float.h>
+#include "shared/BSPathingStreamRead.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x142568fe0
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
@@ -46,7 +48,6 @@ void* PathFollowerStateKeepLastDirection_ctor(Object* apArg1)
 
 // @f4 0x142569040
 namespace ns_PathFollowerStateKeepLastDirection_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char PathFollowerStateKeepLastDirection_vftable[];
 void IPathFollowerState_dtor(DispatchObject* self);
 
@@ -134,16 +135,6 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
 
 // @f4 0x142569290
 namespace ns_PathFollowerStateKeepLastDirection_LoadGame {
-// A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
-class BSPathingStreamRead {
-public:
-    virtual ~BSPathingStreamRead();
-    virtual bool ReadFloat(float& arValue);
-    virtual bool Unknown10();
-    virtual bool Unknown18();
-    virtual bool ReadUInt32(uint32_t& arValue);
-};
-
 // Checks whether a path follower reached the end of its path.  src: RTTI (ICheckEndReachedFunctor)
 struct ICheckEndReachedFunctor;
 

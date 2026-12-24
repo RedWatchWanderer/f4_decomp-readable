@@ -5,6 +5,11 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141ddf8b0
 namespace ns_finishLoadedObjecthkbStateChooserWrapper {
@@ -113,18 +118,8 @@ struct Object
     void* m10; // +0x10
 };
 
-
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkbStateChooserWrapper_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -160,27 +155,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbCustomIdSelector_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -197,27 +171,6 @@ namespace ns_hkbStateChooserWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbStateChooserWrapper_operator_delete(GameObject* object, uint64_t index)
 {
@@ -245,12 +198,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

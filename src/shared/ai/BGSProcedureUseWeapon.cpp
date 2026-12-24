@@ -12,6 +12,20 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14070ecc0
 namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor {
@@ -61,12 +75,6 @@ unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, con
 
 // @f4 0x14070ed30
 namespace ns_BGSProcedureUseWeapon_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -85,11 +93,6 @@ namespace ns_BGSProcedureUseWeapon_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -198,9 +201,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -364,12 +364,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -896,11 +890,6 @@ public:
     virtual ~IProcedureTreeExecState() throw() {}
 };
 
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void TESObjectWEAP_RegisterWeaponFiredEvent(void* sink) throw();
@@ -1319,13 +1308,6 @@ public:
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
@@ -2071,12 +2053,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x1407127b0
 namespace ns_BGSProcedureUseWeapon_lambda_56e7361f_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2091,12 +2067,6 @@ bool BGSProcedureUseWeapon_lambda_56e7361f_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140712830
 namespace ns_BGSProcedureUseWeapon_lambda_e27bd481_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2144,11 +2114,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2170,13 +2135,6 @@ bool BGSProcedureUseWeapon_lambda_48558cb6_operator_call(void* context, Entry** 
 
 // @f4 0x1407129a0
 namespace ns_BGSProcedureUseWeapon_lambda_48558cb6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2247,11 +2205,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2652,10 +2605,6 @@ namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeapon {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureUseWeapon[];
 extern const void* const AutoRegisterCreator_vftable_BGSProcedureUseWeapon[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -3066,13 +3015,6 @@ void EquippedWeapon_dtor(uint64_t arg1)
 
 // @f4 0x140713580
 namespace ns_NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3350,10 +3292,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
 {
@@ -3382,10 +3320,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
@@ -3438,10 +3372,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(PolymorphicObject* object, uint32_t flags)
@@ -3512,10 +3442,6 @@ extern char BSTEventSink_WeaponFiredEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3762,10 +3688,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedure* product)
@@ -4890,17 +4812,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 
 // @f4 0x142bbc210
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseWeapon {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

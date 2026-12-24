@@ -12,6 +12,16 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "shared/ArrayCount.h"
+#include "shared/DFALL.h"
+#include "shared/InitializedOwner.h"
+#include "shared/OwnedObject.h"
+#include "shared/Part.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefBase.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x140ed2b00
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -671,21 +681,6 @@ void BSTScatterTableBase_KillTable_SayOnceTimeStampStruct(uint8_t* self, void (*
 
 // @f4 0x140ed35a0
 namespace ns_BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -768,21 +763,6 @@ void BSTScatterTableBase_KillTable_CrimeGoldStruct(uint8_t* self, void (*fn)(voi
 
 // @f4 0x140ed3720
 namespace ns_BSTScatterTableBase_KillTable_FriendshipFactionsStruct {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -823,21 +803,6 @@ void BSTScatterTableBase_KillTable_FriendshipFactionsStruct(PoolOwner* owner, vo
 
 // @f4 0x140ed37e0
 namespace ns_BSTScatterTableBase_KillTable_StolenItemValueStruct {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1185,10 +1150,6 @@ namespace ns_BSTGlobalEvent_Notify_PerkPointIncreaseEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1215,10 +1176,6 @@ namespace ns_BSTGlobalEvent_Notify_QueueSurvivalBumpDownMessage {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1244,10 +1201,6 @@ void BSTGlobalEvent_Notify_QueueSurvivalBumpDownMessage(Item* item)
 namespace ns_BSTGlobalEvent_Notify_RevertPlayerCharacterEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -1306,10 +1259,6 @@ void BSTGlobalEvent_Notify_HUDExperienceUpdateEvent(void* item)
 namespace ns_BSTGlobalEvent_Notify_PlayerAutoAimActorEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -1549,19 +1498,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
 
 // @f4 0x140ed4130
 namespace ns_BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_QuestTargetArray(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1886,14 +1822,6 @@ void BSTScatterTableBase_SetAtImpl_uint_SayOnceTimeStampStruct_BSTScatterTableKe
 
 // @f4 0x140ed4c10
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_QuestTargetArray_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_QuestTargetArray(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1912,14 +1840,6 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_QuestTargetArray_BSTScatterTableKern
 
 // @f4 0x140ed4ca0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_CrimeGoldStruct_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CrimeGoldStruct(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1938,14 +1858,6 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_CrimeGoldStruct_BSTScatterTableKer
 
 // @f4 0x140ed4d30
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_FriendshipFactionsStruct(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1964,14 +1876,6 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatte
 
 // @f4 0x140ed4dc0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_StolenItemValueStruct(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2434,7 +2338,6 @@ TESQuestTargetPtrScrapArray* TESQuestTargetPtrScrapArray::BSScrapArray(uint32_t 
 
 // @f4 0x140ed5500
 namespace ns_BSScrapArray_BGSBehaviorRootData_ctor_PlayerCharacter {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BGSBehaviorRootData_ctor_PlayerCharacter(InitializedOwner* self)
@@ -5802,11 +5705,6 @@ void HandleDetail_AsKeyStorage_dtor_VatsEffectTarget(RefHolder* holder)
 
 // @f4 0x140ed8d60
 namespace ns_BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5833,11 +5731,6 @@ void AllocatorArray::BSScrapArray_BSTEventSource_BSMovementDataChangedEvent_dtor
 
 // @f4 0x140ed8d90
 namespace ns_BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5864,11 +5757,6 @@ void AllocatorArray::BSScrapArray_BSTEventSource_BSTransformDeltaEvent_dtor()
 
 // @f4 0x140ed8dc0
 namespace ns_BSScrapArray_TESQuestTarget_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7007,11 +6895,6 @@ void BSTEventSinkPositionPlayerEventPtrArray::BSTArray_BSTEventSink_PositionPlay
 
 // @f4 0x140ed9990
 namespace ns_BSTArray_dtor_BSTEventSource {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7038,11 +6921,6 @@ void AllocatorArray::BSTArray_dtor_BSTEventSource()
 
 // @f4 0x140ed99c0
 namespace ns_BSTArray_BSTEventSource_BSTransformDeltaEvent_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7159,11 +7037,6 @@ void TESImageSpaceModifierPtrArray::BSTArray_TESImageSpaceModifier_BSTArrayHeapA
 
 // @f4 0x140ed9ab0
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7240,19 +7113,6 @@ void BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArray::BS
 
 // @f4 0x140ed9b60
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; };
 
 struct ScrapArr {
@@ -10033,7 +9893,6 @@ namespace ns_NiTMapBase_dtor_uchar {
 void NiFree(void* p);
 void NiTMapBase_RemoveAll_uchar(void* self);
 
-template <class T> class DFALL {};
 template <class K, class V> class NiTMapItem {};
 
 template <class Alloc, class K, class V>
@@ -10041,7 +9900,6 @@ class NiTMapBase
 {
 public:
     virtual ~NiTMapBase();
-
 
     uint32_t m_uiHashSize;
     void** m_ppkHashTable;
@@ -11519,13 +11377,6 @@ void* ScalarDeletingDestructor(BSTEventSink<OtherEventEnabledEvent>* object, uns
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SayOnceTimeStampStruct {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);

@@ -13,6 +13,14 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BucketNode.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/SourceStruct.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1401aafd0
 namespace ns_BGSInventoryList_lambda_3763db3e_ctor {
@@ -85,13 +93,6 @@ bool BGSInventoryList_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1401ab090
 namespace ns_BGSInventoryList_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2216,13 +2217,6 @@ bool BGSInventoryList_lambda_b76d820a_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1401ae770
 namespace ns_BGSInventoryList_lambda_6355ca2c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2243,13 +2237,6 @@ bool BGSInventoryList_lambda_6355ca2c_operator_call(void* context, ManagedObject
 
 // @f4 0x1401ae7c0
 namespace ns_BGSInventoryList_lambda_6355ca2c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2587,11 +2574,6 @@ uint32_t ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lamb
 
 // @f4 0x1401aed90
 namespace ns_BGSInventoryList_ForEach_lambda_0a80f8ba {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2732,11 +2714,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_0
 
 // @f4 0x1401aee90
 namespace ns_BGSInventoryList_ForEach_lambda_0b3ad501 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3078,11 +3055,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_6
 
 // @f4 0x1401af130
 namespace ns_BGSInventoryList_ForEach_lambda_6314cda7 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3161,11 +3133,6 @@ int EntryArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6
 
 // @f4 0x1401af1f0
 namespace ns_BGSInventoryList_ForEach_lambda_6706c004 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3252,11 +3219,6 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6bdac0
 
 // @f4 0x1401af2e0
 namespace ns_BGSInventoryList_ForEach_lambda_6bdac0a9 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3319,11 +3281,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_7e8b8629
 
 // @f4 0x1401af3a0
 namespace ns_BGSInventoryList_ForEach_lambda_7e8b8629 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3561,11 +3518,6 @@ int EntryList::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90
 
 // @f4 0x1401af590
 namespace ns_BGSInventoryList_ForEach_lambda_90944fee {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3628,11 +3580,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ae86b58a
 
 // @f4 0x1401af650
 namespace ns_BGSInventoryList_ForEach_lambda_ae86b58a {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3730,11 +3677,6 @@ VisitResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c1fb6
 
 // @f4 0x1401af740
 namespace ns_BGSInventoryList_ForEach_lambda_c1fb6ff5 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3896,11 +3838,6 @@ BSContainer::ForEachResult InventoryItemArray::BSTArray_BGSInventoryItem_BSTArra
 
 // @f4 0x1401af840
 namespace ns_BGSInventoryList_ForEach_lambda_e03788c3 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4045,11 +3982,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_e
 
 // @f4 0x1401af970
 namespace ns_BGSInventoryList_ForEach_lambda_e0581ae2 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4264,11 +4196,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x1401afb20
 namespace ns_BGSInventoryList_ForEach_BGSInventoryList_InventoryWeightFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4639,20 +4566,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 
 // @f4 0x1401aff50
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4920,11 +4833,6 @@ void BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_dtor_BGSInventory
 
 // @f4 0x1401b0390
 namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5390,12 +5298,6 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems(Owner* owner,
 
 // @f4 0x1401b0a30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5472,23 +5374,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -6041,13 +5926,6 @@ void* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_begin(Owner_1401b1220* sel
 
 // @f4 0x1401b1240
 namespace ns_BSTArray_end_BGSInventoryListEvent {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_BGSInventoryListEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

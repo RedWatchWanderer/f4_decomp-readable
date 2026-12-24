@@ -1,6 +1,7 @@
 // Functions of Scaleform/gfx/ime/GFx_IMEManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/TableType.h"
 
 // @f4 0x1422e1f50
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Movie {
@@ -27,8 +28,6 @@ struct Entry {
         NextInChain = -2;
     }
 };
-
-struct TableType { uintptr_t EntryCount; uintptr_t SizeMask; };
 
 struct HashSetBase {
     TableType* pTable;

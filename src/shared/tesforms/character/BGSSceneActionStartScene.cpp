@@ -5,6 +5,11 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402c8390
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -24,13 +29,6 @@ bool BGSSceneActionStartScene_lambda_3917b636_operator_call(const uint32_t& key,
 
 // @f4 0x1402c83e0
 namespace ns_BGSSceneActionStartScene_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -402,13 +400,6 @@ bool BGSSceneActionStartScene_lambda_8dd4b20e_operator_call(const uint32_t& key,
 
 // @f4 0x1402c9030
 namespace ns_BGSSceneActionStartScene_lambda_f2162899_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -429,13 +420,6 @@ bool BGSSceneActionStartScene_lambda_f2162899_operator_call(void* context, Manag
 
 // @f4 0x1402c9080
 namespace ns_BGSSceneActionStartScene_lambda_f2162899_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -730,11 +714,6 @@ Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_STARTSCENEACTIONDATA_ctor {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -950,12 +929,6 @@ void STARTSCENEACTIONDATAPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1402c97e0
 namespace ns_BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1295,17 +1268,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 
 // @f4 0x142b62360
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

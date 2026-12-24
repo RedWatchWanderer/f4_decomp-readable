@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d99310
 namespace ns_bhkCharacterController_GetFallDistance {
@@ -353,12 +354,6 @@ struct hknpBodyId
 struct hknpMotionId
 {
 	int m_value;
-};
-
-struct hknpThreadSafetyCheck
-{
-	void acquireReadAccess();
-	void releaseReadAccess();
 };
 
 struct hknpBody

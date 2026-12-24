@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <string.h>
+#include "shared/AllocInfo.h"
 
 // @f4 0x14203e6d0
 namespace ns_Scaleform_HashSetBase_RemoveAlt_Thread {
@@ -3406,10 +3407,6 @@ void ThreadList::finishAllThreads() {
 
 // @f4 0x1420407e0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Thread {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

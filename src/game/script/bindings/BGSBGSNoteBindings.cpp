@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/HandleOwner.h"
 
 // @f4 0x1413b1750
 namespace ns_GameScript_BindBGSNoteTypeToScript {
@@ -50,12 +51,6 @@ unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const 
 
 // @f4 0x1413b1780
 namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

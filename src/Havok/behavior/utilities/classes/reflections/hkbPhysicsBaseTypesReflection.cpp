@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "shared/AllocatorVtable.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x1419b54e0
 namespace ns_finishLoadedObjecthkbCharacterControllerSetup {
@@ -28,17 +30,7 @@ struct Object
     void* m20; // +0x20
 };
 
-
 void hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -181,13 +173,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkbCharacterControllerSetup_operator_delete(void* object)
 {
     if (object != 0)
@@ -294,19 +279,9 @@ struct Object3
     virtual void vf2(Object*, int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

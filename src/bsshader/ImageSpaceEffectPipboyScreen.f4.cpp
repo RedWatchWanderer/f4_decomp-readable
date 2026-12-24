@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "Setting.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142895fe0
 namespace ns_ImageSpaceEffectPipboyScreen_Setup {
@@ -14,7 +15,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];

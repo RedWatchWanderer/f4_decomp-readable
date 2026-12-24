@@ -9,6 +9,7 @@
 #include <new>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bca800
 namespace ns_NiSkinPartition_LinkObject {
@@ -1061,36 +1062,6 @@ void NiSkinPartition_TriangleSet_AddTriangles(U16Array* self, uint32_t value, co
 
 // @f4 0x141bcc450
 namespace ns_NiStreamLoadBinary_unsigned_char_uint {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -1147,36 +1118,6 @@ void NiStreamLoadBinary<uint8_t>(NiStream& stream, uint8_t* values, uint32_t cou
 
 // @f4 0x141bcc480
 namespace ns_NiStreamSaveBinary_unsigned_char_uint {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407f1d80
 namespace ns_BGSStoryManagerNodeBase_InitializeData {
@@ -233,12 +234,6 @@ void BGSStoryManagerNodeBase::InitItemImpl()
 
 // @f4 0x1407f2240
 namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 

@@ -13,15 +13,11 @@
 #include <stddef.h>
 #include <windows.h>
 #include "BSSpinLock.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

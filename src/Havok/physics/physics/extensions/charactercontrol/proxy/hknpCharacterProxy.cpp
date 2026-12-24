@@ -9,6 +9,9 @@
 #include <Windows.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "shared/hkObj.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpStepInput.h"
 
 // @f4 0x141a6c0a0
 namespace ns_hkMath_quadCos_hknpCharacterProxy {
@@ -410,7 +413,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -475,7 +477,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -535,7 +536,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -1179,9 +1179,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -1230,13 +1227,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer
@@ -3536,12 +3526,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

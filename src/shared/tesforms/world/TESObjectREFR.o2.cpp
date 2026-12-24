@@ -30,16 +30,40 @@
 #include "MemoryManager.h"
 #include <atomic>
 #include <utility>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/CFilter.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/ContainerObject.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/Member10_Object.h"
+#include "shared/PairArg.h"
+#include "shared/PointerList.h"
+#include "shared/QueryFilterData.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SearchValue.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/VtableObject.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x140414390
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_TESObjectREFR {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -1300,13 +1324,6 @@ uint32_t TESObjectREFR_lambda_caabe569_operator_call(uint64_t arg1, uint64_t arg
 namespace ns_SequenceSaveGame {
 // src: PDB 1.10.155 (the function's name, in the comment above it, and its parameter and local names)
 // src: PDB 1.10.155 (class, member and enumeration names, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -5798,15 +5815,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -5825,13 +5833,6 @@ bool TESObjectREFR_lambda_d1e38f93_operator_call(void* unused, Record** recordSl
 
 // @f4 0x140418a40
 namespace ns_TESObjectREFR_lambda_d1e38f93_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5888,15 +5889,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -5915,13 +5907,6 @@ bool TESObjectREFR_lambda_705518d7_operator_call(void* unused, Record** recordSl
 
 // @f4 0x140418bc0
 namespace ns_TESObjectREFR_lambda_705518d7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5992,18 +5977,6 @@ bool TESObjectREFR_lambda_670e8130_helper_func_cdecl(void* object) {
 
 // @f4 0x140418d30
 namespace ns_TESObjectREFR_lambda_efe21f52_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -7231,12 +7204,6 @@ int TESObjectREFR_lambda_e6a68d6b_operator_call(Object* apArg1, Object2* apArg2)
 
 // @f4 0x140419ea0
 namespace ns_TESObjectREFR_lambda_c4e6530a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -7930,10 +7897,6 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
 
 // @f4 0x14041afc0
 namespace ns_Find_TESForm_BSScrapArrayAllocator_TESForm {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -7971,11 +7934,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 int Find_TESObjectREFR(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
@@ -8004,11 +7962,6 @@ struct SearchArray
     Entry* entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(SearchArray* array, SearchValue* target)
@@ -8043,10 +7996,6 @@ int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqu
 
 // @f4 0x14041b100
 namespace ns_Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -8384,11 +8333,6 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
 
 // @f4 0x14041b3b0
 namespace ns_BGSInventoryList_ForEach_lambda_15f9e00c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8495,11 +8439,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1c5ee9a3(Elem
 
 // @f4 0x14041b500
 namespace ns_BGSInventoryList_ForEach_lambda_1c5ee9a3 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8586,11 +8525,6 @@ int Holder::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f41b
 
 // @f4 0x14041b5d0
 namespace ns_BGSInventoryList_ForEach_lambda_1f41b6ff {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8653,11 +8587,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_30569f16
 
 // @f4 0x14041b810
 namespace ns_BGSInventoryList_ForEach_lambda_3fa7211a {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8690,20 +8619,6 @@ void Collection::BGSInventoryList_ForEach_lambda_3fa7211a(void* argument)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_413693db {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_413693db(PointerList* list, MatchContext* context) {
@@ -8831,11 +8746,6 @@ uint32_t InventoryItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_For
 
 // @f4 0x14041b9f0
 namespace ns_BGSInventoryList_ForEach_lambda_4f497865 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8954,11 +8864,6 @@ BSContainer::ForEachResult ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllo
 
 // @f4 0x14041bbc0
 namespace ns_BGSInventoryList_ForEach_lambda_81a942c8 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8989,11 +8894,6 @@ void Collection::BGSInventoryList_ForEach_lambda_81a942c8(void* argument)
 
 // @f4 0x14041bd40
 namespace ns_BGSInventoryList_ForEach_lambda_8c8cb381 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9297,11 +9197,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508
 
 // @f4 0x14041bfc0
 namespace ns_BGSInventoryList_ForEach_lambda_a7805508 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9436,11 +9331,6 @@ BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(const lambda_aa46ac5a
 
 // @f4 0x14041c0d0
 namespace ns_BGSInventoryList_ForEach_lambda_aa46ac5a {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9632,11 +9522,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_c
 
 // @f4 0x14041c260
 namespace ns_BGSInventoryList_ForEach_lambda_c68653e8 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9720,11 +9605,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(Obje
 
 // @f4 0x14041c430
 namespace ns_BGSInventoryList_ForEach_lambda_dbe25038 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9909,11 +9789,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4ebf25c(Entr
 
 // @f4 0x14041c5e0
 namespace ns_BGSInventoryList_ForEach_lambda_e4ebf25c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9976,11 +9851,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e6747353
 
 // @f4 0x14041c6a0
 namespace ns_BGSInventoryList_ForEach_lambda_e6747353 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10177,11 +10047,6 @@ uint32_t EntryArray::BSTArray_ForEach_CopyToListFunctor(CollectRequest* request)
 
 // @f4 0x14041c930
 namespace ns_BGSInventoryList_ForEach_CopyToListFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10346,11 +10211,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<CountInv
 
 // @f4 0x14041ca50
 namespace ns_BGSInventoryList_ForEach_CountInventoryFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10486,11 +10346,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14041cb40
 namespace ns_BGSInventoryList_ForEach_FindFormIDFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10802,11 +10657,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14041cd40
 namespace ns_BGSInventoryList_ForEach_FindOutfitFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10949,11 +10799,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14041ce30
 namespace ns_BGSInventoryList_ForEach_TESObjectREFR_FindRefFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11181,11 +11026,6 @@ uint32_t BSTArray_ForEach_GetBestAmmoFunctor(EntryArray* entries, void* context)
 
 // @f4 0x14041cfc0
 namespace ns_BGSInventoryList_ForEach_GetBestAmmoFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11387,11 +11227,6 @@ BSContainer::ForEachResult BSTArray_ForEach_GetBestLightFunctor(BSTArray<BGSInve
 
 // @f4 0x14041d140
 namespace ns_BGSInventoryList_ForEach_GetBestLightFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11454,11 +11289,6 @@ uint32_t BSTArray_ForEach_GetBestWeaponFunctor(EntryArray* entries, void* contex
 
 // @f4 0x14041d200
 namespace ns_BGSInventoryList_ForEach_GetBestWeaponFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11521,11 +11351,6 @@ uint32_t BSTArray_ForEach_GetKeywordItemCountFunctor(EntryArray* entries, void* 
 
 // @f4 0x14041d2c0
 namespace ns_BGSInventoryList_ForEach_GetKeywordItemCountFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11625,11 +11450,6 @@ uint32_t BSTArray_ForEach_GetWornMaskVisitor(const InventoryItems* inventory, ui
 
 // @f4 0x14041d3a0
 namespace ns_BGSInventoryList_ForEach_GetWornMaskVisitor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11736,11 +11556,6 @@ int BSTArray_ForEach_HasAliasedObjectFunctor(EntryArray* array, bool* found) {
 
 // @f4 0x14041d500
 namespace ns_BGSInventoryList_ForEach_HasAliasedObjectFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -11852,11 +11667,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x14041d610
 namespace ns_BGSInventoryList_ForEach_HasQuestObjectFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -12036,11 +11846,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14041d710
 namespace ns_BGSInventoryList_ForEach_InitWornFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -12124,11 +11929,6 @@ InventoryVisitResult BSTArray_ForEach_RemoveOutfitItemsFunctor(const InventoryIt
 
 // @f4 0x14041d7d0
 namespace ns_BGSInventoryList_ForEach_RemoveOutfitItemsFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -13406,8 +13206,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
-
 enum EXTRA_DATA_TYPE
 {
     EXTRA_DATA_TYPE_ALIAS_INSTANCE_ARRAY = 0x88,
@@ -13427,13 +13225,6 @@ public:
 
     TESBoundObject* pObject;
     Stack* pStackData;
-};
-
-// src: PC_PDB_2019 (ContainerObject: the count, then the object)
-struct ContainerObject
-{
-    unsigned int uiCount;
-    TESBoundObject* pObject;
 };
 
 // src: PC_PDB_2019 (TESContainer, 24 bytes)
@@ -16274,11 +16065,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16338,11 +16124,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -16406,11 +16187,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16470,11 +16246,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -16538,11 +16309,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16604,11 +16370,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16668,11 +16429,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -16783,11 +16539,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16847,11 +16598,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -16915,11 +16661,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -16979,11 +16720,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -17047,11 +16783,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17111,11 +16842,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -17179,11 +16905,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17243,11 +16964,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -17311,11 +17027,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17375,11 +17086,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -17529,11 +17235,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17593,11 +17294,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -17747,11 +17443,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17813,11 +17504,6 @@ struct SubObj {
     BSSpinLock lock78;
 };
 
-struct PairArg {
-    void* a;
-    void* b;
-};
-
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -17877,11 +17563,6 @@ struct SubObj {
     uint64_t unk58;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
-};
-
-struct PairArg {
-    void* a;
-    void* b;
 };
 
 extern "C" {
@@ -19154,11 +18835,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_TESObjectREFR(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -19429,10 +19105,6 @@ bool BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(Table* apT
 
 // @f4 0x140422bd0
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -19693,21 +19365,6 @@ int TraverseAttachReferences_lambda_df62b8da(SceneNode* node, VisitVisitor* visi
 
 // @f4 0x1404230b0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1c3e61f1 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_1c3e61f1_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -19738,21 +19395,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c3e61f1(TraversalNode* node, Tra
 
 // @f4 0x140423180
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_4ae5afbd_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -19976,21 +19618,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(Object* object, void* vi
 
 // @f4 0x1404233e0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6436565b {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_6436565b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -20267,21 +19894,6 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** arg)
 
 // @f4 0x140423710
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_d7f8d49d_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -20312,21 +19924,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d(TraversalNode* node, Tra
 
 // @f4 0x1404237e0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d871e172 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectREFR_lambda_d871e172_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -21557,23 +21154,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -21602,14 +21182,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_TESObjectREFR(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -22818,11 +22390,6 @@ Holder* CurrentPlaneCollector_ctor(Holder* self, RefCountedTarget* target)
 namespace ns_FindEquippedObjectFunctor_ctor {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -23195,10 +22762,6 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
 namespace ns_RemoveOutfitItemsFunctor_ctor {
 extern char RemoveOutfitItemsFunctor_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -23229,12 +22792,6 @@ namespace ns_bhkPickData_ctor_float {
 // The startup initializer computes this translation unit's fBS2HkScaleSC.
 extern float fHk2BSScaleSC_TESObjectREFR;
 static const float fBS2HkScaleSC_TESObjectREFR = 1.0f / fHk2BSScaleSC_TESObjectREFR;
-
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 0x14005b300 and 0x14027bd40 (world base classes)
 class hknpWorld : public hkReferencedObject

@@ -6,15 +6,20 @@
 #include <new>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/EntryManager.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OptionalEventValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
 
 // @f4 0x140a816a0
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -29,13 +34,6 @@ bool HUDPlayerHealthMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140a816f0
 namespace ns_HUDPlayerHealthMeter_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -472,12 +470,6 @@ void HUDPlayerHealthMeter::SetPercent(bool forceVisible)
 
 // @f4 0x140a81ba0
 namespace ns_HUDPlayerHealthMeter_lambda_1e107457_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -492,12 +484,6 @@ bool HUDPlayerHealthMeter_lambda_1e107457_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140a81c20
 namespace ns_HUDPlayerHealthMeter_lambda_cca7edef_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -516,11 +502,6 @@ namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -852,10 +833,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CurrentRadsPercentOfLeth
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1041,13 +1018,6 @@ public:
     BSTValueState<T> state;
     bool requested;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
@@ -1294,7 +1264,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_dto
 
 // @f4 0x140a82a00
 namespace ns_BSTGlobalEvent_EventSource_dtor_CurrentRadsPercentOfLethal {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
@@ -1440,14 +1409,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
 };
 
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
@@ -1866,23 +1827,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2032,31 +1976,6 @@ public:
     }
 
     BSSpinLock* lock;
-};
-
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
@@ -2603,17 +2522,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDPlayerHealthMeter()
 
 // @f4 0x142bca880
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDPlayerHealthMeter {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

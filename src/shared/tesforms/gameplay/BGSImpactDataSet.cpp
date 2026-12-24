@@ -15,6 +15,22 @@
 #include <type_traits>
 #include <atomic>
 #include <stddef.h>
+#include "shared/BGSPreloadable.h"
+#include "shared/BlockTree.h"
+#include "shared/BucketNode.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x1404ac700
 namespace ns_BGSImpactDataSet_lambda_3917b636_ctor {
@@ -52,15 +68,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -376,12 +383,6 @@ class BGSMaterialType : public TESForm
 
 class BGSImpactData : public TESForm
 {
-};
-
-class BGSPreloadable
-{
-public:
-    virtual ~BGSPreloadable();
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);   // CRC32 of a 64-bit key
@@ -882,15 +883,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -909,13 +901,6 @@ bool BGSImpactDataSet_lambda_430c314f_operator_call(void* unused, Record** recor
 
 // @f4 0x1404ad320
 namespace ns_BGSImpactDataSet_lambda_430c314f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1121,20 +1106,6 @@ void TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor(ListOwner* owner,
 
 // @f4 0x1404ad6e0
 namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSImpactDataSet(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1602,11 +1573,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -1642,19 +1608,6 @@ void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*de
 
 // @f4 0x1404ae0d0
 namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1750,14 +1703,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor(void* first,
 
 // @f4 0x1404ae280
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSImpactData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1776,23 +1721,6 @@ void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTable
 
 // @f4 0x1404ae310
 namespace ns_BSTBTree_ctor_BGSImpactData {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1814,23 +1742,6 @@ BlockTree* BSTBTree_ctor_BGSImpactData(BlockTree* tree)
 
 // @f4 0x1404ae360
 namespace ns_BSTBTree_ctor_BGSTextureSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1852,23 +1763,6 @@ BlockTree* BSTBTree_ctor_BGSTextureSet(BlockTree* tree)
 
 // @f4 0x1404ae3b0
 namespace ns_BSTBTreePolicy_ctor_BGSImpactData {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1933,23 +1827,6 @@ ScratchPool* BSTBTreePolicy_ctor_BGSTextureSet(ScratchPool* pool)
 
 // @f4 0x1404ae490
 namespace ns_BSTHashMapBase_ctor_BGSImpactData {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1971,23 +1848,6 @@ BlockTree* BSTHashMapBase_ctor_BGSImpactData(BlockTree* tree)
 
 // @f4 0x1404ae4e0
 namespace ns_BSTHashMapBase_ctor_BGSTextureSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2009,23 +1869,6 @@ BlockTree* BSTHashMapBase_ctor_BGSTextureSet(BlockTree* tree)
 
 // @f4 0x1404ae600
 namespace ns_BSTScrapSet_BGSImpactData_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2047,23 +1890,6 @@ BlockTree* BSTScrapSet_BGSImpactData_ctor(BlockTree* tree)
 
 // @f4 0x1404ae650
 namespace ns_BSTScrapSet_BGSTextureSet_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2085,26 +1911,7 @@ BlockTree* BSTScrapSet_BGSTextureSet_ctor(BlockTree* tree)
 
 // @f4 0x1404ae6a0
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_ctor {
-class TESForm;
 class BGSImpactDataSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2290,26 +2097,7 @@ void BSTScatterTableBase_dtor_BGSImpactData(Collection* object)
 
 // @f4 0x1404aead0
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_dtor {
-class TESForm;
 class BGSImpactDataSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2838,12 +2626,6 @@ void BSTBTreePolicy_DeleteNode_BGSTextureSet(void* apArg1, void* apArg2, uint8_t
 
 // @f4 0x1404af5e0
 namespace ns_BSTScatterTableKernel_GetAt_BGSImpactDataSet_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2875,13 +2657,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSImpactDataSet_2(TableEntry
 // @f4 0x1404af640
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSImpactData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -3394,23 +3169,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatter
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSImpactData(unsigned char* table)
@@ -3662,15 +3424,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet(LocalTree* t
 
 // @f4 0x1404affd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSImpactData(HashMap* map);

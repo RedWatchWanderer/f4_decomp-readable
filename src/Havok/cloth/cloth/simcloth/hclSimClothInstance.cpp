@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141dda810
 namespace ns_hclSimClothInstance_createCurrentPositionsPlug {
@@ -601,13 +602,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hclActionSpuDispatchId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)

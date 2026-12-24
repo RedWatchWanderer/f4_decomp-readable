@@ -5,6 +5,10 @@
 #include <windows.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141eee420
 namespace ns_hkbManualSelectorTransitionEffect_ctor {
@@ -800,27 +804,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -944,12 +927,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

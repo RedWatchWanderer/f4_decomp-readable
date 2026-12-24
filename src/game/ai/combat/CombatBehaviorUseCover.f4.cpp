@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "Setting.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x1411b9cb0
 namespace ns_CombatBehaviorContextCover_Enter {
@@ -554,11 +556,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
 struct BSTScatterTableTraits
@@ -765,7 +762,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // CombatController::ClearStance under the placeholder name the pack resolves by address.
 void CombatController_ClearStance(CombatController* apController);
@@ -1354,10 +1350,6 @@ extern SettingT<GameSettingCollection> fCombatCoverChangePositionInvalidAttackFa
 extern SettingT<GameSettingCollection> fCombatCoverChangePositionThreatenedBonus;
 extern SettingT<GameSettingCollection> fCombatCoverChangeDirectionAngle;
 extern SettingT<GameSettingCollection> fCombatCoverChangePositionThreatDirectionBonus;
-
-template <class T>
-class CombatBehaviorContext {
-};
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {
 public:

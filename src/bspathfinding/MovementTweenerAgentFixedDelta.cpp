@@ -6,10 +6,15 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/CreatorObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/IMovementQueryTweenerState.h"
+#include "shared/IMovementSetCorrectionData.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x1424f7ec0
 namespace ns_IMovementSetCorrectionData_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementSetCorrectionData_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -22,7 +27,6 @@ void IMovementSetCorrectionData_dtor(DispatchObject* self)
 
 // @f4 0x1424f7ee0
 namespace ns_IMovementQueryTweenerState_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementQueryTweenerState_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -447,16 +451,6 @@ public:
 class MovementTweenerAgent : public MovementAgent {
 };
 
-class IMovementSetCorrectionData {
-public:
-    virtual ~IMovementSetCorrectionData();
-};
-
-class IMovementQueryTweenerState {
-public:
-    virtual ~IMovementQueryTweenerState();
-};
-
 class IMovementControllerRegisterInterface;
 
 class MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState {
@@ -693,16 +687,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_cto
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementTweenerAgentFixedDelta;
 extern void* AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_vftable;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -981,10 +965,6 @@ namespace ns_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Dest
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void*, MovementAgent* product)

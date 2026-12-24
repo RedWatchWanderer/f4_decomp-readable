@@ -4,6 +4,11 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "shared/ChildInfo.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x141ecfa20
 namespace ns_hkbDockingGenerator_activate {
@@ -63,16 +68,6 @@ extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
 }
-
-struct ChildInfo {
-    void* m_node;
-    void* m_propertyBag;
-    uint16_t m_flags;
-    uint8_t m_syncToParent;
-    uint8_t m_ignoreEvents;
-    uint32_t pad14;
-    ChildInfo() : m_node(0), m_propertyBag(0), m_flags(0), m_syncToParent(0), m_ignoreEvents(0) {}
-};
 
 __forceinline void construct(ChildInfo* p, int n) {
     for (int i = 0; i < n; ++i) {
@@ -387,17 +382,7 @@ struct Object
     void* mb8; // +0xb8
 };
 
-
 void hkbGenerator_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -464,27 +449,6 @@ namespace ns_hkbDockingGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbDockingGenerator_operator_delete(GameObject* object, uint64_t index)
 {

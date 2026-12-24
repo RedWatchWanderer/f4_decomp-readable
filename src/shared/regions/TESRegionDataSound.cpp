@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include <new>
 #include <stdint.h>
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x14028f6b0
 namespace ns_TESRegionSound_ctor_TESRegionDataSound {
@@ -658,16 +660,6 @@ namespace ns_TESRegionDataSound_scalar_deleting_dtor {
 // TESRegionDataSound_scalar_deleting_dtor: TESRegionDataSound, virtual function slot 0 (the deleting destructor). Clears
 // the region sounds, destroys the sound array, runs the TESRegionData teardown, then returns the
 // object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

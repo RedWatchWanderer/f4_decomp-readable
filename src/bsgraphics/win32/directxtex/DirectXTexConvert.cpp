@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <memory>
 #include <emmintrin.h>
+#include "shared/ScopedObject.h"
 
 // @f4 0x141d3ff50
 #pragma push_macro("E_INVALIDARG")
@@ -1194,17 +1195,6 @@ void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DX
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const XMVECTOR* pSource, size_t count);
 }
 
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
-
 inline int GetWICDither(unsigned long flags)  // src: reasoned
 {
   switch (flags & 0xF0000) {
@@ -1333,17 +1323,6 @@ IWICImagingFactory* _GetWIC();
 void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DXGI_FORMAT inFormat, unsigned long flags);
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const XMVECTOR* pSource, size_t count);
 }
-
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
 
 inline int GetWICDither(unsigned long flags)  // src: reasoned
 {
@@ -1494,17 +1473,6 @@ void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DX
 bool _LoadScanline(XMVECTOR* pDestination, size_t count, const void* pSource, size_t size, DXGI_FORMAT format);
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const XMVECTOR* pSource, size_t count);
 }
-
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
 
 inline int GetWICDither(unsigned long flags)  // src: reasoned
 {

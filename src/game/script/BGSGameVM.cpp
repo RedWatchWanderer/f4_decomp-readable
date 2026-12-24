@@ -19,15 +19,29 @@
 #include <cstdint>
 #include <windows.h>
 #include <cstdlib>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BucketNode.h"
+#include "shared/ChainTarget.h"
+#include "shared/DispatchObject.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/Page.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/Position.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x141370c60
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -50,13 +64,6 @@ bool BGSGameVM_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 
 // @f4 0x141370cb0
 namespace ns_BGSGameVM_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4546,23 +4553,6 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern "C" void BSScript_Variable_Assign(PapyrusVariable* variable, const PapyrusVariable* other) throw();
 extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
 
@@ -5864,13 +5854,6 @@ bool BGSGameVM_lambda_54d1b435_helper_func_cdecl(void* sink)
 
 // @f4 0x141379480
 namespace ns_BGSGameVM_lambda_e81fdcc5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5891,13 +5874,6 @@ bool BGSGameVM_lambda_e81fdcc5_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1413794d0
 namespace ns_BGSGameVM_lambda_e81fdcc5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6058,10 +6034,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint32_t field00;
@@ -6077,12 +6049,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -6350,10 +6316,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint32_t field00;
@@ -6369,12 +6331,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -6757,10 +6713,6 @@ class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
 typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -6835,20 +6787,6 @@ done:
 
 // @f4 0x14137a380
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -7810,14 +7748,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
 
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
-
 class Owned
 {
 public:
@@ -8710,14 +8640,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogge
 
 // @f4 0x14137c170
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9655,7 +9577,6 @@ GameScript::HandlePolicy::HandlePolicy()
 
 // @f4 0x14137d9e0
 namespace ns_BSScript_IClientVM_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_IClientVM_vftable[];
 
 DispatchObject* BSScript_IClientVM_ctor(DispatchObject* self)
@@ -9667,7 +9588,6 @@ DispatchObject* BSScript_IClientVM_ctor(DispatchObject* self)
 
 // @f4 0x14137d9f0
 namespace ns_BSScript_IObjectHandlePolicy_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_IObjectHandlePolicy_vftable[];
 
 DispatchObject* BSScript_IObjectHandlePolicy_ctor(DispatchObject* self)
@@ -9679,7 +9599,6 @@ DispatchObject* BSScript_IObjectHandlePolicy_ctor(DispatchObject* self)
 
 // @f4 0x14137da00
 namespace ns_BSScript_IProfilePolicy_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_IProfilePolicy_vftable[];
 
 DispatchObject* BSScript_IProfilePolicy_ctor(DispatchObject* self)
@@ -9691,7 +9610,6 @@ DispatchObject* BSScript_IProfilePolicy_ctor(DispatchObject* self)
 
 // @f4 0x14137da10
 namespace ns_BSScript_ISavePatcherInterface_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_ISavePatcherInterface_vftable[];
 
 DispatchObject* BSScript_ISavePatcherInterface_ctor(DispatchObject* self)
@@ -9715,7 +9633,6 @@ void** BSScript_IStackCallbackFunctor_ctor(void** apThis)
 
 // @f4 0x14137da40
 namespace ns_BSScript_IStackCallbackSaveInterface_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_IStackCallbackSaveInterface_vftable[];
 
 DispatchObject* BSScript_IStackCallbackSaveInterface_ctor(DispatchObject* self)
@@ -10420,13 +10337,6 @@ void HeapMemStorage::BSMemStorageAllocated_BSMemStorageHeapAllocator_dtor()
 
 // @f4 0x14137df50
 namespace ns_BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry_dtor {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct Entry
 {
     uint64_t key;                           // 0x00
@@ -11181,11 +11091,6 @@ struct Cls {
     void* unk20;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void BSScript_CompiledScriptLoader_dtor(Cls* self)
 {
     void* p20 = self->unk20;
@@ -11214,12 +11119,6 @@ extern "C" void BSScript_CompiledScriptLoader_dtor(Cls* self)
 
 // @f4 0x14137ee70
 namespace ns_EffectEventRelayFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x20.  src: reasoned name
 struct Holder {
     char unknown000[0x20];
@@ -14368,16 +14267,6 @@ void BSTObjectArena_ClearFront_ReadableStringTable(uint8_t* self, bool a1)
 
 // @f4 0x141381510
 namespace ns_BSTScatterTableKernel_ConstructEntry_ErrorLogger {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -14497,13 +14386,6 @@ void BSMemStorageHeapAllocator_Destroy(void* block)
 
 // @f4 0x141381860
 namespace ns_BSTArray_DestructItems_ReadableStringTable {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct Element
 {
     void* first;                            // 0x00
@@ -14731,20 +14613,6 @@ void* BSTFreeListElem_Elem(void* value)
 
 // @f4 0x141381ad0
 namespace ns_BSTObjectArena_End_Object {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -14826,12 +14694,6 @@ void BSTHashMapBase_GetAt_ErrorLogger(Object* apArg1)
 
 // @f4 0x141381b60
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -15008,16 +14870,6 @@ int BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg(Object*
 
 // @f4 0x141381d70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -15045,16 +14897,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_GetErrorMsg(Messa
 
 // @f4 0x141381df0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -15082,16 +14924,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_GetErrorMsg(Messa
 
 // @f4 0x141381e70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -15119,16 +14951,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_GetErrorMsg(Messa
 
 // @f4 0x141381ef0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -15201,16 +15023,6 @@ void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa
 
 // @f4 0x141381ff0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -16648,23 +16460,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

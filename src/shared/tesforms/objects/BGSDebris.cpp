@@ -10,6 +10,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1402eaba0
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -29,13 +34,6 @@ bool BGSDebris_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1402eabf0
 namespace ns_BGSDebris_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -358,14 +356,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -996,13 +986,6 @@ bool BGSDebris_lambda_8bb4d5e9_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1402ebc50
 namespace ns_BGSDebris_lambda_4f659b86_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1023,13 +1006,6 @@ bool BGSDebris_lambda_4f659b86_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1402ebca0
 namespace ns_BGSDebris_lambda_4f659b86_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1180,11 +1156,6 @@ EventDispatcher* EventDispatcher::BGSDebrisData_ctor()
 
 // @f4 0x1402ebf10
 namespace ns_BSSimpleList_BGSDebrisData_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1482,10 +1453,6 @@ extern char BaseFormComponent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1507,17 +1474,6 @@ void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
 // @f4 0x1402ec380
 namespace ns_BSSimpleList_BGSDebrisData_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 

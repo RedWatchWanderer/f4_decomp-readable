@@ -6,6 +6,10 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/MovementPlannerUpdateDataSmallDelta.h"
 
 // @f4 0x140f3bd50
 namespace ns_MovementPlannerAgentDirectControl_ctor {
@@ -23,11 +27,6 @@ public:
 
     void* unk08;
     void* unk10;
-};
-
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
 };
 
 class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {
@@ -170,11 +169,6 @@ struct WeightedModifier
     T     Value;
 };
 
-struct MovementPlannerUpdateDataSmallDelta
-{
-    float fTimeDelta;   // 0x0
-};
-
 class MovementPlannerAgentReturnDataSmallDelta
 {
 public:
@@ -264,16 +258,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

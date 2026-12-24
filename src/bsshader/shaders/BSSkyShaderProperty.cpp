@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14287beb0
 namespace ns_BSSkyShaderProperty_CreateClone {
@@ -290,11 +291,6 @@ extern "C" unsigned NiColorA_WHITE_b;
 extern "C" unsigned NiColorA_WHITE_a;
 
 void BSFixedString_ctor(void* self) throw();
-
-struct FixedString
-{
-    const char* data;
-};
 
 class BSShaderProperty_ctor_
 {

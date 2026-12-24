@@ -19,6 +19,11 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/IMenu.h"
+#include "shared/NiRect.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x14125a720
 #pragma push_macro("SF_INLINE")
@@ -45,7 +50,6 @@ public:
         kNoBorder = 3,
     };
 };
-
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -277,15 +281,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A rectangle.  src: PC_PDB_2019 (struct name); layout src: modding community (CommonLibF4)
-template <class T>
-struct NiRect {
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
-
 class UIMessage;
 class IMenu;
 class HUDModeType;
@@ -319,18 +314,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -381,7 +364,6 @@ public:
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-
 
 // The controller rumble.  src: PC_PDB_2019 (namespace name)
 namespace Rumble {
@@ -1793,10 +1775,6 @@ public:
     uint8_t pUnknown50[0x160];   // meaning unknown
 };
 
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class Policy>
 class BSStringT : public Policy
 {
@@ -1882,7 +1860,6 @@ namespace
     uint32_t FindMacro(const char* apName);
     uint32_t FindHotkey(const char* apKey);
 }
-
 
 extern bool bUseConsoleHotkeys_uValue_str;
 extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;    // ConsoleMacroArray
@@ -2725,11 +2702,6 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
 // @f4 0x1412613d0
 namespace ns_ConsoleHotkey_ctor {
-// src: PC_PDB_2019 (DynamicMemoryManagementPol)
-class DynamicMemoryManagementPol
-{
-};
-
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>: the string and its lengths)
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy
@@ -3032,10 +3004,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class Console : public IMenu {

@@ -8,6 +8,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/CountedList.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x140be9ff0
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -24,13 +29,6 @@ bool WorkbenchMenuBase_lambda_3917b636_operator_call(unsigned int* apValue, void
 
 // @f4 0x140bea040
 namespace ns_WorkbenchMenuBase_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1487,11 +1485,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1513,13 +1506,6 @@ bool WorkbenchMenuBase_lambda_c47276b8_operator_call(void* context, Entry** item
 
 // @f4 0x140bec9c0
 namespace ns_WorkbenchMenuBase_lambda_c47276b8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1540,13 +1526,6 @@ bool WorkbenchMenuBase_lambda_c47276b8_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x140beca20
 namespace ns_WorkbenchMenuBase_lambda_7f2f6d94_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1567,13 +1546,6 @@ bool WorkbenchMenuBase_lambda_7f2f6d94_operator_call(void* context, ManagedObjec
 
 // @f4 0x140beca70
 namespace ns_WorkbenchMenuBase_lambda_7f2f6d94_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1929,11 +1901,6 @@ template unsigned int ArrayPartitionRecursive<BGSInventoryItem, InventoryItemFun
 
 // @f4 0x140bed340
 namespace ns_ArrayQuickSortRecursive_lambda_1285365f {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_1285365f(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_1285365f(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1953,11 +1920,6 @@ void ArrayQuickSortRecursive_lambda_1285365f(SortedRange* range, void* items, un
 
 // @f4 0x140bed3d0
 namespace ns_ArrayQuickSortRecursive_lambda_566394d5 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_566394d5(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_566394d5(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -2145,13 +2107,6 @@ int BSTArray_ForEach_lambda_7a9d09f8(Array* arr, Ctx* ctx)
 
 // @f4 0x140bed720
 namespace ns_QuickSort_BGSInventoryItem_lambda_1285365f_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_1285365f(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_1285365f(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2174,13 +2129,6 @@ void QuickSort_BGSInventoryItem_lambda_1285365f_BSTArrayHeapAllocator(CountedLis
 
 // @f4 0x140bed7a0
 namespace ns_QuickSort_BGSInventoryItem_lambda_566394d5_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_566394d5(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_566394d5(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2243,23 +2191,6 @@ void BSTTupleBGSPerkUintArray::BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHe
 // @f4 0x140bed9d0
 namespace ns_WorkbenchMenuBase_scalar_deleting_dtor {
 extern "C" void WorkbenchMenuBase_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

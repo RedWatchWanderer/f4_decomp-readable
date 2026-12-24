@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <Windows.h>
 #include <intrin.h>
+#include "shared/ByteBuffer.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x141799030
 namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor {
@@ -137,12 +139,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_char_1024_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
@@ -764,14 +760,6 @@ public:
         else
             slowBlockFree(p, alignedSize);
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>

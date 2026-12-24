@@ -2,6 +2,17 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "shared/CallbackBaseFirst.h"
+#include "shared/CallbackBaseSecond.h"
+#include "shared/Condition.h"
+#include "shared/ConstructedObject.h"
+#include "shared/CreatedObject.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1422a7250
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_2 {
@@ -211,12 +222,6 @@ Scaleform::GFx::AS3::ClassTraits::fl_system::Capabilities::MakeClassTraits(VM& v
 
 // @f4 0x1422a73b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_system_IME_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1273,12 +1278,6 @@ void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_system:
 
 // @f4 0x1422a8fe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -1787,11 +1786,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_SecurityDomain {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -2387,11 +2381,6 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x1422a9af0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_system_ApplicationDomain {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -2417,18 +2406,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1422a9b70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_ApplicationDomain_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -2594,18 +2571,6 @@ void* Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_scalar_deleting_dt
 
 // @f4 0x1422a9cd0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -2771,18 +2736,6 @@ void* Scaleform_GFx_AS3_Classes_fl_system_IME_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x1422a9e30
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_IMEConversionMode_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -2847,18 +2800,6 @@ void* Scaleform_GFx_AS3_Classes_fl_system_IMEConversionMode_scalar_deleting_dtor
 
 // @f4 0x1422a9ee0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_LoaderContext_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -2958,18 +2899,6 @@ void* Scaleform_GFx_AS3_Instances_fl_system_LoaderContext_scalar_deleting_dtor(v
 
 // @f4 0x1422a9fd0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Security_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -3034,18 +2963,6 @@ void* Scaleform_GFx_AS3_Classes_fl_system_Security_scalar_deleting_dtor(void* ap
 
 // @f4 0x1422aa080
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityDomain_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -3180,18 +3097,6 @@ void* Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_scalar_deleting_dtor(
 
 // @f4 0x1422aa1b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_SecurityPanel_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -3256,18 +3161,6 @@ void* Scaleform_GFx_AS3_Classes_fl_system_SecurityPanel_scalar_deleting_dtor(voi
 
 // @f4 0x1422aa260
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_System_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -3540,11 +3433,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_system_LoaderContext_MakeObject(void* a
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_system_SecurityDomain_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -3567,11 +3455,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void*
 
 // @f4 0x1422aa900
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_fl_system {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -4972,18 +4855,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_System_All()
 
 // @f4 0x142b22060
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_ApplicationDomain {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5002,18 +4873,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_ApplicationDomai
 
 // @f4 0x142b22090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_ApplicationDomain_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5032,8 +4891,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_ApplicationDomain_0()
 
 // @f4 0x142b220c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAccessibilityGet();
@@ -5048,8 +4905,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_1()
 
 // @f4 0x142b220f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAudioGet();
@@ -5064,8 +4919,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_2()
 
 // @f4 0x142b22120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasAudioEncoderGet();
@@ -5106,18 +4959,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_Capabilities_4()
 
 // @f4 0x142b22180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5136,8 +4977,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_5()
 
 // @f4 0x142b221b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasMP3Get();
@@ -5152,8 +4991,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_6()
 
 // @f4 0x142b221e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasPrintingGet(void* event);
@@ -5169,8 +5006,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_7() {
 
 // @f4 0x142b22210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenBroadcastGet();
@@ -5185,8 +5020,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_8()
 
 // @f4 0x142b22240
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasScreenPlaybackGet();
@@ -5201,8 +5034,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_9()
 
 // @f4 0x142b22270
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingAudioGet();
@@ -5217,8 +5048,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_10()
 
 // @f4 0x142b222a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_avHardwareDisableGet();
@@ -5233,8 +5062,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_Capabilities()
 
 // @f4 0x142b222d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_16 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_localFileReadDisableGet();
@@ -5276,8 +5103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17()
 
 // @f4 0x142b22330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_18 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet();
@@ -5292,8 +5117,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_18()
 
 // @f4 0x142b22360
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet();
@@ -5308,18 +5131,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_19()
 
 // @f4 0x142b22390
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5338,8 +5149,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_20()
 
 // @f4 0x142b223c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_21 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet();
@@ -5354,8 +5163,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_21()
 
 // @f4 0x142b223f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet();
@@ -5370,8 +5177,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_22()
 
 // @f4 0x142b22420
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_23 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXGet();
@@ -5386,8 +5191,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_23()
 
 // @f4 0x142b22450
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_24 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYGet();
@@ -5402,8 +5205,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_24()
 
 // @f4 0x142b22480
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_25 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet();
@@ -5418,8 +5219,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_25()
 
 // @f4 0x142b224b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_26 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_versionGet();
@@ -5434,8 +5233,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_26()
 
 // @f4 0x142b224e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoGet();
@@ -5450,8 +5247,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_11()
 
 // @f4 0x142b22510
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet();
@@ -5466,8 +5261,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_12()
 
 // @f4 0x142b22540
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet();
@@ -5482,8 +5275,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_13()
 
 // @f4 0x142b22570
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_14 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_isDebuggerGet();
@@ -5498,8 +5289,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_14()
 
 // @f4 0x142b225a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet();
@@ -5514,18 +5303,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_15()
 
 // @f4 0x142b225d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IME_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5544,18 +5321,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IME_1()
 
 // @f4 0x142b22600
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5574,8 +5339,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2()
 
 // @f4 0x142b22630
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_IME_doConversion();
@@ -5590,8 +5353,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_4()
 
 // @f4 0x142b22660
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SecurityDomain {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_currentDomainGet();
@@ -5606,18 +5367,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SecurityDomain()
 
 // @f4 0x142b22690
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_System_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5636,8 +5385,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_System_1()
 
 // @f4 0x142b226c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_gc();
@@ -5652,8 +5399,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_3()
 
 // @f4 0x142b226f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_pause();
@@ -5668,8 +5413,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_System_4()
 
 // @f4 0x142b22720
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_System_5 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_resume();
@@ -5684,8 +5427,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_System_5()
 
 // @f4 0x142b22750
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_imeGet();
@@ -5700,18 +5441,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_system_System()
 
 // @f4 0x142b22780
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5730,18 +5459,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_1()
 
 // @f4 0x142b227b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5760,18 +5477,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_ApplicationDomain_2()
 
 // @f4 0x142b227e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5790,8 +5495,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3()
 
 // @f4 0x142b22810
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_5 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString();
@@ -5806,18 +5509,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_5()
 
 // @f4 0x142b22840
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5836,8 +5527,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_0()
 
 // @f4 0x142b22870
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_exit();
@@ -5852,8 +5541,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_2()
 
 // @f4 0x142b228a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_System_6 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard();

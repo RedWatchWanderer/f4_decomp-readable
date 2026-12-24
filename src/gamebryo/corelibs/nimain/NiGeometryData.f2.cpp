@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141bae950
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -19,15 +20,6 @@ public:
 
     float x;
     float y;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // NiColorA::operator!= (kept out of line in the game)

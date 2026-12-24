@@ -18,6 +18,7 @@
 #include <atomic>
 #include <ctype.h>
 #include <utility>
+#include "shared/StringView.h"
 
 // @f4 0x14262ed60
 namespace ns_bnet_BasicSubString_char_CopyTo_bnet_JsonSubString {
@@ -150,12 +151,6 @@ bool bnet_BasicSubString_char_operator_lt_2(const SubString* a1, const char* a2)
 // @f4 0x142682470
 namespace ns_bnet_BasicSubString_char_Compare {
 int bnet_impl_StringUtil_Compare_char_uint64(const void* a, const void* b, size_t count);
-
-struct StringView
-{
-    const char* data;   // 0x00
-    size_t length;      // 0x08
-};
 
 static const size_t& Min(const size_t& a, const size_t& b)
 {

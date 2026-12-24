@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <windows.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141a5f780
 namespace ns_finishLoadedObjecthkcdStaticTreeDefaultTreeStorage32 {
@@ -72,13 +73,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void cleanupLoadedObjecthkcdStaticTreeDefaultTreeStorage4(ValueBuffer* buffer)

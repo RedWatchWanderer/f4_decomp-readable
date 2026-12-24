@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "shared/IMenu.h"
 
 // @f4 0x14126aff0
 namespace ns_TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu {
@@ -48,10 +49,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class CursorMenu : public IMenu {

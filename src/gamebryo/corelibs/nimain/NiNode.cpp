@@ -15,6 +15,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141b984c0
 namespace ns_NiNode_CopyMembers {
@@ -1027,10 +1028,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-template <class T>
-class NiTNewInterface {
 };
 
 template <class T, class TAlloc>

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <cmath>
 #include <math.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c63020
 namespace ns_NiPSysEmitter_IsEqual {
@@ -62,15 +63,6 @@ namespace ns_NiPSysEmitter_EmitParticles {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace BSRandom
 {

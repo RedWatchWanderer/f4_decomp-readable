@@ -9,6 +9,9 @@
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/DispatchObject.h"
+#include "shared/hkFixedArray.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1416fd900
 namespace ns_hkbRagdollDriver_ctor {
@@ -1159,7 +1162,6 @@ extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
 
 // @f4 0x141701a40
 namespace ns_BSIRagdollDriverSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSIRagdollDriverSingleton_vftable[];
 
 DispatchObject* BSIRagdollDriverSingleton_ctor(DispatchObject* self)
@@ -1659,14 +1661,6 @@ public:
         m_cur = end;
         return p;
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>
@@ -2530,12 +2524,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

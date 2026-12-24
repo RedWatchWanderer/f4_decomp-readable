@@ -12,6 +12,7 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141004670
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation {
@@ -1248,7 +1249,6 @@ static bool IsEmptySlot(const CoverMapEntry* entry, const CoverMapEntry* end)
     return entry < end && !entry->pNext;
 }
 
-struct NoOpPreviousValueFunctor {};
 struct CoverMapTable;
 
 // BSTScatterTableKernel<...CombatCoverReservation *...>::SetAt<NoOpPreviousValueFunctor>  src: PC_PDB_2019 0x1410063d0

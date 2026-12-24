@@ -12,6 +12,8 @@
 #include <stdio.h>
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/EffectItemData.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14006ca00
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -31,13 +33,6 @@ bool EffectItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& 
 
 // @f4 0x14006ca50
 namespace ns_EffectItem_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -514,11 +509,6 @@ public:
         return (flags >> 10) & 1;
     }
 };
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 class Effect {
 public:
     bool SetMagnitude(float magnitude);
@@ -574,11 +564,6 @@ public:
         uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x70);
         return (flags >> 11) & 1;
     }
-};
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
 };
 class Effect {
 public:
@@ -636,11 +621,6 @@ public:
         return (flags >> 9) & 1;
     }
 };
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 class Effect {
 public:
     bool SetMagnitude(float magnitude);
@@ -666,11 +646,6 @@ bool Effect::SetDuration(int32_t duration)
 // @f4 0x14006d2f0
 namespace ns_EffectItem_IsHostile {
 class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 class Effect {
 public:
     uint32_t GetHostileFlag() const;
@@ -691,11 +666,6 @@ uint32_t Effect::GetHostileFlag() const
 // @f4 0x14006d310
 namespace ns_EffectItem_IsUsageMonitorEffect {
 class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 class Effect {
 public:
     uint32_t GetHostileFlag() const;
@@ -718,11 +688,6 @@ bool Effect::MatchesReferenceEffectSetting() const
 // @f4 0x14006d340
 namespace ns_EffectItem_GetEffectName {
 class EffectSetting;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 class Effect {
 public:
     uint32_t GetHostileFlag() const;
@@ -1056,13 +1021,6 @@ bool EffectItem_lambda_832ad1c3_helper_func_cdecl(void** handle)
 
 // @f4 0x14006d850
 namespace ns_EffectItem_lambda_79e4706a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1083,13 +1041,6 @@ bool EffectItem_lambda_79e4706a_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x14006d8a0
 namespace ns_EffectItem_lambda_79e4706a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1110,13 +1061,6 @@ bool EffectItem_lambda_79e4706a_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14006d920
 namespace ns_EffectItem_lambda_04fde7f1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1137,13 +1081,6 @@ bool EffectItem_lambda_04fde7f1_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x14006d970
 namespace ns_EffectItem_lambda_04fde7f1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

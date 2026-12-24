@@ -6,6 +6,10 @@
 #include <new>
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x1417f4ea0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -229,11 +233,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -410,7 +409,6 @@ public:
 
 };
 
-
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
 public:
@@ -460,9 +458,6 @@ public:
     void* m_elem;      // +00
     int m_numElems;    // +08
     int m_hashMod;     // +0C
-};
-// How a string map hashes and compares its keys.  src: PC_PDB_2019 (type name)
-struct hkStringMapOperations {
 };
 // A hash map that keeps each key's hash.  src: PC_PDB_2019 (type name); fields not needed here
 template <class OPS, class Allocator>
@@ -862,11 +857,6 @@ class hkCachedHashMap
 		Operations m_ops;
 };
 
-// src: Havok 2013.2 Common/Base/Container/StringMap/hkStringMap.h
-struct hkStringMapOperations
-{
-};
-
 template <typename V, typename Allocator=hkContainerHeapAllocator>
 class hkStringMap
 {
@@ -1008,11 +998,6 @@ struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
 typedef hkTypeManager::Type* hkDataObject_Type;
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 struct hkDataClass_MemberInfo
 {
 	const char* m_name;

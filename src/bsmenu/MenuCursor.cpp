@@ -11,6 +11,7 @@
 #include <atomic>
 #include <new>
 #include <string.h>
+#include "shared/FixedString.h"
 
 // @f4 0x142113b00
 namespace ns_MenuCursor_ctor {
@@ -384,10 +385,6 @@ void MenuCursor_ClearConstraints(Object* apThis)
 
 // @f4 0x142113e50
 namespace ns_MenuCursor_ShouldHandleEvent {
-struct FixedString {
-    const char* data;
-};
-
 // The function-local static BSFixedString "Cursor" and its guard bits.
 extern FixedString UserEvents_QCursor_CursorStr;
 extern uint32_t UserEvents_QCursor_local_static_guard;

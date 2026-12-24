@@ -28,15 +28,24 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <cstdint>
+#include "shared/ArrayCount.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/DispatchObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMapEntry.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefCounted.h"
+#include "shared/RemovedEntry.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/TwoPointers.h"
+#include "shared/Visitor.h"
 
 // @f4 0x140cc0a60
 namespace ns_RadioManager_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -59,13 +68,6 @@ bool RadioManager_lambda_3917b636_operator_call(HandleOwner* owner, void** handl
 
 // @f4 0x140cc0ab0
 namespace ns_RadioManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1547,11 +1549,6 @@ void ReceiverData_ClearRangeMap(HashTable* table)
 namespace ns_GetTransmitterData {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" bool TESObjectREFR_GetTransmitterData(void* self, void* arg);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 extern "C" bool GetTransmitterData(void* self, void* arg)
 {
@@ -3771,11 +3768,6 @@ namespace ns_RadioManager_lambda_5013f851_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void RegisterRadioTransmitterImpl(void* self, uint32_t a, void* b, uint32_t c);
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int RadioManager_lambda_5013f851_operator_call(void* self, void* arg)
 {
     void* result = nullptr;
@@ -3801,11 +3793,6 @@ namespace ns_RadioManager_lambda_11b8970e_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, uint32_t flags);
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int RadioManager_lambda_11b8970e_operator_call(void* self, void* a)
 {
     void* result = nullptr;
@@ -3829,11 +3816,6 @@ extern "C" int RadioManager_lambda_11b8970e_operator_call(void* self, void* a)
 namespace ns_RadioManager_lambda_11b8970e_helper_func_cdecl {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, void* b);
 extern "C" void RadioManager_UnregisterRadioTransmitter(void* self, int flag);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 extern "C" int RadioManager_lambda_11b8970e_helper_func_cdecl(void* self)
 {
@@ -4837,13 +4819,6 @@ bool RadioManager_lambda_6c1e2d61_helper_func_cdecl(void* apArg)
 
 // @f4 0x140cc8a70
 namespace ns_RadioManager_lambda_9b75bac5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4864,13 +4839,6 @@ bool RadioManager_lambda_9b75bac5_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140cc8ac0
 namespace ns_RadioManager_lambda_9b75bac5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4891,13 +4859,6 @@ bool RadioManager_lambda_9b75bac5_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140cc8b40
 namespace ns_RadioManager_lambda_c50c0f65_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4918,13 +4879,6 @@ bool RadioManager_lambda_c50c0f65_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140cc8b90
 namespace ns_RadioManager_lambda_c50c0f65_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5698,10 +5652,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int RadioManager_lambda_626279af_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -6345,10 +6295,6 @@ struct EntryTable {
     uint64_t field_10;
     uint64_t field_18;
     Entry* entries;
-};
-
-struct Visitor {
-    uint64_t field_00;
 };
 
 int RadioManager_lambda_d6be22a3_operator_call(Visitor* visitor, int key, void* value);
@@ -7904,21 +7850,6 @@ bool IsInArray(BSTEventSinkRadioManager_PipboyTransmitterDetectionEventPtrArray&
 
 // @f4 0x140ccb730
 namespace ns_BSTScatterTableBase_KillTable_uint_SceneChannel {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10200,7 +10131,6 @@ SceneChannel_Handles_ctor_Pair::SceneChannel_Handles_ctor_Pair()
 
 // @f4 0x140cce2f0
 namespace ns_InitialLoadListener_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char InitialLoadListener_vftable[];
 
 DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
@@ -10212,11 +10142,6 @@ DispatchObject* InitialLoadListener_ctor(DispatchObject* self)
 
 // @f4 0x140cce300
 namespace ns_BSTScatterTableBase_Iterator_ctor_uint_SceneChannel {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -10227,11 +10152,6 @@ TwoPointers* BSTScatterTableBase_Iterator_ctor_uint_SceneChannel(TwoPointers* pt
 
 // @f4 0x140cce310
 namespace ns_BSTScatterTableBase_Iterator_ctor_BSPointerHandle {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BSTScatterTableBase_Iterator_ctor_BSPointerHandle(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -10242,7 +10162,6 @@ TwoPointers* BSTScatterTableBase_Iterator_ctor_BSPointerHandle(TwoPointers* ptr,
 
 // @f4 0x140cce320
 namespace ns_LoadGameListener_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char LoadGameListener_vftable[];
 
 DispatchObject* LoadGameListener_ctor(DispatchObject* self)
@@ -10303,7 +10222,6 @@ FlaggedPointer* FlaggedPointer::RadioManager_PipboyTransmitterDetectionEvent_cto
 
 // @f4 0x140cce360
 namespace ns_PlayerCellListener_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char PlayerCellListener_vftable[];
 
 DispatchObject* PlayerCellListener_ctor(DispatchObject* self)
@@ -10509,7 +10427,6 @@ Object* Object::TransmitterData_ctor()
 
 // @f4 0x140cce4e0
 namespace ns_WorkshopListener_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char WorkshopListener_vftable[];
 
 DispatchObject* WorkshopListener_ctor(DispatchObject* self)
@@ -10561,11 +10478,6 @@ void HandleDetail_AsKeyStorage_dtor_SceneChannel()
 
 // @f4 0x140cce540
 namespace ns_BSScrapArray_RangeInfo_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10592,11 +10504,6 @@ void AllocatorArray::BSScrapArray_RangeInfo_dtor()
 
 // @f4 0x140cce570
 namespace ns_BSScrapArray_ReceiverData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10623,11 +10530,6 @@ void AllocatorArray::BSScrapArray_ReceiverData_dtor()
 
 // @f4 0x140cce5a0
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10654,11 +10556,6 @@ void AllocatorArray::BSTArray_RangeInfo_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140cce5d0
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11586,11 +11483,6 @@ struct Cls {
     void* unk00;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int BSTSetBase_SetForEachConstShimFunctor_lambda_5013f851_operator_call(Cls* self, uint32_t* key)
 {
     void* rdi = self->unk00;
@@ -11775,13 +11667,6 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::ItemDestroyedEvent>* objec
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SceneChannel_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -14187,14 +14072,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RadioManager_10(TableEntry* t
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_SceneChannel {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -14293,14 +14170,6 @@ bool BSTScatterTableBase_GetAtImpl_RangeInfo(HashTable* table, const uint32_t* k
 namespace ns_BSTScatterTableBase_GetAtImpl_ReceiverData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -14343,14 +14212,6 @@ bool BSTScatterTableBase_GetAtImpl_ReceiverData(const HashMap* a_map, const uint
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPointerHandle_RepeaterData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -14392,14 +14253,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPointerHandle_RepeaterData(const HashMap* a
 // @f4 0x140cd1d70
 namespace ns_BSTScatterTableBase_GetAtImpl_TransmitterData {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -15128,23 +14981,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -15287,23 +15123,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -15445,23 +15264,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -17152,12 +16954,6 @@ namespace ns_BSTScatterTableKernel_Remove_float_int {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_float_int(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -17172,12 +16968,6 @@ bool BSTScatterTableKernel_Remove_float_int(ScatterTable64* table, ScatterTableE
 namespace ns_BSTScatterTableKernel_Remove_TransmitterData {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_TransmitterData(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -17748,21 +17538,6 @@ bool BSTScatterTableKernel_SetAt_SceneChannel_BSTScatterTableHeapAllocator(Scatt
 
 // @f4 0x140cd5150
 namespace ns_BSTScatterTableKernel_SetAt_float_int_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)

@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141cd84e0
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -322,16 +324,6 @@ namespace ns_BSMultiBoundNode_CreateObject {
 // BSMultiBoundNode_CreateObject: BSMultiBoundNode creation function: allocates a 16-byte aligned node from the
 // small-block pool, builds the NiNode base, installs the vtable and clears the multi-bound
 // fields.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140089dc0
 namespace ns_ExtraDataList_SetDisplayNameFromInstanceData {
@@ -33,10 +34,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 extern const char str_empty[];  // ""
-
-// src: PC_PDB_2019 (class name)
-class DynamicMemoryManagementPol {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, int MAX, class Policy>

@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <string.h>
 #include <d3d11.h>
+#include "shared/AllocInfo.h"
+#include "shared/Pointer.h"
+#include "shared/TableType.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x14233a030
 namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash {
@@ -475,10 +479,6 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedS
 
 // @f4 0x14233a6a0
 namespace ns_Scaleform_Hash_ctor_Render {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_Hash_ctor_Render(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -488,10 +488,6 @@ Pointer* Scaleform_Hash_ctor_Render(Pointer* ptr)
 
 // @f4 0x14233a6b0
 namespace ns_Scaleform_HashLH_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashLH_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -541,10 +537,6 @@ uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeH
 
 // @f4 0x14233a720
 namespace ns_Scaleform_HashSet_ctor_SourceFormatHash {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSet_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -554,10 +546,6 @@ Pointer* Scaleform_HashSet_ctor_SourceFormatHash(Pointer* ptr)
 
 // @f4 0x14233a730
 namespace ns_Scaleform_HashSetBase_ctor_SourceFormatHash {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_HashSetBase_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -702,11 +690,6 @@ extern "C" TargetStruct* Scaleform_Render_MultiKeyCollection_ctor(TargetStruct* 
 
 // @f4 0x14233a810
 namespace ns_Scaleform_Render_PagedItemBuffer_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_Render_PagedItemBuffer_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -717,11 +700,6 @@ TwoPointers* Scaleform_Render_PagedItemBuffer_ctor(TwoPointers* ptr)
 
 // @f4 0x14233a820
 namespace ns_Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -2902,10 +2880,6 @@ void BlockList::Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElem
 
 // @f4 0x14233ca40
 namespace ns_Scaleform_HashSetBase_setRawCapacity_SourceFormatHash {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 struct MemoryHeap {
     virtual void v0();
     virtual void v1();
@@ -2948,11 +2922,6 @@ struct Entry {
 
         NextInChain = -2;
     }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {

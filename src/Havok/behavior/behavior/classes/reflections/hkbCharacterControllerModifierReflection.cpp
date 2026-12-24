@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de09f0
 namespace ns_finishLoadedObjecthkbCharacterControllerModifier {
@@ -157,17 +158,6 @@ void init_hkbCharacterControllerModifierControlDataClass()
 
 // @f4 0x142afa310
 namespace ns_init_hkbCharacterControllerModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbCharacterControllerModifierTypeInfo;
 const void* getVtablehkbCharacterControllerModifier();
 void finishLoadedObjecthkbCharacterControllerModifier(void* object, int finishing);

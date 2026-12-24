@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x142972320
 namespace ns_NiString_ctor_uint64 {
@@ -1915,15 +1916,6 @@ TextString TextString::NiString_FromRGB(RGBColor& color)
 // @f4 0x142974810
 namespace ns_NiString_FromRGBA {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiString
 {

@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "shared/IMenu.h"
 
 // @f4 0x1412a07e0
 namespace ns_MainMenu_ProcessMessage {
@@ -2946,10 +2947,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class MainMenu : public IMenu {

@@ -10,6 +10,20 @@
 #include "BSFixedString.h"
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/DispatchObject.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OpNot.h"
 
 // @f4 0x1410d9590
 namespace ns_CombatBehaviorActionTree_lambda_3763db3e_ctor {
@@ -79,13 +93,6 @@ bool CombatBehaviorActionTree_lambda_3917b636_operator_call(unsigned int* apValu
 
 // @f4 0x1410d9650
 namespace ns_CombatBehaviorActionTree_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -353,13 +360,6 @@ bool CombatBehaviorActionTree_lambda_13541926_helper_func_cdecl(void* entry)
 
 // @f4 0x1410dba20
 namespace ns_CombatBehaviorActionTree_lambda_4f539579_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -380,13 +380,6 @@ bool CombatBehaviorActionTree_lambda_4f539579_operator_call(void* context, Manag
 
 // @f4 0x1410dba70
 namespace ns_CombatBehaviorActionTree_lambda_4f539579_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -407,23 +400,6 @@ bool CombatBehaviorActionTree_lambda_4f539579_helper_func_cdecl(ManagedObject* c
 
 // @f4 0x1410dbad0
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_COMBAT_WEAPON_TYPE {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -490,23 +466,6 @@ void CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_uint(void*
 
 // @f4 0x1410dbbd0
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorActionTree {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -527,7 +486,6 @@ public:
     FunctionType Function;
     template<class T> operator T() const;
 };
-struct OpNot {};
 template<class E, class Op> class CombatBehaviorUnaryExpression {
 public:
     E Operand;
@@ -551,23 +509,6 @@ CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<
 
 // @f4 0x1410dbc30
 namespace ns_CombatBehaviorFunc1_operator_cast_unsigned_int_unsigned_int_COMBAT_WEAPON_TYPE {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -618,23 +559,6 @@ CombatBehaviorFunc1<COMBAT_WEAPON_TYPE (*)(const CombatInventoryItem*), CombatBe
 
 // @f4 0x1410dbc90
 namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorEquipContext {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -684,23 +608,6 @@ void CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatInve
 
 // @f4 0x1410dbd90
 namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorEquipContext {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -721,7 +628,6 @@ public:
     FunctionType Function;
     template<class T> operator T() const;
 };
-struct OpNot {};
 template<class E, class Op> class CombatBehaviorUnaryExpression {
 public:
     E Operand;
@@ -804,10 +710,6 @@ struct Allocator {
     uint32_t state;
 };
 
-struct FixedString {
-    const char* data;
-};
-
 struct Node {
     void* vtable;
     char field_08[0x20];
@@ -863,10 +765,6 @@ void* CombatBehaviorTree_AddValueNodeT_TYPE(void* result, const char* name, void
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -931,16 +829,6 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 extern const char str_ValueNode_s[];     // "ValueNode - %s"
-
-// A temporary BSFixedString: constructed by BSFixedString_ctor_char (BSFixedString(const char*), which returns the string),
-// destroyed by BSFixedString_dtor.
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
 
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* string) throw();
 
@@ -2066,7 +1954,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorThread(void** apT
 
 // @f4 0x1410dd2f0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2120,7 +2007,6 @@ extern "C" CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorSpawnParallel_Struct
 
 // @f4 0x1410dd3b0
 namespace ns_CombatBehaviorTreeNodeObject_ctor_ValueChildSelector {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_vftable_ValueChildSelector[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2156,7 +2042,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410dd410
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2280,7 +2165,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x1410dd530
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2294,7 +2178,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_ctor(
 
 // @f4 0x1410dd560
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2308,7 +2191,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon
 
 // @f4 0x1410dd590
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -2464,13 +2346,6 @@ template <class Operand, class Operator>
 class CombatBehaviorUnaryExpression {
 public:
     Operand operand;
-};
-
-// An expression a behavior tree node evaluates.  src: RTTI
-template <class Expression>
-class CombatBehaviorExpression {
-public:
-    Expression expression;
 };
 
 // A behavior tree node that takes its value from an expression.  src: RTTI
@@ -2740,18 +2615,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorEquipContext(void* object) {
@@ -2771,18 +2634,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorEquipContext {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(void* object);
@@ -3643,12 +3494,6 @@ template <> void CombatBehaviorContext<CombatBehaviorEquipContext>::Abort() {
 
 // @f4 0x1410de6e0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorEquipContext_Abort(void* object);
 
@@ -3695,12 +3540,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector
 
 // @f4 0x1410de720
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorDynamicConditionalNode {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorDynamicConditionalNode_Abort(void* object);
 
@@ -3823,12 +3662,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPause>* node)
 
 // @f4 0x1410de7f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorParallel_Abort(void* object);
 
@@ -5067,10 +4900,6 @@ FixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_GetTyp
 // @f4 0x1410df6f0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_COMBAT_WEAPON_TYPE {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -5143,10 +4972,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1410df750
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorEquipContext_TYPE {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -5212,10 +5037,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1410df7a0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -5248,7 +5069,6 @@ public:
     FunctionType Function;
     template<class T> operator T() const;
 };
-struct OpNot {};
 template<class E, class Op> class CombatBehaviorUnaryExpression {
 public:
     E Operand;
@@ -5539,13 +5359,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Save
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorEquipContext_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -5567,13 +5380,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_ValueChildSelector()
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalNode {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorDynamicConditionalNode_SaveGame(char* data, Arg* arg);
 
@@ -5620,13 +5426,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_SaveGame()
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_SaveGame {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorSpawnParallel_SaveGame(char* data, Arg* arg);
 
@@ -5772,12 +5571,6 @@ void CombatBehaviorTreeNodeObjectBase_Update_ValueChildSelector()
 
 // @f4 0x1410dfd40
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorDynamicConditionalNode {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorDynamicConditionalNode_Update(void* object);
 
@@ -5796,12 +5589,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorDyn
 
 // @f4 0x1410dfd50
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObject_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorEquipObject_Update(void* object);
 
@@ -5820,12 +5607,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipObjec
 
 // @f4 0x1410dfd60
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRangedWeapon_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorEquipObject_Update(void* object);
 
@@ -5844,12 +5625,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipRange
 
 // @f4 0x1410dfd70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEquipSpell_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorEquipSpell_Update(void* object);
 
@@ -5884,12 +5659,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_Update()
 
 // @f4 0x1410dfdb0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorParallel_Update(void* object);
 
@@ -6324,17 +6093,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorActionTree()
 
 // @f4 0x142beb940
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorActionTree {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

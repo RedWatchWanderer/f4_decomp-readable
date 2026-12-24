@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
 
 // @f4 0x140f37bd0
 namespace ns_MovementHandlerAgentDirectControl_ctor {
@@ -752,16 +754,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectControl_
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentDirectControl;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentDirectControl;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);

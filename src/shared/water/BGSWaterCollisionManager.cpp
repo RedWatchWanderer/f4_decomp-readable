@@ -11,15 +11,17 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RemovedEntry.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1407d66c0
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -34,13 +36,6 @@ bool BGSWaterCollisionManager_lambda_3917b636_operator_call(uint32_t* key, uint6
 
 // @f4 0x1407d6710
 namespace ns_BGSWaterCollisionManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -65,8 +60,6 @@ class NiMatrix3 {
 public:
   __m128 axes[3];
 };
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -1636,12 +1629,6 @@ int BGSWaterCollisionManager_lambda_88d50a50_operator_call(const Capture* captur
 
 // @f4 0x1407d9500
 namespace ns_BGSWaterCollisionManager_lambda_8863b402_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1656,12 +1643,6 @@ bool BGSWaterCollisionManager_lambda_8863b402_operator_call(uint32_t* key, uint6
 
 // @f4 0x1407d9580
 namespace ns_BGSWaterCollisionManager_lambda_4cca1c7e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1676,13 +1657,6 @@ bool BGSWaterCollisionManager_lambda_4cca1c7e_operator_call(uint32_t* key, uint6
 
 // @f4 0x1407d9610
 namespace ns_BGSWaterCollisionManager_lambda_f94e63a8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1703,13 +1677,6 @@ bool BGSWaterCollisionManager_lambda_f94e63a8_operator_call(void* context, Manag
 
 // @f4 0x1407d9660
 namespace ns_BGSWaterCollisionManager_lambda_f94e63a8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3538,12 +3505,6 @@ namespace ns_BSTScatterTableKernel_Remove_hknpBodyId {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -3893,13 +3854,6 @@ void hkSignal2_MemberSlot_call_bhkWaterfall(Obj* self) { self->m_fn(self->m_off 
 
 // @f4 0x1407db240
 namespace ns_BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BGSWaterCollisionManager_RefInWater_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -4291,17 +4245,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager()
 
 // @f4 0x142bbf4e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSWaterCollisionManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

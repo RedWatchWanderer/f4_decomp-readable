@@ -5,6 +5,7 @@
 #include "NiMatrix3.h"
 #include <DirectXMath.h>
 #include <intrin.h>
+#include "shared/MovementAgent.h"
 
 // @f4 0x142547f30
 namespace ns_MovementHandlerAgentAnglePassThrough_ctor {
@@ -522,10 +523,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, MovementAgent* product)

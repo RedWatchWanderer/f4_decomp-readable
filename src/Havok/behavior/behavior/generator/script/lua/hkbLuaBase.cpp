@@ -7,6 +7,8 @@
 #include "havok_base.h"
 #include <stdarg.h>
 #include <emmintrin.h>
+#include "shared/Vector4.h"
+#include "shared/hkbVariableBounds.h"
 
 // @f4 0x1419f7c70
 namespace ns_hkbLuaBase_initLua {
@@ -4215,10 +4217,6 @@ int hkbLuaBase_9fc9b0::hkVector4_setNeg4(hkbInternal::lua_State* L)
 namespace ns_hkbLuaBase_hkVector4_setAbs4 {
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 void* hkbLuaBase_hkVector4_check(void* self, int index);
-
-struct Vector4 {
-    __m128 value;
-};
 
 int hkbLuaBase_hkVector4_setAbs4(void* self)
 {
@@ -8561,7 +8559,6 @@ struct hkbSymbolIdMap {
 	virtual void v4();
 	virtual int getInternal(int external) const;
 };
-struct hkbVariableBounds { int m_min; int m_max; };
 struct hkbBehaviorGraphData {
 	char pad[0x50];
 	hkbVariableBounds* m_bounds;

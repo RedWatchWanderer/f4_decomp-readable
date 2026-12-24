@@ -12,6 +12,13 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "shared/BlockTree.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -1051,21 +1058,6 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(Pool* pool, void* first, void* 
 
 // @f4 0x14283f730
 namespace ns_BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1106,21 +1098,6 @@ void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner
 
 // @f4 0x14283f7f0
 namespace ns_BSTScatterTableBase_KillTable_BSGraphics_TriShape {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1181,21 +1158,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_NoOpFunctor(void* first, vo
 
 // @f4 0x14283f8f0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSMeshCombiner_lambda_54fc6ccb_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1308,23 +1270,6 @@ void* BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x14283fb10
 namespace ns_BSTBTree_ctor_BSTriShape {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1396,23 +1341,6 @@ Self* BSTBTree_ctor_MeshOffsetsEntry(Self* self) {
 
 // @f4 0x14283fbb0
 namespace ns_BSTBTreePolicy_ctor_BSTriShape {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1467,23 +1395,6 @@ Table* BSTBTreePolicy_ctor_MeshOffsetsEntry(Table* self) {
 
 // @f4 0x14283fd10
 namespace ns_BSTHashMapBase_ctor_BSTriShape {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1943,13 +1854,6 @@ void BSTScatterTableBase_dtor_TriShape(Collection* object)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);

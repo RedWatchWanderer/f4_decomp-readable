@@ -6,6 +6,13 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/IFormFactory.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1404a6c00
 namespace ns_BGSCollisionLayer_ctor {
@@ -193,14 +200,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -971,26 +970,7 @@ ConditionArray* BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor(ConditionA
 
 // @f4 0x1404a7940
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor {
-class TESForm;
 class BGSCollisionLayer;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1039,11 +1019,6 @@ void BGSCollisionLayerPtrArrayScrap::BSScrapArray_BGSCollisionLayer_dtor()
 
 // @f4 0x1404a79e0
 namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1148,26 +1123,7 @@ void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
 
 // @f4 0x1404a7b90
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_dtor {
-class TESForm;
 class BGSCollisionLayer;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1648,14 +1604,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCollisionLayer_2(TableEntr
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSCollisionLayer {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -1922,23 +1870,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAll
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
@@ -2041,16 +1976,6 @@ bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(
 
 // @f4 0x1404a8610
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCollisionLayer(HashMap* map);

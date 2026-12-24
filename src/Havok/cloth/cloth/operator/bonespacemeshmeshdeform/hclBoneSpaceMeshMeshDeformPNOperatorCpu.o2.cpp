@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/Member40_Object.h"
 
 // @f4 0x141eb4c50
 namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_ctor_hclBoneSpaceMeshMeshDeformPNOperatorCpu {
@@ -128,11 +129,6 @@ void* hclBoneSpaceMeshMeshDeformPNOperator_spuSupported(void* apArg1, void* apAr
 // @f4 0x141eb4db0
 namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_getBufferUsage {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

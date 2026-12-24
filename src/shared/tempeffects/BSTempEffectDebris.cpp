@@ -3,15 +3,14 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14072f150
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -540,12 +539,6 @@ unsigned int* BSTempEffectDebris_lambda_aab271de_ctor(unsigned int* self, const 
 
 // @f4 0x14072fbf0
 namespace ns_BSTempEffectDebris_lambda_aab271de_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -560,12 +553,6 @@ bool BSTempEffectDebris_lambda_aab271de_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x14072fc70
 namespace ns_BSTempEffectDebris_lambda_e6675e91_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -607,13 +594,6 @@ bool BSTempEffectDebris_lambda_f57227a3_helper_func_cdecl(void* const& item)
 
 // @f4 0x14072fd70
 namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -634,13 +614,6 @@ bool BSTempEffectDebris_lambda_2a5ef3b9_operator_call(void* context, ManagedObje
 
 // @f4 0x14072fdc0
 namespace ns_BSTempEffectDebris_lambda_2a5ef3b9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -790,10 +763,6 @@ extern char BSListBase_BSTempEffectDebris_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSListBase_BSTempEffectDebris_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1459,19 +1428,6 @@ void atexit_BSTempEffectDebris_DebrisLimitList()
 
 // @f4 0x142bbd330
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectDebris {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

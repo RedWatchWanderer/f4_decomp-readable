@@ -16,6 +16,8 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -3398,13 +3400,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -3565,13 +3560,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -3726,8 +3714,6 @@ struct ScatterEntry {
     ScatterEntry* next;
     __forceinline ~ScatterEntry() { next = 0; }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;

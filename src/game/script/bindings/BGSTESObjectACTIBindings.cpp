@@ -6,21 +6,12 @@
 #include <cstdint>
 #include <stdint.h>
 #include <utility>
+#include "shared/HandlePolicy.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413f7680
 namespace ns_GameScript_BindTESObjectACTITypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -323,26 +314,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(LocalVariable& 
 
 // @f4 0x1413f7980
 namespace ns_BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);

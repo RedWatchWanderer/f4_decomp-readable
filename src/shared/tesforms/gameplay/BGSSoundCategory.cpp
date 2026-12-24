@@ -8,6 +8,10 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdlib.h>
+#include "shared/BSISoundCategory.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/IFormFactory.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1404bd050
 namespace ns_BGSSoundCategory_dtor {
@@ -232,13 +236,6 @@ public:
 class BGSSoundCategory;
 class TESGlobal;
 
-// The engine-side sound category.  src: modding community (BSISoundCategory)
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-};
-
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
 public:
@@ -367,11 +364,6 @@ class TESFullName {
 public:
     virtual ~TESFullName();
     uint8_t pad08[0x08];
-};
-
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
 };
 
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {
@@ -1238,26 +1230,7 @@ LockedLists1404BDB20::LockedLists1404BDB20() : flag(false)
 
 // @f4 0x1404bdb90
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_ctor {
-class TESForm;
 class BGSSoundCategory;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1367,26 +1340,7 @@ void BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource::BSTEventSource_
 
 // @f4 0x1404bdd20
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_dtor {
-class TESForm;
 class BGSSoundCategory;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1529,10 +1483,6 @@ extern char BSISoundCategory_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1754,23 +1704,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

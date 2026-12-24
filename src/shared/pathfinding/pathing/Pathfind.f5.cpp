@@ -17,6 +17,7 @@
 #include "NiPoint2.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140768c10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -336,7 +337,6 @@ struct BSNavmeshTriangle
     unsigned int uiCover;         // 0x14
 };
 
-
 const BSNavmeshInfo* BSNavmesh_QNavmeshInfo(const void* apNavmesh);
 
 class BSNavmesh : public BSIntrusiveRefCounted
@@ -426,15 +426,6 @@ public:
     bool bRequireLean;                    // 0x161
     NiPoint3 kPreferredDirection;         // 0x164
     NiPoint3 kSearchLocation;             // 0x170
-};
-
-// src: PDB 1.10.155 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140c334d0
 namespace ns_PipboyPerksData_Populate {
@@ -66,14 +67,6 @@ public:
         if (data)
             size = 0;
     }
-};
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

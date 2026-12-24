@@ -4,6 +4,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "shared/CountedList.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140766510
 namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor {
@@ -385,12 +390,6 @@ void ObstacleTaskData_PrintDebugText(Object* apArg1, int apArg2, Object2* apText
 
 // @f4 0x1407672f0
 namespace ns_NavMeshObstacleTask_lambda_7acd94d2_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -405,12 +404,6 @@ bool NavMeshObstacleTask_lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* 
 
 // @f4 0x140767370
 namespace ns_NavMeshObstacleTask_lambda_eca1eacd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -425,13 +418,6 @@ bool NavMeshObstacleTask_lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* 
 
 // @f4 0x140767460
 namespace ns_NavMeshObstacleTask_lambda_3e3cb610_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -452,13 +438,6 @@ bool NavMeshObstacleTask_lambda_3e3cb610_operator_call(void* context, ManagedObj
 
 // @f4 0x1407674b0
 namespace ns_NavMeshObstacleTask_lambda_3e3cb610_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -584,13 +563,6 @@ void SortableArray::ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(SortCon
 
 // @f4 0x140767740
 namespace ns_QuickSort_ObstacleTaskNavMeshOperation {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ObstacleTaskNavMeshOperation(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1433,17 +1405,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask()
 
 // @f4 0x142bbdeb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

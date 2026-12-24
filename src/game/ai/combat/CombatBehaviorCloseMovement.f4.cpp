@@ -13,6 +13,14 @@
 #include "Setting.h"
 #include <float.h>
 #include <new>
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorFunc.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
 
 // @f4 0x1410f76e0
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition {
@@ -833,7 +841,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -854,8 +861,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2701,12 +2706,6 @@ public:
     CombatBehaviorMemberFunc(F f) : func(f) {}
     F func;
 };
-template <class F>
-class CombatBehaviorFunc {
-public:
-    CombatBehaviorFunc(F f) : func(f) {}
-    F func;
-};
 template <class F, class A>
 class CombatBehaviorFunc1 {
 public:
@@ -2913,17 +2912,6 @@ public:
     uint32_t size;
 };
 
-// A behavior that waits.  src: RTTI (name); layout src: reasoned (8 bytes)
-class CombatBehaviorIdle {
-public:
-    CombatBehaviorIdle(float duration = 0.25f) { CombatBehaviorIdle_ctor(duration); }
-
-    // CombatBehaviorIdle::CombatBehaviorIdle(float)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorIdle* CombatBehaviorIdle_ctor(float duration);
-
-    uint8_t data[8];
-};
-
 // A behavior that waits while it keeps moving.  src: RTTI
 class CombatBehaviorMovementIdle : public CombatBehaviorIdle {
 public:
@@ -2966,17 +2954,6 @@ public:
     char* buffer;
     uint32_t capacity;
     uint32_t size;
-};
-
-// A behavior that waits.  src: RTTI (name); layout src: reasoned (8 bytes)
-class CombatBehaviorIdle {
-public:
-    CombatBehaviorIdle(float duration = 0.25f) { CombatBehaviorIdle_ctor(duration); }
-
-    // CombatBehaviorIdle::CombatBehaviorIdle(float)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorIdle* CombatBehaviorIdle_ctor(float duration);
-
-    uint8_t data[8];
 };
 
 // A behavior that waits while it keeps moving.  src: RTTI
@@ -3065,8 +3042,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -3098,7 +3073,6 @@ extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -3107,7 +3081,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class AStarSearch : public AStarSearchBase {
 public:
@@ -3429,8 +3402,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
 
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};

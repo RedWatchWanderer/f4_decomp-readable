@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x1428d9280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -476,11 +477,6 @@ public:
   T *operator->() const { return ptr; }
 };
 
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 class NiCamera;
 class BSFadeNode;
 class NiUpdateData {

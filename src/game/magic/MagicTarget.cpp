@@ -18,6 +18,16 @@
 #include <atomic>
 #include "Setting.h"
 #include <string.h>
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefObject.h"
+#include "shared/ReferenceEffectController.h"
+#include "shared/SavedContext.h"
+#include "shared/TESEnchantableForm.h"
 
 // @f4 0x140c6ab60
 namespace ns_MagicTarget_lambda_3917b636_operator_call {
@@ -34,13 +44,6 @@ bool MagicTarget_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140c6abb0
 namespace ns_MagicTarget_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4517,10 +4520,6 @@ struct PendingEntry {
     PendingEntry* next;
 };
 
-struct SavedContext {
-    uint32_t value;
-};
-
 struct PendingList {
     void* unk00;
     PendingEntry* head;
@@ -6580,13 +6579,6 @@ bool MagicTarget_lambda_c5b8e372_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140c6f410
 namespace ns_MagicTarget_lambda_eaa23241_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6607,13 +6599,6 @@ bool MagicTarget_lambda_eaa23241_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140c6f460
 namespace ns_MagicTarget_lambda_eaa23241_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6669,11 +6654,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -6695,13 +6675,6 @@ bool MagicTarget_lambda_6fa0dd5e_operator_call(void* context, Entry** item)
 
 // @f4 0x140c6f5c0
 namespace ns_MagicTarget_lambda_6fa0dd5e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7816,7 +7789,6 @@ public:
     }
 };
 class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
-class ReferenceEffectController { public: virtual ~ReferenceEffectController(); };
 template<int I,int A> class BSUntypedPointerHandle { public: unsigned int iBits; };
 template<class T,class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR; class NiNode;
@@ -11468,11 +11440,6 @@ void MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor(Source* source, Ar
 
 // @f4 0x140c71d40
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
-
 struct Node {
     virtual void* slot_00();
     virtual void* slot_01();
@@ -11770,11 +11737,6 @@ Obj* StartSpellHelpers_SpellEffectGatherFunctor_ctor(Obj* self, void* a)
 
 // @f4 0x140c722c0
 namespace ns_BSScrapArray_ActiveEffect_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11801,11 +11763,6 @@ void AllocatorArray::BSScrapArray_ActiveEffect_dtor()
 
 // @f4 0x140c722f0
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11908,12 +11865,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmar
 
 // @f4 0x140c724d0
 namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -12542,12 +12493,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 
 // src: RTTI (.?AVMagicItemFindFunctor@@)
 class MagicItemFindFunctor : public MagicItemTraversalFunctor {
@@ -13596,17 +13541,6 @@ void init_bhkConvert_vHk2BSScaleSC_MagicTarget()
 
 // @f4 0x142bd5680
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

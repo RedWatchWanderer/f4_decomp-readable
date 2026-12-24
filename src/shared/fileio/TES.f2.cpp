@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
+#include "shared/GridArray.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -969,16 +970,6 @@ struct GridCell
     TESObjectCELL* pCell;
 };
 
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
-};
-
 class GridCellArray : public GridArray
 {
 public:
@@ -1157,7 +1148,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     return result;
 }
 
-
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences
@@ -1231,16 +1221,6 @@ public:
 struct GridCell
 {
     TESObjectCELL* pCell;
-};
-
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
 };
 
 class GridCellArray : public GridArray
@@ -1421,7 +1401,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     return result;
 }
 
-
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference
@@ -1495,16 +1474,6 @@ public:
 struct GridCell
 {
     TESObjectCELL* pCell;
-};
-
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
 };
 
 class GridCellArray : public GridArray
@@ -1685,7 +1654,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     return result;
 }
 
-
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
@@ -1759,16 +1727,6 @@ public:
 struct GridCell
 {
     TESObjectCELL* pCell;
-};
-
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
 };
 
 class GridCellArray : public GridArray
@@ -1949,7 +1907,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     return result;
 }
 
-
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const ClosestByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
@@ -2023,16 +1980,6 @@ public:
 struct GridCell
 {
     TESObjectCELL* pCell;
-};
-
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
 };
 
 class GridCellArray : public GridArray
@@ -2213,7 +2160,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     return result;
 }
 
-
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences
@@ -2287,16 +2233,6 @@ public:
 struct GridCell
 {
     TESObjectCELL* pCell;
-};
-
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    int iUnknown08;               // meaning unknown
-    int iUnknown0C;               // meaning unknown
-    unsigned int uiDimension;     // name guessed: cells per side (set from uGridsToLoad)
 };
 
 class GridCellArray : public GridArray
@@ -2476,7 +2412,6 @@ BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const F& arFunc
     }
     return result;
 }
-
 
 template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const CollectByRadiusFunc&, const NiPoint3&,
                                                                           float) const;

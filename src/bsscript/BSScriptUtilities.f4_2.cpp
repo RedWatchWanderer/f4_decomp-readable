@@ -8,6 +8,10 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x14270e710
 namespace ns_BSScript_Internal_WritableStringTable_AddToStringTable {
@@ -36,10 +40,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -63,19 +63,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 };
 
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -223,7 +210,6 @@ __forceinline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type&
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -249,7 +235,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -309,11 +294,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       BSTScatterTableDefaultHashPolicy<Key>,
                                                                       BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
                                                                       8> >
-{
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
 {
 };
 

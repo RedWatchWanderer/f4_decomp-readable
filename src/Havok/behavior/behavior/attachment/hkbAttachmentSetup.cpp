@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <atomic>
+#include "shared/Member10_Object.h"
 
 // @f4 0x141fc8730
 namespace ns_hkbAttachmentSetup_ctor {
@@ -37,11 +38,6 @@ extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor(hkbAttachmentSetup* self)
 namespace ns_hkbAttachmentSetup_ctor_2 {
 struct Object;
 struct Arg1;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

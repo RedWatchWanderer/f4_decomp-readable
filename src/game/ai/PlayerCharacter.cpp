@@ -47,6 +47,19 @@
 #include "AIProcess.h"
 #include "OBJ_REFR.h"
 #include <float.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/IMovementPlayerControlsFilter.h"
+#include "shared/ManagedObject.h"
+#include "shared/QUEST_DATA.h"
+#include "shared/RefCount.h"
+#include "shared/RefCounted.h"
+#include "shared/Scratch.h"
+#include "shared/TwoPointers.h"
+#include "shared/Vector4.h"
 
 // @f4 0x140e958a0
 namespace ns_time_PlayerCharacter {
@@ -61,11 +74,6 @@ __time64_t time_PlayerCharacter(__time64_t *timer)
 
 // @f4 0x140e958b0
 namespace ns_PlayerCharacter_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* PlayerCharacter_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -113,11 +121,6 @@ __m128 hkMath_quadReciprocal_PlayerCharacter(const __m128* values)
 
 // @f4 0x140e95930
 namespace ns_hkMath_quadReciprocalSquareRoot_PlayerCharacter {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_PlayerCharacter(const Vector4* vector)
 {
@@ -151,13 +154,6 @@ bool PlayerCharacter_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140e959c0
 namespace ns_PlayerCharacter_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -290,11 +286,6 @@ void BobbleheadCollected_UnregisterSink(Object* object)
 // @f4 0x140e95b90
 namespace ns_BobbleheadCollected_NotifyOfBobbleheadCollected {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* BobbleheadCollected_QEventSource();
 void BSTEventSource_BobbleheadCollected_Event_Notify(Manager* manager, Scratch* scratch);
@@ -432,11 +423,6 @@ void CorpseEaten_UnregisterSink(Object* object)
 namespace ns_CorpseEaten_NotifyOfCorpseEaten {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* CorpseEaten_QEventSource();
 void BSTEventSource_CorpseEaten_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -479,11 +465,6 @@ void CustomMarkerUpdate_UnregisterSink(Object* object)
 // @f4 0x140e95dd0
 namespace ns_CustomMarkerUpdate_NotifyOfCustomMarkerUpdate {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* CustomMarkerUpdate_QEventSource();
 void BSTEventSource_CustomMarkerUpdate_Event_Notify(Manager* manager, Scratch* scratch);
@@ -648,11 +629,6 @@ void FusionCoreConsumed_UnregisterSink(Object* object)
 namespace ns_FusionCoreConsumed_NotifyOfFusionCoreConsumed {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* FusionCoreConsumed_QEventSource();
 void BSTEventSource_FusionCoreConsumed_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -693,11 +669,6 @@ void* FusionCoreEjected_UnregisterSink(void* a1) {
 // @f4 0x140e960a0
 namespace ns_FusionCoreEjected_NotifyOfFusionCoreEjected {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* FusionCoreEjected_QEventSource();
 void BSTEventSource_FusionCoreEjected_Event_Notify(Manager* manager, Scratch* scratch);
@@ -742,11 +713,6 @@ void HolotapeStateChanged_UnregisterSink(Object* object)
 namespace ns_HolotapeStateChanged_NotifyOfHolotapeStateChanged {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* HolotapeStateChanged_QEventSource();
 void BSTEventSource_HolotapeStateChanged_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -789,11 +755,6 @@ void InvestmentMade_UnregisterSink(Object* object)
 // @f4 0x140e961c0
 namespace ns_InvestmentMade_NotifyOfInvestmentMade {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* InvestmentMade_QEventSource();
 void BSTEventSource_InvestmentMade_Event_Notify(Manager* manager, Scratch* scratch);
@@ -976,11 +937,6 @@ void JailEscape_UnregisterSink(Object* object)
 namespace ns_JailEscape_NotifyOfJailEscape {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* JailEscape_QEventSource();
 void BSTEventSource_JailEscape_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1023,11 +979,6 @@ void Jailing_UnregisterSink(Object* object)
 // @f4 0x140e96490
 namespace ns_Jailing_NotifyOfJailing {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* Jailing_QEventSource();
 void BSTEventSource_Jailing_Event_Notify(Manager* manager, Scratch* scratch);
@@ -1194,11 +1145,6 @@ void MineDisarmed_UnregisterSink(Object* object)
 namespace ns_MineDisarmed_NotifyOfMineDisarmed {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* MineDisarmed_QEventSource();
 void BSTEventSource_MineDisarmed_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1241,11 +1187,6 @@ void MysteriousStrangerVisits_UnregisterSink(Object* object)
 // @f4 0x140e96760
 namespace ns_MysteriousStrangerVisits_NotifyOfMysteriousStrangerVisits {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* MysteriousStrangerVisits_QEventSource();
 void BSTEventSource_MysteriousStrangerVisits_Event_Notify(Manager* manager, Scratch* scratch);
@@ -1460,11 +1401,6 @@ void PoisonedWeapon_UnregisterSink(Object* object)
 namespace ns_PoisonedWeapon_NotifyOfPoisonedWeapon {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* PoisonedWeapon_QEventSource();
 void BSTEventSource_PoisonedWeapon_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1557,11 +1493,6 @@ void RicochetHit_UnregisterSink(Object* object)
 namespace ns_RicochetHit_NotifyOfRicochetHit {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* RicochetHit_QEventSource();
 void BSTEventSource_RicochetHit_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1605,11 +1536,6 @@ void SandmanKill_UnregisterSink(Object* object)
 namespace ns_SandmanKill_NotifyOfSandmanKill {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* SandmanKill_QEventSource();
 void BSTEventSource_SandmanKill_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1652,11 +1578,6 @@ void SpeechChallengeSucceeded_UnregisterSink(Object* object)
 // @f4 0x140e96c70
 namespace ns_SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* SpeechChallengeSucceeded_QEventSource();
 void BSTEventSource_SpeechChallengeSucceeded_Event_Notify(Manager* manager, Scratch* scratch);
@@ -6484,13 +6405,6 @@ public:
     uint8_t GetWeaponType() const { return *((const uint8_t*)this + 0x2cf); }
 };
 
-template <class T>
-class BGSObjectInstanceT {
-public:
-    T* pObject;
-    void* pInstanceData;
-};
-
 class BGSEquipIndex {
 public:
     uint32_t uiIndex;
@@ -10001,14 +9915,6 @@ enum QUEST_TYPE
     QTYPE_MINUTEMEN = 4,
     QTYPE_RAILROAD = 5,
     QTYPE_MISCELLANEOUS = 6
-};
-
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
 };
 
 class TESQuest
@@ -13607,11 +13513,6 @@ void PlayerCharacter::UpdateRefLight(float afDelta) {
 
 // @f4 0x140eb1280
 namespace ns_PlayerCharacter_SetLightPointer {
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     uint8_t unk00[0xc28];
     RefCounted* ptr0c28;
@@ -14295,13 +14196,6 @@ extern "C" void PlayerCharacter_SetAIControlledPackage(Cls* self, uint8_t enable
 // @f4 0x140eb1f00
 namespace ns_PlayerCharacter_GetBumpedRef {
 class NiAVObject;
-
-struct RefCount
-{
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long count;
-};
 
 class TESObjectREFR
 {
@@ -16339,11 +16233,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -16357,12 +16246,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -16673,11 +16556,6 @@ namespace BSCRC32
     }
 }
 
-// src: PC_PDB_2019 (BSTScatterTable template family)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -16972,12 +16850,6 @@ struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 struct PositionPlayerEvent;
 struct PickRefUpdateEvent;
-
-class IMovementPlayerControlsFilter
-{
-public:
-    virtual ~IMovementPlayerControlsFilter();
-};
 
 // src: PC_PDB_2019 (PlayerCharacter)
 class PlayerCharacter
@@ -17425,10 +17297,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -17438,19 +17306,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -17599,7 +17454,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -17625,7 +17479,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -17808,11 +17661,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -17826,12 +17674,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -18083,11 +17925,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -18101,12 +17938,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -19679,12 +19510,6 @@ class Actor;
 class TESObjectREFR;
 class TESObjectWEAP;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 struct BSIntrusiveRefCounted
 {
     virtual void DeleteThis(int flags);
@@ -20244,11 +20069,6 @@ struct Cls {
     uint32_t unk_d38;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void PlayerCharacter_SetCurrentCommandTarget(Cls* self, void* arg)
 {
     self->unk_d28 = arg;
@@ -20346,11 +20166,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -20364,12 +20179,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -20623,11 +20432,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -20641,12 +20445,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -25223,15 +25021,6 @@ enum QUEST_OBJECTIVE_STATE
     QOS_COMPLETED_DISPLAYED = 3,
     QOS_FAILED = 4,
     QOS_FAILED_DISPLAYED = 5
-};
-
-// src: PDB 1.10.155 (struct QUEST_DATA, its members)
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
 };
 
 // src: PDB 1.10.155 (enumeration QUEST_TYPE)

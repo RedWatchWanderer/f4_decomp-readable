@@ -7,6 +7,10 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140e8f250
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,10 +253,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -264,28 +264,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -530,7 +513,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     }
     return pFound ? true : false;
 }
-
 
 template <>
 inline unsigned int BSTScatterTableDefaultHashPolicy<BSFixedString>::operator()(const BSFixedString& kKey) const

@@ -9,6 +9,16 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/BSISoundCategory.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x1407d3150
 namespace ns_BGSWaterAudio_ctor {
@@ -129,12 +139,6 @@ void EndSoundsIfPlaying()
 
 // @f4 0x1407d41f0
 namespace ns_BGSWaterAudio_lambda_2b96fc87_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -149,12 +153,6 @@ bool BGSWaterAudio_lambda_2b96fc87_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x1407d4270
 namespace ns_BGSWaterAudio_lambda_6620fe2d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -196,13 +194,6 @@ bool BGSWaterAudio_lambda_210f967b_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407d43b0
 namespace ns_BGSWaterAudio_lambda_7c36c164_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -223,13 +214,6 @@ bool BGSWaterAudio_lambda_7c36c164_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1407d4400
 namespace ns_BGSWaterAudio_lambda_7c36c164_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -336,13 +320,6 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
 
 // @f4 0x1407d4850
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable
 {
     uint32_t flags;
@@ -514,12 +491,6 @@ public:
     uint8_t uiUnknown1F;   // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
     uint64_t uiUnknown28;  // meaning unknown
-};
-
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
 };
 
 class BGSSoundCategory : public TESForm, public BSISoundCategory
@@ -786,19 +757,6 @@ void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(HashMap* map, EntryOwner* 
 
 // @f4 0x1407d4d40
 namespace ns_BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1364,13 +1322,6 @@ Cls* Cls::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocat
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -2010,13 +1961,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -2165,12 +2109,6 @@ namespace ns_BSTScatterTableKernel_Remove_NiNode_BSSoundHandle {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -2316,15 +2254,6 @@ void EraseInlineRangeByMovingTailOfItemSizeC(uint8_t* fields, uint32_t first, ui
 
 // @f4 0x1407d6290
 namespace ns_BSTScatterTableBase_RemoveImpl_NiNode_BSSoundHandle {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -2373,22 +2302,6 @@ void NiPoint3ArraySmall108::SetAllocSize(uint32_t newSize)
 
 // @f4 0x1407d6330
 namespace ns_BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiNode_BSSoundHandle(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2427,15 +2340,6 @@ bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHe
 
 // @f4 0x1407d6480
 namespace ns_BSTScatterTableBase_SetAtImpl_NiNode_BSTArray_BSSoundHandle_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiNode_BSTArray_BSSoundHandle_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiNode_BSSoundHandle(HashMap* map);

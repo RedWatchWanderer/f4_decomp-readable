@@ -8,6 +8,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x14065c0c0
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -953,12 +962,6 @@ unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned
 
 // @f4 0x14065de00
 namespace ns_AiFormulas_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -981,15 +984,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1161,12 +1155,6 @@ bool AiFormulas_lambda_3f39df3e_operator_call(const uint32_t& key, void* const& 
 
 // @f4 0x14065e110
 namespace ns_AiFormulas_lambda_63250898_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1217,15 +1205,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1244,13 +1223,6 @@ bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** recordSlot)
 
 // @f4 0x14065e280
 namespace ns_AiFormulas_lambda_7acc6c16_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1271,11 +1243,6 @@ bool AiFormulas_lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14065e5e0
 namespace ns_ArrayQuickSortRecursive_FollowerDist {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1398,12 +1365,6 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const ForEachActorVa
 
 // @f4 0x14065e800
 namespace ns_QuickSort_FollowerDist {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1537,11 +1498,6 @@ void FollowerDistArrayScrap::BSScrapArray_FollowerDist_dtor()
 
 // @f4 0x14065ea00
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2274,17 +2230,6 @@ void init_bhkConvert_vHk2BSScaleSC_AiFormulas()
 
 // @f4 0x142b71a90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AiFormulas {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

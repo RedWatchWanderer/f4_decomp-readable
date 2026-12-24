@@ -9,6 +9,9 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "shared/BSTDataBuffer.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14004a130
 namespace ns_BGSMod_Attachment_Instance_Init {
@@ -354,10 +357,6 @@ BGSMod::Container::Container(const BGSMod::Container& arCopy, const BGSMod::Cont
 
 // @f4 0x14004a6c0
 namespace ns_BGSMod_Container_Set {
-class BSDataBufferHeapAllocator
-{
-};
-
 template <unsigned int N, class Allocator>
 class BSTDataBuffer
 {
@@ -743,22 +742,12 @@ namespace ns_BGSMod_Container_LoadMods {
 // src: public symbol name, PC_PDB_2019 0x14004b120
 // BGSMod::Container::LoadMods
 
-
 namespace BSStreamer
 {
     class ScrapStreamer;
 }
 
 class BSDataBufferHeapAllocator;
-
-template <int N, class Allocator>
-class BSTDataBuffer
-{
-public:
-    void* data;             // 0x00
-    uint32_t uiCapacity;    // 0x08
-    uint32_t uiUnknown;     // 0x0c
-};
 
 namespace BSContainer
 {
@@ -876,10 +865,6 @@ void BGSMod::Container::LoadMods(BSStreamer::ScrapStreamer& arStream)
 namespace ns_BGSMod_Container_SortPropertyMods {
 // src: PC_PDB_2019 0x14004b240
 // Shared/FormComponents/BGSMod_Container.cpp
-
-class BSDataBufferHeapAllocator
-{
-};
 
 namespace BGSMod
 {
@@ -1111,13 +1096,6 @@ bool BGSMod_Container_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x14004b4b0
 namespace ns_BGSMod_Container_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1377,13 +1355,6 @@ bool BGSMod_Container_lambda_91d20124_operator_call(const uint32_t& key, void* c
 
 // @f4 0x14004c6c0
 namespace ns_BGSMod_Container_lambda_b9324350_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1404,13 +1375,6 @@ bool BGSMod_Container_lambda_b9324350_operator_call(void* context, ManagedObject
 
 // @f4 0x14004c710
 namespace ns_BGSMod_Container_lambda_b9324350_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2010,15 +1974,6 @@ namespace BSStreamer
 
 class BSDataBufferHeapAllocator;
 
-template <int N, class Allocator>
-class BSTDataBuffer
-{
-public:
-    void* data;
-    uint32_t uiCapacity;
-    uint32_t uiUnknown;
-};
-
 namespace BGSMod
 {
     namespace Property
@@ -2562,7 +2517,6 @@ namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_95fc2f7a {
 // src: reasoned, PC_PDB_2019 0x14004d570
 // BGSMod::Container::ForEachPropertyMod, instantiated for the mod-saving functor
 
-
 namespace BSContainer
 {
     enum ForEachResult
@@ -2578,15 +2532,6 @@ namespace BSStreamer
 }
 
 class BSDataBufferHeapAllocator;
-
-template <int N, class Allocator>
-class BSTDataBuffer
-{
-public:
-    void* data;             // 0x00
-    uint32_t uiCapacity;    // 0x08
-    uint32_t uiUnknown;     // 0x0c
-};
 
 namespace BGSMod
 {
@@ -2673,7 +2618,6 @@ namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_a328e4c7 {
 // src: reasoned, PC_PDB_2019 0x14004d570
 // BGSMod::Container::ForEachPropertyMod, instantiated for the mod-saving functor
 
-
 namespace BSContainer
 {
     enum ForEachResult
@@ -2689,15 +2633,6 @@ namespace BSStreamer
 }
 
 class BSDataBufferHeapAllocator;
-
-template <int N, class Allocator>
-class BSTDataBuffer
-{
-public:
-    void* data;             // 0x00
-    uint32_t uiCapacity;    // 0x08
-    uint32_t uiUnknown;     // 0x0c
-};
 
 namespace BGSMod
 {
@@ -2789,10 +2724,6 @@ namespace BSContainer
         kContinue = 1
     };
 }
-
-class BSDataBufferHeapAllocator
-{
-};
 
 // a growable byte buffer
 template <unsigned int NUM_DESCRIPTORS, class Allocator>

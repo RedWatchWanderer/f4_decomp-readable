@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141e12af0
 namespace ns_finishLoadedObjecthkaDirectionalReferenceFrame {
@@ -83,17 +84,6 @@ void init_hkaDirectionalReferenceFrameClass()
 
 // @f4 0x142b13f20
 namespace ns_init_hkaDirectionalReferenceFrameTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkaDirectionalReferenceFrameTypeInfo;
 const void* getVtablehkaDirectionalReferenceFrame();
 void finishLoadedObjecthkaDirectionalReferenceFrame(void* object, int finishing);

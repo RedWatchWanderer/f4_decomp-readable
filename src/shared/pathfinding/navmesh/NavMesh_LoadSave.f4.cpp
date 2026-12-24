@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/TESChildCell.h"
 
 // @f4 0x140749f80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -118,12 +119,6 @@ public:
     NavMeshInfoMap* GetNavMeshInfoMap();
 };
 extern TES* tes_2;   // the TES singleton
-
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
 
 struct BSIntrusiveRefCounted
 {

@@ -9,6 +9,10 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "shared/EffectItemData.h"
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -28,13 +32,6 @@ bool MagicItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x140077630
 namespace ns_MagicItem_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2706,13 +2703,6 @@ bool MagicItem_lambda_e7398107_helper_func_cdecl(void** handle)
 
 // @f4 0x1400796e0
 namespace ns_MagicItem_lambda_0e5282bb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2733,13 +2723,6 @@ bool MagicItem_lambda_0e5282bb_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140079730
 namespace ns_MagicItem_lambda_0e5282bb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2760,13 +2743,6 @@ bool MagicItem_lambda_0e5282bb_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1400797b0
 namespace ns_MagicItem_lambda_04c609c3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2787,13 +2763,6 @@ bool MagicItem_lambda_04c609c3_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140079800
 namespace ns_MagicItem_lambda_04c609c3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2875,16 +2844,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* self, uint32_t* value)
@@ -3366,26 +3325,6 @@ void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
 
 // @f4 0x14007a220
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_dtor {
-// The QueuedFile base (vtable ??_7QueuedFile@@6B@ installed by its teardown QueuedFile_dtor): a reference-counted
-// object at +0x48 and an owned allocation at +0x50 are the fields that teardown names.
-class QueuedFile
-{
-public:
-	virtual ~QueuedFile();
-
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
-	void* m_unk38;
-	void* m_unk40;
-	void* m_object;   // 48
-	void* m_buffer;   // 50
-	void* m_unk58;
-};
-
 void QueuedFile_dtor(QueuedFile* a_file);
 
 // The member at +0x60 (0x28 bytes), torn down by BSResource_IEntryDB_PostFlushNotify_dtor.
@@ -4641,11 +4580,6 @@ false_ret:
 namespace ns_MagicItemFindKeywordFunctor_MatchCondition {
 class EffectSetting;
 class BGSKeyword;
-struct EffectItemData {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-};
 struct Effect {
     EffectItemData data;
     EffectSetting* baseEffect;

@@ -6,6 +6,14 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <cstdint>
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PathingCellInfo.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140776160
 namespace ns_PathingCell_ctor {
@@ -378,12 +386,6 @@ inline T* FormCast(TESForm* apForm, uint8_t acFormType)
     return 0;
 }
 
-struct PathingCellInfo
-{
-    unsigned int uiWorldSpaceID;
-    unsigned int uiCellID;
-};
-
 class BSPathingCell
 {
 public:
@@ -575,12 +577,6 @@ public:
     volatile long uiRefCount;
 };
 
-struct PathingCellInfo
-{
-    unsigned int uiWorldSpaceID;   // +0x10
-    unsigned int uiCellID;         // +0x14
-};
-
 class PathingCell : public BSPathingCell
 {
 public:
@@ -623,12 +619,6 @@ bool PathingCell::IsInSameSpace(const BSTSmartPointer<BSPathingCell>& aspOtherCe
 
 // @f4 0x140776850
 namespace ns_PathingCell_lambda_c8697ea4_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -994,10 +984,6 @@ extern char IBSTCreator_BSPathingCell_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* object, uint32_t flags)
 {
@@ -1027,10 +1013,6 @@ extern char IBSTCreator_BSPathingCell_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* object, uint32_t flags)
 {
@@ -1059,10 +1041,6 @@ extern char IBSTCreator_BSPathingCell_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1157,10 +1135,6 @@ extern char BSPathingCell_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1189,10 +1163,6 @@ extern char BSPathingCell_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1355,26 +1325,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingCell {
 // src: PC_PDB_2019 0x140777450
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingCell>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSPathingCell;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingCell;
@@ -1638,18 +1591,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 // @f4 0x142a654c0
 namespace ns_init_registerPathingCell {
 // src: PC_PDB_2019 0x142a654c0
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
-};
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern uint32_t icrc_PathingCell;

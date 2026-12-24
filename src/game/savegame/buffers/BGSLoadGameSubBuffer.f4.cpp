@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <string.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140d07330
 namespace ns_BGSLoadGameSubBuffer_LoadCharController {
@@ -257,11 +258,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiCRC, reinterpret_cast<unsigned __int64>(aKey), 0);
         return uiCRC;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,

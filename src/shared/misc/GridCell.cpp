@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/SearchValue.h"
 
 // @f4 0x1401d2c30
 namespace ns_GridCellArray_dtor {
@@ -983,13 +985,6 @@ bool GridCell_lambda_b5814f10_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x1401d3f00
 namespace ns_GridCell_lambda_d5cb1a2a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1010,13 +1005,6 @@ bool GridCell_lambda_d5cb1a2a_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401d3f50
 namespace ns_GridCell_lambda_d5cb1a2a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1156,11 +1144,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 int Find_QueuedAttach_TESObjectCELL(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
@@ -1220,11 +1203,6 @@ struct SearchArray
     Entry* entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* array, SearchValue* target)

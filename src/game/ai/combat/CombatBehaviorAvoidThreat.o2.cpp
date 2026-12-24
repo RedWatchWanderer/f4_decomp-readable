@@ -4,6 +4,13 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/BehaviorThread.h"
+#include "shared/CombatBehaviorBranch.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OpNot.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1410f1210
 namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -167,10 +174,6 @@ void CombatBehaviorImmediateFallbackSelector<NextChildSelector>::Update()
 // @f4 0x1410f1390
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContextAvoidThreat {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -203,7 +206,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class CombatBehaviorContextAvoidThreat {};
-struct OpNot {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -242,12 +244,6 @@ void CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehav
 
 // @f4 0x1410f1420
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update(void* object);
 
@@ -278,12 +274,6 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* p) {
 
 // @f4 0x1410f1440
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAvoidThreat_Update(void* object);
 
@@ -321,12 +311,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint
 
 // @f4 0x1410f14a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorDodgeThreat_Update(void* object);
 
@@ -345,12 +329,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThrea
 
 // @f4 0x1410f14b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorEvadeThreat_Update(void* object);
 
@@ -369,12 +347,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThrea
 
 // @f4 0x1410f14c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorResetResource_Update(void* object);
 
@@ -416,11 +388,6 @@ public:
     T flags;
     bool Get0() const { return (flags & 1) != 0; }
     bool Get1() const { return ((flags >> 1) & 1) != 0; }
-};
-
-class CombatBehaviorBranch {
-public:
-    uint32_t unk00;
 };
 
 template <class E>
@@ -768,13 +735,6 @@ void* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_begin(Source* self, 
 
 // @f4 0x1410f1720
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -1050,17 +1010,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat()
 
 // @f4 0x142bebb00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAvoidThreat {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

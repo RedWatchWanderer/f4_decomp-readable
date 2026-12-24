@@ -11,6 +11,12 @@
 #include <cstdlib>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x1413d6600
 namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call {
@@ -27,13 +33,6 @@ bool BGSScriptObjectBindings_lambda_3917b636_operator_call(unsigned int* apValue
 
 // @f4 0x1413d6650
 namespace ns_BGSScriptObjectBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2582,13 +2581,6 @@ bool BGSScriptObjectBindings_lambda_d3372feb_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413dd870
 namespace ns_BGSScriptObjectBindings_lambda_fa73e77b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2609,13 +2601,6 @@ bool BGSScriptObjectBindings_lambda_fa73e77b_operator_call(void* context, Manage
 
 // @f4 0x1413dd8c0
 namespace ns_BGSScriptObjectBindings_lambda_fa73e77b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5249,23 +5234,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_6b0764d4(void** self, uint32_t f
 
 // @f4 0x1413e1990
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -5307,23 +5275,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413e1a70
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_BSFixedString_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -5365,23 +5316,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* object, void
 
 // @f4 0x1413e1b50
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_int {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -5563,23 +5497,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, Papyr
 
 // @f4 0x1413e1ea0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_0_BGSScriptObjectBindings {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -5621,23 +5538,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, vo
 
 // @f4 0x1413e1f80
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_float {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -5768,23 +5668,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Object_Actor(ItemSource* sour
 
 // @f4 0x1413e2160
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_0_BGSScriptObjectBindings_2 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -6146,23 +6029,6 @@ bool CallStub(
 
 // @f4 0x1413e2660
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_Object_TESForm {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -6204,23 +6070,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, void*
 
 // @f4 0x1413e2770
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_TESForm {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -6440,23 +6289,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Object_TESObjectREFR(ItemSour
 
 // @f4 0x1413e2a30
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_Object_BSFixedString {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -6676,16 +6508,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_GetErrorMsg(Cached
 
 // @f4 0x1413e32b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9581e4b0_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -9813,17 +9635,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScriptObjectBindings()
 
 // @f4 0x142bf9950
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScriptObjectBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

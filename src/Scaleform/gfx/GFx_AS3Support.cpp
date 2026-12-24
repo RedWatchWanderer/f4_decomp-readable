@@ -3,15 +3,11 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1422ed770
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectSlot* destination, ObjectSlot* source)
 {

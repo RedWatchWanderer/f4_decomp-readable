@@ -12,6 +12,17 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/ArenaPage.h"
+#include "shared/CountedList.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/Point3.h"
+#include "shared/PointerEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/QueueNode.h"
+#include "shared/SortedRange.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -89,13 +100,6 @@ bool LocalMap_lambda_3917b636_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x1401dc7e0
 namespace ns_LocalMap_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -154,13 +158,6 @@ namespace ns_LocalMapCamera_SetInitialPosition {
 // Height offset added to the stored z coordinate.
 extern float fMapLocalHeight_G_uValue_str;
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct WorldPoint
 {
     char pad00[0x28];
@@ -190,13 +187,6 @@ void LocalMapCamera_SetInitialPosition(PointHolder* holder, const Point3* source
 
 // @f4 0x1401dcb60
 namespace ns_LocalMapCamera_FocusOnPosition {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Offset010
 {
     uint8_t unknown000[0x28];
@@ -963,13 +953,6 @@ bool LocalMap_lambda_40adb583_helper_func_cdecl(void** handle)
 
 // @f4 0x1401dec40
 namespace ns_LocalMap_lambda_6147eef8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -990,13 +973,6 @@ bool LocalMap_lambda_6147eef8_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dec90
 namespace ns_LocalMap_lambda_6147eef8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1066,11 +1042,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x1401dee40
 namespace ns_ArrayQuickSortRecursive_TESObjectCELL {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_TESObjectCELL(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_TESObjectCELL(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1485,13 +1456,6 @@ BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_BuildOverlayFunctor(c
 
 // @f4 0x1401df300
 namespace ns_QuickSort_TESObjectCELL {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1514,12 +1478,6 @@ void QuickSort_TESObjectCELL(CountedList* list, void* key) {
 
 // @f4 0x1401df380
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1674,25 +1632,6 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
 
 // @f4 0x1401df5e0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -2084,10 +2023,6 @@ extern char BSInputEventUser_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2116,10 +2051,6 @@ extern char BSInputEventUser_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2218,10 +2149,6 @@ extern char BSInputEventUser_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3133,23 +3060,6 @@ EffectManager* BSDistantObjectInstanceRenderer_QInstance()
 
 // @f4 0x1401e0c00
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -3338,14 +3248,6 @@ void BuildOverlayFunctor_SetExtents(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 
 // @f4 0x1401e0ee0
 namespace ns_BSShaderAccumulator_SetEyePosition {
-// BSShaderAccumulator_SetEyePosition: copies the given three floats (a point) into +0x570.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -3549,14 +3451,6 @@ void BSFadeNode_SetFadeEnabled(uint8_t value)
 
 // @f4 0x1401e0f20
 namespace ns_LocalMapCamera_DefaultState_SetInitialPosition {
-// LocalMapCamera_DefaultState_SetInitialPosition: copies the given three floats (a point) into +0x28.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -3688,14 +3582,6 @@ void BSGraphics_RendererShadowState_SetTextureDirty(Object* object, uint32_t bit
 
 // @f4 0x1401e0ff0
 namespace ns_LocalMapCamera_DefaultState_SetTranslation {
-// LocalMapCamera_DefaultState_SetTranslation: copies the given three floats (a point) into +0x34.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

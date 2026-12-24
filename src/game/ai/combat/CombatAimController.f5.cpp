@@ -18,6 +18,8 @@
 #include <float.h>
 #include "AITimer.h"
 #include "Actor.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
 
 // @f4 0x140fef2d0
 namespace ns_CombatAimController_CheckAim_float {
@@ -246,7 +248,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -267,8 +268,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>

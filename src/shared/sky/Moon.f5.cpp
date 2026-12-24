@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include <math.h>
 #include <intrin.h>
+#include "shared/NiColor.h"
 
 // @f4 0x140647ce0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -26,7 +27,6 @@ namespace ns_Moon_Update {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class NiRTTI;
-class NiColor;
 class NiColorA;
 
 extern float Sky_GetSunriseBegin_fcache;
@@ -40,14 +40,6 @@ extern SettingT<GameSettingCollection> Sun_fSunXExtreme;   // Sun::fSunXExtreme
 extern SettingT<GameSettingCollection> Sun_fSunYExtreme;   // Sun::fSunYExtreme
 extern const NiColor NiColor_BLACK;
 extern const NiRTTI BSSkyShaderProperty_ms_RTTI;
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiColorA
 {

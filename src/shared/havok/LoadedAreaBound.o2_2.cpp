@@ -8,15 +8,10 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x140639d60
 namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {

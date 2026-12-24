@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x1418b1510
 namespace ns_hkbSymbolLinker_ctor_char {
@@ -418,11 +419,6 @@ namespace ns_hkbSymbolLinker_addSymbol {
 struct Object;
 struct Local8;
 struct Type2_0;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

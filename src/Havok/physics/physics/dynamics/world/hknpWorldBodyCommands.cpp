@@ -10,6 +10,11 @@
 #include "hkAabb16.h"
 #include <emmintrin.h>
 #include <algorithm>
+#include "shared/ValueBuffer.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpDeactivationState.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1414b2b20
 namespace ns_hkMath_quadAsin_hknpWorldBodyCommands {
@@ -397,7 +402,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -465,7 +469,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -534,7 +537,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -1175,9 +1177,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -1226,13 +1225,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer
@@ -1875,7 +1867,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -1943,7 +1934,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -2012,7 +2002,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -2652,9 +2641,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -2703,13 +2689,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer
@@ -2894,7 +2873,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -2970,7 +2948,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -3047,7 +3024,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -3672,9 +3648,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 class hknpModifierManager
 {
 public:
@@ -3817,13 +3790,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer
@@ -4151,13 +4117,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_hknpBodyId_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -5631,13 +5590,6 @@ bool hknpShape_isMutable(Object* apArg1)
 
 // @f4 0x1414b9250
 namespace ns_hknpDeactivationManager_markIslandForActivation {
-class hkpSolverResults
-{
-public:
-    float m_impulseApplied;       // 0x00
-    float m_internalSolverData;   // 0x04
-};
-
 struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -5742,7 +5694,6 @@ public:
 };
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
-
 
 struct hkSlot;
 template <class P, class I, int B> struct hkPtrAndInt { unsigned long long m_ptrAndInt; };
@@ -6025,16 +5976,6 @@ struct hknpIslandIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 class hknpCollisionCacheRange : public hkBlockStreamBase::Range {};
 struct hknpBodyIdPair;
-
-struct hknpDeactivationState
-{
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 
 class hknpDeactivatedIsland
 {
@@ -6265,13 +6206,6 @@ LocalHashSlot* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(LocalHash
 
 // @f4 0x1414b9620
 namespace ns_hknpDeactivationManager_setBodyDeactivation {
-class hkpSolverResults
-{
-public:
-    float m_impulseApplied;       // 0x00
-    float m_internalSolverData;   // 0x04
-};
-
 struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -6376,7 +6310,6 @@ public:
 };
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
-
 
 struct hkSlot;
 template <class P, class I, int B> struct hkPtrAndInt { unsigned long long m_ptrAndInt; };
@@ -6659,16 +6592,6 @@ struct hknpIslandIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> hknpIslandId;
 class hknpCollisionCacheRange : public hkBlockStreamBase::Range {};
 struct hknpBodyIdPair;
-
-struct hknpDeactivationState
-{
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 
 class hknpDeactivatedIsland
 {

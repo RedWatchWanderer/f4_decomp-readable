@@ -1,6 +1,11 @@
 // Functions of Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141749970
 namespace ns_hkBufferedStreamReader_ctor {
@@ -30,18 +35,8 @@ struct Object2
     virtual void* vf8(Object2*, int);
 };
 
-
 extern unsigned char hkBufferedStreamReader_vftable[];
 void hkBufferedStreamReader_Buffer_ctor(void*, int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -83,19 +78,9 @@ struct Object
     unsigned char m20; // +0x20
 };
 
-
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkBufferedStreamReader_vftable[];
 void hkBufferedStreamReader_Buffer_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -642,27 +627,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkBufferedStreamReader_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -679,27 +643,6 @@ namespace ns_hkSeekableStreamReader_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkSeekableStreamReader_operator_delete(GameObject* object, uint64_t index)
 {
@@ -729,12 +672,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkBufferedStreamReader_dtor(self);
     if (flags & 1) {
@@ -762,12 +699,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

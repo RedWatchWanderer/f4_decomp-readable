@@ -5,6 +5,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+#include "shared/HandleOwner.h"
 
 // @f4 0x142890090
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -378,12 +379,6 @@ unsigned int* ImageSpaceEffectModMenu_lambda_4b4ee6bf_ctor(unsigned int* self, c
 
 // @f4 0x142890aa0
 namespace ns_ImageSpaceEffectModMenu_lambda_4b4ee6bf_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

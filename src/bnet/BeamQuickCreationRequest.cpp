@@ -1,6 +1,7 @@
 // Functions of bnet/BeamQuickCreationRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x1426c1b50
 namespace ns_bnet_BeamQuickCreationRequest_ctor {
@@ -272,11 +273,6 @@ struct BNetResponseData {
     uint8_t pad11[7];
     BNetScopedData data;
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

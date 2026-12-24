@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x14088f050
 namespace ns_CombatBehaviorContextGun_GetDesiredGunState {
@@ -148,12 +149,6 @@ struct CombatHandlePtr
 // The combat behaviour thread running on this thread; only two links of it are read here, by offset.
 class CombatBehaviorThread;
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-
-template <class T>
-class CombatBehaviorContext
-{
-};
 
 // src: PC_PDB_2019 CombatBehaviorContextGun (game/ai/combat/combatbehaviorrangedgun.h)
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>

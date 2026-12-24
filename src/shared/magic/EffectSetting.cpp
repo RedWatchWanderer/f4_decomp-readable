@@ -12,6 +12,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14006e5e0
 namespace ns_EffectSetting_ctor {
@@ -2310,13 +2312,6 @@ bool EffectSetting_lambda_df349516_helper_func_cdecl(void** handle)
 
 // @f4 0x140070840
 namespace ns_EffectSetting_lambda_eb52168d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2337,13 +2332,6 @@ bool EffectSetting_lambda_eb52168d_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140070890
 namespace ns_EffectSetting_lambda_eb52168d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2957,11 +2945,6 @@ TaggedNode* EffectSetting_SoundPair_ctor(TaggedNode* node, int id, void* payload
 
 // @f4 0x1400713e0
 namespace ns_BSSimpleList_EffectSetting_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);

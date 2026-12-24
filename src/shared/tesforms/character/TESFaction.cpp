@@ -16,6 +16,24 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterTable.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1405a42e0
 namespace ns_TESFaction_lambda_3763db3e_ctor {
@@ -72,12 +90,6 @@ unsigned int* TESFaction_lambda_3917b636_ctor(unsigned int* self, const unsigned
 
 // @f4 0x1405a4350
 namespace ns_TESFaction_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -100,15 +112,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1653,11 +1656,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1671,12 +1669,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2607,12 +2599,6 @@ bool TESFaction_lambda_85e97dfd_operator_call(const uint32_t& key, void* const& 
 
 // @f4 0x1405a6720
 namespace ns_TESFaction_lambda_5650a377_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2663,15 +2649,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -2690,13 +2667,6 @@ bool TESFaction_lambda_b10d39e0_operator_call(void* unused, Record** recordSlot)
 
 // @f4 0x1405a6870
 namespace ns_TESFaction_lambda_b10d39e0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2908,21 +2878,6 @@ bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64
 
 // @f4 0x1405a6c20
 namespace ns_BSTScatterTableBase_KillTable_TESNPC_uint {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3044,14 +2999,6 @@ bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashTable* tabl
 
 // @f4 0x1405a6e50
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESNPC_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3070,26 +3017,7 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableKernel(ScatterTabl
 
 // @f4 0x1405a7020
 namespace ns_ConcreteFormFactory_TESFaction_14_ctor {
-class TESForm;
 class TESFaction;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3139,11 +3067,6 @@ Object* RANK_DATA_ctor(Object* self)
 
 // @f4 0x1405a70d0
 namespace ns_BSSimpleList_RANK_DATA_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -3223,26 +3146,7 @@ void BSTScatterTableBase_dtor_TESNPC_uint(Collection* object)
 
 // @f4 0x1405a72b0
 namespace ns_ConcreteFormFactory_TESFaction_14_dtor {
-class TESForm;
 class TESFaction;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3605,17 +3509,6 @@ void* TESFaction_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405a7710
 namespace ns_BSSimpleList_RANK_DATA_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4570,12 +4463,6 @@ void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback callback, vo
 
 // @f4 0x1405a8130
 namespace ns_BSTScatterTableBase_RemoveImpl_TESNPC_uint {
-// Match functor that accepts every entry; the key comparison in
-// ConditionalRemoveAt decides the match on its own. // src: PDB 1.10.155
-struct AlwaysMatchFunctor
-{
-};
-
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void __cdecl BSCRC32_GenerateCRC_uint64(uint32_t* crcOut, uint64_t key, uint32_t init);
 
@@ -4602,22 +4489,6 @@ bool BSTScatterTableBase_RemoveImpl_TESNPC_uint(ScatterTable* self, const void* 
 
 // @f4 0x1405a8190
 namespace ns_BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESNPC_uint(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4656,15 +4527,6 @@ bool BSTScatterTableKernel_SetAt_TESNPC_BSTScatterTableHeapAllocator(HashTable* 
 
 // @f4 0x1405a82e0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESNPC_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESNPC_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESNPC_uint(HashMap* map);
@@ -4807,17 +4669,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESFaction()
 
 // @f4 0x142b6e280
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFaction {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

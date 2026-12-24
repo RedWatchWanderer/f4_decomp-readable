@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <new>
 #include <windows.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141892670
 namespace ns_hkPlaneEquationUtil_findTriPlaneIntersectionPoint {
@@ -568,12 +569,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

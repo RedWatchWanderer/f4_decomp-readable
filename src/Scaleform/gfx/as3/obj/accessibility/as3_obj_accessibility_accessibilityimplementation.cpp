@@ -1,6 +1,8 @@
 // Functions of Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/Counted.h"
+#include "shared/Less.h"
 
 // @f4 0x1423bc480
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_MakeClassTraits {
@@ -518,9 +520,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_AccessibilityImplementation(void* a_first, void* a_last, Less a_pred)
@@ -534,9 +533,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties {
 // Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -1049,11 +1045,6 @@ void ScriptObject::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSel
 
 // @f4 0x1423bce10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -1136,11 +1127,6 @@ void* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_scalar_deleting_d
 
 // @f4 0x1423bcec0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -1260,11 +1246,6 @@ void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_s
 
 // @f4 0x1423bcfb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -1438,11 +1419,6 @@ void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* 
 
 // @f4 0x1423bd0d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -1493,11 +1469,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_de
 
 // @f4 0x1423bd140
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;

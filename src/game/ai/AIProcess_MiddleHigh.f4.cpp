@@ -51,6 +51,8 @@
 #include "AITimeStamp.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include <string.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140e6e8c0
 namespace ns_EquippedItem_LoadGame {
@@ -307,11 +309,6 @@ public:
 };
 
 class TESRace;
-
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 namespace ActorUtils {
     const BSFixedString& GetWeaponBoneName(const TESRace& arRace, BGSEquipIndex aEquipIndex);
@@ -4859,7 +4856,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-
 // src: PDB 1.10.155 (class, virtual slots 0 to 2, the size)
 class IKeywordFormBase
 {
@@ -5188,7 +5184,6 @@ public:
     unsigned char unknown0c4[0x24];
 };
 
-
 // src: PDB 1.10.155 (members, the size, 0x100)
 struct RACE_DATA
 {
@@ -5386,11 +5381,6 @@ namespace AnimationSystemUtils
     };
 }
 
-// src: PDB 1.10.155 (member)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 class PlayerCharacter : public Actor
 {
 };
@@ -5407,7 +5397,6 @@ extern NiPointer<PlayerCharacter> pPlayer_2;
 extern float fAIEscortWaitDistanceInterior_uValue_str;
 // The x-marker form (src: PDB 1.10.155): a .data global the shared map does not name.
 extern TESObjectSTAT* pXMarker;
-
 
 // src: PDB 1.10.155 (class templates over the kit bases: the constructors, the destructor and Clear; the array with a reserve size, the size, 0x20)
 template <class T, class BlockAllocator>
@@ -5536,7 +5525,6 @@ public:
     // src: PC_PDB_2019 0x1403152e0 (the shared map also gives this address another name)
     static bool IsFirstOnly(const TESObjectREFR& arRef);
 };
-
 
 // The mount interaction's spin lock (src: PDB 1.10.155): a .data global the shared map does not name.
 extern BSSpinLock MountNodeCreateLock;
@@ -10941,13 +10929,6 @@ private:
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PDB 1.10.155 (member, the conversion)

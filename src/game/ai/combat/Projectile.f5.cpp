@@ -25,6 +25,8 @@
 #include <immintrin.h>
 #include "Actor.h"
 #include "NiMatrix3.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1049,7 +1051,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -1124,13 +1125,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -1212,12 +1206,6 @@ public:
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
-};
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // name is a guess
 };
 
 class Projectile;

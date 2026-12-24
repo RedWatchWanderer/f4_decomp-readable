@@ -15,6 +15,15 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSIMusicType.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
@@ -25,10 +34,6 @@ public:
   void UnlockWrite();
 };
 extern BSReadWriteLock RadioStateLock;
-class BSIMusicType {
-public:
-  virtual ~BSIMusicType();
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType {};
 
@@ -886,11 +891,6 @@ template <class T> struct BSAutoLockWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-class BSIMusicType {
-public:
-    virtual ~BSIMusicType();
-};
-
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1283,8 +1283,6 @@ extern void BSTScatterTableBase_Rehash_Handles(RadioMap<SoundPair>::Storage *);
 extern unsigned BSSoundHandle_IsValid(const BSSoundHandle *);
 extern unsigned short BGSAudio_QRadioStaticAttackTimeMS();
 extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *, unsigned short);
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 extern BSAudio &BSAudioManager_QInstance();
 extern bool BSAudioManager_GetSoundHandle(BSAudioManager *, BSSoundHandle &,
                           const BSISoundDescriptor &, float, unsigned,
@@ -1477,11 +1475,6 @@ struct ID : public FileID {
 };
 }
 
-class BSISoundOutputModel {
-public:
-    virtual ~BSISoundOutputModel();
-};
-
 class BGSSoundOutputBase {
 public:
     virtual ~BGSSoundOutputBase();
@@ -1491,11 +1484,6 @@ public:
 };
 
 class BGSSoundOutput : public BGSSoundOutputBase, public BSISoundOutputModel {
-};
-
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
 };
 
 class BGSSoundCategoryBase {
@@ -4162,7 +4150,6 @@ public:
     }
 };
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -4185,10 +4172,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -4200,28 +4183,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -4395,7 +4361,6 @@ public:
         this->ForEachImpl(kShim);
     }
 };
-
 
 void RegisterRadioTransmitterImpl(TESObjectREFR& arRef, unsigned int auiFrequency, TESObjectREFR* apRadio, bool abForce);
 

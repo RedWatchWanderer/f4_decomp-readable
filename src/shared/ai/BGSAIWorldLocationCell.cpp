@@ -6,6 +6,10 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <float.h>
+#include "shared/BGSTypedItem.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/ManagedObject.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x140007240
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -79,11 +83,6 @@ class TESObjectCELL;
 
 // Thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
-
-// Saved memory context id.
-struct SavedContext {
-    uint32_t value;
-};
 
 // AI world location: its cell at +8 and a point found in it at +0x10.
 class BGSAIWorldLocationInteriorCell {  // src: RTTI
@@ -363,13 +362,6 @@ bool BGSAIWorldLocationCell_lambda_3d75a571_operator_call(const uint32_t& key, v
 
 // @f4 0x1400076f0
 namespace ns_BGSAIWorldLocationCell_lambda_63166a71_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -390,13 +382,6 @@ bool BGSAIWorldLocationCell_lambda_63166a71_operator_call(void* context, Managed
 
 // @f4 0x140007740
 namespace ns_BGSAIWorldLocationCell_lambda_63166a71_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -606,21 +591,10 @@ void AutoMemContext_dtor(uint32_t* p)
 
 // @f4 0x1400079b0
 namespace ns_BGSAIWorldLocationInteriorCell_dtor {
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-};
-
 class BGSAIWorldLocation : public IAIWorldLocation
 {
 public:
     virtual ~BGSAIWorldLocation();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 // Q14: the game's destructor is the implicit one, which stores no vtable; novtable gives the

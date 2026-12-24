@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1417939a0
 namespace ns_hknpHybridBroadPhaseUtils_buildLeaf {
@@ -472,12 +474,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -504,12 +500,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, Allocator* allocator)
@@ -629,12 +619,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -924,11 +908,6 @@ struct HashTableCopy;
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -997,11 +976,6 @@ struct HashSlotCopy;
 struct HashTableCopy;
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

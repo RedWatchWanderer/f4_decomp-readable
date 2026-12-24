@@ -6,6 +6,9 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/Scratch.h"
 
 // @f4 0x140d1d6c0
 namespace ns_DaysPassed_RegisterSink {
@@ -678,13 +681,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -737,13 +733,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -781,11 +770,6 @@ LocalBSTEventSource* GetEventSource()
 // @f4 0x140d1e790
 namespace ns_HourPassed_NotifyOfHourPassed {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* HourPassed_QEventSource();
 void BSTEventSource_HourPassed_Event_Notify(Manager* manager, Scratch* scratch);
@@ -1465,23 +1449,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1623,23 +1590,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

@@ -14,6 +14,10 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140669d20
 namespace ns_BSFaceGenBinaryFile_lambda_3917b636_ctor {
@@ -27,12 +31,6 @@ unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x140669d30
 namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -55,15 +53,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -360,12 +349,6 @@ unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const
 
 // @f4 0x14066a3d0
 namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -390,15 +373,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -417,13 +391,6 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call(void* unused, Record** re
 
 // @f4 0x14066a4b0
 namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

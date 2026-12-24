@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/CFilter.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -500,12 +502,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
-
 namespace hknpMotionPropertiesId {
     enum Preset {
         STATIC = 0,
@@ -938,13 +934,6 @@ bool RagDollData_lambda_494d5d28_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x1401e4300
 namespace ns_RagDollData_lambda_5ecd2605_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -965,13 +954,6 @@ bool RagDollData_lambda_5ecd2605_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1401e4350
 namespace ns_RagDollData_lambda_5ecd2605_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

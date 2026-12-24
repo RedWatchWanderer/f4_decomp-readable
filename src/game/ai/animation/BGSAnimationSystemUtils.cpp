@@ -14,15 +14,21 @@
 #include "BSTArray_inst.h"
 #include <utility>
 #include <cstdint>
+#include "shared/ArenaPage.h"
+#include "shared/BlockPool.h"
+#include "shared/Collector.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
 
 // @f4 0x140f90250
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -45,13 +51,6 @@ bool BGSAnimationSystemUtils_lambda_3917b636_operator_call(HandleOwner* owner, v
 
 // @f4 0x140f902a0
 namespace ns_BGSAnimationSystemUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -780,12 +779,6 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void*
 
 // @f4 0x140f92190
 namespace ns_BGSAnimationSystemUtils_RunActionOnActor_bool {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor(FixedString* string, const char* text) throw();
 void BSFixedString_dtor(FixedString* string) throw();
 
@@ -2338,13 +2331,6 @@ bool BGSAnimationSystemUtils_lambda_6c67acd5_operator_call(unsigned int* apValue
 
 // @f4 0x140f94d80
 namespace ns_BGSAnimationSystemUtils_lambda_cbe5b994_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2365,13 +2351,6 @@ bool BGSAnimationSystemUtils_lambda_cbe5b994_operator_call(void* context, Manage
 
 // @f4 0x140f94dd0
 namespace ns_BGSAnimationSystemUtils_lambda_cbe5b994_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2417,12 +2396,6 @@ bool BGSAnimationSystemUtils_lambda_8e3da3d6_helper_func_cdecl(void* entry)
 
 // @f4 0x140f94ee0
 namespace ns_BGSAnimationSystemUtils_lambda_d422b52e_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2527,11 +2500,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4091,25 +4059,6 @@ ChunkQueue::~ChunkQueue() {
 
 // @f4 0x140f970b0
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -5167,12 +5116,6 @@ uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(uint6
 
 // @f4 0x140f98590
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -6982,23 +6925,6 @@ void BSTObjectArena_RemoveHeadPage_BGSBehaviorRootData(BlockQueue* queue, bool r
 
 // @f4 0x140f99e40
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -7110,24 +7036,6 @@ void* BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier(Queu
 
 // @f4 0x140f99ff0
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)

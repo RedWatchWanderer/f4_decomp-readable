@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c44370
 namespace ns_PipboyStatusData_ctor {
@@ -15,7 +16,6 @@ inline void* HeapAllocate(size_t size)
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-struct PipboyObject;
 // Pipboy value base (constructor not named in the symbols).
 class PipboyValue_ctor_ {
 public:
@@ -45,14 +45,6 @@ public:
 };
 void PipboyArray_CreateElement_float(PipboyArray_ctor_* array, float value);
 void PipboyObject_AddMember(PipboyObject* object, const BSFixedString& name, void* value);
-
-struct PipboyDataGroupArg_PipboyDataGroup_ctor;
-class PipboyDataGroup {
-public:
-    PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
-    virtual ~PipboyDataGroup();
-    char groupData[0x90];
-};
 
 template <class Event> struct BSTEventSource;
 template <class Event> class BSTEventSink {

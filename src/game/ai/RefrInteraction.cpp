@@ -15,6 +15,13 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <windows.h>
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/Collector.h"
+#include "shared/FactoryCreator.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140f1c550
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -31,13 +38,6 @@ bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140f1c5a0
 namespace ns_RefrInteraction_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -662,7 +662,6 @@ struct ActionEventName : BSFixedString {
     ActionEventName() throw() { BSFixedString_ctor(this); }
     ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
-class BGSAction;
 class ActorState;
 class ActionQueue;
 class BGSAnimationSequencer;
@@ -725,11 +724,6 @@ class TESActionData : public BGSActionData {
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-  public:
-    char formData[32];
-    BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 enum SIT_SLEEP_STATE { Sitting = 3 };
@@ -914,7 +908,6 @@ struct ActionEventName : BSFixedString {
   ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
-class BGSAction;
 class ActorState;
 class ActionQueue;
 class BGSAnimationSequencer;
@@ -979,11 +972,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 enum SIT_SLEEP_STATE { Standing, SitExit = 4, SleepExit = 8 };
@@ -2094,13 +2082,6 @@ bool RefrInteraction_lambda_87dad9ef_helper_func_cdecl(void* entry)
 
 // @f4 0x140f1dfa0
 namespace ns_RefrInteraction_lambda_9ba70e48_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2121,13 +2102,6 @@ bool RefrInteraction_lambda_9ba70e48_operator_call(void* context, ManagedObject*
 
 // @f4 0x140f1dff0
 namespace ns_RefrInteraction_lambda_9ba70e48_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2148,12 +2122,6 @@ bool RefrInteraction_lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140f1e0d0
 namespace ns_RefrInteraction_lambda_2643dc39_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2194,11 +2162,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2508,13 +2471,6 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 namespace ns_BSTCreateFactoryManager_Create_RefrInteraction {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_RefrInteraction();
 FactoryCreator* BSTFactoryManager_GetFactory_RefrInteraction(FactoryManager* manager, const BSFixedString& name);
@@ -2869,17 +2825,6 @@ void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
 
 // @f4 0x142be4c10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

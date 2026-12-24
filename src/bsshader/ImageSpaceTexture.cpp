@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "shared/Texture.h"
 
 // @f4 0x1428cd910
 namespace ns_ImageSpaceTexture_dtor {
@@ -1805,13 +1806,6 @@ void BSGraphics_Renderer_SetCSTextureMode(Renderer*, uint32_t slot, uint32_t col
 
 // @f4 0x1428cdfb0
 namespace ns_BSGraphics_Renderer_SetVSTexture {
-// A texture: the GPU resource first, its address mode byte at +0x3c.  src: reasoned name
-struct Texture {
-    void* resource;
-    char unknown008[0x34];
-    uint8_t addressMode;
-};
-
 // The renderer's cached pipeline state (the part for one shader stage).  src: reasoned name
 struct RendererState {
     char unknown000[0x4];

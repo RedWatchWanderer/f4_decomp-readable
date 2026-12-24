@@ -10,6 +10,9 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/CallbackBase.h"
+#include "shared/CallbackMove.h"
+#include "shared/DeleterPtrStub.h"
 
 // @f4 0x1425dc180
 namespace ns_bnet_CallbackBind_ctor_CMS {
@@ -491,14 +494,6 @@ void BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo(BSPlatform::BSAsy
 
 // @f4 0x1425dc900
 namespace ns_bnet_Callback_dtor_CMS {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -1251,26 +1246,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
-
 struct CallbackBind {
     void* vftable;
     long long m_id;
@@ -1847,30 +1822,6 @@ bnet_UniquePtr_dtor_Status_ExtServerStatusResult_HttpResponseInfo LocalCallbackB
 
 // @f4 0x1425dd6a0
 namespace ns_bnet_Callback_MoveData_CMS {
-// src: PC_PDB_2019 0x1425dd6a0
-// A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
-// (pointer and custom deleter moved into a local, released through the deleter, destructor runs it once more on
-// null), then returns a reference to the owned pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {

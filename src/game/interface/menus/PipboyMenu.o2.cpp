@@ -6,6 +6,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
 
 // @f4 0x140b97010
 namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
@@ -207,21 +213,6 @@ bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* bu
 
 // @f4 0x140b971f0
 namespace ns_BSTScatterTableBase_KillTable_ushort_char {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -510,13 +501,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_char {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -537,23 +521,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_char(OwnedObject* object,
 // @f4 0x140b97920
 namespace ns_PipboyMenu_scalar_deleting_dtor {
 extern "C" void PipboyMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -1657,17 +1624,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyMenu()
 
 // @f4 0x142bcf0b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

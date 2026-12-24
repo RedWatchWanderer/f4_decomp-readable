@@ -24,6 +24,7 @@
 #include <math.h>
 #include <new>
 #include "TESForm.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140e4ac30
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -471,10 +472,6 @@ public:
 extern int Actor_GetActorAggression(Actor *);
 struct ProjectileHandle {
   void *ptr;
-};
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/ReferenceHandle.h"
 
 // @f4 0x1405e3b80
 namespace ns_TESQuest_lambda_650bd8fc_operator_call {
@@ -37,11 +38,6 @@ struct NiPointer {
     }
 
     T* pointer;
-};
-
-// src: reasoned name from the reference lookup
-struct ReferenceHandle {
-    uint32_t value;
 };
 
 // src: reasoned names from the reference comparison

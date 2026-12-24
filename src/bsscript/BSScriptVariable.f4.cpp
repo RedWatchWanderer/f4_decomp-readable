@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x1426ef070
 namespace ns_BSScript_Variable_FromString {
@@ -19,11 +21,6 @@ public:
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 struct ScriptTypeInfo
 {
@@ -1346,14 +1343,6 @@ void BSScript::Variable::Cleanup()
 // @f4 0x1426f0ad0
 namespace ns_BSScript_Variable_ClearIfRefTo {
 // src: PC_PDB_2019 0x1426f0ad0
-
-// src: PC_PDB_2019 (class name)
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {

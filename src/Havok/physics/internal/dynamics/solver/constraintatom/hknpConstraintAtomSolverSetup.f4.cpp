@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x1418f6f30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -71,7 +74,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
 struct hknpCollisionCache;
@@ -97,7 +99,6 @@ namespace hknpConstraintAtomSolverSetup {
     struct ConstraintStates;
 }
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -146,7 +147,6 @@ class hknpShapeManager;
 struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
@@ -194,9 +194,6 @@ namespace hknpConstraintAtomSolverSetup {
         hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_constraintId;
     };
 }
-struct hknpConstraintIdDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
     hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -846,12 +843,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-// Havok/physics/physics/dynamics/simulation/hknpsimulation.h:22  (size 0x8)
-class hknpSimulation
-{
-public:
-    virtual ~hknpSimulation();   // the vptr at 0 (declared only)
-};
 // Havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h:24  (size 0x28)
 class hknpSpaceSplitter : public hkBaseObject
 {
@@ -862,11 +853,6 @@ public:
     hkPadSpu<int> m_numGridCells;
     hkPadSpu<int> m_numLinks;
     __forceinline static int getLinkIdx(int cellA, int cellB);
-};
-class hknpBroadPhase
-{
-public:
-    virtual ~hknpBroadPhase();   // the vptr at 0 (declared only)
 };
 namespace hkBlockStreamBase {
     class Range
@@ -1503,7 +1489,6 @@ public:
     struct SortData32;
     static void sort32(hkRadixSort::SortData32 * data, int numObjects, hkRadixSort::SortData32 * buffer);   // callee 0x1419df6b0
 };
-
 
 typedef hkHandle<unsigned short,65535,hknpIslandIdDiscriminant> hknpIslandId;
 typedef hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> hknpConstraintId;

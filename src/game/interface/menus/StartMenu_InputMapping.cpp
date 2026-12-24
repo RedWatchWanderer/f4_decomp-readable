@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTArrayIterator.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140bbf720
 namespace ns_StartMenuBase_SendInputMappings {
@@ -229,13 +231,6 @@ bool StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140bbfdd0
 namespace ns_StartMenu_InputMapping_lambda_4b7e0253_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -256,13 +251,6 @@ bool StartMenu_InputMapping_lambda_4b7e0253_operator_call(void* context, Managed
 
 // @f4 0x140bbfe20
 namespace ns_StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -752,23 +740,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

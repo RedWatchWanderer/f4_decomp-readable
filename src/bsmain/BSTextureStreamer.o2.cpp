@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/BSTSmallIndexScatterTableUtil.h"
 
 // @f4 0x141cb1ed0
 namespace ns_BSTextureIndex_Index_ctor {
@@ -30,7 +31,6 @@ public:unsigned int uiWriterThread;
  volatile unsigned int uiLock;
  BSReadWriteLock();
 };
-struct BSTSmallIndexScatterTableUtil {};
 extern unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA[2];
 template<class T,class Access>struct BSTSmallIndexScatterTableTraits {typedef Access AccessType;};
 template<class Traits>class BSTSmallIndexScatterTable:public BSTSmallIndexScatterTableUtil,public Traits::AccessType {

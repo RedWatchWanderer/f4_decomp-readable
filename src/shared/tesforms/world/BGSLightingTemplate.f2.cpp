@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/BGSLightingTemplate in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1403791f0
 namespace ns_BGSLightingTemplate_Load {
@@ -40,14 +41,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -192,7 +185,6 @@ public:
 
     uint8_t pad08[0x10 - 0x08];
 };
-
 
 // src: symbol map (BGSDirectionalAmbientLightingColors::Load)
 class BGSDirectionalAmbientLightingColors

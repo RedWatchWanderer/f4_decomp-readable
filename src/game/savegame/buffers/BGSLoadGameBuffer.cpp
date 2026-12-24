@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d069a0
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -387,16 +388,6 @@ namespace BSUtilities
 float BSUtilities_ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
 }
 
-class ScrapHeap;
-
-class BGSSaveLoadScrapBuffer
-{
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
-
 class BGSLoadGameBuffer
 {
 public:
@@ -549,16 +540,6 @@ namespace BSUtilities
 {
 float ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
 }
-
-class ScrapHeap;
-
-class BGSSaveLoadScrapBuffer
-{
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
 
 class NiQuaternion
 {

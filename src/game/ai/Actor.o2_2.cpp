@@ -21,6 +21,22 @@
 #include <emmintrin.h>
 #include <type_traits>
 #include "TESForm.h"
+#include "shared/Collector.h"
+#include "shared/CombatEventT.h"
+#include "shared/Descriptor.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/PointerList.h"
+#include "shared/PointerPair.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterTable.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x140dc9270
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -2606,12 +2622,6 @@ BSContainer::ForEachResult ActorInventoryFunctor::operator()(const BGSInventoryI
 
 // @f4 0x140dcda80
 namespace ns_Actor_lambda_8e1bfec2_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2711,13 +2721,6 @@ bool Actor_lambda_f5c3c0d7_helper_func_cdecl(void* apArg)
 
 // @f4 0x140dcdd80
 namespace ns_Actor_lambda_68cc3d28_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2738,13 +2741,6 @@ bool Actor_lambda_68cc3d28_operator_call(void* context, ManagedObject* const& ob
 
 // @f4 0x140dcddd0
 namespace ns_Actor_lambda_68cc3d28_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2765,13 +2761,6 @@ bool Actor_lambda_68cc3d28_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140dcde30
 namespace ns_Actor_lambda_911643c5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2792,13 +2781,6 @@ bool Actor_lambda_911643c5_operator_call(void* context, ManagedObject* const& ob
 
 // @f4 0x140dcde80
 namespace ns_Actor_lambda_911643c5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2869,12 +2851,6 @@ bool Actor_lambda_cd53a065_helper_func_cdecl(void* apArg)
 
 // @f4 0x140dce000
 namespace ns_Actor_lambda_16bf7479_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4242,11 +4218,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -6051,10 +6022,6 @@ uint32_t Find_TESPackage_ArrayEqualFunctor(const PointerArray* array, void* cons
 
 // @f4 0x140dd17e0
 namespace ns_Find_TESPackage_BSScrapArrayAllocator_TESPackage {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -6154,11 +6121,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_01f7d51f(Elem
 
 // @f4 0x140dd1ae0
 namespace ns_BGSInventoryList_ForEach_lambda_01f7d51f {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -6191,20 +6153,6 @@ void Collection::BGSInventoryList_ForEach_lambda_01f7d51f(void* argument)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0a6c9c52 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_c3b4a79b_lambda_cb57c1df(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0a6c9c52(PointerList* list, MatchContext* context) {
@@ -7214,11 +7162,6 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e78
 
 // @f4 0x140dd2440
 namespace ns_BGSInventoryList_ForEach_lambda_2a1e788c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -7775,11 +7718,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_346f0c03(Elem
 
 // @f4 0x140dd27f0
 namespace ns_BGSInventoryList_ForEach_lambda_346f0c03 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8057,11 +7995,6 @@ ForEachResult InventoryItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocato
 
 // @f4 0x140dd2a30
 namespace ns_BGSInventoryList_ForEach_lambda_3d1c463c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -8482,11 +8415,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_982407ef(Item
 
 // @f4 0x140dd2fe0
 namespace ns_BGSInventoryList_ForEach_lambda_982407ef {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10194,11 +10122,6 @@ uint32_t ElementArray::BSTArray_ForEach_EquipActorOutfitItemsFunctor(Visitor* vi
 
 // @f4 0x140dd4240
 namespace ns_BGSInventoryList_ForEach_EquipActorOutfitItemsFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10287,11 +10210,6 @@ int32_t BSTArray_ForEach_FindObjRefIDFunctor(FindArray* self, FindArgs* args)
 
 // @f4 0x140dd4330
 namespace ns_BGSInventoryList_ForEach_FindObjRefIDFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10634,11 +10552,6 @@ int BSTArray_ForEach_GetBestFoodItemFunctor(PairArray* self, Actor** out)
 
 // @f4 0x140dd44c0
 namespace ns_BGSInventoryList_ForEach_GetBestFoodItemFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10804,11 +10717,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x140dd45d0
 namespace ns_BGSInventoryList_ForEach_HasObjectsFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10961,11 +10869,6 @@ uint32_t BSTArray_ForEach_PutItemInReferenceFunctor(EntryArray* entries, void* c
 
 // @f4 0x140dd4760
 namespace ns_BGSInventoryList_ForEach_PutItemInReferenceFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -14011,17 +13914,6 @@ int AIProcess_ForEachEquippedItem_lambda_6c638dbb(Owner* self, uint8_t kind)
 
 // @f4 0x140dd77d0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_89d643fa {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14139,17 +14031,6 @@ int CollectEntriesOfType(void* owner, uint8_t type, TypedEntrySink* sink)
 
 // @f4 0x140dd7960
 namespace ns_AIProcess_ForEachEquippedItem_lambda_916f0b18 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14506,17 +14387,6 @@ int Owner::AIProcess_ForEachEquippedItem_lambda_db9b5a7e(uint8_t type)
 
 // @f4 0x140dd7f00
 namespace ns_AIProcess_ForEachEquippedItem_lambda_e166874b {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14552,17 +14422,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_e166874b(void* object, FlagValue f
 
 // @f4 0x140dd80a0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f3301b1a {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14598,17 +14457,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_f3301b1a(void* object, FlagValue f
 
 // @f4 0x140dd8150
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f6a63d52 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -18160,12 +18008,6 @@ struct Singleton
     uint8_t unknown010;
 };
 
-struct Descriptor
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
 extern Singleton* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 extern Descriptor* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent[];
@@ -18215,10 +18057,6 @@ public:
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
-template <class T>
-class CombatEventT {
-};
 
 class CombatAnimationEvent : public CombatEventT<CombatAnimationEvent> {
 public:
@@ -18354,11 +18192,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_CombatPathMovementMessage[];
@@ -18505,11 +18338,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageActivateDoor[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor(void*, Object*);
@@ -18640,11 +18468,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageActorCollision[];
@@ -18779,11 +18602,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageApproachingDoor[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor(void*, Object*);
@@ -18914,11 +18732,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageBlocked[];
@@ -19053,11 +18866,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageFreezeDirection[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection(void*, Object*);
@@ -19190,11 +18998,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageJump[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump(void*, Object*);
@@ -19325,11 +19128,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageNewPath[];
@@ -19475,11 +19273,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePathComplete[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete(void*, Object*);
@@ -19621,11 +19414,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePathFailed[];
@@ -19771,11 +19559,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePlayIdle[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle(void*, Object*);
@@ -19908,11 +19691,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageSetStaticPath[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath(void*, Object*);
@@ -20043,11 +19821,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageUpdateRequestImmediate[];
@@ -20193,11 +19966,6 @@ struct Object5
     Object5() {}
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToLocation[];
 __declspec(noalias) char BSTScatterTableKernel_SetAt_Actor(Object5*, void*, int, void*, void*, void*);
 void* ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation(void*, Object*);
@@ -20328,11 +20096,6 @@ struct Object5
     void* m198;
     __forceinline Object5(const Object5& rhs_) { m198 = (&rhs_.m198)[0]; memcpy(pad0, (&rhs_.pad0)[0], sizeof(pad0)); }
     Object5() {}
-};
-
-struct NoOpFunctor
-{
-    uint8_t dummy;
 };
 
 extern unsigned char ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToMultiple[];
@@ -20653,14 +20416,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 
 // @f4 0x140ddda40
 namespace ns_BSTScatterTableBase_SetAtImpl_Actor {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSResponse(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_Actor_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -20679,21 +20434,6 @@ void BSTScatterTableBase_SetAtImpl_Actor(ScatterTable* table, const uint64_t* ke
 
 // @f4 0x140dddb00
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_64299df6 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int Actor_lambda_64299df6_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -20840,21 +20580,6 @@ uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_7144bcd0(NiAVObject* object,
 
 // @f4 0x140dddca0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int Actor_lambda_b5b5fd7d_operator_call(TraversalVisitor* visitor, TraversalNode* node);

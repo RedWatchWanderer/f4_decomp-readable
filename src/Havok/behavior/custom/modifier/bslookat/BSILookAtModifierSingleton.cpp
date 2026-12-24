@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141720f70
 namespace ns_BSILookAtModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSILookAtModifierSingleton_vftable[];
 
 DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)

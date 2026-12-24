@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c3b3b0
 namespace ns_NiKeyframeManager_LinkObject {
@@ -486,13 +487,6 @@ void Object::NiKeyframeManager_dtor()
 
 // @f4 0x141c3b9b0
 namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

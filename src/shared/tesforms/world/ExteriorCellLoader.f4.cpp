@@ -6,6 +6,9 @@
 #include "TESForm.h"
 #include "BSReadWriteLock.h"
 #include "Setting.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140391390
 namespace ns_CellLoaderTask_ctor_int {
@@ -1007,12 +1010,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (namespace, the generators and the CRC templates over them)
-template <int TypeValue>
-struct BSIntToType
-{
-};
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiInit);
@@ -1143,11 +1140,6 @@ public:
 
 // a .data global with no name in the shared map: the IO manager (pIOManager, src: PDB 1.10.155)
 extern IOManager* pIOManager_2;
-
-// src: PDB 1.10.155 (struct BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TLookup, class TStored, class TKVStorage>
 struct BSTScatterTableEntry
@@ -2543,11 +2535,6 @@ struct lambda_67051cf450bbd97d8509da78b2530e03
     }
 };
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2562,12 +2549,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 04
     BSTScatterTableEntry* pNext;    // 08
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,KVStorage,HashPolicy,Allocator,8>)

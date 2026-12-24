@@ -12,6 +12,27 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/Collector.h"
+#include "shared/Counts.h"
+#include "shared/EntryFilter.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14126f220
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -28,13 +49,6 @@ bool FavoritesMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x14126f270
 namespace ns_FavoritesMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -924,21 +938,12 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 // A set entry: the key is also the value.
 template <class Key, class Value, class Policy>
 struct BSTScatterTableEntry
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Policy, class HashPolicy, class Allocator, unsigned int N>
@@ -2699,12 +2704,6 @@ int Equipper::FavoritesMenu_lambda_91747953_operator_call(Source* source)
 
 // @f4 0x141272a80
 namespace ns_FavoritesMenu_lambda_f02355a9_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2753,13 +2752,6 @@ bool FavoritesMenu_lambda_88ae3bb1_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x141272c10
 namespace ns_FavoritesMenu_lambda_41840e23_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2780,13 +2772,6 @@ bool FavoritesMenu_lambda_41840e23_operator_call(void* context, ManagedObject* c
 
 // @f4 0x141272c60
 namespace ns_FavoritesMenu_lambda_41840e23_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2832,13 +2817,6 @@ bool FavoritesMenu_lambda_71b9b4ca_helper_func_cdecl(void* entry)
 
 // @f4 0x141272d50
 namespace ns_FavoritesMenu_lambda_af817ee8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2859,13 +2837,6 @@ bool FavoritesMenu_lambda_af817ee8_operator_call(void* context, ManagedObject* c
 
 // @f4 0x141272da0
 namespace ns_FavoritesMenu_lambda_af817ee8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2886,7 +2857,6 @@ bool FavoritesMenu_lambda_af817ee8_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x141272e20
 namespace ns_FavoritesMenu_lambda_e07637ce_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int FavoritesMenu_lambda_e07637ce_operator_call(const EntryFilter* self, const void* const* entry)
@@ -2922,11 +2892,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3134,7 +3099,6 @@ class BGSConstructibleObject : public TESForm
 {
 };
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -3157,10 +3121,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3172,28 +3132,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -4165,21 +4108,6 @@ void BSTScatterTableBase_KillTable_BGSConstructibleObject_BSTSetKeyValuePolicy(E
 
 // @f4 0x141273a70
 namespace ns_BSTScatterTableBase_KillTable_FavoritesMenu {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4413,14 +4341,6 @@ bool BSTScatterTableKernel_SetAt_FavoritesMenu(HashTable* table, HashEntry* entr
 
 // @f4 0x141273e90
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSConstructibleObject_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4439,14 +4359,6 @@ void BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BSTSetKeyValuePolicy_B
 
 // @f4 0x141273f20
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_FavoritesMenu {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_FavoritesMenu(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_FavoritesMenu(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4718,11 +4630,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -4911,13 +4818,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -4961,23 +4861,6 @@ void* FavoritesManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141274b00
 namespace ns_FavoritesMenu_scalar_deleting_dtor {
 extern "C" void FavoritesMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -5128,12 +5011,6 @@ void BSTScatterTableHeapAllocator_Deallocate_FavoritesMenu(void*, void* block)
 
 // @f4 0x141274f80
 namespace ns_BSTScatterTableKernel_GetAt_FavoritesMenu_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5436,23 +5313,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5728,12 +5588,6 @@ void* UserEvents_QQuickkey4()
 
 // @f4 0x141275a30
 namespace ns_UserEvents_QQuickkey5 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t UserEvents_QQuickkey5_local_static_guard;
 extern FixedString UserEvents_QQuickkey5_Quickkey5Str;
 
@@ -5857,12 +5711,6 @@ void* UserEvents_QQuickkeyDown()
 
 // @f4 0x141275c70
 namespace ns_UserEvents_QQuickkeyLeft {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t UserEvents_QQuickkeyLeft_local_static_guard;
 extern FixedString UserEvents_QQuickkeyLeft_QuickkeyLeftStr;
 
@@ -6128,12 +5976,6 @@ namespace ns_BSTScatterTableKernel_Remove_BGSConstructibleObject_BSTSetKeyValueP
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSConstructibleObject_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -6148,12 +5990,6 @@ bool BSTScatterTableKernel_Remove_BGSConstructibleObject_BSTSetKeyValuePolicy(Sc
 namespace ns_BSTScatterTableKernel_Remove_TESBoundObject_BSTScatterTableDefaultKVStorage {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESBoundObject_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -6312,13 +6148,6 @@ bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BSTSetKeyValuePolicy_BST
 
 // @f4 0x1412763c0
 namespace ns_BSTScatterTableKernel_SetAt_FavoritesMenu_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -6638,17 +6467,6 @@ void init_bhkConvert_vHk2BSScaleSC_FavoritesMenu()
 
 // @f4 0x142bf1850
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FavoritesMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

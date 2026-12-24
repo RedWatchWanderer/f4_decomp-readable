@@ -15,6 +15,13 @@
 #include <stdint.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/RefObj.h"
+#include "shared/RefStub.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x14147a360
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call {
@@ -1358,13 +1365,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptDistanc
 
 // @f4 0x14147c790
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_f533da2b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1385,13 +1385,6 @@ bool BGSGameScriptDistanceEventHandler_lambda_f533da2b_operator_call(void* conte
 
 // @f4 0x14147c7e0
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_f533da2b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2568,15 +2561,6 @@ void PointerArray::ReleaseElements()
 
 // @f4 0x14147e1a0
 namespace ns_BSTThreadScrapFunction_dtor_DistanceEventData {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2739,15 +2723,6 @@ void std_Func_class_dtor_DistanceEventData(OwnerBlock239D* self)
 
 // @f4 0x14147e2f0
 namespace ns_std_function_dtor_float {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3462,16 +3437,6 @@ void Impl::BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_GetErrorMsg(
 
 // @f4 0x14147eb90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -3572,10 +3537,6 @@ void BSTSmartPointerGameScript_Internal_DistanceEventDataBSTSmartPointerIntrusiv
 
 // @f4 0x14147ee70
 namespace ns_BSTArray_Remove_DistanceEventData {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct Arr {
     RefObj** data;
     uint32_t capacity;
@@ -3738,10 +3699,6 @@ Iterator Array::BSTArray_RemoveFast_GameScript_Internal_DistanceEventData_BSTArr
 
 // @f4 0x14147f040
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_DistanceEventData_BSTSmartPointerIntrusiveRefCount_uint {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct Arr {
     RefObj** data;
     uint32_t capacity;
@@ -4539,19 +4496,6 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptDistanceEventHandler()
 
 // @f4 0x142bfbbf0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptDistanceEventHandler {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

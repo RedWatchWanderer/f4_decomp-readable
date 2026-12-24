@@ -23,6 +23,8 @@
 #include "NiPoint3A.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/INavmeshSearchFilterSet.h"
+#include "shared/NavmeshSearchEdgeLengthFilter.h"
 
 // @f4 0x14248d0a0
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
@@ -369,12 +371,6 @@ struct NavmeshSearchTriangleFlagFilter {
 };
 struct NavmeshSearchAvoidNodeFilter {
   NiPointer<BSPathingAvoidNodeArray> spAvoidNodes;
-};
-struct NavmeshSearchEdgeLengthFilter {
-  float fMaxEdgeLength;
-};
-struct INavmeshSearchFilterSet {
-  virtual ~INavmeshSearchFilterSet();
 };
 struct BSNavmeshSearchFilters : INavmeshSearchFilterSet {
   BSNavmeshSearchFilters(const BSPathingRequest& arRequest, const BSScrapArray<const BSNavmeshInfo*>& arHighLevelSolution,

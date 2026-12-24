@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkSubString.h"
 
 // @f4 0x1417ed050
 namespace ns_Reader_dtor_hkXmlTagfileReader {
@@ -194,13 +197,6 @@ namespace ns_Reader_getString {
 // src: PC_PDB_2019 0x1417ed900
 // `anonymous namespace'::Reader::_getString(hkSubString const& text)
 // Returns the interned copy of the text, adding it to the reader's string cache the first time.
-
-// src: PDB 1.10.155
-struct hkSubString
-{
-    const char* m_start;
-    const char* m_end;
-};
 
 // src: PDB 1.10.155
 class hkMemoryAllocator
@@ -950,14 +946,8 @@ template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkParserBuffer;
 class hkStreamReader;
-struct hkStringMapOperations;
 class hkXmlLexAnalyzer;
 class hkXmlStreamParser;
-
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>
@@ -1109,12 +1099,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectImpl.h

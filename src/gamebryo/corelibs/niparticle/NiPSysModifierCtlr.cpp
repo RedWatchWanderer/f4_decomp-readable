@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <stddef.h>
 #include <new>
+#include "shared/HashEntry.h"
 
 // @f4 0x141c647e0
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -400,14 +401,6 @@ void NiPSysModifierCtlr_GetCtlrID(Object* apArg1)
 
 // @f4 0x141c64a30
 namespace ns_NiPSysModifierCtlr_ProcessClone {
-// One 0x18-byte entry of a pointer-keyed hash table: the key, the value it maps
-// to and the next entry of the same bucket chain.  src: reasoned name
-struct HashEntry {
-    uint64_t key;     // 0x00
-    uint64_t value;   // 0x08
-    HashEntry* next;  // 0x10
-};
-
 // The hash table the lookup walks: the bucket count, the end of every chain and
 // the bucket array.  src: reasoned name
 struct HashTable {

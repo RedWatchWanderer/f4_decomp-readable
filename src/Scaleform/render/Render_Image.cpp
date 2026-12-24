@@ -5,6 +5,8 @@
 #include <windows.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/ArrData.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142137430
 namespace ns_Scaleform_Alg_Max_unsigned_long {
@@ -267,11 +269,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Image_ctor(ObjectSlot* slot, Object* 
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureCache_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextureCache_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -284,11 +281,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextureCache_ctor(ObjectSlot* slot, v
 // @f4 0x142137650
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManagerLocks_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextureManagerLocks_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -7020,12 +7012,6 @@ namespace Scaleform
 
 // @f4 0x14213c420
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextureFormat {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextureFormat(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -7042,12 +7028,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x14213c480
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_72_4 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_72_4(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

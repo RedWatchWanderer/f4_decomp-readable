@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <atomic>
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c1fc00
 namespace ns_NiTransformInterpolator_CreateClone {
@@ -1112,13 +1113,6 @@ void NiTransformInterpolator_dtor(Object* apThis)
 
 // @f4 0x141c20c80
 namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -16,6 +16,16 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/ArrayCount.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/Interface.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiTMapItem.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1405a9f10
 namespace ns_TESIdleManager_lambda_3763db3e_ctor {
@@ -72,12 +82,6 @@ unsigned int* TESIdleManager_lambda_3917b636_ctor(unsigned int* self, const unsi
 
 // @f4 0x1405a9f80
 namespace ns_TESIdleManager_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -100,15 +104,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -845,16 +840,6 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(const TESObjectREFR& arObjectToF
 namespace ns_TESIdleManager_GetIdleAnimRoot_char {
 class IDLE_ANIM_ROOT;
 
-// src: Gamebryo (NiTMapItem)
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
-
 // src: Gamebryo (NiTMapBase: hashing and key comparison are virtual)
 template <class TKEY, class TVAL>
 class NiTMapBase
@@ -930,15 +915,6 @@ struct IDLE_ANIM_ROOT
 {
     char pad00[0x20];
     NiFormArray LooseIdleArray;         // 0x20
-};
-
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;               // 0x00
-    TKEY m_key;                         // 0x08
-    TVAL m_val;                         // 0x10
 };
 
 template <class TKEY, class TVAL>
@@ -1842,12 +1818,6 @@ int TESIdleManager_lambda_75c70356_operator_call(Context* context, Input* item)
 
 // @f4 0x1405abed0
 namespace ns_TESIdleManager_lambda_f68f9d9b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1888,15 +1858,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1915,13 +1876,6 @@ bool TESIdleManager_lambda_db9e3c93_operator_call(void* unused, Record** recordS
 
 // @f4 0x1405ac030
 namespace ns_TESIdleManager_lambda_db9e3c93_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2162,10 +2116,6 @@ int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t star
 
 // @f4 0x1405ac5e0
 namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -2819,11 +2769,6 @@ void IDLE_ANIM_ROOTPtrArrayScrap::BSScrapArray_IDLE_ANIM_ROOT_dtor()
 
 // @f4 0x1405acdd0
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2966,11 +2911,6 @@ extern "C" void IDLE_ANIM_ROOT_dtor(NiTLargeArray* self)
 
 // @f4 0x1405ad0d0
 namespace ns_BSContainer_ArrayElementDeleter_TESIdleForm_operator_call {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -4176,19 +4116,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESIdleManager()
 
 // @f4 0x142b6e3c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESIdleManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

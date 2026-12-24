@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x141edf850
 namespace ns_hkbHandIkControlsModifier_deactivate {
@@ -220,27 +224,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -393,11 +376,6 @@ void hkArrayBase<hkbHandIkControlsModifier::Hand>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x141ee0a60
 namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

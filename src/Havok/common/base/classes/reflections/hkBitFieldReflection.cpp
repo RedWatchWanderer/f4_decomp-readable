@@ -3,6 +3,10 @@
 #include <stdint.h>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/HeapAlloc.h"
+#include "shared/TlsAlloc.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141de64f0
 namespace ns_hkBitField_staticClass {
@@ -44,13 +48,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void cleanupLoadedObjecthkBitField(ValueBuffer* buffer)
@@ -612,31 +609,11 @@ namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -660,31 +637,11 @@ namespace ns_hkBitFieldBase_scalar_deleting_dtor_hkOffsetBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -786,31 +743,11 @@ namespace ns_hkBitField_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -834,31 +771,11 @@ namespace ns_hkOffsetBitField_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {

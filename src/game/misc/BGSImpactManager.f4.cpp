@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
+#include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x140d19120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -587,8 +588,6 @@ public:
         next = nullptr;
     }
 };
-
-class BSTListHeapAllocator {};
 
 template <class T, class Allocator>
 class BSTList {

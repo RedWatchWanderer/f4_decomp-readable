@@ -9,21 +9,21 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <atomic>
+#include "shared/DispatchObject.h"
+#include "shared/FixedString.h"
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/Point3.h"
+#include "shared/PointerEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/QueueNode.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x14081cd10
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -43,13 +43,6 @@ bool IAnimationGraphManagerHolder_lambda_3917b636_operator_call(const RegistryKe
 
 // @f4 0x14081cd60
 namespace ns_IAnimationGraphManagerHolder_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -606,7 +599,6 @@ void IAnimationGraphManagerHolder_Retarget3D(void)
 
 // @f4 0x14081d460
 namespace ns_IAnimationGraphManagerHolder_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char IAnimationGraphManagerHolder_vftable[];
 
 DispatchObject* IAnimationGraphManagerHolder_ctor(DispatchObject* self)
@@ -1944,17 +1936,6 @@ int IAnimationGraphManagerHolder_lambda_181c3e48_operator_call(Wrapper* self, vo
 namespace ns_IAnimationGraphManagerHolder_lambda_f09aa8c3_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -1973,13 +1954,6 @@ bool IAnimationGraphManagerHolder_lambda_f09aa8c3_operator_call(const RegistryKe
 
 // @f4 0x14081ec10
 namespace ns_IAnimationGraphManagerHolder_lambda_f385ba4e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2000,13 +1974,6 @@ bool IAnimationGraphManagerHolder_lambda_f385ba4e_operator_call(void* context, M
 
 // @f4 0x14081ec60
 namespace ns_IAnimationGraphManagerHolder_lambda_f385ba4e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2032,12 +1999,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 // Takes the lock for the current thread (re-entrant).
 void BSSpinLock_Lock(BSSpinLock* lock, const char* owner);
-
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
 
 // What each element is tested against, and whether any element passed.
 struct ElementQuery {
@@ -2784,16 +2745,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_f09aa8c3(Group* self, uint32_t* value)
@@ -3636,11 +3587,6 @@ int AnimationSystemUtils_SetGraphVariableFunctor_NiQuaternion_operator_call(Work
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_bool_operator_call {
 struct AnimationGraph;
 
-struct FixedString
-{
-    const char* data;
-};
-
 bool BShkbAnimationGraph_SetVariableImpl_bool(AnimationGraph* graph, const FixedString& eventName, bool immediate);
 
 struct AnimationEventVisitor
@@ -3781,10 +3727,6 @@ extern char IAnimationGraphManagerHolder_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationGraphManagerHolder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3862,12 +3804,6 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
 
 // @f4 0x140820b40
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHolder {
-// One stored element: a single pointer.
-struct PointerEntry
-{
-    void* value;
-};
-
 // The allocator state of a scrap-heap array: the heap, the block and how many elements fit.
 class BSScrapArrayAllocator
 {
@@ -4182,23 +4118,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTSmartPointer_BSAnimationGraph
 
 // @f4 0x140820f60
 namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.

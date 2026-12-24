@@ -1,6 +1,7 @@
 // Functions of Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/CheckResult.h"
 
 // @f4 0x1424007c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_external_ExtensionContext_1 {
@@ -659,7 +660,6 @@ void ThunkFunc1<Classes::fl_external::ExtensionContext, 1, ASString, const ASStr
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_4 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 struct ASString;

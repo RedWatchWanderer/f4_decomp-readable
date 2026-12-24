@@ -9,6 +9,7 @@
 #include <cmath>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ConsoleLog.h"
 
 // @f4 0x1404c6dc0
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -1021,11 +1022,6 @@ class TESObjectCELL;
 struct ConditionValue
 {
     float value;
-};
-
-struct ConsoleLog
-{
-    void ConsoleLog_PrintLine(const char* format, ...);
 };
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;

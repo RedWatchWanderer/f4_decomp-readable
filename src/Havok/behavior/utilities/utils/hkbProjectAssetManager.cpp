@@ -8,14 +8,18 @@
 #include <windows.h>
 #include <stdint.h>
 #include <emmintrin.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbProjectData.h"
 
 // @f4 0x14198e600
 namespace ns_hkbProjectAssetManager_ctor {
 extern unsigned char hkbProjectAssetManager_vftable[];
-
-struct hkStringMapOperations
-{
-};
 
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
 extern "C" void hkbProjectAssetManager_init(void*, void*, void*, int);
@@ -240,10 +244,6 @@ class hkbWorld;
 template <class T, class ALLOCATOR>
 class hkStringMap;
 
-struct hkStringMapOperations
-{
-};
-
 template <class OPERATIONS, class ALLOCATOR>
 class hkCachedHashMap
 {
@@ -429,10 +429,6 @@ const hkbCharacterData* hkbProjectAssetManager::findCharacterData(const char* ch
 // @f4 0x141991d30
 namespace ns_hkbProjectAssetManager_findCharacterSetup {
 // src: PC_PDB_2019 0x141991d30
-
-struct hkStringMapOperations
-{
-};
 
 struct hkContainerHeapAllocator
 {
@@ -1245,20 +1241,10 @@ struct Object3
     virtual void* vf1(int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 void* hkbProjectAssetManager_setPhysicsInterface(void*, void*);
 void* hkbScriptAssetLoader_ctor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1759,10 +1745,6 @@ Object* hkRefPtr_hkbScriptAssetLoader_ctor(Object* apArg1)
 namespace ns_hkStorageStringMap_ctor_CharacterInfo {
 // src: PC_PDB_2019 0x141993370
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -1773,13 +1755,6 @@ public:
     struct ProjectDependencies
     {
     };
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -1817,23 +1792,8 @@ void* hkStorageStringMap_ctor(void* pThis)
 namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1419933b0
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
-};
-
-class hkbProjectData
-{
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -1858,23 +1818,8 @@ namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_ctor {
 // (Q6), so this default constructor is submitted under a stand-in class name. Semantically it is
 // hkStorageStringMap<hkbProjectData*, hkContainerHeapAllocator>::hkStorageStringMap().
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
-};
-
-class hkbProjectData
-{
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 class hkStorageStringMapProjectData : public hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>
@@ -1893,10 +1838,6 @@ hkStorageStringMapProjectData::hkStorageStringMapProjectData()
 namespace ns_hkStringMap_ctor_CharacterInfo {
 // src: PC_PDB_2019 0x1419933f0
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -1907,13 +1848,6 @@ public:
     struct ProjectDependencies
     {
     };
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -1936,9 +1870,6 @@ template class hkStringMap<hkbProjectAssetManager::ProjectDependencies *, hkCont
 namespace ns_hkStringMap_ctor_ProjectDependencies {
 // src: PC_PDB_2019 0x141993410
 
-struct hkStringMapOperations {
-};
-
 struct hkContainerHeapAllocator {
 };
 
@@ -1954,23 +1885,8 @@ void* hkStringMap_ctor_hkbProjectAssetManager(void* p) {
 namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141993430
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
-};
-
-class hkbProjectData
-{
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -2578,27 +2494,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -2863,12 +2758,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbProjectAssetManager_dtor(self);
     if (flags & 1) {
@@ -2889,10 +2778,6 @@ namespace ns_hkStorageStringMap_clear_CharacterInfo {
 
 class Dummy;
 namespace hkbProjectAssetManager { class CharacterInfo; }
-
-struct hkStringMapOperations
-{
-};
 
 template <class OPS, class ALLOC>
 class hkCachedHashMap
@@ -2995,10 +2880,6 @@ namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear 
 
 class Dummy;
 class hkbBehaviorGraph;
-
-struct hkStringMapOperations
-{
-};
 
 template <class OPS, class ALLOC>
 class hkCachedHashMap
@@ -3121,10 +3002,6 @@ public:
 
 private:
     char m_bool;
-};
-
-// src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkStringMapOperations {
 };
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>

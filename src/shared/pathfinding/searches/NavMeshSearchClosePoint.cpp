@@ -9,6 +9,10 @@
 #include <new>
 #include <string.h>
 #include <cstdint>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/Member8_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140780b80
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -1508,11 +1512,6 @@ NavmeshSearchClosePointFilters::NavmeshSearchClosePointFilters(const BSPathingRe
 namespace ns_NavmeshSearchHighLevelSolutionFilter_ctor {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -1986,11 +1985,6 @@ struct Cls {
     void* unk178;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void NavmeshSearchClosePointFilters_dtor(Cls* self)
 {
     void* rc = self->unk178;
@@ -2150,10 +2144,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_64(PolymorphicObject* object, uint32_t flags)
@@ -2555,7 +2545,6 @@ template class AStarQueue<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>;
 
 // @f4 0x140783ea0
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode {
-
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;
@@ -2587,7 +2576,6 @@ public:
         iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 };
 
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
     struct Page;

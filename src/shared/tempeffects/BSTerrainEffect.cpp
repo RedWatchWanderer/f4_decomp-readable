@@ -10,15 +10,12 @@
 #include <limits.h>
 #include <new>
 #include "BSSpinLock.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14073a900
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,13 +30,6 @@ bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x14073a950
 namespace ns_BSTerrainEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -575,12 +565,6 @@ int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* param_rcx, void* par
 
 // @f4 0x14073bf50
 namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -595,12 +579,6 @@ bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x14073bfd0
 namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -642,13 +620,6 @@ bool BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl(void* const& item)
 
 // @f4 0x14073c110
 namespace ns_BSTerrainEffect_lambda_ecf20a04_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -669,13 +640,6 @@ bool BSTerrainEffect_lambda_ecf20a04_operator_call(void* context, ManagedObject*
 
 // @f4 0x14073c160
 namespace ns_BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1773,10 +1737,6 @@ extern char BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

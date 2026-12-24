@@ -19,6 +19,7 @@
 #include "NiObject.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -968,14 +969,6 @@ public:
 
     unsigned int uiWriterThread;
     unsigned int uiLock;
-};
-
-// src: PDB 1.10.155 (the write-lock policy: its two static members)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)

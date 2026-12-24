@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141bdafe0
 namespace ns_NiTriBasedGeomData_LoadBinary {
@@ -121,7 +122,6 @@ uint8_t NiTriBasedGeomData_IsEqual(int64_t argument1,int64_t argument2)
 
 // @f4 0x141bdb0e0
 namespace ns_NiTriBasedGeomData_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiTriBasedGeomData_vftable[];
 void NiGeometryData_dtor(DispatchObject* self);
 

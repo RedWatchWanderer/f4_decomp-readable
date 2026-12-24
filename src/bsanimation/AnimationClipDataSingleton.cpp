@@ -22,6 +22,31 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <type_traits>
+#include "shared/BSAnimationDBData.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BucketNode.h"
+#include "shared/ChainTarget.h"
+#include "shared/FixedStr.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PointerEntry.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SortList.h"
 
 // @f4 0x14160e020
 namespace ns_AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath {
@@ -412,7 +437,6 @@ struct LoadedGraphData {
   }
 };
 typedef ClipMap<const LoadedGraphData *> GraphMap;
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_NoOpPreviousValueFunctor(GraphMap::Storage *, GraphMap::Entry *, unsigned,
                           const BSFixedString &, const LoadedGraphData *const &,
                           NoOpPreviousValueFunctor &);
@@ -521,23 +545,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64&)kKey, 0);
         return uiHash;
     }
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1216,8 +1223,6 @@ void SaveLoadBinaryHelpers_LoadFixedString(BSResourceNiBinaryStream&, BSFixedStr
 void ReadClipGeneratorDataIntoHashBinary(unsigned int, BSResourceNiBinaryStream&, LoadedGraphData&);
 void ReadClipGeneratorDataIntoHashPlainText(unsigned int, BSResourceNiBinaryStream&, LoadedGraphData&);
 
-// src: PC_PDB_2019 0x141614740
-struct NoOpPreviousValueFunctor {};
 bool BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_NoOpPreviousValueFunctor(GraphTableKernel*, GraphEntry*, unsigned int, const BSFixedString&,
                    const LoadedGraphData* const&, NoOpPreviousValueFunctor&);
 void BSTScatterTableBase_Rehash_LoadedGraphData(GraphTableKernel*);
@@ -1357,10 +1362,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1384,19 +1385,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 };
 
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -1544,7 +1532,6 @@ __forceinline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type&
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -1570,7 +1557,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -1630,11 +1616,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       BSTScatterTableDefaultHashPolicy<Key>,
                                                                       BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
                                                                       8> >
-{
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
 {
 };
 
@@ -1727,12 +1708,6 @@ uint32_t AnimationClipDataSingleton_lambda_e9eb76da_operator_call(void* context,
 
 // @f4 0x141612880
 namespace ns_AnimationClipDataSingleton_lambda_aa190929_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1755,13 +1730,6 @@ bool AnimationClipDataSingleton_lambda_aa190929_operator_call(HandleOwner* owner
 
 // @f4 0x141612910
 namespace ns_AnimationClipDataSingleton_lambda_0a80c5f0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1782,13 +1750,6 @@ bool AnimationClipDataSingleton_lambda_0a80c5f0_operator_call(void* context, Man
 
 // @f4 0x141612960
 namespace ns_AnimationClipDataSingleton_lambda_0a80c5f0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2538,20 +2499,6 @@ int SortedEntryGroupOwner::SortAll()
 
 // @f4 0x1416139f0
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2581,20 +2528,6 @@ bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton(HashMapCtl* map, Buc
 
 // @f4 0x141613a60
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2841,21 +2774,6 @@ bool FindFixedStringScatterValue(const FixedStringLookupTable* table, const Fixe
 
 // @f4 0x141613d00
 namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3440,12 +3358,6 @@ void Stream::NiStreamLoadBinary_bool_NiBinaryStream(void* buf) {
 
 // @f4 0x1416143e0
 namespace ns_QuickSort_BSFixedString_FirstObjectSortingFunctor {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -3470,19 +3382,6 @@ void QuickSort_BSFixedString_FirstObjectSortingFunctor(SortList* list, void* con
 
 // @f4 0x141614460
 namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SubgraphClipData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -3886,10 +3785,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
 {
@@ -3909,11 +3804,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -4018,8 +3908,6 @@ template bool StringTupleMapKernel_t::SetAt<StringTupleMapKernel_t::NoOpPrevious
 
 // @f4 0x141614bb0
 namespace ns_BSTScatterTableKernel_SetAt_AnimationClipDataSingleton {
-struct FixedStr { void* pData; };
-
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
@@ -4134,14 +4022,6 @@ void HashMap64::BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SubgraphClipDat
 
 // @f4 0x141614db0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BoundAnimationData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BoundAnimationData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BoundAnimationData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4160,14 +4040,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BoundAnimationData_BSTScatterTa
 
 // @f4 0x141614e40
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_LoadedGraphData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_LoadedGraphData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4186,14 +4058,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_LoadedGraphData_BSTScatterTable
 
 // @f4 0x141614ed0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_ClipGeneratorData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ClipGeneratorData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_ClipGeneratorData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4212,14 +4076,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_ClipGeneratorData_BSTScatterTab
 
 // @f4 0x141614f60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSTTuple_AnimationClipDataSingleton {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSTTuple_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSTTuple_AnimationClipDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4238,14 +4094,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSTTuple_
 
 // @f4 0x141614ff0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationClipDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4703,12 +4551,6 @@ void** BSTArray_AnimBoundDataTemp_BSScrapArrayAllocator_ctor(void** apThis)
 
 // @f4 0x141615580
 namespace ns_BSTArray_ctor_BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -5867,12 +5709,6 @@ namespace ns_BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BoundAnimationData_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void*,void*);
@@ -7638,16 +7474,6 @@ void BSTArray_Clear_BoundAnimationData(ElementArray* self, bool freeMemory)
 
 // @f4 0x141618290
 namespace ns_BSTScatterTableKernel_ConstructEntry_BoundAnimationData {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -7819,10 +7645,6 @@ namespace ns_BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-};
 #endif
 
 void BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* product)
@@ -8014,24 +7836,12 @@ void BSTArray_DestructItems_BoundAnimationData(Unknown_Buffer* buffer, uint32_t 
 
 // @f4 0x141618890
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_6 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_5(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -8061,24 +7871,12 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_5(HashTable* ta
 
 // @f4 0x1416188f0
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_7 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_6(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -8108,24 +7906,12 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_6(HashTable* ta
 
 // @f4 0x141618950
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_8 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_7(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -8197,24 +7983,12 @@ RegistryEntry* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_8(const Re
 
 // @f4 0x141618a10
 namespace ns_BSTScatterTableKernel_GetAt_BSTTuple_float_bool_BSTScatterTableScrapAllocator {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTTuple_float_bool_BSTScatterTableScrapAllocator(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -8244,24 +8018,12 @@ HashNode* BSTScatterTableKernel_GetAt_BSTTuple_float_bool_BSTScatterTableScrapAl
 
 // @f4 0x141618a70
 namespace ns_BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_10 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_9(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -8292,13 +8054,6 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_9(HashTable* ta
 // @f4 0x141618ad0
 namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphClipData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -8340,13 +8095,6 @@ bool BSTScatterTableBase_GetAtImpl_SubgraphClipData(HashMap* map, const uint64_t
 namespace ns_BSTScatterTableBase_GetAtImpl_BoundAnimationData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -8386,13 +8134,6 @@ bool BSTScatterTableBase_GetAtImpl_BoundAnimationData(HashMap* map, const uint64
 // @f4 0x141618c10
 namespace ns_BSTScatterTableBase_GetAtImpl_LoadedGraphData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -8596,13 +8337,6 @@ const void* BGSProcedureRangeExecState::SubgraphAndOffsetDBData_GetDBDataTypeImp
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphClipData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -8749,13 +8483,6 @@ BSFixedStringClipGeneratorDataEntry* BSFixedStringClipGeneratorDataEntryKernel::
 // @f4 0x141618fd0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_float {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -9949,22 +9676,6 @@ void Anonymous_namespace_AnimBoundDataTempArrayScrap::SetAllocSize(uint32_t newS
 
 // @f4 0x14161a5d0
 namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_SubgraphClipData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10003,22 +9714,6 @@ bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_BSTScatterT
 
 // @f4 0x14161a720
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BoundAnimationData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BoundAnimationData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10057,22 +9752,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BoundAnimationData_BSTScatterTabl
 
 // @f4 0x14161a870
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_LoadedGraphData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10111,22 +9790,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_BSTScatterTableHe
 
 // @f4 0x14161a9c0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_ClipGeneratorData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ClipGeneratorData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10165,22 +9828,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_ClipGeneratorData_BSTScatterTable
 
 // @f4 0x14161ab10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSTTuple_AnimationClipDataSingleton_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_float(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10219,22 +9866,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSTTuple_An
 
 // @f4 0x14161ac60
 namespace ns_BSTScatterTableKernel_SetAt_AnimationClipDataSingleton_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10273,15 +9904,6 @@ bool BSTScatterTableKernel_SetAt_AnimationClipDataSingleton_2(HashTable* table, 
 
 // @f4 0x14161adb0
 namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SubgraphClipData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SubgraphClipData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SubgraphClipData(HashMap* map);
@@ -10299,15 +9921,6 @@ void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SubgraphClipData_BSTScatte
 
 // @f4 0x14161ae40
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BoundAnimationData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BoundAnimationData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BoundAnimationData(HashMap* map);
@@ -10363,15 +9976,6 @@ void PointerTable::BSTScatterTableBase_SetAtImpl_BSFixedString_LoadedGraphData_B
 
 // @f4 0x14161af60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_ClipGeneratorData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_ClipGeneratorData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_ClipGeneratorData(HashMap* map);
@@ -10389,15 +9993,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_ClipGeneratorData_BSTScatterTab
 
 // @f4 0x14161aff0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSTTuple_AnimationClipDataSingleton_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSTTuple_AnimationClipDataSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTTuple_float(HashMap* map);
@@ -10415,15 +10010,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSTTuple_
 
 // @f4 0x14161b080
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_AnimationClipDataSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_BSTScatterTableHeapAllocator(HashMap* map);

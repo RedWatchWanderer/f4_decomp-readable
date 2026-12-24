@@ -3,6 +3,11 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/hkSignal.h"
 
 // @f4 0x1419d1020
 namespace ns_hkProcessFactory_getProcessName {
@@ -256,14 +261,6 @@ public:
 	~hkStringPtr();
 };
 
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
 namespace hkProcessFactory
 {
 	struct ProcessIdPair
@@ -392,27 +389,6 @@ namespace ns_hkProcessFactory_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkProcessFactory_operator_delete(GameObject* object, uint64_t index)
 {
@@ -575,11 +551,6 @@ void hkArrayBase<DynNodeCtx>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 
 // @f4 0x1419d1680
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

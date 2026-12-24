@@ -12,6 +12,17 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <atomic>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueState.h"
+#include "shared/BlockPipboyOpeningEvent.h"
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Part.h"
 
 // @f4 0x1412a7a50
 namespace ns_MenuControls_lambda_3917b636_operator_call {
@@ -32,11 +43,6 @@ namespace ns_MenuControls_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -771,13 +777,6 @@ bool MenuControls_lambda_21809fd9_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x1412a8c00
 namespace ns_MenuControls_lambda_aa5a4952_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -798,13 +797,6 @@ bool MenuControls_lambda_aa5a4952_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1412a8c50
 namespace ns_MenuControls_lambda_aa5a4952_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -860,11 +852,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -886,13 +873,6 @@ bool MenuControls_lambda_e22cfb0b_operator_call(void* context, Entry** item)
 
 // @f4 0x1412a8d70
 namespace ns_MenuControls_lambda_e22cfb0b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -967,7 +947,6 @@ bool MenuControls_lambda_85a8e658_helper_func_cdecl(void* value)
 
 // @f4 0x1412a8eb0
 namespace ns_MenuControls_lambda_dd506b95_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int MenuControls_lambda_dd506b95_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1003,11 +982,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1377,10 +1351,6 @@ namespace ns_BSTGlobalEvent_Notify_BGSAppPausedEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1579,16 +1549,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -1598,13 +1558,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;
@@ -1876,8 +1829,6 @@ void SharedHandlerInputUser::CameraZoomHandler_dtor()
 
 // @f4 0x1412a9cc0
 namespace ns_PipboyHandler_dtor {
-class BlockPipboyOpeningEvent { public: uint8_t value; };
-
 // src: RTTI (??_7?$BSTEventSink@...@@6B@)
 template <class Event>
 class BSTEventSink {
@@ -2821,23 +2772,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2979,23 +2913,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -4356,17 +4273,6 @@ void init_bhkConvert_vHk2BSScaleSC_MenuControls()
 
 // @f4 0x142bf4f20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MenuControls {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

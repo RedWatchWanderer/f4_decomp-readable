@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141f63c80
 namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -241,13 +242,6 @@ public:
 class hkbEventProperty : public hkbEventBase {
 public:
     HK_FORCE_INLINE hkbEventProperty(const hkbEventProperty& other) : hkbEventBase(other.m_id) { m_payload = other.m_payload.val(); }
-};
-// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
-class hkbGeneratorPartitionInfo {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbGeneratorPartitionInfo();
-    uint8_t pad00[0x28];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {

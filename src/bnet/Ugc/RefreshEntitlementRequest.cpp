@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "shared/Input.h"
 
 // @f4 0x14263fc50
 namespace ns_bnet_Ugc_RefreshEntitlementRequest_dtor {
@@ -35,12 +36,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x14263fd30
 namespace ns_bnet_Ugc_RefreshEntitlementRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

@@ -7,6 +7,15 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/BehaviorThread.h"
+#include "shared/ChildLink.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1408996f0
 namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_ctor {
@@ -72,17 +81,6 @@ Handle32& Handle32::CombatBehaviorRangedThrow_lambda_3917b636_ctor(const Handle3
 namespace ns_CombatBehaviorRangedThrow_lambda_3917b636_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -105,11 +103,6 @@ namespace ns_CombatBehaviorRangedThrow_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -565,17 +558,6 @@ void CombatBehaviorTreeThrow_Initialize(BehaviorTree* tree)
 namespace ns_CombatBehaviorRangedThrow_lambda_9de72888_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -595,17 +577,6 @@ bool CombatBehaviorRangedThrow_lambda_9de72888_operator_call(const RegistryKey* 
 // @f4 0x14089a7d0
 namespace ns_CombatBehaviorRangedThrow_lambda_d0bf5137_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -651,13 +622,6 @@ bool CombatBehaviorRangedThrow_lambda_f6182313_helper_func_cdecl(void* const& it
 
 // @f4 0x14089a8d0
 namespace ns_CombatBehaviorRangedThrow_lambda_8b042b5d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -678,13 +642,6 @@ bool CombatBehaviorRangedThrow_lambda_8b042b5d_operator_call(void* context, Mana
 
 // @f4 0x14089a920
 namespace ns_CombatBehaviorRangedThrow_lambda_8b042b5d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1348,10 +1305,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextThrow(void
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_ctor {
 extern char CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -1367,10 +1320,6 @@ VtableObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_cto
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorThrow_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorThrow_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -1385,10 +1334,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorThrow_ctor(VtableObject
 // @f4 0x14089b240
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -1493,18 +1438,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextThrow_dtor(void* object) {
@@ -1526,18 +1459,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextThrow(void* object) {
@@ -1557,18 +1478,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextThrow {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow(void* object);
@@ -1777,12 +1686,6 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextThrow_Abort()
 
 // @f4 0x14089b850
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextThrow_Abort(void* object);
 
@@ -2742,12 +2645,6 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow(Owner* owner, St
 
 // @f4 0x14089c4b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorThrow_Update(void* object);
 
@@ -3035,17 +2932,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedThrow()
 
 // @f4 0x142bc5590
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

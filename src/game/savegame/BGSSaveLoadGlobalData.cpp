@@ -12,6 +12,15 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashMap.h"
+#include "shared/InitObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x140ce4470
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -28,13 +37,6 @@ bool BGSSaveLoadGlobalData_lambda_3917b636_operator_call(unsigned int* apValue, 
 
 // @f4 0x140ce44c0
 namespace ns_BGSSaveLoadGlobalData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1799,13 +1801,6 @@ bool BGSSaveLoadGlobalData_lambda_e59b3065_helper_func_cdecl(void* apArg)
 
 // @f4 0x140ce6fe0
 namespace ns_BGSSaveLoadGlobalData_lambda_d992606e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1826,13 +1821,6 @@ bool BGSSaveLoadGlobalData_lambda_d992606e_operator_call(void* context, ManagedO
 
 // @f4 0x140ce7030
 namespace ns_BGSSaveLoadGlobalData_lambda_d992606e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1853,13 +1841,6 @@ bool BGSSaveLoadGlobalData_lambda_d992606e_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x140ce70d0
 namespace ns_BGSSaveLoadGlobalData_lambda_da37b124_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1880,13 +1861,6 @@ bool BGSSaveLoadGlobalData_lambda_da37b124_operator_call(void* context, ManagedO
 
 // @f4 0x140ce7120
 namespace ns_BGSSaveLoadGlobalData_lambda_da37b124_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2426,14 +2400,6 @@ bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_No
 
 // @f4 0x140ce76a0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESGlobal_bool_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESGlobal_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2490,26 +2456,6 @@ Entry* BSTDefaultScrapScatterTable_TESGlobal_bool_ctor(Entry* entry)
 // @f4 0x140ce7790
 namespace ns_BSTHashMapBase_ctor_TESGlobal {
 struct MemoryManager;
-
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2594,26 +2540,6 @@ void* BSTScatterTableScrapAllocator_ctor_TESGlobal(void* apArg1)
 // @f4 0x140ce7900
 namespace ns_BSTScrapHashMap_TESGlobal_bool_ctor {
 struct MemoryManager;
-
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3152,12 +3078,6 @@ namespace ns_BSTScatterTableKernel_Remove_TESGlobal_BSTScatterTableScrapAllocato
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -3170,15 +3090,6 @@ bool BSTScatterTableKernel_Remove_TESGlobal_BSTScatterTableScrapAllocator(Scatte
 
 // @f4 0x140ce8190
 namespace ns_BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESGlobal_BSTScatterTableScrapAllocator(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -3193,13 +3104,6 @@ bool BSTScatterTableBase_RemoveImpl_TESGlobal_BSTScatterTableScrapAllocator(Hash
 
 // @f4 0x140ce8200
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -3250,15 +3154,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESGlobal(ScatterTable* t
 
 // @f4 0x140ce8350
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESGlobal {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESGlobal_bool(HashMap* map);
@@ -3741,19 +3636,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGlobalData()
 
 // @f4 0x142bd7fe0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGlobalData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

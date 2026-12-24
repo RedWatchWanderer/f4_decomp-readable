@@ -1,10 +1,10 @@
 // Functions of bnet/SessionValidateRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x14265fbe0
 namespace ns_bnet_SessionValidateRequest_ApplyResponse {
 struct BNetResponseData;
-
 
 namespace bnet {
 class BaseCallback;
@@ -19,7 +19,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint8_t data[0x2a0];
@@ -49,11 +48,6 @@ struct BNetResponseData {
     uint8_t pad11[7];
     BNetScopedData data;
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

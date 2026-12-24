@@ -31,6 +31,18 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "BSPointerHandle.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/ScriptNativeFunctionBase.h"
+#include "shared/ScriptObjectTypeInfo.h"
+#include "shared/ScriptObjectTypePtr.h"
+#include "shared/ScriptParameter.h"
+#include "shared/ScriptTypeInfo.h"
+#include "shared/ScriptVirtualMachine.h"
+#include "shared/VMRefHandle.h"
+#include "shared/VarType.h"
 
 // @f4 0x1413fbad0
 namespace ns_GameScript_LogOPError {
@@ -2578,11 +2590,6 @@ BSScript::Variable GameScript::DamageObjectFunctor::operator()()
 
 // @f4 0x1413ffd30
 namespace ns_GameScript_GetFadeStatus {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -2635,11 +2642,6 @@ uint32_t GameScript_GetFadeStatus(uint32_t auiFormID)
 
 // @f4 0x1413ffdd0
 namespace ns_GameScript_SetFadeStatus {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -2714,13 +2716,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -9759,15 +9754,6 @@ struct RefrOrInventoryObj
 };
 } // namespace GameScript
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
-
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -9931,7 +9917,6 @@ public:
 };
 } // namespace BSScript
 
-
 namespace GameScript
 {
 bool GameScript_HasKeywordsImpl_RefrOrInventoryObj(RefrOrInventoryObj* apSelf, const BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32>& arKeywords);
@@ -9971,15 +9956,6 @@ struct RefrOrInventoryObj;
 }
 class BGSKeyword;
 class BGSListForm;
-
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -11754,15 +11730,10 @@ namespace ns_GameScript_latentMem_ObjectReference_OpenWorkshopSettlementMenuEx {
 // latentMem_ObjectReference_OpenWorkshopSettlementMenuEx: the latentMem recipe (0x14138a4e0, 0x141389f30) with the
 // hand-written noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
 
-
 struct BSIntrusiveRefCounted
 {
     BSIntrusiveRefCounted() : uiRefCount(0) {}
     long uiRefCount;
-};
-
-class DynamicMemoryManagementPol
-{
 };
 
 // as verified 0x140b65510, with the buffer read once in the destructor
@@ -19356,13 +19327,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -19500,13 +19464,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -19648,13 +19605,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -19792,13 +19742,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -19940,13 +19883,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -20084,13 +20020,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -20232,13 +20161,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -20376,13 +20298,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -20524,13 +20439,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -20668,13 +20576,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -25739,85 +25640,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_vftable_GameScript;
 
@@ -26719,87 +26542,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_float_TESObjectREFR_vftable;
 
@@ -26853,87 +26596,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_float_ActorValueInfo_vftable;
 
@@ -27553,85 +27216,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_void_Actor_vftable;
 
@@ -27684,87 +27269,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_void_BGSLocation_vftable;
 
@@ -27817,87 +27322,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_void_BGSMessage_vftable;
 
@@ -28233,68 +27658,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
 
 // The common part of a native script function.
 struct ScriptNativeFunctionBase
@@ -28366,87 +27730,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_bool_Actor_vftable;
 
@@ -28783,87 +28067,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectREFR_bool_BGSLocationRefType_vftable;
 
@@ -29201,86 +28405,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_vftable_Actor;
 
@@ -29618,85 +28743,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_vftable_TESFaction;
 
@@ -29751,85 +28798,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_vftable_TESNPC;
 
@@ -30168,87 +29137,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_TESObjectREFR_int_BGSKeyword_BGSKeyword_vftable;
 
@@ -32736,87 +31625,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_TESObjectREFR_void_Actor_unsigned_int_vftable;
 
@@ -37995,87 +36804,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction4_vftable_TESForm;
 
@@ -38131,87 +36860,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction4_vftable_GameScript;
 
@@ -39995,7 +38644,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -40004,12 +38652,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -40375,7 +39017,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -40411,7 +39052,6 @@ public:
 };
 
 template bool NativeFunction0<TESObjectREFR, int>::StubHandler<int, false, NativeFunction0<TESObjectREFR, int>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_int
@@ -40462,7 +39102,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -40471,12 +39110,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -40842,7 +39475,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -40878,7 +39510,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, int, BSFixedString const &>::StubHandler<int, BSFixedString const &, false, NativeFunction1<TESObjectREFR, int, BSFixedString const &>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &), BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixedString
@@ -40929,7 +39560,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -40938,12 +39568,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -41309,7 +39933,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -41345,7 +39968,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::StubHandler<int, BGSKeyword *, BGSKeyword *, false, NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSKeyword *), BGSKeyword *, BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_int_BGSKeyword
@@ -41396,7 +40018,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -41405,12 +40026,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -41776,7 +40391,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -41812,7 +40426,6 @@ public:
 };
 
 template bool NativeFunction0<TESObjectREFR, unsigned int>::StubHandler<unsigned int, false, NativeFunction0<TESObjectREFR, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings
@@ -41863,7 +40476,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -41872,12 +40484,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -42243,7 +40849,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -42279,7 +40884,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::StubHandler<unsigned int, unsigned int, false, NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, unsigned int), unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings
@@ -42330,7 +40934,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -42339,12 +40942,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -42710,7 +41307,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -42746,7 +41342,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigned int>::StubHandler<unsigned int, BGSKeyword *, unsigned int, false, NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, unsigned int), BGSKeyword *, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings
@@ -42797,7 +41392,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -42806,12 +41400,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -43177,7 +41765,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5, class P6, class P7, class P8, class P9, class P10>
 class NativeFunction10 {
 public:
@@ -43213,7 +41800,6 @@ public:
 };
 
 template bool NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool>::StubHandler<unsigned int, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool, false, NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool), BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings
@@ -43264,7 +41850,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -43273,12 +41858,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -43644,7 +42223,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -43680,7 +42258,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::StubHandler<unsigned int, TESForm *, false, NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESForm *), TESForm *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings
@@ -43731,7 +42308,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -43740,12 +42316,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -44111,7 +42681,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -44147,7 +42716,6 @@ public:
 };
 
 template bool NativeFunction0<TESObjectREFR, float>::StubHandler<float, false, NativeFunction0<TESObjectREFR, float>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, TESObjectREFR*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float
@@ -44198,7 +42766,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -44207,12 +42774,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -44578,7 +43139,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -44614,7 +43174,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, float, BSFixedString const &>::StubHandler<float, BSFixedString const &, false, NativeFunction1<TESObjectREFR, float, BSFixedString const &>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &), BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFixedString
@@ -44665,7 +43224,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -44674,12 +43232,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -45045,7 +43597,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -45081,7 +43632,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::StubHandler<float, TESObjectREFR *, false, NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESObjectREFR *), TESObjectREFR *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings
@@ -45132,7 +43682,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -45141,12 +43690,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -45512,7 +44055,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -45548,7 +44090,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::StubHandler<float, ActorValueInfo const *, false, NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, ActorValueInfo const *), ActorValueInfo const *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ActorValueInfo
@@ -45599,7 +44140,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -45608,12 +44148,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -45981,7 +44515,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -46017,7 +44550,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::StubHandler<Actor *, false, NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::DummyStruct>::CallStub(Variable&, Actor * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_Actor
@@ -46068,7 +44600,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -46077,12 +44608,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -46450,7 +44975,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -46486,7 +45010,6 @@ public:
 };
 
 template bool NativeFunction3<GameScript::RefrOrInventoryObj, Actor *, TESNPC *, unsigned int, BGSEncounterZone *>::StubHandler<Actor *, TESNPC *, unsigned int, BGSEncounterZone *, false, NativeFunction3<GameScript::RefrOrInventoryObj, Actor *, TESNPC *, unsigned int, BGSEncounterZone *>::DummyStruct>::CallStub(Variable&, Actor * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, TESNPC *, unsigned int, BGSEncounterZone *), TESNPC *, unsigned int, BGSEncounterZone *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESNPC
@@ -46809,7 +45332,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -46818,12 +45340,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -47191,7 +45707,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -47227,7 +45742,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::StubHandler<TESFaction *, false, NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::DummyStruct>::CallStub(Variable&, TESFaction * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESFaction
@@ -47278,7 +45792,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -47287,12 +45800,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -47660,7 +46167,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -47696,7 +46202,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESForm *>::StubHandler<TESForm *, false, NativeFunction0<GameScript::RefrOrInventoryObj, TESForm *>::DummyStruct>::CallStub(Variable&, TESForm * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESForm
@@ -47815,7 +46320,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -47824,12 +46328,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -48197,7 +46695,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -48233,7 +46730,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESNPC *>::StubHandler<TESNPC *, false, NativeFunction0<GameScript::RefrOrInventoryObj, TESNPC *>::DummyStruct>::CallStub(Variable&, TESNPC * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESNPC
@@ -48352,7 +46848,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -48361,12 +46856,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -48734,7 +47223,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -48770,7 +47258,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::StubHandler<TESObjectREFR *, false, NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::DummyStruct>::CallStub(Variable&, TESObjectREFR * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESObjectREFR
@@ -48821,7 +47308,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -48830,12 +47316,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -49201,7 +47681,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5, class P6, class P7>
 class NativeFunction7 {
 public:
@@ -49237,7 +47716,6 @@ public:
 };
 
 template bool NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString const &, TESForm *, unsigned int, bool, bool, bool, bool>::StubHandler<TESObjectREFR *, BSFixedString const &, TESForm *, unsigned int, bool, bool, bool, bool, false, NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString const &, TESForm *, unsigned int, bool, bool, bool, bool>::DummyStruct>::CallStub(Variable&, TESObjectREFR * (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &, TESForm *, unsigned int, bool, bool, bool, bool), BSFixedString const &, TESForm *, unsigned int, bool, bool, bool, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction7_StubHandler_CallStub
@@ -49288,7 +47766,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -49297,12 +47774,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -49668,7 +48139,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -49704,7 +48174,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSKeyword *>::StubHandler<TESObjectREFR *, unsigned int, BGSKeyword *, false, NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSKeyword *>::DummyStruct>::CallStub(Variable&, TESObjectREFR * (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, unsigned int, BGSKeyword *), unsigned int, BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings_2
@@ -49755,7 +48224,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -49764,12 +48232,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -50135,7 +48597,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -50171,7 +48632,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, TESObjectREFR *, BGSKeyword *>::StubHandler<TESObjectREFR *, BGSKeyword *, false, NativeFunction1<TESObjectREFR, TESObjectREFR *, BGSKeyword *>::DummyStruct>::CallStub(Variable&, TESObjectREFR * (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *), BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0
@@ -50222,7 +48682,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -50231,12 +48690,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -50604,7 +49057,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5>
 class NativeFunction5 {
 public:
@@ -50640,7 +49092,6 @@ public:
 };
 
 template bool NativeFunction5<GameScript::RefrOrInventoryObj, TESObjectREFR *, TESForm *, unsigned int, bool, bool, bool>::StubHandler<TESObjectREFR *, TESForm *, unsigned int, bool, bool, bool, false, NativeFunction5<GameScript::RefrOrInventoryObj, TESObjectREFR *, TESForm *, unsigned int, bool, bool, bool>::DummyStruct>::CallStub(Variable&, TESObjectREFR * (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, TESForm *, unsigned int, bool, bool, bool), TESForm *, unsigned int, bool, bool, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm
@@ -50759,7 +49210,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -50768,12 +49218,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -51139,7 +49583,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -51175,7 +49618,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, float, float>::StubHandler<BSScript::ArrayWrapper<float>, float, float, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, float, float>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<float> (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, float, float), float, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_float
@@ -51226,7 +49668,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -51235,12 +49676,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -51606,7 +50041,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -51642,7 +50076,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, BGSKeyword *, BGSKeyword *>::StubHandler<BSScript::ArrayWrapper<Actor * >, BGSKeyword *, BGSKeyword *, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, BGSKeyword *, BGSKeyword *>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<Actor * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSKeyword *), BGSKeyword *, BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_Actor_BGSKeyword
@@ -51693,7 +50126,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -51702,12 +50134,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -52073,7 +50499,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -52109,7 +50534,6 @@ public:
 };
 
 template bool NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationRefType * > >::StubHandler<BSScript::ArrayWrapper<BGSLocationRefType * >, false, NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationRefType * > >::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<BGSLocationRefType * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocationRefType
@@ -52160,7 +50584,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -52169,12 +50592,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -52540,7 +50957,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -52576,7 +50992,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, Actor *>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, Actor *, false, NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, Actor *>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, Actor *), Actor *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_ArrayWrapper
@@ -52627,7 +51042,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -52636,12 +51050,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -53007,7 +51415,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -53043,7 +51450,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, false, NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *), BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ArrayWrapper_BGSKeyword
@@ -53094,7 +51500,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -53103,12 +51508,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -53474,7 +51873,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -53510,7 +51908,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, unsigned int>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, unsigned int, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, unsigned int>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, unsigned int), BGSKeyword *, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings
@@ -53561,7 +51958,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -53570,12 +51966,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -53941,7 +52331,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -53977,7 +52366,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, BGSKeyword *>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, BGSKeyword *, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, BGSKeyword *, BGSKeyword *>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSKeyword *), BGSKeyword *, BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2
@@ -54028,7 +52416,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -54037,12 +52424,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -54408,7 +52789,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -54444,7 +52824,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, TESForm *, float>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, TESForm *, float, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, TESForm *, float>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESForm *, float), TESForm *, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm
@@ -54495,7 +52874,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -54504,12 +52882,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -54875,7 +53247,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -54911,7 +53282,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, ActorValueInfo const *, unsigned int>::StubHandler<BSScript::ArrayWrapper<TESObjectREFR * >, ActorValueInfo const *, unsigned int, false, NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR * >, ActorValueInfo const *, unsigned int>::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<TESObjectREFR * > (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, ActorValueInfo const *, unsigned int), ActorValueInfo const *, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo
@@ -54962,7 +53332,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -54971,12 +53340,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -55344,7 +53707,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -55380,7 +53742,6 @@ public:
 };
 
 template bool NativeFunction0<GameScript::RefrOrInventoryObj, bool>::StubHandler<bool, false, NativeFunction0<GameScript::RefrOrInventoryObj, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool
@@ -55431,7 +53792,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -55440,12 +53800,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -55811,7 +54165,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5>
 class NativeFunction5 {
 public:
@@ -55847,7 +54200,6 @@ public:
 };
 
 template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixedString const &, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::StubHandler<bool, BSFixedString const &, BSFixedString const &, TESObjectREFR *, BSFixedString const &, BSFixedString const &, false, NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixedString const &, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &, BSFixedString const &, TESObjectREFR *, BSFixedString const &, BSFixedString const &), BSFixedString const &, BSFixedString const &, TESObjectREFR *, BSFixedString const &, BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString
@@ -55898,7 +54250,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -55907,12 +54258,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -56278,7 +54623,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -56314,7 +54658,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, TESObjectREFR *, BSFixedString const &>::StubHandler<bool, BSFixedString const &, TESObjectREFR *, BSFixedString const &, false, NativeFunction3<TESObjectREFR, bool, BSFixedString const &, TESObjectREFR *, BSFixedString const &>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &, TESObjectREFR *, BSFixedString const &), BSFixedString const &, TESObjectREFR *, BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings
@@ -56365,7 +54708,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -56374,12 +54716,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -56745,7 +55081,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -56781,7 +55116,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, bool, float>::StubHandler<bool, BSFixedString const &, bool, float, false, NativeFunction3<TESObjectREFR, bool, BSFixedString const &, bool, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BSFixedString const &, bool, float), BSFixedString const &, bool, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float
@@ -56832,7 +55166,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -56841,12 +55174,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -57212,7 +55539,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -57248,7 +55574,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, bool, unsigned int, bool>::StubHandler<bool, unsigned int, bool, false, NativeFunction2<TESObjectREFR, bool, unsigned int, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, unsigned int, bool), unsigned int, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3
@@ -57299,7 +55624,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -57308,12 +55632,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -57679,7 +55997,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -57715,7 +56032,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, bool, float>::StubHandler<bool, float, false, NativeFunction1<TESObjectREFR, bool, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, float), float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float
@@ -57766,7 +56082,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -57775,12 +56090,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -58148,7 +56457,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -58184,7 +56492,6 @@ public:
 };
 
 template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, float, float, float>::StubHandler<bool, float, float, float, false, NativeFunction3<GameScript::RefrOrInventoryObj, bool, float, float, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, float, float, float), float, float, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_float
@@ -58235,7 +56542,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -58244,12 +56550,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -58615,7 +56915,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4>
 class NativeFunction4 {
 public:
@@ -58651,7 +56950,6 @@ public:
 };
 
 template bool NativeFunction4<TESObjectREFR, bool, float, float, float, float>::StubHandler<bool, float, float, float, float, false, NativeFunction4<TESObjectREFR, bool, float, float, float, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, float, float, float, float), float, float, float, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_bool_float
@@ -58702,7 +57000,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -58711,12 +57008,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -59082,7 +57373,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -59118,7 +57408,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, BGSComponent *, unsigned int, bool>::StubHandler<bool, BGSComponent *, unsigned int, bool, false, NativeFunction3<TESObjectREFR, bool, BGSComponent *, unsigned int, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSComponent *, unsigned int, bool), BGSComponent *, unsigned int, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent
@@ -59169,7 +57458,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -59178,12 +57466,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -59549,7 +57831,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5, class P6, class P7, class P8>
 class NativeFunction8 {
 public:
@@ -59585,7 +57866,6 @@ public:
 };
 
 template bool NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet *, BSFixedString const &, float, float, float, float, bool, bool>::StubHandler<bool, BGSImpactDataSet *, BSFixedString const &, float, float, float, float, bool, bool, false, NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet *, BSFixedString const &, float, float, float, float, bool, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSImpactDataSet *, BSFixedString const &, float, float, float, float, bool, bool), BGSImpactDataSet *, BSFixedString const &, float, float, float, float, bool, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction8_StubHandler_CallStub_bool
@@ -59636,7 +57916,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -59645,12 +57924,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -60018,7 +58291,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -60054,7 +58326,6 @@ public:
 };
 
 template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword *>::StubHandler<bool, BGSKeyword *, false, NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, BGSKeyword *), BGSKeyword *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSKeyword
@@ -60105,7 +58376,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -60114,12 +58384,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -60485,7 +58749,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -60521,7 +58784,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, BGSLocation *>::StubHandler<bool, BGSKeyword *, BGSMessage *, BGSLocation *, false, NativeFunction3<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, BGSLocation *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSMessage *, BGSLocation *), BGSKeyword *, BGSMessage *, BGSLocation *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSKeyword
@@ -60572,7 +58834,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -60581,12 +58842,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -60952,7 +59207,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5, class P6, class P7, class P8, class P9, class P10>
 class NativeFunction10 {
 public:
@@ -60988,7 +59242,6 @@ public:
 };
 
 template bool NativeFunction10<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool>::StubHandler<bool, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool, false, NativeFunction10<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool), BGSKeyword *, BGSMessage *, BGSLocation *, BGSListForm *, BGSListForm *, bool, bool, bool, bool, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2
@@ -61039,7 +59292,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -61048,12 +59300,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -61421,7 +59667,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -61457,7 +59702,6 @@ public:
 };
 
 template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm *>::StubHandler<bool, BGSListForm *, false, NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, BGSListForm *), BGSListForm *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSListForm
@@ -61508,7 +59752,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -61517,12 +59760,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -61890,7 +60127,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -61926,7 +60162,6 @@ public:
 };
 
 template bool NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Attachment::Mod *, unsigned int>::StubHandler<bool, BGSMod::Attachment::Mod *, unsigned int, false, NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Attachment::Mod *, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, BGSMod::Attachment::Mod *, unsigned int), BGSMod::Attachment::Mod *, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_Mod
@@ -61977,7 +60212,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -61986,12 +60220,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -62357,7 +60585,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -62393,7 +60620,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::StubHandler<bool, TESForm *, unsigned int, false, NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESForm *, unsigned int), TESForm *, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm
@@ -62444,7 +60670,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -62453,12 +60678,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -62824,7 +61043,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4>
 class NativeFunction4 {
 public:
@@ -62860,7 +61078,6 @@ public:
 };
 
 template bool NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool, TESObjectREFR *>::StubHandler<bool, TESForm *, unsigned int, bool, TESObjectREFR *, false, NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool, TESObjectREFR *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESForm *, unsigned int, bool, TESObjectREFR *), TESForm *, unsigned int, bool, TESObjectREFR *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm
@@ -62911,7 +61128,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -62920,12 +61136,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -63293,7 +61503,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -63329,7 +61538,6 @@ public:
 };
 
 template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::StubHandler<bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &, false, NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, TESObjectREFR *, BSFixedString const &, BSFixedString const &), TESObjectREFR *, BSFixedString const &, BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString
@@ -63380,7 +61588,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -63389,12 +61596,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -63760,7 +61961,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -63796,7 +61996,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::StubHandler<bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &, false, NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedString const &, BSFixedString const &>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESObjectREFR *, BSFixedString const &, BSFixedString const &), TESObjectREFR *, BSFixedString const &, BSFixedString const &, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2
@@ -63847,7 +62046,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -63856,12 +62054,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -64227,7 +62419,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -64263,7 +62454,6 @@ public:
 };
 
 template bool NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::StubHandler<bool, TESObjectREFR *, bool, false, NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, TESObjectREFR *, bool), TESObjectREFR *, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_4
@@ -64314,7 +62504,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -64323,12 +62512,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -64694,7 +62877,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4>
 class NativeFunction4 {
 public:
@@ -64730,7 +62912,6 @@ public:
 };
 
 template bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryObj, int, bool, TESObjectREFR *>::StubHandler<bool, GameScript::FormOrInventoryObj, int, bool, TESObjectREFR *, false, NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryObj, int, bool, TESObjectREFR *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, GameScript::FormOrInventoryObj, int, bool, TESObjectREFR *), GameScript::FormOrInventoryObj, int, bool, TESObjectREFR *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_GameScript
@@ -64781,7 +62962,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -64790,12 +62970,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -65161,7 +63335,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -65197,7 +63370,6 @@ public:
 };
 
 template bool NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryObj, unsigned int, bool>::StubHandler<bool, GameScript::FormOrInventoryObj, unsigned int, bool, false, NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryObj, unsigned int, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, GameScript::FormOrInventoryObj, unsigned int, bool), GameScript::FormOrInventoryObj, unsigned int, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_FormOrInventoryObj
@@ -65248,7 +63420,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -65257,12 +63428,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -65630,7 +63795,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5>
 class NativeFunction5 {
 public:
@@ -65666,7 +63830,6 @@ public:
 };
 
 template bool NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::RefrOrInventoryObj, float, float, float, bool>::StubHandler<bool, GameScript::RefrOrInventoryObj, float, float, float, bool, false, NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::RefrOrInventoryObj, float, float, float, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, GameScript::RefrOrInventoryObj, float, float, float, bool), GameScript::RefrOrInventoryObj, float, float, float, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool
@@ -65717,7 +63880,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -65726,12 +63888,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -66099,7 +64255,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -66135,7 +64290,6 @@ public:
 };
 
 template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::StubHandler<bool, bool, false, NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, GameScript::RefrOrInventoryObj*, bool), bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2
@@ -66186,7 +64340,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -66195,12 +64348,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -66566,7 +64713,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -66602,7 +64748,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectREFR, bool, bool>::StubHandler<bool, bool, false, NativeFunction1<TESObjectREFR, bool, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESObjectREFR*, bool), bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3

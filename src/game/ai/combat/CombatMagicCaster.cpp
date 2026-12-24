@@ -14,6 +14,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "shared/BSIntToType.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleManager.h"
+#include "shared/Member20_Object.h"
+#include "shared/Member28_Object.h"
 
 // @f4 0x141053a70
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -34,11 +39,6 @@ namespace ns_CombatMagicCaster_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -585,12 +585,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -1908,16 +1902,6 @@ void CombatMagicCasterOffensive_NotifyStartCast(Object* apArg1, Object3* apArg2)
 namespace ns_CombatMagicCasterOffensive_SaveGame {
 struct Object;
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -2382,11 +2366,6 @@ bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWardView* caster, War
 // @f4 0x1410558c0
 namespace ns_CombatMagicCasterWard_SaveGame {
 struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -3983,11 +3962,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class HandleManager
-{
-};
-
-// src: PDB 1.10.155
 template <class T, class Handle = BSUntypedPointerHandle<21, 3> >
 class BSPointerHandle : public Handle
 {
@@ -4142,7 +4116,6 @@ public:
     static bool CheckShouldEquip(const CombatController *apCombatController,
                                  const CombatInventoryItemMagic *apMagicItem);
 };
-
 
 // src: PC_PDB_2019 0x1410579d0
 bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatController,
@@ -5020,11 +4993,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle &a_rhs) : iBits(a_rhs.iBits) {}
 
     unsigned int iBits;  // 0x00
-};
-
-// src: PDB 1.10.155
-class HandleManager
-{
 };
 
 // src: PDB 1.10.155

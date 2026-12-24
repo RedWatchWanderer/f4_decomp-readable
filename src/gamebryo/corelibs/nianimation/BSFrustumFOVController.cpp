@@ -6,6 +6,7 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x141c4a720
 namespace ns_BSFrustumFOVController_CreateClone {
@@ -196,11 +197,6 @@ CombatInventoryItem* CombatInventoryItem::BSFrustumFOVController_ctor()
 namespace ns_BSFrustumFOVController_Update {
 extern const float NiInterpController_INVALID_TIME;
 
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-};
 class NiCamera {
 public:
     char sceneObjectAndWorldToCam[0x160];

@@ -1,24 +1,13 @@
 // Functions of Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperatorCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ContainerAllocator.h"
+#include "shared/HeapAllocator.h"
 
 // @f4 0x141eb9ab0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -153,22 +142,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockDa
 
 // @f4 0x141eb9c40
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -303,22 +279,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockDa
 
 // @f4 0x141eb9dd0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -453,22 +416,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockDa
 
 // @f4 0x141eb9f60
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceMesh_2 {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -603,22 +553,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockDa
 
 // @f4 0x141eba0f0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -753,22 +690,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_Unpac
 
 // @f4 0x141eba280
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -903,22 +827,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_Unpac
 
 // @f4 0x141eba410
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -1053,22 +964,9 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDefor
 
 // @f4 0x141eba5a0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2 {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 

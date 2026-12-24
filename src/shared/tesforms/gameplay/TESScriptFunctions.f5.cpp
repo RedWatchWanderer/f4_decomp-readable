@@ -27,6 +27,7 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 #include <new.h>
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x1404f1270
 namespace ns_Script_DamageActorValueFunction {
@@ -915,7 +916,6 @@ struct REFR_LOCK
 const NiPoint3& TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* pDoorRef);
 TESForm* TESForm_GetFormByNumericID(unsigned int uiFormID);
 
-
 class HandleManager;
 
 template<class Handle> class BSPointerHandleManager;
@@ -1148,12 +1148,6 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern Actor* pPlayer_2;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
-
-class BSPathingLockData
-{
-public:
-    virtual ~BSPathingLockData();
-};
 
 // Q14: stand-in layout, 0x48 bytes (fields unknown); the size decides the frame order.
 class PathingLockData : public BSPathingLockData

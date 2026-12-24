@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/SettingLifetime.h"
 
 // @f4 0x1425b1cf0
 namespace ns_BSPlatform_BSBNetEnvironment_ctor {
@@ -336,10 +337,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

@@ -6,6 +6,9 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140e228d0
 namespace ns_ActorPackageData_dtor {
@@ -156,13 +159,6 @@ bool ActorPackageData_lambda_e6d13d00_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140e22cd0
 namespace ns_ActorPackageData_lambda_d90f4651_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -314,19 +310,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackageData()
 
 // @f4 0x142bdf1e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackageData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c794f0
 namespace ns_NiPSysSphereEmitter_CopyMembers {
@@ -141,15 +142,6 @@ void Record::NiPSysSphereEmitter_SaveBinary(File* file)
 // @f4 0x141c796e0
 namespace ns_NiPSysSphereEmitter_ctor_char {
 class NiAVObject;
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPSysVolumeEmitter
 {

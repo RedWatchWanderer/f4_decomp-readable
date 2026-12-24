@@ -5,14 +5,10 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141dd7130
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier(const Vector4* vector)
 {

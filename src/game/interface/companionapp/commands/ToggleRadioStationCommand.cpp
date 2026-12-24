@@ -4,21 +4,18 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BucketNode.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1409fb9b0
 namespace ns_ToggleRadioStationCommand_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -38,13 +35,6 @@ bool ToggleRadioStationCommand_lambda_3917b636_operator_call(const RegistryKey* 
 
 // @f4 0x1409fba00
 namespace ns_ToggleRadioStationCommand_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -157,17 +147,6 @@ void* ToggleRadioStationCommand_DoValidate(Object* apArg1)
 namespace ns_ToggleRadioStationCommand_lambda_4f79e47e_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -187,17 +166,6 @@ bool ToggleRadioStationCommand_lambda_4f79e47e_operator_call(const RegistryKey* 
 // @f4 0x1409fbd70
 namespace ns_ToggleRadioStationCommand_lambda_37f7e61a_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -219,17 +187,6 @@ bool ToggleRadioStationCommand_lambda_37f7e61a_operator_call(const RegistryKey* 
 namespace ns_ToggleRadioStationCommand_lambda_600eba8b_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -250,17 +207,6 @@ bool ToggleRadioStationCommand_lambda_600eba8b_operator_call(const RegistryKey* 
 namespace ns_ToggleRadioStationCommand_lambda_b29339de_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSTextureDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -280,17 +226,6 @@ bool ToggleRadioStationCommand_lambda_b29339de_operator_call(const RegistryKey* 
 // @f4 0x1409fbef0
 namespace ns_ToggleRadioStationCommand_lambda_bc4e6334_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // the host singleton
 
@@ -335,13 +270,6 @@ bool ToggleRadioStationCommand_lambda_f225283f_helper_func_cdecl(void* object) {
 
 // @f4 0x1409fbff0
 namespace ns_ToggleRadioStationCommand_lambda_e9a2382a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -362,13 +290,6 @@ bool ToggleRadioStationCommand_lambda_e9a2382a_operator_call(void* context, Mana
 
 // @f4 0x1409fc040
 namespace ns_ToggleRadioStationCommand_lambda_e9a2382a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -389,13 +310,6 @@ bool ToggleRadioStationCommand_lambda_e9a2382a_helper_func_cdecl(ManagedObject* 
 
 // @f4 0x1409fc0a0
 namespace ns_ToggleRadioStationCommand_lambda_b551c527_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -416,13 +330,6 @@ bool ToggleRadioStationCommand_lambda_b551c527_operator_call(void* context, Mana
 
 // @f4 0x1409fc0f0
 namespace ns_ToggleRadioStationCommand_lambda_b551c527_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -493,20 +400,6 @@ bool ToggleRadioStationCommand_lambda_355c5e4f_helper_func_cdecl(void* object) {
 
 // @f4 0x1409fc210
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -655,12 +548,6 @@ void* ToggleRadioStationCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1409fc440
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyValue_ToggleRadioStationCommand_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -955,17 +842,6 @@ void init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand()
 
 // @f4 0x142bc77f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

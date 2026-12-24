@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140029e50
 namespace ns_BGSSceneFiller_lambda_3917b636_operator_call {
@@ -23,13 +24,6 @@ bool BGSSceneFiller_lambda_3917b636_operator_call(const uint32_t& key, void* con
 
 // @f4 0x140029ea0
 namespace ns_BGSSceneFiller_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -385,13 +379,6 @@ bool ResourceStreamRequeueFunctor::operator()(ResourceStreamEntry** entryRef)
 
 // @f4 0x14002a560
 namespace ns_BGSSceneFiller_lambda_d1be4906_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

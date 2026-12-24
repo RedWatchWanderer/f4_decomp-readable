@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <utility>
+#include "shared/ArrayCount.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x14286e550
 namespace ns_BSDynamicObjectQueryManager_SetEnabled {
@@ -1853,11 +1855,6 @@ JobData* JobData::BSDynamicObjectQueryManager_JobData_ctor()
 
 // @f4 0x14286fdb0
 namespace ns_BSScrapArray_BSDynamicObjectQueryManager_QueryData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1909,11 +1906,6 @@ void BSPreCulledObjects_ObjectRecordArray::BSTArray_BSPreCulledObjects_ObjectRec
 
 // @f4 0x14286fe20
 namespace ns_BSTArray_dtor_BSDynamicObjectQueryManager {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2991,8 +2983,6 @@ void* PoolAlloc(Pool* pool)
 
 // @f4 0x142870bf0
 namespace ns_BSDynamicObjectQueryManager_DeferredTasks_Reset {
-struct BSTObjectArenaHeapAlloc {};
-
 template <class T, class Alloc, unsigned N> struct BSTObjectArena : private Alloc {
     struct Page {
         char cBuffer[sizeof(T) * N];

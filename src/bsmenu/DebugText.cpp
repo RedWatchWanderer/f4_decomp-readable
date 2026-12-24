@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "shared/DFALL.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x14211a970
 namespace ns_DebugText_Instance {
@@ -1182,8 +1184,6 @@ public:
     T m_element;                // 0x10
 };
 
-template <class T> class DFALL {};
-
 template <class TheAllocator, class T>
 class NiTPointerListBase
 {
@@ -1483,13 +1483,6 @@ void* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_begin(Source* self, vo
 
 // @f4 0x14211cd70
 namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

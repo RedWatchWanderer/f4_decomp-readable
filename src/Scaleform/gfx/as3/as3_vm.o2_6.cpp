@@ -8,6 +8,9 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <stdarg.h>
+#include "shared/ArrData.h"
+#include "shared/ArrayData.h"
+#include "shared/StringView.h"
 
 // @f4 0x1420bc880
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnOpCode {
@@ -8819,12 +8822,6 @@ public:
 };
 } }
 
-struct StringView
-{
-    const char* data;
-    size_t length;
-};
-
 struct Namespace
 {
     uint64_t : 64, : 64, : 64, : 64;
@@ -13807,13 +13804,6 @@ uint8_t Scaleform_GFx_AS3_VM_RemoveAppDomain(int64_t argument1)
 
 // @f4 0x1420c6ce0
 namespace ns_Scaleform_ArrayBase_RemoveAt_Accelerometer {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -13863,13 +13853,6 @@ void Scaleform_ArrayBase_RemoveAt_Accelerometer(ArrayData* object, uint64_t inde
 
 // @f4 0x1420c6d60
 namespace ns_Scaleform_ArrayBase_RemoveAt_fl_external {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -13919,13 +13902,6 @@ void Scaleform_ArrayBase_RemoveAt_fl_external(ArrayData* object, uint64_t index)
 
 // @f4 0x1420c6de0
 namespace ns_Scaleform_ArrayBase_RemoveAt_Geolocation {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -13975,13 +13951,6 @@ void Scaleform_ArrayBase_RemoveAt_Geolocation(ArrayData* object, uint64_t index)
 
 // @f4 0x1420c6e60
 namespace ns_Scaleform_ArrayBase_RemoveAt_GlobalObject {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -14031,13 +14000,6 @@ void Scaleform_ArrayBase_RemoveAt_GlobalObject(ArrayData* object, uint64_t index
 
 // @f4 0x1420c6ee0
 namespace ns_Scaleform_ArrayBase_RemoveAt_VMAbcFile {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -22248,12 +22210,6 @@ namespace Scaleform
 
 // @f4 0x1420caa30
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorGH {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorGH(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22270,12 +22226,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420caa90
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorGH_POD {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorGH_POD(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22292,12 +22242,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420caaf0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_327_4 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_327_4(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22314,12 +22258,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cab50
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Accelerometer {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Accelerometer(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22336,12 +22274,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cabb0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_fl_external {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_fl_external(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22358,12 +22290,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cac10
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Geolocation {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Geolocation(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22380,12 +22306,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cac70
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GlobalObject {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_GlobalObject(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22402,12 +22322,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cacd0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_State {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_State(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22424,12 +22338,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cad30
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_VMAbcFile_329 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_VMAbcFile(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -22917,12 +22825,6 @@ void ArrayDataBase<GFx::AS3::MethodInfo, AllocatorLH<GFx::AS3::MethodInfo, 340>,
 
 // @f4 0x1420cb240
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Tracer {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Tracer(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -25111,12 +25013,6 @@ namespace Scaleform
 
 // @f4 0x1420cbe30
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ExceptionInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExceptionInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -25520,12 +25416,6 @@ void ArrayDataBase<GFx::Value, AllocatorGH_CPP<GFx::Value, 2>, ArrayDefaultPolic
 
 // @f4 0x1420cc270
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AllocatorDH_POD_328 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorDH_POD_328(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -25542,12 +25432,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1420cc2d0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_AllocatorLH_POD_338 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_AllocatorLH_POD_338(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

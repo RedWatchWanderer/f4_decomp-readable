@@ -7,6 +7,15 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/FixedStr.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/MessageObject.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x142795360
 namespace ns_BSScript_Internal_EventRelay_RemoveAllRelays {
@@ -1914,14 +1923,6 @@ void BSScript_ErrorLogger_PostError_lambda_3a5d9d4f(void* logger, void* lambda, 
 
 // @f4 0x142797870
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay {
-struct FixedStr {
-    void* pData;
-};
-
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -2027,14 +2028,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(Scatte
 
 // @f4 0x1427979f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TargetList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2646,12 +2639,6 @@ void BSTScatterTableKernel_ConstructEntry_EventRelay(TargetObject* object, void*
 
 // @f4 0x142798600
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2682,12 +2669,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalEventRelay_2(
 
 // @f4 0x142798660
 namespace ns_BSTScatterTableBase_GetAtImpl_TargetList {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -2729,16 +2710,6 @@ bool BSTScatterTableBase_GetAtImpl_TargetList(HashTable* table, uint64_t* key, v
 
 // @f4 0x142798700
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -3035,15 +3006,6 @@ Iter Table::ScatterTable_Erase(Iter pos)
 
 // @f4 0x142798b00
 namespace ns_BSTScatterTableBase_RemoveImpl_TargetList {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TargetList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -3082,13 +3044,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSScript_
 
 // @f4 0x142798bf0
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

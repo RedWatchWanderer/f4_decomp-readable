@@ -1,6 +1,8 @@
 // Functions of Havok/common/visualize/serialize/hkObjectSerialize in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141a9c9e0
 namespace ns_hkResource_getContents_hkReferencedObject {
@@ -157,12 +159,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -227,11 +223,6 @@ template class hkArrayBase<hkObjectSerialize::GlobalFixup>;
 
 // @f4 0x141a9cc10
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

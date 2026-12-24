@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1418b1000
 namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState {
@@ -58,12 +62,6 @@ bool BSiStateTaggingUtils_TagStateMachinesForiState(void* arCharacterToLink)
 
 // @f4 0x1418b1070
 namespace ns_BSiStateTaggingUtils_lambda_32d618c3_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -92,11 +90,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -118,13 +111,6 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_operator_call(void* context, Entry** i
 
 // @f4 0x1418b1150
 namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -145,17 +131,6 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x1418b11d0
 namespace ns_hkRefPtr_BSiStateTaggingStateListener_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_BSiStateTaggingStateListener_dtor(SharedObject** slot)

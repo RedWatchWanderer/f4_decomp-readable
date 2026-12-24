@@ -11,6 +11,22 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <stdlib.h>
+#include "shared/ArrayCount.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/Member8_Object.h"
+#include "shared/PointerList.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefStub.h"
+#include "shared/SearchValue.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -383,15 +399,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -410,13 +417,6 @@ bool TESConditionFunctions_lambda_97e0830f_operator_call(void* unused, Record** 
 
 // @f4 0x1404db590
 namespace ns_TESConditionFunctions_lambda_97e0830f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -447,15 +447,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -474,13 +465,6 @@ bool TESConditionFunctions_lambda_e6c5c329_operator_call(void* unused, Record** 
 
 // @f4 0x1404db6a0
 namespace ns_TESConditionFunctions_lambda_e6c5c329_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -551,18 +535,6 @@ bool TESConditionFunctions_lambda_705c8d2c_helper_func_cdecl(void* object) {
 
 // @f4 0x1404db810
 namespace ns_TESConditionFunctions_lambda_a3bf751a_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -700,12 +672,6 @@ int TESConditionFunctions_lambda_b1f4adc9_operator_call(Self* self, void** a2)
 
 // @f4 0x1404dbaf0
 namespace ns_TESConditionFunctions_lambda_5ccdec56_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -750,11 +716,6 @@ void* std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_f
 
 // @f4 0x1404dbec0
 namespace ns_Find_TESConditionFunctions {
-struct SearchValue
-{
-    void* value;
-};
-
 struct SearchArray
 {
     uint32_t unknown000;
@@ -788,20 +749,6 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_25c4f3a6(PointerList* list, MatchContext* context) {
@@ -860,11 +807,6 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a3bf751a(ElementA
 
 // @f4 0x1404dc290
 namespace ns_BGSInventoryList_ForEach_lambda_d6a1dcb5 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -1002,11 +944,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x1404dc380
 namespace ns_BGSInventoryList_ForEach_GetItemCountFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -1854,11 +1791,6 @@ Object* FindAliasWithScript_ctor(Object* apArg1, void* apArg2, Object2* apArg3, 
 namespace ns_MiscStatManager_FindStatByCRC_ctor {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -2119,15 +2051,6 @@ void BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor(Resou
 
 // @f4 0x1404dd300
 namespace ns_BSTThreadScrapFunction_dtor_BSContainer_ForEachResult {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2190,15 +2113,6 @@ void std_Func_class_dtor_BSContainer_ForEachResult(OwnerBlock239D* self)
 
 // @f4 0x1404dd3b0
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2263,11 +2177,6 @@ void FindAliasWithScript_dtor(FindAliasWithScript_dtor_Object* object)
 
 // @f4 0x1404dd480
 namespace ns_GetItemCountFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2621,10 +2530,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(PolymorphicObject* object, uint32_t flags)
 {
@@ -2653,10 +2558,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* object, uint32_t flags)
@@ -2818,10 +2719,6 @@ extern char IVisitProcedures_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5964,19 +5861,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESConditionFunctions()
 
 // @f4 0x142b6c1c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

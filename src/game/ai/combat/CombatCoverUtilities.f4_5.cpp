@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "shared/CombatCoverEdgeLocation.h"
 
 // @f4 0x14100e6e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,15 +14,6 @@ namespace ns_CombatCoverUtilities_CheckCoverEdgeSegment {
 class BSNavmeshInfo;
 class CombatCoverMap;
 class CombatCoverSearch;
-
-// src: PDB 1.10.155
-class CombatCoverEdgeLocation
-{
-public:
-    unsigned short usCoverEdgeIndex;
-    unsigned short usCoverEdgeSegmentIndex;
-    float fCoverOffset;
-};
 
 // src: PDB 1.10.155
 class BSNavmeshTriHandle

@@ -7,6 +7,10 @@
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140c840e0
 namespace ns_StaggerEffect_lambda_3917b636_operator_call {
@@ -23,13 +27,6 @@ bool StaggerEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x140c84130
 namespace ns_StaggerEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -50,7 +47,6 @@ bool StaggerEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c84180
 namespace ns_StaggerEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char StaggerEffect_vftable[];
 void ActiveEffect_ctor(DispatchObject* self);
 
@@ -162,13 +158,6 @@ bool StaggerEffect_lambda_44c8e0a3_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x140c844d0
 namespace ns_StaggerEffect_lambda_29587043_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -189,13 +178,6 @@ bool StaggerEffect_lambda_29587043_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c84520
 namespace ns_StaggerEffect_lambda_29587043_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -458,19 +440,6 @@ void init_bhkConvert_vHk2BSScaleSC_StaggerEffect()
 
 // @f4 0x142bd6110
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

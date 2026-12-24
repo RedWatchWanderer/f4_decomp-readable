@@ -30,6 +30,11 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140e99540
 namespace ns_PlayerCharacter_Sleep {
@@ -1783,12 +1788,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -5967,10 +5966,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -5980,19 +5975,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -6141,7 +6123,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -6167,7 +6148,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -13739,10 +13719,6 @@ void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::ConditionalRe
 
 // @f4 0x140eca990
 namespace ns_BSTArray_ConditionalRemove_BGSBehaviorRootData {
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
-
 struct BGSBehaviorRootData {
     BSFixedString IdleManagerRootToUse;
     BSFixedString BehaviorRootFilename;
@@ -14812,11 +14788,6 @@ struct lambda_e15454ee7c98f4f52d50859e6b3f00c4
     }
 };
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -14831,12 +14802,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 04
     BSTScatterTableEntry* pNext;    // 08
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,KVStorage,HashPolicy,Allocator,8>)

@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141dd62b0
 namespace ns_bhkThreadMemoryRouter_ctor {
@@ -998,7 +999,6 @@ void bhkMemorySystem_garbageCollectShared(Object* apArg1)
 
 // @f4 0x141dd6c00
 namespace ns_bhkLifoAllocator_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char bhkLifoAllocator_vftable[];
 
 DispatchObject* bhkLifoAllocator_ctor(DispatchObject* self)
@@ -1010,7 +1010,6 @@ DispatchObject* bhkLifoAllocator_ctor(DispatchObject* self)
 
 // @f4 0x141dd6c10
 namespace ns_hkMemorySystem_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hkMemorySystem_vftable[];
 
 DispatchObject* hkMemorySystem_ctor(DispatchObject* self)
@@ -1022,7 +1021,6 @@ DispatchObject* hkMemorySystem_ctor(DispatchObject* self)
 
 // @f4 0x141dd6c20
 namespace ns_bhkLifoAllocator_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char bhkLifoAllocator_vftable[];
 void hkMemoryAllocator_dtor(DispatchObject* self);
 

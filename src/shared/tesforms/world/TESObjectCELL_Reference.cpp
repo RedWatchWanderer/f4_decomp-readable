@@ -20,6 +20,22 @@
 #include <type_traits>
 #include <atomic>
 #include "BSSimpleList.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/Position.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1403df4a0
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -47,15 +63,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2446,12 +2453,6 @@ void* TESObjectCELL_PerformCellNodeAttachHelper(Object* apArg1, void* apArg2, un
 
 // @f4 0x1403e3ad0
 namespace ns_TESObjectCELL_RemoveMovingRef {
-// One tracked reference handle.
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct ReferenceSet
 {
     uint8_t unk00[0x120];
@@ -3879,15 +3880,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -3906,13 +3898,6 @@ bool TESObjectCELL_Reference_lambda_21f68619_operator_call(void* unused, Record*
 
 // @f4 0x1403e5070
 namespace ns_TESObjectCELL_Reference_lambda_21f68619_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3969,15 +3954,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
@@ -3996,13 +3972,6 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_operator_call(void* unused, Record*
 
 // @f4 0x1403e5210
 namespace ns_TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -4744,11 +4713,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSTTuple_BSPointerHandle(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -5526,14 +5490,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x1403e6990
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSMultiBoundNode_BSPointerHandle(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5591,14 +5547,6 @@ void BSTScatterTableBase_SetAtImpl_TESObjectREFR_BSTSetKeyValuePolicy_BSTScatter
 
 // @f4 0x1403e6ab0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_BSPointerHandle_TESObjectCELL_Reference {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointerHandle_TESObjectCELL_Reference(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -6048,13 +5996,6 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t arg1)
 
 // @f4 0x1403e77a0
 namespace ns_NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -6267,13 +6208,6 @@ int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apArg2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_BSPointerHandle {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -7131,14 +7065,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -7678,13 +7604,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_BSTSetKeyValuePolicy(
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -8170,23 +8089,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_5(unsigned char*
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSMultiBoundNode_BSPointerHandle(unsigned char* table)
@@ -8244,23 +8150,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectREFR_BSTSetKeyValuePolicy_BSTSc
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESObjectREFR_BSTSetKeyValuePolicy(unsigned char* table)
@@ -8318,23 +8211,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointer
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(unsigned char* table)
@@ -8485,23 +8365,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_7(unsigned char*
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(unsigned char* table)
@@ -8842,22 +8709,6 @@ void* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(Queue*
 
 // @f4 0x1403e9f70
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_5 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSMultiBoundNode_BSPointerHandle(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -8965,22 +8816,6 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_BSTSetKeyValuePolicy_BSTScatterTa
 
 // @f4 0x1403ea260
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointerHandle_TESObjectCELL_Reference_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_BSPointerHandle(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -9266,15 +9101,6 @@ bool BSTScatterTableBase_SetAtImpl_TESObjectREFR_BSTSetKeyValuePolicy_BSTScatter
 
 // @f4 0x1403ea8c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_BSPointerHandle_TESObjectCELL_Reference_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointerHandle_TESObjectCELL_Reference(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(HashMap* map);
@@ -9292,16 +9118,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_BSPointerHandl
 
 // @f4 0x1403ea950
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_6 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(HashMap* map);
@@ -9326,16 +9142,6 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_6(HashMap* map, const
 
 // @f4 0x1403ea9e0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_7 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSPointerHandle_TESForm(HashMap* map);
@@ -9360,16 +9166,6 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_7(HashMap* map, const
 
 // @f4 0x1403eaa70
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_8 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiPointer_BSMultiBoundNode(HashMap* map);
@@ -9797,14 +9593,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -10132,17 +9920,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectCELL_Reference()
 
 // @f4 0x142b697c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

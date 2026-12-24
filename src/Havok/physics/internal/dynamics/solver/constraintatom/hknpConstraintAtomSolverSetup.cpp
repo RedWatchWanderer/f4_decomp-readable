@@ -11,6 +11,7 @@
 #include "hknpSolverInfo.h"
 #include "hkAabb16.h"
 #include <float.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x1418f6eb0
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_ctor {
@@ -1967,11 +1968,6 @@ namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -2174,11 +2170,6 @@ namespace ns_hkArray_reserve_ConstraintGroup {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -2212,11 +2203,6 @@ HashSlot* hkArray_reserve_ConstraintGroup(HashTable* table, HashSlot* slot, int 
 namespace ns_hkArray_reserve_ConstraintState {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

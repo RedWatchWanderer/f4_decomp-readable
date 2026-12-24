@@ -12,6 +12,18 @@
 #include <string.h>
 #include <float.h>
 #include <intrin.h>
+#include "shared/ColorValue.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/EntryNode.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1400d8a70
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -1451,24 +1463,12 @@ void BSTHashMapBase_GetAt_ExtraAnimSounds(Object* apArg1)
 
 // @f4 0x1400d99a0
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_5 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_5(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1498,24 +1498,12 @@ HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_5(HashTable* table, HashN
 
 // @f4 0x1400d9a00
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_ExtraDataObjects_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_TESPackage(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1545,24 +1533,12 @@ HashNode* BSTScatterTableKernel_GetAt_TESPackage(HashTable* table, HashNode* buc
 
 // @f4 0x1400d9a60
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1592,24 +1568,12 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywo
 
 // @f4 0x1400d9ac0
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_6 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_6(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1639,13 +1603,6 @@ HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_6(HashTable* table, HashN
 
 // @f4 0x1400d9b20
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7 {
-// A node of the bucket chain: the key, the value and the next node.
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 // The hash table that owns the bucket array.
 struct HashTable {
     uint32_t unk00;
@@ -1743,12 +1700,6 @@ bool BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(const StringCache* cac
 namespace ns_BSTScatterTableBase_GetAtImpl_ExtraAnimSounds {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_ExtraAnimSounds(void* dst, const void* src);
-
-struct ScatterEntry {  // src: reasoned
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable {  // src: reasoned
     uint32_t unk00;
@@ -3177,23 +3128,10 @@ extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(unsigned char* table,
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
@@ -3251,23 +3189,10 @@ extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(unsigned char* table,
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
@@ -3313,10 +3238,6 @@ void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
 
 // @f4 0x1400db5c0
 namespace ns_BSResource_EntryDBBase_Release_LipSynchAnimDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
@@ -3357,10 +3278,6 @@ void EntryDBBase::Release(EntryNode* apEntry) {
 
 // @f4 0x1400db650
 namespace ns_BSResource_RHandleType_Release_LipSynchAnim {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
@@ -3638,15 +3555,6 @@ FXIterator* BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_RemoveAt(
 
 // @f4 0x1400dbb40
 namespace ns_BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_RemoveAt {
-struct ColorValue {
-    uint32_t a; // +0x0
-    uint32_t b; // +0x4
-    uint32_t c; // +0x8
-    uint32_t d; // +0xc
-    uint32_t e; // +0x10
-    uint32_t f; // +0x14
-};
-
 struct VoltIter {
     __int64 volatile ptr; // +0x0
 };
@@ -4610,22 +4518,6 @@ void BSFixedStringArray::SetAllocSize(uint32_t newSize)
 
 // @f4 0x1400dc940
 namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_3 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4664,22 +4556,6 @@ bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(HashTable* table, HashEntry*
 
 // @f4 0x1400dca90
 namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_4 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4718,15 +4594,6 @@ bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(HashTable* table, HashEntry*
 
 // @f4 0x1400dcbe0
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ExtraDataObjects(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSMagicShaderParticles(HashMap* map);
@@ -4744,15 +4611,6 @@ void BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3(HashMap* map, void** key, 
 
 // @f4 0x1400dcc70
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_4 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ExtraDataObjects_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_ExtraAnimSounds(HashMap* map);
@@ -5786,24 +5644,6 @@ Cursor SegmentedStorage::BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32
 
 // @f4 0x1400de0e0
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

@@ -5,6 +5,9 @@
 #include "BSTEventSource.h"
 #include <type_traits>
 #include <stdint.h>
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
 
 // @f4 0x140c46a80
 namespace ns_PipboyThrottleManager_ctor {
@@ -358,21 +361,6 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x140c46e80
 namespace ns_BSTScatterTableBase_KillTable_IPipboyThrottledValue {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -575,13 +563,6 @@ void BSTScatterTableBase_dtor_IPipboyThrottledValue(Collection* object)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);

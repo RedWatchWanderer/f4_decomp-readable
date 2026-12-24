@@ -6,6 +6,8 @@
 #include <locale>
 #include <new>
 #include <intrin.h>
+#include "shared/FixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x1425509b0
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
@@ -59,12 +61,6 @@ void* MovementHandlerAgentStorePlannerOutput_ctor(Object* apArg1)
 
 // @f4 0x142550a50
 namespace ns_MovementHandlerAgentStorePlannerOutput_QClassAgentType {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S4_MovementHandlerAgentStorePlannerOutput;
 extern FixedString typeString_MovementHandlerAgentStorePlannerOutput;
 
@@ -877,10 +873,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentStorePlannerOutput(void*, MovementAgent* product)

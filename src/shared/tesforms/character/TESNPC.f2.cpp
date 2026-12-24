@@ -13,6 +13,9 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1405b4500
 namespace ns_TESNPC_SetMorphSliderValue {
@@ -248,11 +251,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -266,12 +264,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1207,7 +1199,6 @@ namespace ns_TESNPC_lambda_7ea81543_operator_call {
 
 extern const char str_skin[];
 struct VertexBlend;
-struct NoOpPreviousValueFunctor {};
 extern const NiPoint3 NiPoint3_UNIT_ALL;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
 extern const char* BSFixedString_QString(const BSFixedString*);

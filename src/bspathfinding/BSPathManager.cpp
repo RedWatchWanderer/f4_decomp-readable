@@ -13,6 +13,10 @@
 #include "BSPathingLocation.h"
 #include <string.h>
 #include <xlocale>
+#include "shared/RefCountedBlock.h"
+#include "shared/RefObj.h"
+#include "shared/SavedContext.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x1424a4370
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -430,11 +434,6 @@ bool AllocatorOwner::BSPathManager_DrawPath_NiAVObject(void* block, bool useFirs
 // @f4 0x1424a4f00
 namespace ns_BSPathManager_DrawPath_NiNode {
 extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 struct Pool
 {
@@ -2506,10 +2505,6 @@ int BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* owner,
 
 // @f4 0x1424a9180
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2617,14 +2612,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x1424a9370
 namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_PathingTaskData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSPathManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3040,12 +3027,6 @@ namespace ns_BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dt
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void PathingTaskData_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);

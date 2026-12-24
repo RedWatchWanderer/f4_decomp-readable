@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14015ac40
 namespace ns_TESHealthForm_InitializeDataComponent {
@@ -202,10 +203,6 @@ extern char BaseFormComponent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

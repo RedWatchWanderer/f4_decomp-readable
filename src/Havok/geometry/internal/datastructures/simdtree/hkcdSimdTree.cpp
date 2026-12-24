@@ -6,6 +6,9 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/ByteBuffer.h"
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141837e30
 namespace ns_hkMath_pow {
@@ -4783,13 +4786,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
@@ -5539,11 +5535,6 @@ namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -5939,12 +5930,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -6401,11 +6386,6 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(Owner* ow
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

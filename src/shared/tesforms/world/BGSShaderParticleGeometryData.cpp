@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x14038e7e0
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -179,14 +181,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -1461,13 +1455,6 @@ class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ct
 {
 public:
     LocalBSTArray() throw() {}
-};
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
 };
 
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();

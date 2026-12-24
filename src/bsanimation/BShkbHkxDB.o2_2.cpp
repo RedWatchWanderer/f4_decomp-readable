@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1414ae0b0
 namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData {
@@ -125,13 +126,6 @@ HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, cons
 
 // @f4 0x1414ae2b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

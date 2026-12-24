@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "shared/BSIntToType.h"
 
 // @f4 0x140c0b750
 namespace ns_PipboyInventoryUtils_GetComparisonDiff {
@@ -151,12 +152,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -391,7 +386,6 @@ public:
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
 };
-
 
 // src: PDB 1.10.155 (class template BSScrapArray: base)
 template <class T>

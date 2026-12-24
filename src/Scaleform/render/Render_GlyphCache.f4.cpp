@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "shared/TableType.h"
 
 // @f4 0x142430f20
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache {
@@ -60,11 +61,6 @@ struct Entry {
     __forceinline Entry(const Ptr& v, intptr_t next) : NextInChain(next), Value(v) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline void SetCachedHash(uintptr_t h) { CachedHash = h; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -179,11 +175,6 @@ struct Entry {
     __forceinline Entry(const Ptr& v, intptr_t next) : NextInChain(next), Value(v) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline void SetCachedHash(uintptr_t h) { CachedHash = h; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {

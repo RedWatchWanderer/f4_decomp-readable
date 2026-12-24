@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <new>
+#include "shared/BSIntToType.h"
 
 // @f4 0x140ea4e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,11 +32,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

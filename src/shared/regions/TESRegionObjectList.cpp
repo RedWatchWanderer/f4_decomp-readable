@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/ListNode.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x140295a70
 namespace ns_TESRegionObjectList_ctor {
@@ -16,11 +18,6 @@ TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0
 // @f4 0x140295aa0
 namespace ns_TESRegionObjectList_dtor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -415,11 +412,6 @@ RegionObject* TESRegionObjectList_CheckForZeroRadius(const RegionObjectList* obj
 
 // @f4 0x1402961d0
 namespace ns_BSSimpleList_TESRegionObject_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);

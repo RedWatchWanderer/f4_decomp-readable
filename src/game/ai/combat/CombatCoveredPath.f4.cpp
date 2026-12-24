@@ -17,6 +17,10 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/IPathBuilderFactoryBase.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -572,14 +576,6 @@ struct BSPathingSearchAreaRestrictions {
 struct BSPathingRestrictions {
     BSPathingAvoidNodeArray* spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
-};
-
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
 };
 
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
@@ -1202,21 +1198,6 @@ public:
     NodeInfo Info;
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1340,8 +1321,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingGoalPolicyStandard {};
 // src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
@@ -1940,13 +1919,6 @@ public:
 
         return CombatPathingRequestCovered_GetClassType_uiclassType;
     }
-};
-
-// src: RTTI
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
 };
 
 // src: PDB 1.10.155

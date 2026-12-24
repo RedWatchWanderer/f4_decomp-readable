@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Vector4.h"
 
 // @f4 0x14174e8b0
 namespace ns_hkMath_quadReciprocal_hknpMotion {
@@ -19,11 +20,6 @@ __m128 hkMath_quadReciprocal_hknpMotion(const __m128* values)
 
 // @f4 0x14174e8d0
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotion {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
 {

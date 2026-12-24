@@ -1,20 +1,12 @@
 // Functions of Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x142b33d50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -33,18 +25,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9()
 
 // @f4 0x142b33d80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -63,8 +43,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix()
 
 // @f4 0x142b33db0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet(void* event);
@@ -80,8 +58,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection() {
 
 // @f4 0x142b33de0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_fieldOfViewGet(void* event);
@@ -97,18 +73,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4() {
 
 // @f4 0x142b33e10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -127,18 +91,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D()
 
 // @f4 0x142b33e40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -157,18 +109,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point()
 
 // @f4 0x142b33e70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -187,18 +127,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2()
 
 // @f4 0x142b33ea0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -217,18 +145,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7()
 
 // @f4 0x142b33ed0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -247,18 +163,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0()
 
 // @f4 0x142b33f00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -277,8 +181,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point()
 
 // @f4 0x142b33f30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_leftGet(void* event);
@@ -294,8 +196,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4() {
 
 // @f4 0x142b33f60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_rightGet(void* event);
@@ -311,18 +211,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6() {
 
 // @f4 0x142b33f90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -341,8 +229,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point()
 
 // @f4 0x142b33fc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet(void* event);
@@ -358,8 +244,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10() {
 
 // @f4 0x142b33ff0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet(void* event);
@@ -375,8 +259,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle() {
 
 // @f4 0x142b34020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_isEmpty(void* event);
@@ -392,8 +274,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23() {
 
 // @f4 0x142b34050
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty(void* event);
@@ -409,18 +289,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26() {
 
 // @f4 0x142b34080
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -439,18 +307,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27()
 
 // @f4 0x142b340b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -469,18 +325,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point()
 
 // @f4 0x142b340e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -499,18 +343,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14()
 
 // @f4 0x142b34110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -529,18 +361,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform
 
 // @f4 0x142b34140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -559,18 +379,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix()
 
 // @f4 0x142b34170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -589,18 +397,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix()
 
 // @f4 0x142b341a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -619,18 +415,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D()
 
 // @f4 0x142b341d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -649,18 +433,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection()
 
 // @f4 0x142b34200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -679,18 +451,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle()
 
 // @f4 0x142b34230
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -709,8 +469,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform
 
 // @f4 0x142b34260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet(void* event);
@@ -726,8 +484,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1() {
 
 // @f4 0x142b34290
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_xGet(void* event);
@@ -743,8 +499,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3() {
 
 // @f4 0x142b342c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_yGet(void* event);
@@ -760,8 +514,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5() {
 
 // @f4 0x142b342f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zGet(void* event);
@@ -777,8 +529,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7() {
 
 // @f4 0x142b34320
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_wGet(void* event);
@@ -794,18 +544,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9() {
 
 // @f4 0x142b34350
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -824,8 +562,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D()
 
 // @f4 0x142b34380
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_negate(void* event);
@@ -841,18 +577,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18() {
 
 // @f4 0x142b343b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -871,8 +595,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19()
 
 // @f4 0x142b343e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project(void* event);
@@ -888,18 +610,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20() {
 
 // @f4 0x142b34410
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -918,18 +628,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23()
 
 // @f4 0x142b34440
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -948,8 +646,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11()
 
 // @f4 0x142b34470
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet(void* event);
@@ -965,8 +661,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong() {
 
 // @f4 0x142b344a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat(void* event);
@@ -982,18 +676,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2() {
 
 // @f4 0x142b344d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1012,18 +694,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D()
 
 // @f4 0x142b34500
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1042,18 +712,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double()
 
 // @f4 0x142b34530
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1072,18 +730,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5()
 
 // @f4 0x142b34560
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1102,18 +748,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object()
 
 // @f4 0x142b34590
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1132,18 +766,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17()
 
 // @f4 0x142b345c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1162,18 +784,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22()
 
 // @f4 0x142b345f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1192,18 +802,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D()
 
 // @f4 0x142b34620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1222,18 +820,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1()
 
 // @f4 0x142b34650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1252,18 +838,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4()
 
 // @f4 0x142b34680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1282,18 +856,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7()
 
 // @f4 0x142b346b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1312,18 +874,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10()
 
 // @f4 0x142b346e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1342,18 +892,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point()
 
 // @f4 0x142b34710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1372,18 +910,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3()
 
 // @f4 0x142b34740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1402,18 +928,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5()
 
 // @f4 0x142b34770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1432,18 +946,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr()
 
 // @f4 0x142b347a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1462,18 +964,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3()
 
 // @f4 0x142b347d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1492,18 +982,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4()
 
 // @f4 0x142b34800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1522,8 +1000,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6()
 
 // @f4 0x142b34830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomSet(void* event);
@@ -1539,18 +1015,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1() {
 
 // @f4 0x142b34860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1615,18 +1079,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7()
 
 // @f4 0x142b348f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1645,18 +1097,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point()
 
 // @f4 0x142b34920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1675,18 +1115,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point()
 
 // @f4 0x142b34950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1705,18 +1133,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17()
 
 // @f4 0x142b34980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1735,18 +1151,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18()
 
 // @f4 0x142b349b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1765,18 +1169,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point()
 
 // @f4 0x142b349e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1795,18 +1187,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21()
 
 // @f4 0x142b34a10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1825,18 +1205,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22()
 
 // @f4 0x142b34a40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1855,18 +1223,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point()
 
 // @f4 0x142b34a70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1908,18 +1264,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11()
 
 // @f4 0x142b34ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1938,18 +1282,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point()
 
 // @f4 0x142b34b00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1968,18 +1300,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform()
 
 // @f4 0x142b34b30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1998,18 +1318,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix()
 
 // @f4 0x142b34b60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2028,18 +1336,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D()
 
 // @f4 0x142b34b90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2058,18 +1354,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection()
 
 // @f4 0x142b34bc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

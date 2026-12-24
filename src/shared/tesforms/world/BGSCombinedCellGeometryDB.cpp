@@ -18,6 +18,35 @@
 #include <windows.h>
 #include "BSTEventSource.h"
 #include <type_traits>
+#include "shared/BSTAtomicValue.h"
+#include "shared/BlockTree.h"
+#include "shared/Bucket.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/EntryNode.h"
+#include "shared/Group.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/Part.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolState.h"
+#include "shared/QueuedFile.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SlotBlock.h"
+#include "shared/StreamRequest.h"
+#include "shared/StreamRequestKey.h"
+#include "shared/TreeBlock.h"
+#include "shared/TreeNode.h"
+#include "shared/VolInt.h"
 
 // @f4 0x14035bf00
 namespace ns_BGSCombinedCellGeometryDB_lambda_3763db3e_ctor {
@@ -98,15 +127,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1781,15 +1801,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
@@ -1808,13 +1819,6 @@ bool BGSCombinedCellGeometryDB_lambda_b6433731_operator_call(void* unused, Recor
 
 // @f4 0x14035f250
 namespace ns_BGSCombinedCellGeometryDB_lambda_b6433731_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -1845,15 +1849,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1872,13 +1867,6 @@ bool BGSCombinedCellGeometryDB_lambda_239a8b1b_operator_call(void* unused, Recor
 
 // @f4 0x14035f3b0
 namespace ns_BGSCombinedCellGeometryDB_lambda_239a8b1b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2332,18 +2320,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -2568,18 +2544,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -3900,16 +3864,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_f095721b(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -3948,27 +3902,6 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_f095721b(Group* se
 
 // @f4 0x140361420
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_LeftRight {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(TreeNode** root, TreeNode* node);
 
@@ -4028,27 +3961,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_Le
 
 // @f4 0x140361560
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_RightLeft {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -4108,26 +4020,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSCombinedCellGeometryDB_Data_2_Ri
 
 // @f4 0x1403616a0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_LeftRight {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4200,26 +4092,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_Le
 
 // @f4 0x1403617f0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_RightLeft {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4621,14 +4493,6 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableKernel(O
 
 // @f4 0x140361e70
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFadeNode(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5002,23 +4866,6 @@ void* BSTArray_ctor_BGSCombinedCellGeometryDB(Object* obj)
 
 // @f4 0x140362350
 namespace ns_BSTBTree_ctor_TESBoundObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -5040,23 +4887,6 @@ BlockTree* BSTBTree_ctor_TESBoundObject(BlockTree* tree)
 
 // @f4 0x1403623a0
 namespace ns_BSTBTreePolicy_ctor_TESBoundObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -5158,23 +4988,6 @@ void* BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable(void* apArg1)
 
 // @f4 0x140362570
 namespace ns_BSTHashMapBase_ctor_TESBoundObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -5367,23 +5180,6 @@ Table* BSTScatterTableBase_ctor_NiPointer_NiNode(Table* table, uint32_t requeste
 
 // @f4 0x140362930
 namespace ns_BSTScrapSet_TESBoundObject_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -6637,26 +6433,6 @@ extern "C" Cls* BGSCombinedCellGeometryDB_Unpacker_ctor(Cls* self)
 
 // @f4 0x1403647d0
 namespace ns_BSQueuedResourceCollection_dtor_BGSCombinedCellGeometryDB {
-// The QueuedFile base (vtable ??_7QueuedFile@@6B@ installed by its teardown QueuedFile_dtor): a reference-counted
-// object at +0x48 and an owned allocation at +0x50 are the fields that teardown names.
-class QueuedFile
-{
-public:
-	virtual ~QueuedFile();
-
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
-	void* m_unk38;
-	void* m_unk40;
-	void* m_object;   // 48
-	void* m_buffer;   // 50
-	void* m_unk58;
-};
-
 void QueuedFile_dtor(QueuedFile* a_file);
 
 // The member at +0x60 (0x28 bytes), torn down by BSResource_IEntryDB_PostFlushNotify_dtor.
@@ -7813,10 +7589,6 @@ void BSResource_RHandleType_dtor_Data(ItemHolder* holder) {
 
 // @f4 0x140365570
 namespace ns_BSResource_RHandleType_dtor_BSPrecomputedVisibility {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSPrecomputedVisibility(void* apQueue, EntryNode* apEntry);
 
@@ -7930,11 +7702,6 @@ struct RingOwner {
     char unknown000[0x90700];
     RingSlot slots[4];
     volatile uint32_t index;
-};
-
-// src: reasoned name
-struct Part {
-    char unknown000[1];
 };
 
 // An object holding an item, then a part at +0x8.  src: reasoned name
@@ -8172,13 +7939,6 @@ RefCountedObjectPtr& RefCountedObjectPtr::operator=(RefCountedObject* object)
 
 // @f4 0x140365b40
 namespace ns_NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -8595,10 +8355,6 @@ extern char BSTMessageQueue_vftable_PreloadTask;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTMessageQueue_scalar_deleting_dtor_PreloadTask(PolymorphicObject* object, uint32_t flags)
 {
@@ -8627,10 +8383,6 @@ extern char BSTMessageQueue_vftable_ModelDB;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTMessageQueue_scalar_deleting_dtor_ModelDB(PolymorphicObject* object, uint32_t flags)
@@ -9132,16 +8884,6 @@ namespace ns_BGSCombinedCellGeometryDB_PreloadTask_scalar_deleting_dtor {
 // destructor). Drops the pending request, tears down the request queue and the BSTask base, then
 // returns the object to its pool when bit 0 of a_flags asks for it.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -9415,25 +9157,16 @@ extern "C" void* BSResource_Streamer_AcquireEntry_Data(void* self, void* a2, voi
 
 // @f4 0x140366e80
 namespace ns_BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -9462,7 +9195,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -9505,25 +9237,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x140366fb0
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -9552,7 +9275,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -9595,25 +9317,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x1403670e0
 namespace ns_BSResource_REntryCache_AcquireIfExist_Data {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_Data(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -9642,7 +9355,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -9653,25 +9365,16 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x140367190
 namespace ns_BSResource_REntryCache_AcquireIfExist_ModelDB {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_ModelDB(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -9700,7 +9403,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -9805,16 +9507,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireReadCtrl_Data(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	long iExpected = apCtrl->iValue & 0x7fffffff;
@@ -9850,16 +9542,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -9952,16 +9634,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireWriteCtrl_Data(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
@@ -9987,16 +9659,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -10087,12 +9749,6 @@ uint32_t Unknown::BSTArray_Add_BGSCombinedCellGeometryDB(Unknown_Item& item)
 
 // @f4 0x1403677a0
 namespace ns_BSTObjectArena_Add_Data {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_Data(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -10107,12 +9763,6 @@ uint32_t BSTObjectArena_Add_Data(PointerBlockPool* pool, void* const* value)
 
 // @f4 0x1403677d0
 namespace ns_BSTObjectArena_Add_ModelDB {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_ModelDB(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -10803,24 +10453,6 @@ Cursor SegmentedStorage::BSTObjectArena_Begin_Data() const
 
 // @f4 0x1403681c0
 namespace ns_BSTObjectArena_Begin_ModelDB {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -10948,10 +10580,6 @@ bool TableOwner::BSResource_EntryDBBase_CachedGetAt_BGSCombinedCellGeometryDB(vo
 
 // @f4 0x1403683c0
 namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_Cancel {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 struct RHandle {
     EntryNode* pEntry;
 };
@@ -11554,11 +11182,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_PreloadTask {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_PreloadTask: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_PreloadTask();
 
@@ -11581,11 +11204,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_M
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384();
 
@@ -11607,11 +11225,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_M
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096 {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096: clears the object's 0x10000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096();
@@ -11770,12 +11383,6 @@ namespace ns_BSTObjectArena_ClearFront_Data {
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotPool
 {
     void BSTObjectArena_ClearFront_Data(bool releaseBlock);
@@ -11829,12 +11436,6 @@ namespace ns_BSTObjectArena_ClearFront_ModelDB {
 // BSTObjectArena_ClearFront_ModelDB: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -17829,23 +17430,10 @@ extern bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllo
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_NiPointer_NiNode(unsigned char* table)
@@ -17903,23 +17491,10 @@ extern bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatt
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSFadeNode(unsigned char* table)
@@ -18087,10 +17662,6 @@ void BSResource_RHandleType_Release_BGSCombinedCellGeometryDB(Entry* pEntry)
 
 // @f4 0x14036e610
 namespace ns_BSResource_RHandleType_Release_BSPrecomputedVisibility {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSPrecomputedVisibility(void* apQueue, EntryNode* apEntry);
 
@@ -19759,11 +19330,6 @@ void* ChunkPool_Allocate(ChunkPool* self)
 
 // @f4 0x14036fe40
 namespace ns_BSTObjectArena_Reserve_ModelDB {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;
@@ -19917,27 +19483,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_Data {
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_Data;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_Data(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);

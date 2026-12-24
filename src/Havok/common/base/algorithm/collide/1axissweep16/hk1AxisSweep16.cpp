@@ -6,6 +6,8 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "shared/KeyPair.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1419e28e0
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16 {
@@ -190,11 +192,6 @@ struct LocalHkAabb16 {
     uint16_t m_key;
     uint16_t m_max[3];
     uint16_t m_keyHi;
-};
-
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
 };
 
 static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
@@ -505,11 +502,6 @@ struct LocalHkAabb16 {
     uint16_t m_keyHi;
 };
 
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
-};
-
 static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
@@ -777,11 +769,6 @@ struct LocalHkAabb16 {
     uint16_t m_keyHi;
 };
 
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
-};
-
 static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
@@ -1034,11 +1021,6 @@ struct LocalHkAabb16 {
     uint16_t m_keyHi;
 };
 
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
-};
-
 static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
@@ -1096,11 +1078,6 @@ struct LocalHkAabb24_16_24_WithKey {
     uint32_t m_max[2];
     uint32_t m_key;
     uint32_t m_pad[3];
-};
-
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
 };
 
 static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, const LocalHkAabb24_16_24_WithKey& b) {
@@ -1865,13 +1842,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
@@ -2429,11 +2399,6 @@ struct LocalHkAabb24_16_24_WithKey {
     uint32_t m_pad[3];
 };
 
-struct KeyPair {
-    uint32_t m_keyA;
-    uint32_t m_keyB;
-};
-
 static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, const LocalHkAabb24_16_24_WithKey& b) {
     uint64_t amin = *reinterpret_cast<const uint64_t*>(&a.m_min[0]);
     uint64_t amax = *reinterpret_cast<const uint64_t*>(&a.m_max[0]);
@@ -2833,7 +2798,6 @@ struct hkAabb {
     }
 };
 
-struct KeyPair { uint32_t m_keyA; uint32_t m_keyB; };
 struct hkPadSpu { int32_t m_storage; };
 
 static __forceinline KeyPair* scanList(
@@ -3036,7 +3000,6 @@ struct hkAabb {
     }
 };
 
-struct KeyPair { uint32_t m_keyA; uint32_t m_keyB; };
 struct hkPadSpu { int32_t m_storage; };
 
 static __forceinline KeyPair* scanList(

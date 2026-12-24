@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/modifier/twist/hkbTwistModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141ef68d0
 namespace ns_hkbTwistModifier_isValid {
@@ -45,13 +46,6 @@ public:
     hkRefPtr<hkbDockingDriver> m_dockingDriver;
     hkRefPtr<hkReferencedObject> m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
-};
-
-class hkbVariableBindingSet
-{
-public:
-    struct Binding;
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
 };
 
 class hkbBindable : public hkReferencedObject

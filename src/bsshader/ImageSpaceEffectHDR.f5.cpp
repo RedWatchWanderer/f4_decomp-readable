@@ -1,10 +1,10 @@
 // Functions of bsshader/ImageSpaceEffectHDR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142869130
 namespace ns_ImageSpaceEffectHDR_Render {
 class BSTriShape;
-class ImageSpaceEffectParam {};
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:

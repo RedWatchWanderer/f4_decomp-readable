@@ -13,6 +13,12 @@
 #include "AITimer.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorAttacker.h"
+#include "shared/CombatBehaviorContextBase.h"
 
 // @f4 0x1410f1860
 namespace ns_CombatBehaviorContextBlock_Enter {
@@ -1705,7 +1711,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1726,8 +1731,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1901,10 +1904,6 @@ class CombatBehaviorContextBlock : public CombatBehaviorContextMelee
 {
 public:
     bool CheckForThreat() const;
-};
-
-class CombatBehaviorAction
-{
 };
 
 template <class Context, class Action>
@@ -2675,11 +2674,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
 struct BSTScatterTableTraits
@@ -2866,7 +2860,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: reasoned name (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
 class CombatState
@@ -3199,7 +3192,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -3220,8 +3212,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -3747,11 +3737,6 @@ extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehavio
 
 class Actor;
 
-// The two empty argument tags of a two-argument behaviour function: the attacker and the target.
-struct CombatBehaviorAttacker
-{
-};
-
 struct CombatBehaviorTarget
 {
 };
@@ -3789,7 +3774,6 @@ struct AttackerTargetFunctionRandomConditionalNode : CombatBehaviorTreeNode
 	AttackerTargetFunctionRandomCondition m_condition;  // 28
 	bool m_flag40;                             // 40
 };
-
 
 struct TreeBuilder;
 
@@ -4120,8 +4104,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
 
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};

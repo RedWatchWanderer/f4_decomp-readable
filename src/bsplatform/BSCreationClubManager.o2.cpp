@@ -11,6 +11,9 @@
 #include <vector>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/CallbackSlot.h"
+#include "shared/CopyableBlock.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x1425d7690
 namespace ns_std_Func_impl_Delete_this_lambda_72b2a867 {
@@ -1556,12 +1559,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0334f482(FuncImpl* dest)
 
 // @f4 0x1425d8120
 namespace ns_std_Func_impl_Move_lambda_07bd1a2a {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_07bd1a2a;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1592,12 +1589,6 @@ CopyableBlock* std_Func_impl_Move_lambda_07bd1a2a(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d8190
 namespace ns_std_Func_impl_Move_lambda_0bac696f {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_0bac696f;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1905,12 +1896,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5e1d7808(FuncImpl* dest)
 
 // @f4 0x1425d84c0
 namespace ns_std_Func_impl_Move_lambda_686312c7 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_686312c7;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1982,12 +1967,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_72b2a867(FuncImpl* dest)
 
 // @f4 0x1425d85b0
 namespace ns_std_Func_impl_Move_lambda_7f629fda {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_7f629fda;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2018,12 +1997,6 @@ CopyableBlock* std_Func_impl_Move_lambda_7f629fda(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d8620
 namespace ns_std_Func_impl_Move_lambda_95f5adb3 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_95f5adb3;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2054,12 +2027,6 @@ CopyableBlock* std_Func_impl_Move_lambda_95f5adb3(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d8690
 namespace ns_std_Func_impl_Move_lambda_a48f425a {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_a48f425a;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2090,12 +2057,6 @@ CopyableBlock* std_Func_impl_Move_lambda_a48f425a(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d8700
 namespace ns_std_Func_impl_Move_lambda_a4dff8ae {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_a4dff8ae;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3653,12 +3614,6 @@ void std_allocator_deallocate_lambda_fe01bf3e(void*, void* block)
 
 // @f4 0x1425d9c50
 namespace ns_bnet_UniquePtr_reset_VCCS_Wallet_Balance_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3670,12 +3625,6 @@ void bnet_UniquePtr_reset_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slo
 
 // @f4 0x1425d9c90
 namespace ns_bnet_UniquePtr_reset_VCCS_Catalog_Item_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_VCCS_Catalog_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3687,12 +3636,6 @@ void bnet_UniquePtr_reset_VCCS_Catalog_Item_HttpResponseInfo(CallbackSlot* slot)
 
 // @f4 0x1425d9cd0
 namespace ns_bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3704,12 +3647,6 @@ void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSl
 
 // @f4 0x1425d9d10
 namespace ns_bnet_UniquePtr_reset_bnet_std_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3721,12 +3658,6 @@ void bnet_UniquePtr_reset_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
 
 // @f4 0x1425d9d50
 namespace ns_bnet_UniquePtr_reset_UgcContent_25_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcContent_25_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3738,12 +3669,6 @@ void bnet_UniquePtr_reset_UgcContent_25_BSCreationClubManager(CallbackSlot* slot
 
 // @f4 0x1425d9d90
 namespace ns_bnet_UniquePtr_reset_VCCS_Wallet_Balance_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3755,12 +3680,6 @@ void bnet_UniquePtr_reset_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot
 
 // @f4 0x1425d9dd0
 namespace ns_bnet_UniquePtr_reset_VCCS_Catalog_Item_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -4132,10 +4051,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

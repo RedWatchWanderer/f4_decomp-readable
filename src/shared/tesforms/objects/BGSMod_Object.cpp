@@ -16,6 +16,23 @@
 #include <new>
 #include <typeinfo>
 #include <intrin.h>
+#include "shared/BGSTypedKeywordValue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BucketNode.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1402f1550
 namespace ns_BGSMod_Object_lambda_3763db3e_ctor {
@@ -88,13 +105,6 @@ bool BGSMod_Object_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1402f1610
 namespace ns_BGSMod_Object_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -678,12 +688,6 @@ public:
     static BGSKeyword* GetTypedKeywordByIndex(KeywordType aeType, unsigned short ausIndex);
 };
 
-template <int Type>
-class BGSTypedKeywordValue {
-public:
-    unsigned short usKeywordIndex;
-};
-
 struct KeywordCallback {
     bool* pUsable;
     const BGSKeywordForm** ppKeywords;
@@ -1079,12 +1083,6 @@ namespace BSCRC32
 
 class TESObjectMISC;
 
-
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1098,12 +1096,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2260,12 +2252,6 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;
     BSTArray<unsigned int, BSTArrayHeapAllocator>* pScriptAddedTempFormA;
     unsigned int iScriptAddedFormCount;
-};
-
-template <int Type>
-class BGSTypedKeywordValue {
-public:
-    unsigned short usKeywordIndex;
 };
 
 template <int Type>
@@ -3789,13 +3775,6 @@ bool BGSMod_Object_lambda_9210a117_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1402f41b0
 namespace ns_BGSMod_Object_lambda_adab327a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3816,13 +3795,6 @@ bool BGSMod_Object_lambda_adab327a_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1402f4200
 namespace ns_BGSMod_Object_lambda_adab327a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4726,20 +4698,6 @@ void BGSMod_Attachment_LoadDataT_100_ForEachStackEntry_lambda_1f42233b(Source* s
 
 // @f4 0x1402f4da0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4769,20 +4727,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_
 
 // @f4 0x1402f4e10
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -4820,11 +4764,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSTypedKeywordValueArray(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -4934,19 +4873,6 @@ void __fastcall BSTScatterTableBase_KillTable_TESObjectMISC(
 
 // @f4 0x1402f5000
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSTypedKeywordValueArray(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -5022,19 +4948,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_A
 
 // @f4 0x1402f5170
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESObjectMISC(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -5110,14 +5023,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_A
 
 // @f4 0x1402f52e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSTypedKeywordValueArray(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5136,14 +5041,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMo
 
 // @f4 0x1402f5370
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESObjectMISC(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5162,21 +5059,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMo
 
 // @f4 0x1402f5400
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_436208c6 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BGSMod_Object_lambda_436208c6_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -6157,24 +6039,12 @@ extern "C" uint32_t BGSTypedKeywordValueArray_4_FindKeyword(Cls* self, void* tar
 
 // @f4 0x1402f6430
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_3 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_3(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -6204,24 +6074,12 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BG
 
 // @f4 0x1402f6490
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_4 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_4(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -6305,13 +6163,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSTypedKeywordValueArray(HashTable *table, c
 // @f4 0x1402f6590
 namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectMISC {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -7051,23 +6902,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSTypedKeywordValueArray(unsigned char* table)
@@ -7125,23 +6963,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESObjectMISC(unsigned char* table)
@@ -7319,12 +7144,6 @@ bool ScatterTable::BSTScatterTableKernel_Remove_TESObjectMISC(Entry* table, uint
 
 // @f4 0x1402f7330
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSTypedKeywordValueArray {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 struct HashTable
 {
     uint32_t flags;
@@ -7372,22 +7191,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 
 // @f4 0x1402f73f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_3 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSTypedKeywordValueArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -7426,22 +7229,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_
 
 // @f4 0x1402f7540
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_4 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESObjectMISC(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -7480,15 +7267,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_
 
 // @f4 0x1402f7690
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_3 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSTypedKeywordValueArray(HashMap* map);
@@ -7506,15 +7284,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMo
 
 // @f4 0x1402f7720
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_4 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSMod_Attachment_BGSMod_Object_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESObjectMISC(HashMap* map);

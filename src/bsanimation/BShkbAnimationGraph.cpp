@@ -25,6 +25,30 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include <atomic>
+#include "shared/ArenaPage.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSIRagdollDriver.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BShkNonTransformController.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/FixedStr.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/InitObject.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/ObjectArena.h"
+#include "shared/Pointer.h"
+#include "shared/RefBase.h"
+#include "shared/ScatterTable.h"
+#include "shared/TargetStruct.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x14161b6b0
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
@@ -353,12 +377,6 @@ void* BShkbAnimationGraph_dtor(Object* apArg1)
 
 // @f4 0x14161be00
 namespace ns_BShkbAnimationGraph_GetVariableSlot {
-// A Havok behavior variable value (one word).
-class hkbVariableValue {
-public:
-    int m_value;
-};
-
 class hkbBehaviorGraph;
 
 // src: RTTI and Havok variable value storage.
@@ -427,12 +445,6 @@ namespace BShkbHkxDB {
         VariableIndexMap variableIndices;
     };
 }
-
-// Bases and members of BShkbAnimationGraph (layout from the 2019 PC symbols; unmodelled members are opaque storage).
-class BSIRagdollDriver {
-public:
-    virtual ~BSIRagdollDriver();
-};
 
 struct BSIntrusiveRefCounted {
     unsigned int refCount;
@@ -1030,12 +1042,6 @@ uint64_t BShkbAnimationGraph_PostGenerate(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14161d2d0
 namespace ns_BShkbAnimationGraph_KillNonTransControllers {
-class BShkNonTransformController
-{
-public:
-    virtual ~BShkNonTransformController();
-};
-
 template <class T>
 class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -1130,15 +1136,6 @@ void BShkbAnimationGraph::SyncNonTransControllers(hkbGeneratorOutput& arOutput)
 namespace ns_BShkbAnimationGraph_RescanNonTransTargets {
 uint64_t BSTArray_ForEach_BShkNonTransformController(int64_t *a1, int64_t *a2);
 int64_t * NonTransControllerTargetFinder_ctor(int64_t *a1, int64_t *a2, int64_t a3);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1788,10 +1785,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1825,19 +1818,6 @@ struct BSTScatterTableDefaultHashPolicy<unsigned int>
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2021,7 +2001,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -2111,7 +2090,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -4272,12 +4250,6 @@ bool FindObjectFunctor::BShkbAnimationGraph_lambda_e1b71fb1_operator_call(Item* 
 
 // @f4 0x1416297c0
 namespace ns_BShkbAnimationGraph_lambda_9d03d896_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4300,13 +4272,6 @@ bool BShkbAnimationGraph_lambda_9d03d896_operator_call(HandleOwner* owner, void*
 
 // @f4 0x141629850
 namespace ns_BShkbAnimationGraph_lambda_2af8fd66_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4327,13 +4292,6 @@ bool BShkbAnimationGraph_lambda_2af8fd66_operator_call(void* context, ManagedObj
 
 // @f4 0x1416298a0
 namespace ns_BShkbAnimationGraph_lambda_2af8fd66_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5756,11 +5714,6 @@ struct BSTScatterTableEntry : public Storage<Key, Value>
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
 {
 };
 
@@ -7282,12 +7235,6 @@ void ScatterTable::KillTable(void (&aFunctor)(BSFixedString const&, SavedTweener
 
 // @f4 0x14162c010
 namespace ns_BSTScatterTableBase_KillTable_BShkbAnimationGraph {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_dtor(FixedString* string);
 
 struct ScrapHeap;
@@ -7699,10 +7646,6 @@ public:
     void* pData;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
 {
@@ -7722,11 +7665,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -7831,10 +7769,6 @@ template bool StringShortMapKernel_t::SetAt<StringShortMapKernel_t::NoOpPrevious
 
 // @f4 0x14162ca90
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph {
-struct FixedStr {
-    void* pData;
-};
-
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 }
@@ -8162,11 +8096,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -8598,10 +8527,6 @@ struct SavedPoseMatchingGenData
 };
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
 {
@@ -8621,11 +8546,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -8883,11 +8803,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -9051,11 +8966,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -9272,14 +9182,6 @@ void ShortKeyTable::BSTScatterTableBase_SetAtImpl_short_BSTScatterTableScrapAllo
 
 // @f4 0x14162deb0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_short_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_short_BShkbAnimationGraph(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9298,11 +9200,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_short_BSh
 
 // @f4 0x14162df40
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph {
-struct FixedString
-{
-    const char* data;
-};
-
 struct MapEntry
 {
     FixedString key;
@@ -9378,14 +9275,6 @@ bool BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph(ScatterTableBase *self, c
 
 // @f4 0x14162e070
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ClipGeneratorSaveData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9404,14 +9293,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e100
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedDirectAtModifierData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_SavedDirectAtModifierData(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9430,14 +9311,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e190
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_3 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedLayerGeneratorData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9456,14 +9329,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e220
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_4 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedLookAtModifierData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9482,14 +9347,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e2b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedManualSelectorGeneratorData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_4(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9508,14 +9365,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e340
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedPoseMatchingGenData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_5(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9567,14 +9416,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e460
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_8 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SavedSyncClipGenData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9626,14 +9467,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e580
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_bool_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_bool_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -10188,21 +10021,6 @@ int32_t SortedInsert_BShkbAnimationGraph(SortedPointerArray* entries, ArrayEntry
 
 // @f4 0x14162eaf0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BShkbUtils_RemoveControllersFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -11313,7 +11131,6 @@ void* BSScrapArray_BShkbUtils_SavedLookAtModifierBoneData_ctor_BShkbAnimationGra
 
 // @f4 0x14162f910
 namespace ns_BSScrapArray_BShkbUtils_SavedLookAtModifierBoneData_ctor_BShkbAnimationGraph_2 {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BShkbUtils_SavedLookAtModifierBoneData_ctor_BShkbAnimationGraph_2(InitializedOwner* self)
@@ -12143,26 +11960,6 @@ MemberOwner* MemberOwner::BSTHashMapBase_ctor_SavedDirectAtModifierData()
 
 // @f4 0x141630300
 namespace ns_BSTHashMapBase_ctor_SavedLayerGeneratorData {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
@@ -12274,26 +12071,6 @@ void* BSTHashMapBase_ctor_BSFixedString_bool_BSTDefaultScrapScatterTable_uint(vo
 
 // @f4 0x141630440
 namespace ns_BSTHashMapBase_ctor_BSFixedString_bool {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
@@ -14995,26 +14772,6 @@ void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor(vo
 
 // @f4 0x1416325f0
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLayerGeneratorData_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
@@ -15126,26 +14883,6 @@ void* BSTScrapHashMap_BSFixedString_bool_ctor_uint(void* apArg1)
 
 // @f4 0x141632730
 namespace ns_BSTScrapHashMap_BSFixedString_bool_ctor_BShkbAnimationGraph {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
@@ -15429,13 +15166,6 @@ hkLocalBuffer<hkbGeneratorOutputUtils::TrackInfo>::hkLocalBuffer(int numElements
 
 // @f4 0x141632c80
 namespace ns_hkQueue_hkbEvent_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* hkQueue_hkbEvent_ctor(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -15568,10 +15298,6 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* pointer)
 
 // @f4 0x141632d30
 namespace ns_hkRefPtr_hkbBehaviorGraph_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkRefPtr_hkbBehaviorGraph_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -15641,10 +15367,6 @@ LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& other)
 
 // @f4 0x141632d80
 namespace ns_hkRefPtr_hkbEventPayload_ctor_BShkbAnimationGraph_2 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkRefPtr_hkbEventPayload_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -16715,11 +16437,6 @@ void BSScrapArray_BShkbUtils_SavedLayerData_dtor(Object* object)
 
 // @f4 0x141634b70
 namespace ns_BSScrapArray_BShkbUtils_SavedLookAtModifierBoneData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -17103,11 +16820,6 @@ void BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_dtor(Object* objec
 
 // @f4 0x141634fc0
 namespace ns_BSTArray_dtor_SavedLookAtModifierBoneData {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -17194,19 +16906,6 @@ void BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_dtor(Object*
 
 // @f4 0x141635090
 namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; };
 
 struct ScrapArr {
@@ -17551,25 +17250,6 @@ void BSTEventSource_BSTransformDeltaEvent_dtor(Object* object) {
 
 // @f4 0x141635740
 namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 

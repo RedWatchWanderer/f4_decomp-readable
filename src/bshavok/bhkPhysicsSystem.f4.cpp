@@ -13,6 +13,7 @@
 #include "NiObject.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141d83830
 namespace ns_bhkPhysicsSystem_CreateObject {
@@ -568,10 +569,6 @@ struct hknpBodyId
     {
         return m_serialAndIndex == arOther.m_serialAndIndex;
     }
-};
-
-struct hknpConstraintIdDiscriminant
-{
 };
 
 typedef hkHandle<unsigned int, 0x7FFFFFFFu, hknpConstraintIdDiscriminant> hknpConstraintId;

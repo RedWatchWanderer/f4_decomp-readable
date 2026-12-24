@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "havok_base.h"
+#include "shared/MethodIGNORE.h"
+#include "shared/MethodINVERT.h"
 
 // @f4 0x141f7eec0
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
@@ -779,7 +781,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodIGNORE {};
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;
@@ -883,7 +884,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodINVERT {};
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;

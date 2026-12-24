@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hkSubString.h"
 
 // @f4 0x141abce10
 namespace ns_hkTrackerLayoutCalculator_getHandler {
@@ -46,12 +47,6 @@ class hkCachedHashMap
 {
 public:
     unsigned __int64 getWithDefault(unsigned __int64 key, unsigned __int64 def) const;
-};
-
-struct hkSubString
-{
-    const char* m_start;
-    const char* m_end;
 };
 
 class hkTrackerLayoutHandler;
@@ -192,12 +187,6 @@ public:
 
     void pushBack(const T& t) { this->_pushBack(Allocator().get(this), t); }
     void append(const T* a, int numElems) { this->_append(Allocator().get(this), a, numElems); }
-};
-
-// src: Havok (class name)
-struct hkSubString {
-    const char* m_start;
-    const char* m_end;
 };
 
 // src: Havok (class name)
@@ -776,11 +765,6 @@ hkTrackerLayoutCalculator::~hkTrackerLayoutCalculator()
 
 // @f4 0x141abe760
 namespace ns_hkTrackerLayoutCalculator_createClassLayout {
-struct hkSubString {
-    const char* m_start;
-    const char* m_end;
-};
-
 class hkTrackerTypeTreeNode {
 public:
     int m_type;          // +0x00

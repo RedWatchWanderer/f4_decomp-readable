@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/IMenu.h"
 
 // @f4 0x1412989e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -524,10 +525,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class LoadingMenu : public IMenu {

@@ -13,6 +13,9 @@
 #include "BSTSingletonSDM.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
+#include "shared/BSInputEventUser.h"
+#include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x1412ad0b0
 namespace ns_MessageMenuManager_dtor {
@@ -756,18 +759,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -1383,10 +1374,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class MessageBoxMenu : public IMenu {

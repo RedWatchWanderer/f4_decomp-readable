@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140823130
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -195,10 +196,6 @@ public:
     m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
   }
-};
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
 };
 struct ReadAccess {
   hknpThreadSafetyCheck &check;

@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/ByteBuffer.h"
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1418c8ef0
 namespace ns_hkMatrixfNm_setIdentity {
@@ -1482,12 +1485,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -1565,12 +1562,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -1587,11 +1578,6 @@ void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, Alloc
 
 // @f4 0x1418cadc0
 namespace ns_hkArrayBase_float_reserve_hkMatrixfNm {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

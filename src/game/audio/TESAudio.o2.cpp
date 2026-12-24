@@ -12,6 +12,11 @@
 #include <stdio.h>
 #include "TESObjectREFR.h"
 #include <atomic>
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RemovedEntry.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
 
 // @f4 0x140c9e080
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -244,12 +249,6 @@ namespace ns_BSTScatterTableKernel_Remove_BSSoundHandle_BSTScatterTableDefaultKV
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSSoundHandle_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -264,12 +263,6 @@ bool BSTScatterTableKernel_Remove_BSSoundHandle_BSTScatterTableDefaultKVStorage(
 namespace ns_BSTScatterTableKernel_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -286,12 +279,6 @@ namespace ns_BSTScatterTableKernel_Remove_ChildMarkerSet {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_ChildMarkerSet(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -307,12 +294,6 @@ namespace ns_BSTScatterTableKernel_Remove_RepeaterData {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_RepeaterData(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -327,12 +308,6 @@ bool BSTScatterTableKernel_Remove_RepeaterData(ScatterTable64* table, ScatterTab
 namespace ns_BSTScatterTableKernel_Remove_CategoryDuckingType {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_CategoryDuckingType(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -1336,21 +1311,6 @@ bool BSTScatterTableKernel_SetAt_TESAudio_5(ScatterTable* table, ScatterEntry* e
 
 // @f4 0x140c9f580
 namespace ns_BSTScatterTableKernel_SetAt_TESAudio_6 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -3327,17 +3287,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESAudio()
 
 // @f4 0x142bd6520
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAudio {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

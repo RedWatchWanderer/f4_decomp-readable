@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x142aa4e40
 namespace ns_init_DEG_360_Actor {
@@ -712,19 +714,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor()
 
 // @f4 0x142bdcfb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

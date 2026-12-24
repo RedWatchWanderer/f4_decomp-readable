@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4b570
 namespace ns_NiBezPosKey_RegisterLoader {
@@ -257,11 +258,6 @@ namespace ns_NiBezPosKey_Interpolate {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:

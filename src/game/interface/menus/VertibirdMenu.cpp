@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "shared/Collector.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140be9460
 namespace ns_VertibirdMenu_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -33,13 +30,6 @@ bool VertibirdMenu_lambda_3917b636_operator_call(HandleOwner* owner, void** hand
 
 // @f4 0x140be94b0
 namespace ns_VertibirdMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -181,13 +171,6 @@ bool VertibirdMenu_lambda_abbd7bd9_helper_func_cdecl(void* object) {
 
 // @f4 0x140be99f0
 namespace ns_VertibirdMenu_lambda_a0ab6bad_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -208,13 +191,6 @@ bool VertibirdMenu_lambda_a0ab6bad_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140be9a40
 namespace ns_VertibirdMenu_lambda_a0ab6bad_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -285,11 +261,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);

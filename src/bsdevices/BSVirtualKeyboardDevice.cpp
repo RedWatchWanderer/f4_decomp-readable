@@ -1,10 +1,10 @@
 // Functions of bsdevices/BSVirtualKeyboardDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b32460
 namespace ns_BSVirtualKeyboardDevice_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSVirtualKeyboardDevice_vftable[];
 void BSKeyboardDevice_ctor(DispatchObject* self);
 

@@ -8,6 +8,13 @@
 #include <stdint.h>
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/Bucket.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/FactoryCreator.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/SlotBlock.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -18,20 +25,10 @@ struct Object
     void* m0; // +0x0
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, Object*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -727,24 +724,6 @@ uint32_t BSQueuedResourceCollectionBSResource_EntryDBBShkbHkxDB_DBTraits2_Handle
 
 // @f4 0x1414ab780
 namespace ns_BSTObjectArena_Begin_BSAnimationDBData {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -1123,11 +1102,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData();
 
@@ -1150,12 +1124,6 @@ namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData {
 // BSTObjectArena_ClearFront_BSAnimationDBData: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -1239,13 +1207,6 @@ namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 FactoryCreator* BSTFactoryManager_GetFactory_BSAnimationDBData(FactoryManager* manager, const BSFixedString& name);
 
@@ -1314,12 +1275,6 @@ AnimationDBData* BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Cr
 
 // @f4 0x1414abcd0
 namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Create {
-class BSAnimationDBData
-{
-public:
-    virtual ~BSAnimationDBData();
-};
-
 struct hkArrayVoid
 {
     hkArrayVoid() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}

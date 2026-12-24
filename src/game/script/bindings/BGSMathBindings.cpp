@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x1413d4f40
 namespace ns_GameScript_st_Math_atan {
@@ -507,16 +509,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int 
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings {
 // BSScript_NativeFunction1_scalar_deleting_dtor_BGSMathBindings: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

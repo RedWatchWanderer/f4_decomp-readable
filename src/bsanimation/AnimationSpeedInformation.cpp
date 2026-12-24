@@ -16,6 +16,18 @@
 #include <locale.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/HashMap.h"
+#include "shared/IBSTCreator.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1416eb4d0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -216,7 +228,6 @@ namespace AnimationSpeedInformationTypes
 
 // The policy a BSTObjectArena allocates its pages from: the scrap heap they come from
 struct ScrapHeap;
-struct BSTObjectArenaHeapAlloc {};
 
 struct BSTObjectArenaScrapAlloc
 {
@@ -722,11 +733,6 @@ uint32_t BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustm
 
 // @f4 0x1416ec830
 namespace ns_ArrayQuickSortRecursive_AnimationSpeedInformationTypes {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_AnimationSpeedInformationTypes(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1525,12 +1531,6 @@ void Stream::NiStreamSaveBinary_unsigned_char_NiBinaryStream(void* buffer)
 
 // @f4 0x1416ed060
 namespace ns_QuickSort_AnimationSpeedInformationTypes {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_AnimationSpeedInformationTypes(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_AnimationSpeedInformationTypes(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1697,14 +1697,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1416ed3e0
 namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1862,11 +1854,6 @@ AnimationStateAdjustment::AnimationStateAdjustment(const BSFixedString& stateNam
 
 // @f4 0x1416ed7e0
 namespace ns_BSScrapArray_dtor_AnimationSpeedInformationTypes {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1893,11 +1880,6 @@ void AllocatorArray::BSScrapArray_dtor_AnimationSpeedInformationTypes()
 
 // @f4 0x1416ed810
 namespace ns_BSTArray_dtor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2000,12 +1982,6 @@ void BSTScatterTableBase_dtor_AnimationSpeedContour(NamedScatterTable* table)
 
 // @f4 0x1416eda00
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_AnimationSpeedContour {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x8.  src: reasoned name
 struct Holder {
     char unknown000[0x8];
@@ -2094,12 +2070,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_AnimationSpeedInform
 
 // @f4 0x1416edb20
 namespace ns_BSTSmartPointer_operator_assign_AnimationSpeedInformation_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -2149,7 +2119,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContou
 // @f4 0x1416edca0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
 struct MemoryManager;
-struct FixedString;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2157,11 +2126,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSFixedString_dtor(FixedString* string);
-
-struct FixedString
-{
-    const char* data;
-};
 
 struct SharedObject
 {
@@ -2670,12 +2634,6 @@ bool BSTHashMapBase_GetAt_AnimationSpeedContour(TableOwner* owner, void* const& 
 
 // @f4 0x1416ee2e0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2706,12 +2664,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 
 // @f4 0x1416ee340
 namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2941,28 +2893,10 @@ namespace ns_BSTSingletonImplicit_QInstance_AnimationSpeedContour {
 // src: PC_PDB_2019 0x1416ee690
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<AnimationSpeedContour>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class AnimationSpeedContour;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_AnimationSpeedContour_32;
@@ -3143,13 +3077,6 @@ void Array::BSTArray_SetAllocSize_AnimationSpeedContour(uint32_t count)
 
 // @f4 0x1416ee970
 namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -3200,15 +3127,6 @@ bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(ScatterTable* table
 
 // @f4 0x1416eeac0
 namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(HashMap* map);

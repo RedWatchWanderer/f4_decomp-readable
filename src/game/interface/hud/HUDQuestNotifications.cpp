@@ -7,6 +7,25 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <memory>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueEvent.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTValueState.h"
+#include "shared/CanDisplayNextHUDObjective.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OptionalEventValue.h"
+#include "shared/OptionalSourceValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
+#include "shared/ShowingExperienceEvent.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140a83b30
 namespace ns_HUDQuestVaultBoy_ctor {
@@ -187,12 +206,6 @@ bool SetResourcePriority::HUDQuestNotifications_lambda_4fa3d27f_operator_call(Re
 
 // @f4 0x140a84b20
 namespace ns_HUDQuestNotifications_lambda_7516fdc5_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -207,13 +220,6 @@ bool HUDQuestNotifications_lambda_7516fdc5_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140a84bb0
 namespace ns_HUDQuestNotifications_lambda_acd249b4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -234,13 +240,6 @@ bool HUDQuestNotifications_lambda_acd249b4_operator_call(void* context, ManagedO
 
 // @f4 0x140a84c00
 namespace ns_HUDQuestNotifications_lambda_acd249b4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -561,10 +560,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDNotificationDisplayEv
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -590,10 +585,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDNotificationDisplayEvent(Item
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -684,10 +675,6 @@ void BSTGlobalEvent_Notify_CanDisplayNextHUDObjective(void* item)
 namespace ns_BSTGlobalEvent_Notify_ObjectivesInWayOfXP {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -924,19 +911,6 @@ struct SinkVtableSlot {
     SinkVtableSlot() : vtable(BSTValueEventSink_HUDNotificationDisplayEvent_vftable) {}
 };
 
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
-};
-
 // BSTValueEventSink<HUDNotificationDisplayEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 class BSTValueEventSink_HUDNotificationDisplayEvent {
 public: // members
@@ -991,19 +965,6 @@ extern const void* const BSTValueEventSink_HUDObjectiveDisplayEvent_vftable[];
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_HUDObjectiveDisplayEvent_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<HUDObjectiveDisplayEvent>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -1083,16 +1044,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -1102,13 +1053,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
@@ -1565,14 +1509,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -1695,37 +1631,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -1737,12 +1642,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (CanDisplayNextHUDObjective): the event; its value is one byte.
-class CanDisplayNextHUDObjective {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<CanDisplayNextHUDObjective>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;  // where requests come from
@@ -1805,37 +1704,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
 };
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
@@ -1911,7 +1779,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_BSTValueRequestEvent_Objective
 
 // @f4 0x140a86500
 namespace ns_BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ObjectivesInWayOfXP_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP;
@@ -2199,14 +2066,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -2217,12 +2076,6 @@ public:
 
     Event value;    // 08
     bool hasValue;  // 09
-};
-
-// src: RTTI (ShowingExperienceEvent): the event; its value is one byte.
-class ShowingExperienceEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<ShowingExperienceEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;  // the event's value source
@@ -2748,13 +2601,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSGFxShaderFXTarget, reduced)
-class BSGFxShaderFXTarget
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
-
 template void BSTArray<std::unique_ptr<BSGFxShaderFXTarget>, BSTSmallArrayHeapAllocator<64> >::Clear(
     bool abFreeMemory);
 }   // namespace ns_BSTArray_Clear_BSGFxShaderFXTarget_64
@@ -3130,23 +2976,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3288,23 +3117,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -3448,23 +3260,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3607,23 +3402,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3765,23 +3543,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -4023,31 +3784,6 @@ public:
     BSSpinLock* lock;
 };
 
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
 // guarding them.
 template <class Event>
@@ -4057,12 +3793,6 @@ struct ValueEventSinkFields {
     bool changed;                      // 0A
     char pad0B;                        // 0B
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingExperienceEvent): the event; its value is one byte.
-class ShowingExperienceEvent {
-public:
-    uint8_t value;
 };
 
 // src: reasoned name (BSTValueEventSink<ShowingExperienceEvent>, called from its ProcessEvent at 0x140a887c0). Stores the value
@@ -4160,37 +3890,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -4202,23 +3901,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (CanDisplayNextHUDObjective): the event; its value is one byte.
-class CanDisplayNextHUDObjective {
-public:
-    uint8_t value;
-};
-
-// src: RTTI (BSTValueEvent<Event>): a value event, carrying the value or saying there is none.
-template <class Event>
-class BSTValueEvent {
-public:
-    BSTValueEvent() : present(false) {}
-    explicit BSTValueEvent(const Event& value) : value(value), present(true) {}
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. The sink that asked for the value, seen through its first two virtual slots (it is a
@@ -4288,37 +3970,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -4336,17 +3987,6 @@ public:
 class ObjectivesInWayOfXP {
 public:
     uint8_t value;
-};
-
-// src: RTTI (BSTValueEvent<Event>): a value event, carrying the value or saying there is none.
-template <class Event>
-class BSTValueEvent {
-public:
-    BSTValueEvent() : present(false) {}
-    explicit BSTValueEvent(const Event& value) : value(value), present(true) {}
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. The sink that asked for the value, seen through its first two virtual slots (it is a
@@ -5554,19 +5194,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuestNotifications()
 
 // @f4 0x142bca910
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuestNotifications {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

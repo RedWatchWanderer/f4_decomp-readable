@@ -10,6 +10,17 @@
 #include <Windows.h>
 #include <type_traits>
 #include <stddef.h>
+#include "shared/BSTAtomicValue.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/EntryNode.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/SlotBlock.h"
+#include "shared/TreeNode.h"
+#include "shared/VolInt.h"
 
 // @f4 0x1427b64f0
 namespace ns_BSPrecomputedVisibility_BSVisDB_NameContext_ctor {
@@ -1361,18 +1372,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1690,27 +1689,6 @@ void BSResource_EntryBucketQueue_Process_lambda_30730e65(SlotRing* ring, NodeSin
 
 // @f4 0x1427b7470
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode* node);
 
@@ -1770,27 +1748,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1427b75b0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSVisDB_2 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSVisDB_2(TreeNode** root, TreeNode* node);
 
@@ -1850,26 +1807,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1427b76f0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1942,26 +1879,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1427b7840
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSVisDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -2913,25 +2830,16 @@ void* BSResource_Streamer_AcquireEntry_BSPrecomputedVisibility(uint8_t* begin, u
 
 // @f4 0x1427b87e0
 namespace ns_BSResource_REntryCache_AcquireIfExist_BSPrecomputedVisibility {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2960,7 +2868,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3073,16 +2980,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
@@ -3093,12 +2990,6 @@ void BSResource_REntryCache_AcquireWriteCtrl_BSPrecomputedVisibility(Ctrl* apCtr
 
 // @f4 0x1427b8a20
 namespace ns_BSTObjectArena_Add_BSPrecomputedVisibility {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_BSPrecomputedVisibility(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -3200,24 +3091,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSPrecomputedVisibilit
 
 // @f4 0x1427b8b60
 namespace ns_BSTObjectArena_Begin_BSPrecomputedVisibility {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3278,10 +3151,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSPrecomputedVisibility(Contextb8b
 
 // @f4 0x1427b8c10
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSPrecomputedVisibility {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSPrecomputedVisibility(void* apQueue, EntryNode* apEntry);
 
@@ -3499,12 +3368,6 @@ namespace ns_BSTObjectArena_ClearFront_BSPrecomputedVisibility {
 // BSTObjectArena_ClearFront_BSPrecomputedVisibility: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -5173,11 +5036,6 @@ void BSResource_Streamer_Reschedule_BSPrecomputedVisibility(Streamer* queue, uns
 
 // @f4 0x1427bb0a0
 namespace ns_BSTObjectArena_Reserve_BSPrecomputedVisibility {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

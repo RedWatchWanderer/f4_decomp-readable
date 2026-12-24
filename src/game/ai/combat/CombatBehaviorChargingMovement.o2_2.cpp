@@ -15,15 +15,20 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <cstring>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/DeletableObject.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/IBSTCreator.h"
+#include "shared/Member18_Object.h"
+#include "shared/ObjectPtr.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x14086ead0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge(DeletableObject* object) const;
@@ -37,12 +42,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_Combat
 
 // @f4 0x14086eaf0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw(DeletableObject* object) const;
@@ -56,12 +55,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_Combat
 
 // @f4 0x14086eb10
 namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -1988,11 +1981,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextCharg
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
 extern "C" void CombatBehaviorContextChargingMovement_dtor(void* apObject);
 
-struct ObjectPtr {
-    void* p0;
-    void* p1;
-};
-
 struct CombatBehaviorStackLayout {
     char*    pBase;     // +0
     char     gap08[4];  // +8
@@ -3315,12 +3303,6 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_fl
 
 // @f4 0x140870c40
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float;
 extern FixedString CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float;
 
@@ -4997,13 +4979,6 @@ UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2E
 
 // @f4 0x1408729d0
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t entryCount;
@@ -7393,10 +7368,6 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatBe
 // @f4 0x140876620
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -8327,11 +8298,6 @@ struct Member14_Object
 	char data[0x4];
 };
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -9218,7 +9184,6 @@ class CombatChargingSearchData : public CombatObject {
 class CombatTargetLocationSearch : public CombatObject {
 };
 
-class CombatNavmeshSearch;
 class CombatPathingRequest;
 class BSNavmesh;
 
@@ -9267,12 +9232,6 @@ public:
     }
 
     NiPointer<CombatChargingSearchData> spSearchData;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -10491,14 +10450,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -10555,7 +10506,6 @@ public:
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -10630,12 +10580,6 @@ public:
     }
 
     NiPointer<CombatChargingSearchData> spSearchData;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -11520,26 +11464,9 @@ namespace ns_BSTSingletonImplicit_QInstance_CombatObjectBase {
 // src: PC_PDB_2019 0x140879650
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<CombatObjectBase>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class CombatObjectBase;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_CombatObjectBase_512;
@@ -13267,10 +13194,6 @@ void RecordCopier::CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallb
 
 // @f4 0x14087b340
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_SaveGame {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };

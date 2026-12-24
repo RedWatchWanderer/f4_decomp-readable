@@ -13,6 +13,10 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/ArrayCount.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142548fc0
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -1318,16 +1322,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentNavmeshBounds;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentNavmeshBounds;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1466,11 +1460,6 @@ Object* NavmeshBoundsBuildObstacleOperation_ctor(Object* apArg1)
 
 // @f4 0x14254a710
 namespace ns_BSScrapArray_NiPoint3A_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1497,11 +1486,6 @@ void AllocatorArray::BSScrapArray_NiPoint3A_dtor()
 
 // @f4 0x14254a740
 namespace ns_BSTArray_NiPoint3A_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1528,11 +1512,6 @@ void AllocatorArray::BSTArray_NiPoint3A_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14254a790
 namespace ns_CheckPathAgainstPolygonFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2040,10 +2019,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, MovementAgent* product)

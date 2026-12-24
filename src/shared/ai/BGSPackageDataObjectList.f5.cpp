@@ -3,6 +3,9 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/IAIWorldLocation.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406ae590
 namespace ns_ObjectListItem_AllocateLocation {
@@ -118,13 +121,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);   // src: PC_PDB_2019 0x14000ac90
 };
 
-// src: PC_PDB_2019 (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-};
-
 // src: PC_PDB_2019 (AIWorldLocationContext; the package data and quest that follow are not needed here)
 class AIWorldLocationContext
 {
@@ -146,13 +142,6 @@ class IAIWorldLocationHandle
 public:
     virtual ~IAIWorldLocationHandle();
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const = 0;
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // src: RTTI (IAITarget: IAIWorldLocationHandle at 0, IPackageData at 08)
@@ -281,16 +270,6 @@ NiPointer<T> BSPointerHandle<T, Handle>::Get() const
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(*this, pointer);
     return pointer;
 }
-
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 

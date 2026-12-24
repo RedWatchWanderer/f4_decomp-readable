@@ -3,6 +3,7 @@
 #include <new>
 #include <stddef.h>
 #include <string.h>
+#include "shared/ArrData.h"
 
 // @f4 0x142204cc0
 namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer {
@@ -4134,12 +4135,6 @@ void Scaleform_ArrayData_Resize_DisplayEntry(ArrayOwner* array, uint64_t count)
 
 // @f4 0x142207a20
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_DepthToIndexMapElem {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_DisplayList(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

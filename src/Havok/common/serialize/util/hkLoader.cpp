@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x1417487e0
 namespace ns_hkLoader_load_char {
@@ -256,11 +257,6 @@ void* hkSerializeUtil_ErrorDetails_ctor(Object* apArg1)
 
 // @f4 0x141748b20
 namespace ns_hkArrayBase_hkResource_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

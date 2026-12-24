@@ -8,6 +8,14 @@
 #include <new>
 #include <stddef.h>
 #include <intrin.h>
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1401596e0
 namespace ns_TESFullName_InitializeDataComponent {
@@ -678,14 +686,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x14015a080
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -943,24 +943,12 @@ void BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString(void*, v
 
 // @f4 0x14015a5c0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESForm_BGSLocalizedString_TESFullName_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESForm_BGSLocalizedString_TESFullName_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1182,23 +1170,10 @@ extern bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTab
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
@@ -1317,22 +1292,6 @@ bool StringTable::BSTScatterTableBase_RemoveImpl_TESForm_BGSLocalizedString(Inte
 
 // @f4 0x14015a9f0
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1371,15 +1330,6 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapA
 
 // @f4 0x14015ab40
 namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(HashMap* map);

@@ -10,6 +10,16 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SortList.h"
+#include "shared/SortedRange.h"
+#include "shared/Sorter.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -30,11 +40,6 @@ namespace ns_LoadingMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1314,11 +1319,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1340,13 +1340,6 @@ bool LoadingMenu_lambda_3b5c02a5_operator_call(void* context, Entry** item)
 
 // @f4 0x14129a6d0
 namespace ns_LoadingMenu_lambda_3b5c02a5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1417,13 +1410,6 @@ bool LoadingMenu_lambda_90fcb259_helper_func_cdecl(void* entry)
 
 // @f4 0x14129a7f0
 namespace ns_LoadingMenu_lambda_a61e22a4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1444,13 +1430,6 @@ bool LoadingMenu_lambda_a61e22a4_operator_call(void* context, ManagedObject* con
 
 // @f4 0x14129a840
 namespace ns_LoadingMenu_lambda_a61e22a4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1594,11 +1573,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSTArrayHeapAlloca
 
 // @f4 0x14129ab00
 namespace ns_ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1619,11 +1593,6 @@ void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAlloca
 
 // @f4 0x14129ab90
 namespace ns_ArrayQuickSortRecursive_TESLoadScreen {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_TESLoadScreen(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_TESLoadScreen(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1686,12 +1655,6 @@ void TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor(ListOwner
 
 // @f4 0x14129b2e0
 namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1864,7 +1827,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(Object* object, void* v
 
 // @f4 0x14129b5e0
 namespace ns_BSScrapArray_TESLoadScreen_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
@@ -1879,7 +1841,6 @@ InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
 
 // @f4 0x14129b610
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -1934,11 +1895,6 @@ Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* re
 
 // @f4 0x14129b6e0
 namespace ns_BSScrapArray_TESLoadScreen_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1965,11 +1921,6 @@ void AllocatorArray::BSScrapArray_TESLoadScreen_dtor()
 
 // @f4 0x14129b710
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2195,23 +2146,6 @@ extern "C" int LoadScreenSortFunc_operator_call(void* self, void** a, void** b)
 // @f4 0x14129b9b0
 namespace ns_LoadingMenu_scalar_deleting_dtor {
 extern "C" void LoadingMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -2766,17 +2700,6 @@ void init_bhkConvert_vHk2BSScaleSC_LoadingMenu()
 
 // @f4 0x142bf3310
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

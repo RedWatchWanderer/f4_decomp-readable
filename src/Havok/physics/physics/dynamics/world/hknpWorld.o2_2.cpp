@@ -4,6 +4,8 @@
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
 #include <stdint.h>
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x1414c25d0
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpWorld {
@@ -67,12 +69,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -83,11 +79,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -242,7 +233,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 

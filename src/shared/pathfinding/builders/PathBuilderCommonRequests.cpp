@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "BSSpinLock.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140799960
 namespace ns_BuildZeroLengthPath {
@@ -259,10 +260,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
 {
@@ -292,10 +289,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(PolymorphicObject* object, uint32_t flags)
 {
@@ -324,10 +317,6 @@ extern char IPathBuilderFactoryBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving(PolymorphicObject* object, uint32_t flags)

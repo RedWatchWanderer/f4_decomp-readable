@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <math.h>
+#include "shared/DispatchObject.h"
+#include "shared/HashSlot.h"
 
 // @f4 0x141f72bf0
 namespace ns_BSRetargetBodyBlend_ctor {
@@ -120,7 +122,6 @@ RetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(RetargetBod
 
 // @f4 0x141f72ca0
 namespace ns_BSRetargetBodyBlend_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSRetargetBodyBlend_vftable[];
 void hkbGenerator_dtor(DispatchObject* self);
 
@@ -142,10 +143,6 @@ struct HashTable {
     int unk04;
     int unk08;
     uint32_t count;
-};
-
-struct HashSlot {
-    uint32_t value;
 };
 
 struct Container {

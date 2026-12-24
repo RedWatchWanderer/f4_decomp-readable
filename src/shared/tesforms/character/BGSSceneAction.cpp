@@ -10,6 +10,13 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140597410
 namespace ns_BGSSceneAction_CreateAction {
@@ -368,13 +375,6 @@ namespace ns_BGSSceneAction_SaveGame {
 
 class BGSLoadFormBuffer;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -683,12 +683,6 @@ int BGSSceneAction_lambda_38999ae0_helper_func_cdecl(Closable221* self)
 
 // @f4 0x140597a10
 namespace ns_BGSSceneAction_lambda_8aa6c39b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -729,15 +723,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -756,13 +741,6 @@ bool BGSSceneAction_lambda_45f1d5bf_operator_call(void* unused, Record** recordS
 
 // @f4 0x140597b70
 namespace ns_BGSSceneAction_lambda_45f1d5bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -921,10 +899,6 @@ BGSSceneActionDialogue::BGSSceneActionDialogue()
 // @f4 0x140597da0
 namespace ns_BGSSceneActionNPCResponseDialogue_ctor {
 extern char BGSSceneActionNPCResponseDialogue_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void BGSSceneActionConversationBase_ctor(VtableObject* object);
 
@@ -1288,10 +1262,6 @@ extern char BGSSceneAction_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSSceneActionRadio_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

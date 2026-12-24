@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417c88c0
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor {
@@ -38,10 +39,6 @@ public:
 
 // the container heap allocator instance
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-struct hkStringMapOperations
-{
-};
 
 struct hkContainerHeapAllocator
 {
@@ -420,10 +417,6 @@ public:
 
 class Dummy;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator;
 
 template<typename OPS, typename Allocator>
@@ -487,10 +480,6 @@ int hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::getCapacit
 namespace ns_hkCachedHashMap_getIterator_hkContainerHeapAllocator {
 class Dummy;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -546,10 +535,6 @@ namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getK
 
 class Dummy;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -583,9 +568,6 @@ template class hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>;
 // @f4 0x1417c8d70
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext {
 class Dummy;
-
-struct hkStringMapOperations {
-};
 
 struct hkContainerHeapAllocator {
 };
@@ -661,10 +643,6 @@ namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getV
 // src: PC_PDB_2019 0x1417c8e20
 
 class Dummy;
-
-struct hkStringMapOperations
-{
-};
 
 struct hkContainerHeapAllocator
 {

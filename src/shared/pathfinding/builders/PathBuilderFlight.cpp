@@ -10,15 +10,18 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14079b400
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,13 +36,6 @@ bool PathBuilderFlight_lambda_3917b636_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x14079b450
 namespace ns_PathBuilderFlight_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -90,11 +86,6 @@ extern "C" void* BSPathingLocation_GetCell(void* self);
 
 struct Cls {
     uint8_t unk00[0x10];
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* a2, float a3, void* a4)
@@ -365,12 +356,6 @@ void AddAvoidNodesForLandingActors(
 
 // @f4 0x1407a2000
 namespace ns_PathBuilderFlight_lambda_14507834_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -385,12 +370,6 @@ bool PathBuilderFlight_lambda_14507834_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1407a2080
 namespace ns_PathBuilderFlight_lambda_465b419e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -409,11 +388,6 @@ namespace ns_PathBuilderFlight_lambda_9a35fde6_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -437,13 +411,6 @@ bool PathBuilderFlight_lambda_9a35fde6_operator_call(void* context, Entry** item
 
 // @f4 0x1407a2160
 namespace ns_PathBuilderFlight_lambda_9a35fde6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -491,12 +458,6 @@ bool PathBuilderFlight_lambda_5683a629_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407a2270
 namespace ns_PathBuilderFlight_lambda_16c74d9f_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -530,12 +491,6 @@ int PathBuilderFlight_lambda_625ab797_operator_call(void* apArg1)
 
 // @f4 0x1407a22f0
 namespace ns_PathBuilderFlight_lambda_db265b39_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1248,11 +1203,6 @@ extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(void* self)
 
 // @f4 0x1407a3250
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1339,10 +1289,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(PolymorphicObject* object, uint32_t flags)
 {
@@ -1372,10 +1318,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction(PolymorphicObject* object, uint32_t flags)
 {
@@ -1404,10 +1346,6 @@ extern char IPathBuilderFactoryBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
@@ -1471,10 +1409,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit(PolymorphicObject* object, uint32_t flags)
 {
@@ -1503,10 +1437,6 @@ extern char IPathBuilderFactoryBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)
@@ -2643,17 +2573,6 @@ void init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight()
 
 // @f4 0x142bbe660
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

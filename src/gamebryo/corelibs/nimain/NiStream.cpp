@@ -18,6 +18,13 @@
 #include "NiObject.h"
 #include <xmmintrin.h>
 #include "Setting.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSStreamHeader.h"
+#include "shared/Member28_Object.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/NiTLargeArray.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141bb94c0
 namespace ns_NiStream_RemoveAllObjects {
@@ -428,38 +435,7 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 }
 
 template <class T>
-class NiTNewInterface
-{
-};
-
-template <class T>
 class NiTMallocInterface
-{
-};
-
-template <class T, class TAlloc>
-class NiTLargeArray
-{
-public:
-    virtual ~NiTLargeArray();
-
-    void SetSize(unsigned int uiSize);
-    void SetAt(unsigned int uiIndex, const T& element);
-
-    unsigned int GetSize() const { return m_uiSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T* GetBase() const { return m_pBase; }
-
-protected:
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
-
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
 {
 };
 
@@ -491,17 +467,6 @@ public:
 class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
-
-// Export information written after the NIF header (NiStream::SaveHeader writes the four strings).
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[64];
-    char acExtraInfo[196];  // not identified yet
-};
 
 class NiStream
 {
@@ -615,38 +580,7 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 }
 
 template <class T>
-class NiTNewInterface
-{
-};
-
-template <class T>
 class NiTMallocInterface
-{
-};
-
-template <class T, class TAlloc>
-class NiTLargeArray
-{
-public:
-    virtual ~NiTLargeArray();
-
-    void SetSize(unsigned int uiSize);
-    void SetAt(unsigned int uiIndex, const T& element);
-
-    unsigned int GetSize() const { return m_uiSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T* GetBase() const { return m_pBase; }
-
-protected:
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
-
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
 {
 };
 
@@ -678,17 +612,6 @@ public:
 class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
-
-// Export information written after the NIF header (NiStream::SaveHeader writes the four strings).
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[64];
-    char acExtraInfo[196];  // not identified yet
-};
 
 class NiStream
 {
@@ -2839,17 +2762,6 @@ class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
-// Export information written after the NIF header (NiStream::SaveHeader writes the four strings).
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[64];
-    char acExtraInfo[196];  // not identified yet
-};
-
 class NiStream
 {
 public:
@@ -3103,36 +3015,6 @@ void NiBinaryStreamSave_bool(Stream* apThis, const void* apValue, unsigned int a
 
 // @f4 0x141bbcaa0
 namespace ns_NiStreamSaveBinary_bool {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -3234,11 +3116,6 @@ ArrayOwner* BSTArray_NiObjectGroup_BSTSmallArrayHeapAllocator_32_ctor(ArrayOwner
 namespace ns_BSTSmallArray_NiObjectGroup_4_ctor {
 struct Object;
 struct Localm18;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -5352,13 +5229,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
 
 inline void Free_141bbe410(void* memory)
 {

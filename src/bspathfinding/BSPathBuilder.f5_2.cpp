@@ -4,6 +4,8 @@
 #include "BSPathingLocation.h"
 #include "BSTArray_inst.h"
 #include "BSTSingletonImplicit.h"
+#include "shared/IPathBuilder.h"
+#include "shared/IPathBuilderTracker.h"
 
 // @f4 0x142524870
 namespace ns_BSPathBuilder_BuildPathFromNavMeshSearchGoal {
@@ -89,7 +91,6 @@ struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
 struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle {
   NiPoint3 Location;
 };
-class IPathBuilderTracker {};
 class NullPathBuilderTracker : public IPathBuilderTracker {};
 class BSPathingRequest {
 public:
@@ -116,10 +117,6 @@ public:
                    BSScrapArray<BSNavmeshEdgeLocation> &);
 };
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-class IPathBuilder {
-public:
-  virtual ~IPathBuilder();
-};
 class BSPathBuilder : public IPathBuilder {
   BSPathingLocation StartLocation;
   // Both handles are read as single pointers before the member calls.

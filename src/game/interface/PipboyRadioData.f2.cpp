@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/FixedString.h"
 
 // @f4 0x140c4bb20
 namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent {
@@ -241,11 +242,6 @@ struct PipboyFloatValue : PipboyValue
 struct PipboyBoolValue : PipboyValue
 {
     bool value;
-};
-
-struct FixedString
-{
-    const char* data;
 };
 
 struct PipboyMemberEntry

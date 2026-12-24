@@ -5,6 +5,9 @@
 #include <algorithm>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member20_Object.h"
 
 // @f4 0x141353b60
 namespace ns_GameScript_SleepEventHandler_ctor {
@@ -182,11 +185,6 @@ void GameScript_SleepEventHandler_SaveGame(Object* apArg1)
 // @f4 0x141353d30
 namespace ns_GameScript_SleepEventHandler_LoadGame {
 struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -451,12 +449,6 @@ void BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call(const char** a
 
 // @f4 0x141354380
 namespace ns_BGSGameScriptSleepEventHandler_lambda_5fa6222b_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -734,13 +726,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEv
 
 // @f4 0x1413546c0
 namespace ns_BGSGameScriptSleepEventHandler_lambda_c1c1eb97_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -761,13 +746,6 @@ bool BGSGameScriptSleepEventHandler_lambda_c1c1eb97_operator_call(void* context,
 
 // @f4 0x141354710
 namespace ns_BGSGameScriptSleepEventHandler_lambda_c1c1eb97_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

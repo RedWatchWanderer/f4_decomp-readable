@@ -1,6 +1,7 @@
 // Functions of shared/ai/PackageDataUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/TESPackageData.h"
 
 // @f4 0x140724420
 namespace ns_TESUseWeaponPackageData_Compare {
@@ -8,14 +9,7 @@ namespace ns_TESUseWeaponPackageData_Compare {
 // TESUseWeaponPackageData::Compare - true when the two use-weapon package
 // data sets differ.
 
-
 class TESObjectWEAP;
-
-class TESPackageData
-{
-public:
-	virtual ~TESPackageData();
-};
 
 class PackageTarget
 {

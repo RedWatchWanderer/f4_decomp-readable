@@ -15,6 +15,35 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/DispatchView.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/NodeQueue.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PointerEntry.h"
+#include "shared/PoolBlock.h"
+#include "shared/PoolState.h"
+#include "shared/QueueNode.h"
+#include "shared/RefBase.h"
+#include "shared/RefStub.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402fc770
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -34,13 +63,6 @@ bool BGSStaticCollection_lambda_3917b636_operator_call(const uint32_t& key, void
 
 // @f4 0x1402fc7c0
 namespace ns_BGSStaticCollection_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -222,14 +244,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
-
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
@@ -404,8 +418,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
-
-struct NoOpPreviousValueFunctor {};
 
 extern const NiPoint3 NiPoint3_ZERO;    // NiPoint3::ZERO
 
@@ -695,7 +707,6 @@ public:
     unsigned short usRefScale;
 };
 
-
 class TESBoundObject;
 
 namespace BSCRC32
@@ -704,10 +715,6 @@ namespace BSCRC32
 }
 
 extern const uint64_t BSTScatterTableKernel_deadbeef_BGSStaticCollection; // src: sentinel used by scatter-table chains
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKeyType>
 struct BSTScatterTableDefaultHashPolicy
@@ -787,7 +794,6 @@ public:
 		return SetAt(this->pEntries, aiHash, arKey, arValue, arFunctor);
 	}
 };
-
 
 template <class TTraitsType>
 template <class TFunctorType>
@@ -1344,10 +1350,6 @@ namespace BSContainer
     };
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1357,19 +1359,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<uintptr_t>(kKey), 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1770,13 +1759,6 @@ bool BGSStaticCollection_lambda_49af9ff8_operator_call(const uint32_t& key, void
 
 // @f4 0x1403002e0
 namespace ns_BGSStaticCollection_lambda_719add22_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1797,13 +1779,6 @@ bool BGSStaticCollection_lambda_719add22_operator_call(void* context, ManagedObj
 
 // @f4 0x140300330
 namespace ns_BGSStaticCollection_lambda_719add22_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1916,18 +1891,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -3024,11 +2987,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -3127,19 +3085,6 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimple
 
 // @f4 0x140301490
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -3215,14 +3160,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBound
 
 // @f4 0x140301600
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSStaticCollection(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3402,12 +3339,6 @@ Obj* BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1403019c0
 namespace ns_BSTArray_ctor_BGSStaticCollection {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -3525,26 +3456,7 @@ void* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 
 // @f4 0x140301c30
 namespace ns_ConcreteFormFactory_BGSStaticCollection_37_ctor {
-class TESForm;
 class BGSStaticCollection;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3975,19 +3887,6 @@ void BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_dtor(RefCountedIte
 
 // @f4 0x1403022e0
 namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -4305,15 +4204,6 @@ void std_Func_class_dtor_TESBoundObject(OwnerBlock239D* self)
 
 // @f4 0x140302900
 namespace ns_std_function_dtor_TESBoundObject {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -5553,12 +5443,6 @@ unsigned int BSTArray_Add_NiNode(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140303c10
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_BGSStaticCollection {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -5828,24 +5712,6 @@ void* TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryAllocator::
 
 // @f4 0x140304050
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5921,19 +5787,6 @@ void BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Clear(Arr* arr, boo
 
 // @f4 0x140304170
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -6891,12 +6744,6 @@ void BSTArray<ModelHandle, BSTArrayHeapAllocator>::DestructItems(unsigned aiStar
 
 // @f4 0x140304cc0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7154,7 +7001,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_BGSStaticCollectio
 
 // @f4 0x140304f40
 namespace ns_BSTArray_InitialReserve_RHandleType {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -7498,23 +7344,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSS
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSStaticCollection(unsigned char* table)
@@ -7562,16 +7395,6 @@ void BSTScatterTableBase_Rehash_BGSStaticCollection(unsigned char* table)
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection {
 // BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection: drops one reference to a shared array block. The last reference clears the
 // array, tears down its count and allocator, and returns the block to the pool.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -7717,23 +7540,6 @@ void BSSimpleList_BGSStaticCollection_REF_COL_DATA_RemoveAll(BSSimpleList<BGSSta
 
 // @f4 0x140305410
 namespace ns_BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -7769,23 +7575,6 @@ void BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject(NodeQueue* queue, bool r
 
 // @f4 0x140305490
 namespace ns_BSTObjectArena_RemoveHeadPage_NiPointer_NiNode {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -7939,24 +7728,6 @@ uint32_t ResourceManager::BSResource_EntryDB_BSModelDB_DBTraits_RequestUserCreat
 
 // @f4 0x140305650
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -7988,24 +7759,6 @@ void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(B
 
 // @f4 0x1403056e0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -8037,24 +7790,6 @@ void** BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(B
 
 // @f4 0x140305770
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -8140,22 +7875,6 @@ uint32_t* ChunkedQueue::AddEntry()
 
 // @f4 0x1403058a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -8194,15 +7913,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleLi
 
 // @f4 0x1403059f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSStaticCollection(HashMap* map);
@@ -8253,24 +7963,6 @@ void std_Func_class_Tidy_TESBoundObject(OwnerBlock239D* self)
 
 // @f4 0x140305bd0
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

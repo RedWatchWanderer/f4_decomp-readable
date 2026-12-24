@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404bc6f0
 namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call {
@@ -929,26 +930,7 @@ void TESFile_GetChunkDataStruct_BGSReverbParameters_ReverbParams(void* apArg1, v
 
 // @f4 0x1404bcc90
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_ctor {
-class TESForm;
 class BGSReverbParameters;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -973,26 +955,7 @@ ConcreteFormFactory<BGSReverbParameters, 138>::ConcreteFormFactory(const char* n
 
 // @f4 0x1404bcd10
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_dtor {
-class TESForm;
 class BGSReverbParameters;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

@@ -4,6 +4,11 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140729090
 namespace ns_PackageTarget_lambda_3763db3e_ctor {
@@ -60,12 +65,6 @@ unsigned int* PackageTarget_lambda_3917b636_ctor(unsigned int* self, const unsig
 
 // @f4 0x140729100
 namespace ns_PackageTarget_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -80,13 +79,6 @@ bool PackageTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x140729150
 namespace ns_PackageTarget_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1631,12 +1623,6 @@ int PackageTarget_lambda_2c6b63e3_helper_func_cdecl(Closable221* self)
 
 // @f4 0x14072a2a0
 namespace ns_PackageTarget_lambda_6d415dce_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1651,12 +1637,6 @@ bool PackageTarget_lambda_6d415dce_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x14072a320
 namespace ns_PackageTarget_lambda_b31169c4_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1698,13 +1678,6 @@ bool PackageTarget_lambda_0c7e7b2e_helper_func_cdecl(void* const& item)
 
 // @f4 0x14072a440
 namespace ns_PackageTarget_lambda_46ff9643_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1725,13 +1698,6 @@ bool PackageTarget_lambda_46ff9643_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14072a490
 namespace ns_PackageTarget_lambda_46ff9643_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1752,12 +1718,6 @@ bool PackageTarget_lambda_46ff9643_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x14072a550
 namespace ns_PackageTarget_lambda_e3fd9796_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1791,12 +1751,6 @@ int PackageTarget_lambda_f7e52a99_operator_call(void* apArg1)
 
 // @f4 0x14072a5d0
 namespace ns_PackageTarget_lambda_051422f2_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2043,17 +1997,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageTarget()
 
 // @f4 0x142bbce70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageTarget {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -6,6 +6,8 @@
 #include <new>
 #include <utility>
 #include <xmmintrin.h>
+#include "shared/NiTFlags.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x1427ad1f0
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
@@ -131,7 +133,6 @@ namespace ns_GatherVisible3D_Recursive_OcclusionBuffer_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::OcclusionBuffer,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
-
 class NiCamera;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -162,13 +163,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;
-};
-
 template <class T, class Interface>
 class NiTArray
 {
@@ -184,11 +178,6 @@ public:
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 template <class T>
@@ -762,7 +751,6 @@ namespace ns_GatherVisible3D_Recursive_ShadowCullerExt_BSTArray {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // `anonymous namespace'::GatherVisible3D_Recursive<Umbra::ShadowCullerExt,BSTArray<BSPreCulledObjects::ObjectRecord,BSTArrayHeapAllocator>,BSTArray<Umbra::Vector3,BSTArrayHeapAllocator> >  // src: PDB 1.10.155
 
-
 class NiCamera;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -793,13 +781,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;
-};
-
 template <class T, class Interface>
 class NiTArray
 {
@@ -815,11 +796,6 @@ public:
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 template <class T>

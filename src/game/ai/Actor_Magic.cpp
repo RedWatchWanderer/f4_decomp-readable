@@ -14,6 +14,17 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include <cstdint>
+#include "shared/BSTArrayIterator.h"
+#include "shared/ContainerObject.h"
+#include "shared/Form.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/Scratch.h"
 
 // @f4 0x140e10680
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -30,13 +41,6 @@ bool Actor_Magic_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140e106d0
 namespace ns_Actor_Magic_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6366,11 +6370,6 @@ EventSource* SpellsLearned_QEventSource()
 namespace ns_SpellsLearned_NotifyOfSpellLearned {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* SpellsLearned_QEventSource();
 void BSTEventSource_SpellsLearned_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -7564,13 +7563,6 @@ bool Actor_Magic_lambda_1673c755_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e16c20
 namespace ns_Actor_Magic_lambda_b74b25ca_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7591,13 +7583,6 @@ bool Actor_Magic_lambda_b74b25ca_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140e16c70
 namespace ns_Actor_Magic_lambda_b74b25ca_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7618,13 +7603,6 @@ bool Actor_Magic_lambda_b74b25ca_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140e16cf0
 namespace ns_Actor_Magic_lambda_49054c6e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7645,13 +7623,6 @@ bool Actor_Magic_lambda_49054c6e_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140e16d40
 namespace ns_Actor_Magic_lambda_49054c6e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7672,12 +7643,6 @@ bool Actor_Magic_lambda_49054c6e_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140e16dc0
 namespace ns_Actor_Magic_lambda_4a8c7ae9_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -7744,7 +7709,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
 struct FindEquippedExtraFunctor;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
@@ -7766,13 +7730,6 @@ public:
 // Finds the stack of an equipped object (the object first).  src: PC_PDB_2019 (FindEquippedExtraFunctor)
 struct FindEquippedExtraFunctor
 {
-    TESBoundObject* pObject;
-};
-
-// src: PC_PDB_2019 (ContainerObject: the count, then the object)
-struct ContainerObject
-{
-    unsigned int uiCount;
     TESBoundObject* pObject;
 };
 
@@ -9138,11 +9095,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(Pair
 
 // @f4 0x140e17880
 namespace ns_BGSInventoryList_ForEach_lambda_29703125 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9228,20 +9180,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -9323,11 +9261,6 @@ BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result B
 
 // @f4 0x140e17a90
 namespace ns_BGSInventoryList_ForEach_lambda_b12e2cbe {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9621,11 +9554,6 @@ template BSContainer::ForEachResult Array<BGSInventoryItem>::ForEach<Lambda>(con
 
 // @f4 0x140e17ca0
 namespace ns_BGSInventoryList_ForEach_lambda_a16fca6a {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9822,11 +9750,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(BSTA
 
 // @f4 0x140e17e30
 namespace ns_BGSInventoryList_ForEach_lambda_434d2c2d {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10075,11 +9998,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x140e18050
 namespace ns_BGSInventoryList_ForEach_FindEquippedExtraFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -12616,12 +12534,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-
 // src: RTTI (.?AVDispelFirstOnlyFunctor@?A0x90e80477@@; in an anonymous namespace in the original)
 class DispelFirstOnlyFunctor : public MagicItemTraversalFunctor {
 public:
@@ -13152,23 +13064,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -13311,23 +13206,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -13469,23 +13347,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -14617,17 +14478,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Magic()
 
 // @f4 0x142bded80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Magic {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

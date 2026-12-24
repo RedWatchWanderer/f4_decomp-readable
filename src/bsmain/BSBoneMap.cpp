@@ -10,6 +10,10 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x141cdd430
 namespace ns_BSBoneMap_CreateClone {
@@ -756,21 +760,6 @@ bool BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor(HashTableHe
 
 // @f4 0x141cddcb0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int FillBoneMapFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -801,13 +790,6 @@ int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* node, 
 
 // @f4 0x141cdde70
 namespace ns_BoneMapCompareFunc_operator_call {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable
 {
     uint32_t pad00;
@@ -1156,15 +1138,6 @@ bool RemoveHashedStringKey(StringScatterTable* table, StringScatterBucket* bucke
 
 // @f4 0x141cde280
 namespace ns_BSTScatterTableBase_RemoveImpl_BSFixedString_NiAVObject {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 

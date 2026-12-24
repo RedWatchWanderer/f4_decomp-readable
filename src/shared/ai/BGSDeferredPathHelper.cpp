@@ -9,6 +9,12 @@
 #include <xmmintrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/StreamRequest.h"
+#include "shared/StreamRequestKey.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x14000c490
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -81,13 +87,6 @@ bool BGSDeferredPathHelper_lambda_3917b636_operator_call(const uint32_t& key, vo
 
 // @f4 0x14000c550
 namespace ns_BGSDeferredPathHelper_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -340,13 +339,6 @@ bool BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl(void** handle)
 
 // @f4 0x14000cbb0
 namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -367,13 +359,6 @@ bool BGSDeferredPathHelper_lambda_96d1c8de_operator_call(void* context, ManagedO
 
 // @f4 0x14000cc00
 namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -441,27 +426,6 @@ NodeCC* BSTIntrusiveRBTree_Iterate_NiNode(NodeCC* self)
 
 // @f4 0x14000ccf0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
 
@@ -521,27 +485,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x14000ce30
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
 
@@ -601,26 +544,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x14000cf70
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -693,26 +616,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x14000d0c0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -2615,27 +2518,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_NiNode {
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiNode;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_NiNode(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);

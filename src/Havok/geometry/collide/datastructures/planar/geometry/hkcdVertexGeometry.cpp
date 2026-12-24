@@ -9,6 +9,14 @@
 #include <new>
 #include <algorithm>
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141fdd950
 namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor {
@@ -604,14 +612,6 @@ namespace ns_hkAllocateStack_hkcdVertexGeometryImpl_VertexPlanePair {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkcdVertexGeometryImpl_VertexPlanePair(int n, const char*) {
@@ -1121,12 +1121,6 @@ template hkLocalBuffer<hkcdVertexGeometryImpl::VertexPlanePair>::hkLocalBuffer(i
 
 // @f4 0x141fe6650
 namespace ns_hkcdVertexGeometry_VPolygonCollection_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hkcdVertexGeometry_VPolygonCollectionBase_ctor(ConstructedObject* object);
 
@@ -1154,13 +1148,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkcdVertexGeometry(ValueBuffer* buffer)
@@ -1581,27 +1568,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkcdVertexGeometry_VPolygonCollection_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1668,27 +1634,6 @@ namespace ns_hkcdVertexGeometry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkcdVertexGeometry_operator_delete(GameObject* object, uint64_t index)
 {
@@ -1852,12 +1797,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2043,12 +1982,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -2075,12 +2008,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkKeyPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -2525,11 +2452,6 @@ void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& allo
 
 // @f4 0x141fe7980
 namespace ns_hkArrayBase_reserve_EdgeIdDiscriminant {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

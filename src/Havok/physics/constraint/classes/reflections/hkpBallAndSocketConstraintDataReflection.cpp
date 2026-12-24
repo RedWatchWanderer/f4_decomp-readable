@@ -1,6 +1,8 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/ConstructedObject.h"
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1900
 namespace ns_finishLoadedObjecthkpBallAndSocketConstraintDataAtoms {
@@ -72,12 +74,6 @@ void* getVtablehkpBallAndSocketConstraintData()
 
 // @f4 0x141df19a0
 namespace ns_hkpBallAndSocketConstraintData_ctor_hkFinishLoadedObjectFlag {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -121,17 +117,6 @@ void init_hkpBallAndSocketConstraintDataClass()
 
 // @f4 0x142b07be0
 namespace ns_init_hkpBallAndSocketConstraintDataTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkpBallAndSocketConstraintDataTypeInfo;
 const void* getVtablehkpBallAndSocketConstraintData();
 void finishLoadedObjecthkpBallAndSocketConstraintData(void* object, int finishing);

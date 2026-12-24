@@ -8,6 +8,13 @@
 #include <memory>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/EntryManager.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x14126d4e0
 namespace ns_FaderMenu_dtor {
@@ -441,11 +448,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -467,13 +469,6 @@ bool FaderMenu_lambda_9b56ccc8_operator_call(void* context, Entry** item)
 
 // @f4 0x14126e010
 namespace ns_FaderMenu_lambda_9b56ccc8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -561,12 +556,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Fa
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x10];
@@ -833,23 +822,6 @@ void* BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor(void* apArg
 namespace ns_FaderMenu_scalar_deleting_dtor {
 extern "C" void FaderMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -930,23 +902,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -1426,17 +1381,6 @@ uint64_t init_g_FaderMenuFactory()
 
 // @f4 0x142bf1790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FaderMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

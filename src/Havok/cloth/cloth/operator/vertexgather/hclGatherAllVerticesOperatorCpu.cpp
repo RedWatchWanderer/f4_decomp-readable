@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x141e25d50
 namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu {
@@ -566,11 +567,6 @@ void hclGatherAllVerticesOperator::_execute_float_PN(const hclBuffer &meshIn,
 // @f4 0x141e26760
 namespace ns_hclOperator_ctor_hclOperatorType {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

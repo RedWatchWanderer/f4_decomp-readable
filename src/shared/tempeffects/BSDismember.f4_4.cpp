@@ -11,6 +11,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <windows.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1402b14b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -386,10 +388,6 @@ public:
 
 typedef BSTBTreePolicy<BSFixedString, unsigned int, BSDismember::BoneMapEntry, BSTObjectArenaScrapAlloc, 128, 0> BoneMap;
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -397,11 +395,6 @@ struct BSTScatterTableDefaultHashPolicy
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

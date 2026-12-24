@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <intrin.h>
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 // @f4 0x1418a7160
 namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies {
@@ -24,7 +26,6 @@ class hkPseudoRandomGenerator;
 struct hkStringMapOperations;
 class hkaBoneAttachment;
 class hkaMirroredSkeleton;
-class hkaRaycastInterface;
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkbAnimationBindingSet;
@@ -67,7 +68,6 @@ class hkbRagdollUtils;
 class hkbSceneModifier;
 class hkbScriptAssetLoader;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
@@ -85,15 +85,6 @@ class hkbRagdollUtils
 {
 public:
 	static void addCharacterPropertyToRagdollRigidBodies(hkbPhysicsInterface * physicsInterface, hkbCharacter * character, unsigned short propertyKey, int * rigidBodyIndices, int numRigidBodyIndices);
-};
-class hkaRaycastInterface
-{
-public:
-	virtual ~hkaRaycastInterface();
-};
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
 };
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
 {
@@ -713,24 +704,13 @@ namespace ns_hkbRagdollUtils_getRagdollRigidBodySpeedSum {
 // target: ?getRagdollRigidBodySpeedSum@hkbRagdollUtils@@SAMPEAVhkbPhysicsInterface@@PEBVhkbRagdollInterface@@@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Utilities/hkbUtilities.h -Gd -TP
 // source: Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-class hkaRaycastInterface;
 class hkbPhysicsInterface;
 class hkbRagdollInterface;
 class hkbRagdollUtils;
-class hkbSpatialQueryInterface;
 class hkbRagdollUtils
 {
 public:
 	static float getRagdollRigidBodySpeedSum(hkbPhysicsInterface * physicsInterface, hkbRagdollInterface const * ragdollInterface);
-};
-class hkaRaycastInterface
-{
-public:
-	virtual ~hkaRaycastInterface();
-};
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
 };
 class hkbCharacterSetup;
 class hkRootLevelContainer;

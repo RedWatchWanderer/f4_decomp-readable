@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140aec980
 namespace ns_InventoryUserUIInterfaceEntry_GetEquipState {
@@ -2620,13 +2621,6 @@ struct BSReadWriteLock
 
     volatile uint32_t uiWriterThread;
     volatile uint32_t uiLockValue;
-};
-
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
 template <class T>

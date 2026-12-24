@@ -11,6 +11,10 @@
 #include <cstdint>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1411ec530
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
@@ -27,13 +31,6 @@ bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x1411ec580
 namespace ns_CombatPathingPolicy_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -228,7 +225,6 @@ namespace ns_CombatPathingSearchPolicyStandard_CanCrossEdge {
 class BSNavmesh;
 class BSPathingLockData;
 class CombatPathingRequest;
-class CombatNavmeshSearch;
 
 // The kind of record an edge's extra information entry carries.
 // 1 and 2 are the two directions of a one-way ledge edge: a backward search blocks the other direction.
@@ -328,12 +324,6 @@ public:
     void* unkC0;     // 0xc0
     void* unkC8;     // 0xc8
     BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData; // 0xd0
-};
-
-class CombatPathingSearchPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch; // 0x00
 };
 
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
@@ -741,13 +731,6 @@ bool RecordFormInFlagRange(void *a1, FormStub **a2)
 
 // @f4 0x1411ed280
 namespace ns_CombatPathingPolicy_lambda_3518bb8d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -941,17 +924,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingPolicy()
 
 // @f4 0x142bed910
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

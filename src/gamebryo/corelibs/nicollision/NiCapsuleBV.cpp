@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141beca40
 namespace ns_NiCapsuleBV_CreateFromStream {
@@ -166,11 +167,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiCapsule {
@@ -467,11 +463,6 @@ struct NiSegment {
 struct NiCapsule {
     NiSegment m_kSegment;
     float m_fRadius;
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiCapsuleBV : public NiBoundingVolume {

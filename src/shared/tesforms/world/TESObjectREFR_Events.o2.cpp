@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
+#include "shared/ArrayCount.h"
+#include "shared/EventSourceSpinLock.h"
 
 // @f4 0x14043ccb0
 namespace ns_Find_TESTrackedStatsEvent_ArrayEqualFunctor {
@@ -7847,13 +7849,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -12001,13 +11996,6 @@ namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -13204,11 +13192,6 @@ struct ArrayStorage
     uint32_t capacity;
 };
 
-struct ArrayCount
-{
-    uint32_t size;
-};
-
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
 ArrayCount* BSTArrayBase_ctor(ArrayCount* count) throw();
 
@@ -13269,13 +13252,6 @@ GuardedArrays* GuardedArrays::BSTEventSource_TESCommandModeEnterEvent_ctor()
 namespace ns_BSTEventSource_TESCommandModeExitEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -13489,11 +13465,6 @@ struct ArrayStorage
     uint32_t capacity;
 };
 
-struct ArrayCount
-{
-    uint32_t size;
-};
-
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
 ArrayCount* BSTArrayBase_ctor(ArrayCount* count) throw();
 
@@ -13677,13 +13648,6 @@ LockedLists140446C40::LockedLists140446C40() : flag(false)
 namespace ns_BSTEventSource_TESEquipEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {

@@ -14,6 +14,14 @@
 #include "TESForm.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CallbackObj.h"
+#include "shared/FuncBase.h"
+#include "shared/ScrapFunc.h"
+#include "shared/SmallBufGuard.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x141349720
 namespace ns_GameScript_QuestCallbackMgr_ctor {
@@ -475,10 +483,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -512,19 +516,6 @@ struct BSTScatterTableDefaultHashPolicy<unsigned int>
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -708,7 +699,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -799,7 +789,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -963,7 +952,6 @@ enum BSEventNotifyControl
 
 template <class Event>
 class BSTEventSource;
-
 
 namespace GameScript
 {
@@ -1323,10 +1311,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1360,19 +1344,6 @@ struct BSTScatterTableDefaultHashPolicy<unsigned int>
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1556,7 +1527,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -1646,7 +1616,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -4087,39 +4056,6 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
 
 // @f4 0x14134cef0
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern void* OnAliasShutdownEventC;
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -4136,24 +4072,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Visitor {

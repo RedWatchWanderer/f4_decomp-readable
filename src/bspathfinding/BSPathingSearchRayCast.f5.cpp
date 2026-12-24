@@ -15,6 +15,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/IPathFollowerAction.h"
 
 // @f4 0x142555720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -366,9 +367,6 @@ typedef BSTSmallArray<BSPathingNode,8> NodeArray;
 class MovementMessage : public BSIntrusiveRefCounted {
 public:
     virtual ~MovementMessage();
-};
-struct IPathFollowerAction {
-    virtual ~IPathFollowerAction();
 };
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:

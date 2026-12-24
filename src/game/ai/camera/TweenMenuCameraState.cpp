@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/TESCamera.h"
 
 // @f4 0x141255cf0
 namespace ns_TweenMenuCameraState_ctor {
@@ -97,15 +98,7 @@ namespace ns_TweenMenuCameraState_End {
 // Ends the tween menu camera state: the camera's world field of view returns to the value saved at +0x38.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
-
-// src: RTTI (TESCamera)
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-};
 
 // src: RTTI (PlayerCamera); worldFOV after CommonLibF4 TESCamera.h
 class PlayerCamera : public TESCamera

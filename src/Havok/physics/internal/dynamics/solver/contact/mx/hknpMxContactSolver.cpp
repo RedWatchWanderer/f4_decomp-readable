@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Vector4.h"
 
 // @f4 0x1417a9120
 namespace ns_hkMath_quadReciprocal_hknpMxContactSolver {
@@ -19,11 +20,6 @@ __m128 hkMath_quadReciprocal_hknpMxContactSolver(const __m128* values)
 
 // @f4 0x1417a9140
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactSolver {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactSolver(const Vector4* vector)
 {

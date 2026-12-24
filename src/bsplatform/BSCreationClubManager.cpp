@@ -22,6 +22,20 @@
 #include "MemoryManager.h"
 #include <xmemory>
 #include <cstdint>
+#include "shared/CallbackBase.h"
+#include "shared/CallbackCapture.h"
+#include "shared/CallbackImpl.h"
+#include "shared/CallbackMove.h"
+#include "shared/CallbackOwner.h"
+#include "shared/CallbackSlot.h"
+#include "shared/CallbackStub.h"
+#include "shared/CopyableBlock.h"
+#include "shared/CountedList.h"
+#include "shared/DeleterPtrStub.h"
+#include "shared/MovePair.h"
+#include "shared/RefStub.h"
+#include "shared/SortedRange.h"
+#include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 
 // @f4 0x1425c3fb0
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
@@ -3173,11 +3187,6 @@ uint32_t ArrayPartitionRecursive_lambda_4aaef91c(BSTArray<BSString>& arArray, co
 
 // @f4 0x1425cc0e0
 namespace ns_ArrayQuickSortRecursive_lambda_4aaef91c {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_4aaef91c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_4aaef91c(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -4171,30 +4180,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClub
 
 // @f4 0x1425ccef0
 namespace ns_bnet_Callback_DefaultData_Balance {
-// src: PC_PDB_2019 0x1425ccef0
-// A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
-// deleter into a local, release the pointer through the deleter, and let the local's destructor run the
-// deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {
@@ -4202,11 +4187,6 @@ inline T Take(T &slot)
 	slot = 0;
 	return taken;
 }
-
-struct CallbackStub {
-	char pad[0x18];
-	DeleterPtrStub owned;
-};
 
 void bnet_Callback_DefaultData_Balance(CallbackStub *self)
 {
@@ -5092,17 +5072,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_Balance[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5201,17 +5170,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_Catalog[];
     extern void* bnet_CallbackBind_vftable_Catalog[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -5434,17 +5392,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_UgcContent_BSCreationClubManager[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5543,17 +5490,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_UgcCreationResult[];
     extern void* bnet_CallbackBind_vftable_UgcCreationResult_BSCreationClubManager[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -5654,17 +5590,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_UgcListCategoriesResult_BSCreationClubManager[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5764,17 +5689,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_UgcPagedContentListResult_BSCreationClubManager[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5837,13 +5751,6 @@ CallbackWrapper* CallbackWrapper::MoveClone() {
 
 // @f4 0x1425cdf50
 namespace ns_QuickSort_lambda_4aaef91c {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_4aaef91c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_4aaef91c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -7373,28 +7280,6 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -7567,28 +7452,6 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -7615,28 +7478,6 @@ extern char std_Func_impl_vftable_lambda_4af6dde3;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_4af6dde3(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -7662,28 +7503,6 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* capture)
@@ -7756,28 +7575,6 @@ extern char std_Func_impl_vftable_lambda_72b2a867;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_72b2a867(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -7803,28 +7600,6 @@ extern char std_Func_impl_vftable_lambda_ac270bf7;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_ac270bf7(CallbackOwner* owner, const CallbackCapture* capture)
@@ -7852,28 +7627,6 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -7899,28 +7652,6 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8043,28 +7774,6 @@ extern char std_Func_impl_vftable_lambda_fe01bf3e;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_fe01bf3e(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8090,28 +7799,6 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8139,28 +7826,6 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8186,28 +7851,6 @@ extern char std_Func_impl_vftable_lambda_4af6dde3;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_4af6dde3(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8235,28 +7878,6 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8282,28 +7903,6 @@ extern char std_Func_impl_vftable_lambda_5e1d7808;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_5e1d7808(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8434,28 +8033,6 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8481,28 +8058,6 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8530,28 +8085,6 @@ extern char std_Func_impl_vftable_lambda_fe01bf3e;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_fe01bf3e(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8578,28 +8111,6 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8625,28 +8136,6 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8718,28 +8207,6 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8765,28 +8232,6 @@ extern char std_Func_impl_vftable_lambda_5e1d7808;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_5e1d7808(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8814,28 +8259,6 @@ extern char std_Func_impl_vftable_lambda_72b2a867;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_72b2a867(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8861,28 +8284,6 @@ extern char std_Func_impl_vftable_lambda_ac270bf7;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_ac270bf7(CallbackOwner* owner, const CallbackCapture* capture)
@@ -8910,28 +8311,6 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -8957,28 +8336,6 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* capture)
@@ -9784,15 +9141,6 @@ UgcCreationInfo::UgcCreationInfo(const char *title, const char *description,
 
 // @f4 0x1425d3450
 namespace ns_BSCreationClubManager_lambda_0fb5607c_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -10161,14 +9509,6 @@ template class BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllo
 
 // @f4 0x1425d3730
 namespace ns_bnet_Callback_dtor_Balance {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -10428,12 +9768,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3ab0
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10463,12 +9797,6 @@ void CallbackResource::bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo()
 
 // @f4 0x1425d3b30
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10480,12 +9808,6 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlo
 
 // @f4 0x1425d3b70
 namespace ns_bnet_UniquePtr_dtor_bnet_std_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10497,12 +9819,6 @@ void bnet_UniquePtr_dtor_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
 
 // @f4 0x1425d3bb0
 namespace ns_bnet_UniquePtr_dtor_UgcContent_25_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcContent_25_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10514,12 +9830,6 @@ void bnet_UniquePtr_dtor_UgcContent_25_BSCreationClubManager(CallbackSlot* slot)
 
 // @f4 0x1425d3bf0
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_Balance_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10531,12 +9841,6 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot*
 
 // @f4 0x1425d3c30
 namespace ns_bnet_UniquePtr_dtor_VCCS_Catalog_Item_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10548,12 +9852,6 @@ void bnet_UniquePtr_dtor_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* s
 
 // @f4 0x1425d3c70
 namespace ns_bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10565,12 +9863,6 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_BSCreationClubManager(Callba
 
 // @f4 0x1425d3cb0
 namespace ns_bnet_UniquePtr_dtor_UgcContent_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcContent_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10582,12 +9874,6 @@ void bnet_UniquePtr_dtor_UgcContent_BSCreationClubManager(CallbackSlot* slot) {
 
 // @f4 0x1425d3cf0
 namespace ns_bnet_UniquePtr_dtor_UgcCreationResult_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcCreationResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10599,12 +9885,6 @@ void bnet_UniquePtr_dtor_UgcCreationResult_BSCreationClubManager(CallbackSlot* s
 
 // @f4 0x1425d3d30
 namespace ns_bnet_UniquePtr_dtor_UgcListCategoriesResult_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10616,12 +9896,6 @@ void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSCreationClubManager(CallbackS
 
 // @f4 0x1425d3d70
 namespace ns_bnet_UniquePtr_dtor_UgcPagedContentListResult_BSCreationClubManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10633,12 +9907,6 @@ void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSCreationClubManager(Callbac
 
 // @f4 0x1425d3db0
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10650,12 +9918,6 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425d3df0
 namespace ns_bnet_UniquePtr_bnet_VCCS_Catalog_Item_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_VCCS_Catalog_Item_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10667,12 +9929,6 @@ void bnet_UniquePtr_bnet_VCCS_Catalog_Item_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425d3e30
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10684,15 +9940,6 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425d3e70
 namespace ns_std_Callable_base_lambda_0fb5607c_0_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -10746,15 +9993,6 @@ extern "C" void std_Callable_base_lambda_f0b55f18_0_dtor(void* self)
 
 // @f4 0x1425d3f10
 namespace ns_std_Callable_obj_lambda_0fb5607c_0_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -11519,14 +10757,6 @@ extern "C" {
     void MemoryManager_UpdateInitState(void* mgr, int* state);
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
-
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -12851,26 +12081,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
-
 struct CallbackBind {
     void* vftable;
     long long m_id;
@@ -13362,16 +12572,6 @@ void Bnet_VCCS_Fulfillment_EntitlementIdArray::Clear(bool freeMemory)
 // @f4 0x1425d5e30
 namespace ns_bnet_CallbackBind_Clone_bnet_std_BSCreationClubManager {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -15214,12 +14414,6 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0334f482(FuncImpl* dest)
 
 // @f4 0x1425d69a0
 namespace ns_std_Func_impl_Copy_lambda_07bd1a2a {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_07bd1a2a;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15250,12 +14444,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_07bd1a2a(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d6a10
 namespace ns_std_Func_impl_Copy_lambda_0bac696f {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_0bac696f;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15563,12 +14751,6 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5e1d7808(FuncImpl* dest)
 
 // @f4 0x1425d6d40
 namespace ns_std_Func_impl_Copy_lambda_686312c7 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_686312c7;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15640,12 +14822,6 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_72b2a867(FuncImpl* dest)
 
 // @f4 0x1425d6e30
 namespace ns_std_Func_impl_Copy_lambda_7f629fda {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_7f629fda;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15676,12 +14852,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_7f629fda(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d6ea0
 namespace ns_std_Func_impl_Copy_lambda_95f5adb3 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_95f5adb3;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15712,12 +14882,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_95f5adb3(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d6f10
 namespace ns_std_Func_impl_Copy_lambda_a48f425a {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_a48f425a;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15748,12 +14912,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_a48f425a(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d6f80
 namespace ns_std_Func_impl_Copy_lambda_a4dff8ae {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_a4dff8ae;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15784,12 +14942,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_a4dff8ae(CopyableBlock* source, Copyabl
 
 // @f4 0x1425d6ff0
 namespace ns_std_Func_impl_Copy_lambda_a9ebd384 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_a9ebd384;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

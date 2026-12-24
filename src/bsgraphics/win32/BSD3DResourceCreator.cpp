@@ -15,6 +15,10 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "shared/BSEventFlag.h"
+#include "shared/BSSemaphore.h"
+#include "shared/Bucket.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x141d48dd0
 namespace ns_BSD3DResourceCreator_dtor {
@@ -971,18 +975,6 @@ namespace BSTLocklessQueue
         char data[0x100];
     };
 }
-
-class BSSemaphore
-{
-public:
-    void* hSemaphore;
-};
-
-class BSEventFlag
-{
-public:
-    void* hEvent;
-};
 
 class BSD3DResourceCreator
 {
@@ -6788,11 +6780,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Request {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_Request: clears the object's 0x10000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_Request();
 
@@ -6814,11 +6801,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_Request()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority: clears the object's 0x200-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority();
@@ -9500,10 +9482,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

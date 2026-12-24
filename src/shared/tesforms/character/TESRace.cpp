@@ -18,15 +18,30 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <emmintrin.h>
+#include "shared/ChainTarget.h"
+#include "shared/DispatchSink.h"
+#include "shared/DispatchView.h"
+#include "shared/Dispatcher.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SearchValue.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1405fd050
 namespace ns_TESRace_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -49,15 +64,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -5828,12 +5834,6 @@ void TESRace_lambda_310336ca_operator_call(int64_t *a1)
 
 // @f4 0x140608780
 namespace ns_TESRace_lambda_ac5f70a0_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -5864,12 +5864,6 @@ bool TESRace_lambda_b132adad_operator_call(const uint32_t& key, void* const& ite
 
 // @f4 0x140608880
 namespace ns_TESRace_lambda_d366d922_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -5884,12 +5878,6 @@ bool TESRace_lambda_d366d922_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140608900
 namespace ns_TESRace_lambda_1ab77c02_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -5914,15 +5902,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -5941,13 +5920,6 @@ bool TESRace_lambda_abee441b_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x1406089e0
 namespace ns_TESRace_lambda_abee441b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6004,15 +5976,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
@@ -6031,13 +5994,6 @@ bool TESRace_lambda_422f8350_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x140608b40
 namespace ns_TESRace_lambda_422f8350_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -6068,15 +6024,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -6095,13 +6042,6 @@ bool TESRace_lambda_3c077d4d_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x140608c10
 namespace ns_TESRace_lambda_3c077d4d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6897,11 +6837,6 @@ struct SearchArray
     Entry* entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESRace(SearchArray* array, SearchValue* target)
@@ -8164,21 +8099,6 @@ bool TESForm_InitItemTT_TESRace_TESForm_DefaultFormIDResolver_TESRace(TESRace** 
 
 // @f4 0x14060ac00
 namespace ns_BSTScatterTableBase_KillTable_Slider {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8219,21 +8139,6 @@ void BSTScatterTableBase_KillTable_Slider(PoolOwner* owner, void (*release)(Pool
 
 // @f4 0x14060acc0
 namespace ns_BSTScatterTableBase_KillTable_TESRace {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8654,19 +8559,6 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_NoOpPreviousValueFunct
 
 // @f4 0x14060b310
 namespace ns_BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESRace(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -8964,14 +8856,6 @@ void BSTScatterTableBase_SetAtImpl_Slider(Object* object, uint32_t* id, void* ar
 
 // @f4 0x14060b7f0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESRace(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -8990,14 +8874,6 @@ void BSTScatterTableBase_SetAtImpl_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableKer
 
 // @f4 0x14060b880
 namespace ns_BSTScatterTableBase_SetAtImpl_TESRace {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BONE_MODIFIER_MIN_MAX(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESRace(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9016,14 +8892,6 @@ void BSTScatterTableBase_SetAtImpl_BONE_MODIFIER_MIN_MAX(ScatterTable* table, co
 
 // @f4 0x14060b910
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSCharacterMorph_BoneBaseScales_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BoneBaseScales(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9426,26 +9294,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BoneBaseScales(uint64_t a, const v
 
 // @f4 0x14060c270
 namespace ns_ConcreteFormFactory_TESRace_17_ctor {
-class TESForm;
 class TESRace;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -9489,10 +9338,6 @@ uint64_t BShkbHkxDB_DBTraits_ArgsType_ctor_bool(uint64_t arg1, uint64_t arg2, ui
 namespace ns_BGSBehaviorGraphModel_ctor {
 extern char BGSBehaviorGraphModel_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void TESModel_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -9507,10 +9352,6 @@ VtableObject* BGSBehaviorGraphModel_ctor(VtableObject* object)
 // @f4 0x14060c380
 namespace ns_BGSTextureModel_ctor {
 extern char BGSTextureModel_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void TESModel_ctor(VtableObject* object);
 
@@ -9940,11 +9781,6 @@ extern "C" Cls* BGSCharacterMorph_Preset_ctor_TESRace(Cls* self, Cls* other)
 // @f4 0x14060c870
 namespace ns_BGSCharacterMorph_Preset_ctor_uint {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -10776,9 +10612,6 @@ void LoadedSubGraphData_dtor(Owner* owner)
 
 // @f4 0x14060d490
 namespace ns_BGSCharacterMorph_Preset_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedStringCS_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -11254,13 +11087,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Slider(void** self, uint32_t fla
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESRace {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -12576,16 +12402,6 @@ void ArenaOwner::ResetOwner() {
 
 // @f4 0x14060edf0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -12998,14 +12814,6 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESRace_2(ScatterTable24* table, Sca
 namespace ns_BSTScatterTableBase_GetAtImpl_Slider {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -13048,13 +12856,6 @@ bool BSTScatterTableBase_GetAtImpl_Slider(const HashMap* a_map, const uint32_t& 
 namespace ns_BSTScatterTableBase_GetAtImpl_TESRace {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -13094,13 +12895,6 @@ bool BSTScatterTableBase_GetAtImpl_TESRace(HashMap* map, const uint64_t* key, ui
 // @f4 0x14060f4a0
 namespace ns_BSTScatterTableBase_GetAtImpl_BONE_MODIFIER_MIN_MAX {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -13522,7 +13316,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESRace_Hash(void* unused, const uint6
 
 // @f4 0x14060f9a0
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_TESRace {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -14339,13 +14132,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -14438,13 +14224,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -14535,13 +14314,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -15122,22 +14894,6 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_BSTScatterTableHeapAll
 
 // @f4 0x140610cb0
 namespace ns_BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESRace(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -15176,22 +14932,6 @@ bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableHeapA
 
 // @f4 0x140610e00
 namespace ns_BSTScatterTableKernel_SetAt_TESRace_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -15230,22 +14970,6 @@ bool BSTScatterTableKernel_SetAt_TESRace_2(HashTable* table, HashEntry* entries,
 
 // @f4 0x140610f50
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BGSCharacterMorph_BoneBaseScales {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BoneBaseScales(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -15313,15 +15037,6 @@ void AddEntry(HashTable* table, uint32_t* key, void* value)
 
 // @f4 0x140611130
 namespace ns_BSTScatterTableBase_SetAtImpl_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESRace(HashMap* map);
@@ -15366,15 +15081,6 @@ void InsertTable_Insert(InsertTable* self, const uint64_t* key, const void* valu
 
 // @f4 0x140611250
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BGSCharacterMorph_BoneBaseScales {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BoneBaseScales(HashMap* map);

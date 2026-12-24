@@ -9,6 +9,7 @@
 #include <locale.h>
 #include <stdlib.h>
 #include <new>
+#include "shared/CompilerToken.h"
 
 // @f4 0x141a12310
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -7831,7 +7832,6 @@ public:
   virtual void VSlot107();
   virtual void OnComma();
 };
-struct CompilerToken { int type; };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
 };
@@ -8146,7 +8146,6 @@ public:
   virtual void BeginReturn();
   virtual void EndReturn(int n);
 };
-struct CompilerToken { int type; };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; CompilerParseAcceptor* m_acceptor;
 };
@@ -10508,8 +10507,6 @@ void hkbInternal_hks_Parser_parseSingleExpression(Task* task)
 
 // @f4 0x141a21d00
 namespace ns_hkbInternal_hks_Parser_parseStatement {
-// src: PC_PDB_2019 0x141a21d00 hkbInternal::hks::Parser::parseStatement
-struct CompilerToken { int type; };
 struct Parser {
   char pad[8]; void* m_state; void* m_compilerState; void* m_lexer; void* m_acceptor;
   unsigned int m_numLevels; void* m_internedSource;

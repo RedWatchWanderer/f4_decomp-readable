@@ -1,5 +1,6 @@
 // Functions of shared/ai/PackageDataFollow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x140723660
 namespace ns_TESFollowPackageData_Compare {
@@ -10,12 +11,6 @@ extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern "C" bool PackageLocation_Compare(void* apA, void* apB);
 
 class PackageLocation;
-
-class TESPackageData
-{
-public:
-	virtual ~TESPackageData();
-};
 
 class TESFollowPackageData : public TESPackageData
 {

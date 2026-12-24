@@ -16,15 +16,24 @@
 #include <cstdint>
 #include <memory>
 #include <intrin.h>
+#include "shared/AllocatorStub.h"
+#include "shared/CopyableBlock.h"
+#include "shared/Interface.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolState.h"
+#include "shared/RefStub.h"
+#include "shared/SearchValue.h"
+#include "shared/SourceStruct.h"
+#include "shared/Thunk.h"
+#include "shared/stbi__context.h"
+#include "shared/stbi__png.h"
+#include "shared/stbi_io_callbacks.h"
 
 // @f4 0x140b46030
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -39,13 +48,6 @@ bool CreationClubMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140b46080
 namespace ns_CreationClubMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -508,40 +510,6 @@ uint32_t CreationClubMenu_ProcessEvent(char* arg0, char* arg1)
 
 // @f4 0x140b46f70
 namespace ns_stbi_load_from_memory_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 uint8_t* stbi_load_flip_CreationClubMenu(stbi__context* s, int* x, int* y, int* comp, int req_comp);  // stbi__load_flip
 
 // stbi__start_mem: reads from a memory buffer.
@@ -631,40 +599,6 @@ char* stbi_zlib_decode_malloc_guesssize_headerflag_CreationClubMenu(const char* 
 
 // @f4 0x140b47140
 namespace ns_stbi_refill_buffer_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__refill_buffer: reads the next block from the callbacks; at end of input, supplies a single zero byte.
 void stbi_refill_buffer_CreationClubMenu(stbi__context* s)
 {
@@ -686,40 +620,6 @@ void stbi_refill_buffer_CreationClubMenu(stbi__context* s)
 
 // @f4 0x140b47200
 namespace ns_stbi_png_test_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 int stbi_check_png_header_CreationClubMenu(stbi__context* s);  // stbi__check_png_header
 
 // stbi__rewind: back to the start of the input.
@@ -739,40 +639,6 @@ int stbi_png_test_CreationClubMenu(stbi__context* s)
 
 // @f4 0x140b47230
 namespace ns_stbi_png_load_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 uint8_t* stbi_do_png_CreationClubMenu(stbi__png* p, int* x, int* y, int* comp, int req_comp);  // stbi__do_png
 
 // stbi__png_load
@@ -806,40 +672,6 @@ void* stbi_malloc_CreationClubMenu(size_t size)
 
 // @f4 0x140b472c0
 namespace ns_stbi_load_main_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 
 int stbi_check_png_header_CreationClubMenu(stbi__context* s);                                                       // stbi__check_png_header
@@ -879,40 +711,6 @@ uint8_t* stbi_load_main_CreationClubMenu(stbi__context* s, int* x, int* y, int* 
 
 // @f4 0x140b47350
 namespace ns_stbi_load_flip_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern int stbi_vertically_flip_on_load_CreationClubMenu;  // stbi__vertically_flip_on_load
 
 uint8_t* stbi_load_main_CreationClubMenu(stbi__context* s, int* x, int* y, int* comp, int req_comp);  // stbi__load_main
@@ -948,40 +746,6 @@ uint8_t* stbi_load_flip_CreationClubMenu(stbi__context* s, int* x, int* y, int* 
 
 // @f4 0x140b47440
 namespace ns_stbi_get8_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 void stbi_refill_buffer_CreationClubMenu(stbi__context* s);  // stbi__refill_buffer
 
 // stbi__get8: the next input byte, or 0 past the end.
@@ -1000,40 +764,6 @@ uint8_t stbi_get8_CreationClubMenu(stbi__context* s)
 
 // @f4 0x140b474a0
 namespace ns_stbi_skip_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__skip: skips n input bytes (to the end when n is negative).
 void stbi_skip_CreationClubMenu(stbi__context* s, int n)
 {
@@ -1058,40 +788,6 @@ void stbi_skip_CreationClubMenu(stbi__context* s, int n)
 
 // @f4 0x140b47500
 namespace ns_stbi_getn_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__getn: reads n bytes into buffer; returns whether all of them were available.
 int stbi_getn_CreationClubMenu(stbi__context* s, uint8_t* buffer, int n)
 {
@@ -1121,40 +817,6 @@ int stbi_getn_CreationClubMenu(stbi__context* s, uint8_t* buffer, int n)
 
 // @f4 0x140b475d0
 namespace ns_stbi_get16be_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 void stbi_refill_buffer_CreationClubMenu(stbi__context* s);  // stbi__refill_buffer
 
 // stbi__get8 (stbi_inline): the next input byte, or 0 past the end.
@@ -2097,14 +1759,6 @@ stbi__pngchunk stbi_get_chunk_header_CreationClubMenu(stbi__context* s)
 
 // @f4 0x140b48e60
 namespace ns_stbi_check_png_header_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
 // stb_image decoder input state.  src: stb_image
 struct stbi__context
 {
@@ -2518,40 +2172,6 @@ int stbi_create_png_image_CreationClubMenu(Image* image, uint8_t* source, int re
 
 // @f4 0x140b4a0c0
 namespace ns_stbi_compute_transparency_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 // stbi__compute_transparency: clears alpha where the pixel equals the tRNS colour tc.
 int stbi_compute_transparency_CreationClubMenu(stbi__png* z, uint8_t tc[3], int out_n)
 {
@@ -2673,40 +2293,6 @@ int stbi_expand_png_palette_CreationClubMenu(stbi__png* a, uint8_t* palette, int
 
 // @f4 0x140b4a2b0
 namespace ns_stbi_de_iphone_CreationClubMenu {
-// stb_image read callbacks.  src: stb_image (public domain library)
-struct stbi_io_callbacks
-{
-    int (*read)(void* user, char* data, int size);
-    void (*skip)(void* user, int n);
-    int (*eof)(void* user);
-};
-
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-    uint8_t* img_buffer_original;  // 0xc8
-};
-
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
-
 extern int stbi_unpremultiply_on_load_CreationClubMenu;  // stbi__unpremultiply_on_load
 
 // stbi__de_iphone: turns Apple's BGR(A) PNGs into RGB(A), unpremultiplying alpha when asked.
@@ -6710,12 +6296,6 @@ void CreationClub_EmergencyCloseCreationClub()
 
 // @f4 0x140b57500
 namespace ns_CreationClubMenu_lambda_2d5c8dad_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -6730,12 +6310,6 @@ bool CreationClubMenu_lambda_2d5c8dad_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140b57580
 namespace ns_CreationClubMenu_lambda_78608b07_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -6779,13 +6353,6 @@ bool CreationClubMenu_lambda_c922539a_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b57680
 namespace ns_CreationClubMenu_lambda_790e136b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6806,13 +6373,6 @@ bool CreationClubMenu_lambda_790e136b_operator_call(void* context, ManagedObject
 
 // @f4 0x140b576d0
 namespace ns_CreationClubMenu_lambda_790e136b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7242,11 +6802,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 int Find_lambda_3c676674(SearchArray* array, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = array->count;
@@ -7276,11 +6831,6 @@ struct SearchArray
     Entry** entries;
     uint8_t unknown008[8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_lambda_62458e07(SearchArray* array, SearchValue* target, uint32_t startIndex)
@@ -9106,15 +8656,6 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_CreationClubMenu(OwnerBloc
 
 // @f4 0x140b5ae70
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9144,15 +8685,6 @@ void ObjectStub::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dt
 
 // @f4 0x140b5aec0
 namespace ns_std_function_dtor_BSStringT {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9182,15 +8714,6 @@ void ObjectStub::std_function_dtor_BSStringT()
 
 // @f4 0x140b5af10
 namespace ns_std_function_dtor_BSTArray_BSCreation {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9220,15 +8743,6 @@ void ObjectStub::std_function_dtor_BSTArray_BSCreation()
 
 // @f4 0x140b5af60
 namespace ns_std_function_dtor_BSLegalDocument {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9258,15 +8772,6 @@ void ObjectStub::std_function_dtor_BSLegalDocument()
 
 // @f4 0x140b5afb0
 namespace ns_std_function_dtor_BSPlatform_BSCreation {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9296,15 +8801,6 @@ void ObjectStub::std_function_dtor_BSPlatform_BSCreation()
 
 // @f4 0x140b5b000
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9334,15 +8830,6 @@ void ObjectStub::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_in
 
 // @f4 0x140b5b050
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9748,7 +9235,6 @@ extern "C" void CreationClub_DownloadCreationData_dtor(Scaleform_GFx_Value_SetUn
 
 // @f4 0x140b5b6e0
 namespace ns_CreationClub_DownloadCreationRequest_dtor {
-struct PoolState { int state; };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -9894,11 +9380,6 @@ void CreationClub_StringStringRequest_dtor(uint64_t *argument1)
 
 // @f4 0x140b5bbd0
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -10790,23 +10271,6 @@ void* ScalarDeletingDestructor(CreationClub::CreationChanged_ConfirmResetCallbac
 // @f4 0x140b5c590
 namespace ns_CreationClubMenu_scalar_deleting_dtor {
 extern "C" void CreationClubMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -12511,12 +11975,6 @@ void* std_Func_impl_Copy_Callable_fun_BSPlatform(void* self, void* dest)
 
 // @f4 0x140b5df90
 namespace ns_std_Func_impl_Copy_BSStringT_char_DynamicMemoryManagementPol {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12547,12 +12005,6 @@ CopyableBlock* std_Func_impl_Copy_BSStringT_char_DynamicMemoryManagementPol(Copy
 
 // @f4 0x140b5e000
 namespace ns_std_Func_impl_Copy_Callable_fun_BSTArray_BSCreation {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12583,12 +12035,6 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSCreation(CopyableBlock
 
 // @f4 0x140b5e070
 namespace ns_std_Func_impl_Copy_Callable_fun_BSLegalDocument {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSLegalDocument;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12619,12 +12065,6 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSLegalDocument(CopyableBlock* so
 
 // @f4 0x140b5e0e0
 namespace ns_std_Func_impl_Copy_Callable_fun_BSPlatform_BSCreation {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12655,12 +12095,6 @@ CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSCreation(CopyableBlo
 
 // @f4 0x140b5e150
 namespace ns_std_Func_impl_Copy_Callable_fun_int {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_int;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13073,12 +12507,6 @@ void* std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_c
 
 // @f4 0x140b5e520
 namespace ns_std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -13087,12 +12515,6 @@ void std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol(Thunk* apTh
 
 // @f4 0x140b5e540
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -13101,12 +12523,6 @@ void std_Func_impl_Do_call_Callable_fun_BSTArray_BSCreation(Thunk* apThis, int* 
 
 // @f4 0x140b5e560
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSLegalDocument {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSLegalDocument(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -13115,12 +12531,6 @@ void std_Func_impl_Do_call_Callable_fun_BSLegalDocument(Thunk* apThis, int* apA,
 
 // @f4 0x140b5e580
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -13438,12 +12848,6 @@ bool NiPointer::std_Func_class_Local_BSPlatform_BNetResult()
 
 // @f4 0x140b5e730
 namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13474,12 +12878,6 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform(CopyableBlock* source,
 
 // @f4 0x140b5e7a0
 namespace ns_std_Func_impl_Move_BSStringT_char_DynamicMemoryManagementPol {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_BSStringT_char_DynamicMemoryManagementPol;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13510,12 +12908,6 @@ CopyableBlock* std_Func_impl_Move_BSStringT_char_DynamicMemoryManagementPol(Copy
 
 // @f4 0x140b5e810
 namespace ns_std_Func_impl_Move_Callable_fun_BSTArray_BSCreation {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSTArray_BSCreation;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13546,12 +12938,6 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSCreation(CopyableBlock
 
 // @f4 0x140b5e880
 namespace ns_std_Func_impl_Move_Callable_fun_BSLegalDocument {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSLegalDocument;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13582,12 +12968,6 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSLegalDocument(CopyableBlock* so
 
 // @f4 0x140b5e8f0
 namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform_BSCreation {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSPlatform_BSCreation;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13661,12 +13041,6 @@ void* std_Func_impl_Move_Callable_fun_int(FuncImpl* self, FuncImpl* where)
 
 // @f4 0x140b5e9d0
 namespace ns_std_Func_impl_Move_Callable_fun_char {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_char;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -14510,13 +13884,6 @@ void std_allocator_deallocate_Callable_fun_char(void*, void* block)
 
 // @f4 0x140b5f2f0
 namespace ns_BSTArray_end_CreationClubMenu {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_CreationClubMenu(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -14533,13 +13900,6 @@ extern "C" uint64_t* BSTArray_end_CreationClubMenu(SourceStruct* self, uint64_t*
 
 // @f4 0x140b5f310
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -14636,13 +13996,6 @@ EntryIterator EntryArray::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAlloca
 
 // @f4 0x140b5f3c0
 namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2 {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_end_CreationClubMenu_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -15050,17 +14403,6 @@ void init_CreationClub_strLastUsername()
 
 // @f4 0x142bcd0d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreationClubMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

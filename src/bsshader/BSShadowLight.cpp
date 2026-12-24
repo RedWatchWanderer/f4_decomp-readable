@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <emmintrin.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x1428c9200
 namespace ns_BSShadowLight_ctor {
@@ -395,11 +396,6 @@ struct __declspec(align(16)) XMFLOAT4X4A {
   float m[4][4];
 };
 } // namespace DirectX
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 class NiCamera {
 public:
   char cameraAndTransform[0x160];

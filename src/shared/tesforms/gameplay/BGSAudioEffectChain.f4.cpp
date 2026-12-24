@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x1402c9b80
 namespace ns_BGSAudioEffectChain_dtor {
@@ -40,12 +42,6 @@ public:
     virtual void ClearData();
 
     char formState[0x18];
-};
-
-class BSIAudioEffectChain
-{
-public:
-    virtual ~BSIAudioEffectChain();
 };
 
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain
@@ -187,7 +183,6 @@ public:
     CHUNK_ID m_currentchunkID;
     uint32_t m_actualChunkSize;
 };
-
 
 // A thread's scrap heap.  src: f4decomp_symbols.json
 class ScrapHeap {
@@ -503,12 +498,6 @@ public:
     }
 };
 
-// The chain interface of an audio effect chain.  src: PC_PDB_2019 BSIAudioEffectChain
-class BSIAudioEffectChain {
-public:
-    virtual ~BSIAudioEffectChain();
-};
-
 // A chain of audio effects.  src: PC_PDB_2019 BGSAudioEffectChain
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain {
 public:
@@ -639,15 +628,6 @@ namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class BGSAudioEffectChain;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -751,15 +731,6 @@ namespace ns_atexit_sAudioEffectChainFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSAudioEffectChain;  // src: RTTI
 

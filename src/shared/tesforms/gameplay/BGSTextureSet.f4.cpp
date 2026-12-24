@@ -7,6 +7,11 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x1404c2d70
 namespace ns_BGSTextureSet_ctor {
@@ -41,14 +46,6 @@ class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
 };
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -63,9 +60,6 @@ public:
     virtual ~BGSModelMaterialSwap();
     uint8_t pad08[0x38];
 };
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -73,11 +67,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
 };
 // The keyword lookups of a form.  src: PC_PDB_2019 (class name)
 class IKeywordFormBase {
@@ -114,13 +103,6 @@ public:
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
     void* terminal;
-};
-
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
-public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
 };
 
 // A form's texture.  src: PC_PDB_2019 (class name); virtual order src: modding community (CommonLibF4)
@@ -1135,15 +1117,6 @@ namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class BGSTextureSet;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -1176,15 +1149,6 @@ namespace ns_atexit_sTextureSetFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSTextureSet;  // src: RTTI
 

@@ -14,6 +14,8 @@
 #include "TESObjectREFR.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1400e1500
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -5761,11 +5763,6 @@ struct PriorityUpdater
 };
 }
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -5780,12 +5777,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* pNext;    // 10
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,KVStorage,HashPolicy,Allocator,8>)

@@ -4,6 +4,12 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <typeinfo>
+#include "shared/Collector.h"
+#include "shared/DispatchObject.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c78f40
 namespace ns_ParalysisEffect_lambda_3917b636_operator_call {
@@ -20,13 +26,6 @@ bool ParalysisEffect_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140c78f90
 namespace ns_ParalysisEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -47,7 +46,6 @@ bool ParalysisEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x140c78fe0
 namespace ns_ParalysisEffect_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char ParalysisEffect_vftable[];
 void ValueModifierEffect_ctor(DispatchObject* self);
 
@@ -710,13 +708,6 @@ bool ParalysisEffect_lambda_12861291_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140c79470
 namespace ns_ParalysisEffect_lambda_325ba77e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -737,13 +728,6 @@ bool ParalysisEffect_lambda_325ba77e_operator_call(void* context, ManagedObject*
 
 // @f4 0x140c794c0
 namespace ns_ParalysisEffect_lambda_325ba77e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -793,13 +777,6 @@ bool ParalysisEffect_lambda_38f5016f_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c79590
 namespace ns_ParalysisEffect_lambda_14721343_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -820,13 +797,6 @@ bool ParalysisEffect_lambda_14721343_operator_call(void* context, ManagedObject*
 
 // @f4 0x140c795e0
 namespace ns_ParalysisEffect_lambda_14721343_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -847,12 +817,6 @@ bool ParalysisEffect_lambda_14721343_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140c79680
 namespace ns_ParalysisEffect_lambda_f06f2f05_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -893,11 +857,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1162,17 +1121,6 @@ void init_bhkConvert_vHk2BSScaleSC_ParalysisEffect()
 
 // @f4 0x142bd5b10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ParalysisEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

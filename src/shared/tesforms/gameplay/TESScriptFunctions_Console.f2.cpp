@@ -13,6 +13,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14051d240
 namespace ns_Script_SetClipDistFunction {
@@ -24,11 +25,6 @@ struct SCRIPT_PARAMETER {
 class TESObjectREFR;
 class ScriptLocals;
 
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-};
 class NiCamera {
 public:
     void SetViewFrustum(const NiFrustum& kFrustum);

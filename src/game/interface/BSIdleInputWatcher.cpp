@@ -5,6 +5,9 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/Member20_Object.h"
 
 // @f4 0x1409e6010
 namespace ns_BSIdleInputWatcher_ProcessEvent {
@@ -375,13 +378,6 @@ namespace ns_BSTEventSource_IdleInputEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -475,11 +471,6 @@ void ObjectStub::BSTEventSource_IdleInputEvent_dtor()
 // @f4 0x1409e66a0
 namespace ns_BSIdleInputWatcher_dtor {
 struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -638,23 +629,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

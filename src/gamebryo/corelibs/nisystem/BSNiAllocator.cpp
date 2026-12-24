@@ -4,10 +4,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b3f430
 namespace ns_BSNiAllocator_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSNiAllocator_vftable[];
 
 DispatchObject* BSNiAllocator_ctor(DispatchObject* self)
@@ -344,7 +344,6 @@ bool BSNiAllocator_VerifyAddress(const BSNiAllocator*)
 
 // @f4 0x141b3f7e0
 namespace ns_NiAllocator_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiAllocator_vftable[];
 
 DispatchObject* NiAllocator_ctor(DispatchObject* self)

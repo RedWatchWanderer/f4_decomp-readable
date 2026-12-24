@@ -7,6 +7,10 @@
 #include <cstdint>
 #include "MemoryManager.h"
 #include <emmintrin.h>
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1401b8850
 namespace ns_BGSObjectVisibilityManager_ctor {
@@ -726,13 +730,6 @@ bool BGSObjectVisibilityManager_lambda_1b74511e_operator_call(const uint32_t& ke
 
 // @f4 0x1401b94b0
 namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -753,13 +750,6 @@ bool BGSObjectVisibilityManager_lambda_e1b13c7c_operator_call(void* context, Man
 
 // @f4 0x1401b9500
 namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1248,11 +1238,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSObjectVisibilityManager(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2603,23 +2588,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSObjectVisibilit
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
@@ -2933,16 +2905,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterEntr
 
 // @f4 0x1401bb9a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_3 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(HashMap* map);
@@ -2967,16 +2929,6 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_3(HashMap* map, co
 
 // @f4 0x1401bba30
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_4 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatMathUtilities(HashMap* map);

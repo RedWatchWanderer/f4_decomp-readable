@@ -4,6 +4,12 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1421cb5d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean {
@@ -185,8 +191,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Net_All()
 
 // @f4 0x142b19af0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedGet(void* event);
@@ -202,8 +206,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection() {
 
 // @f4 0x142b19b20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedProxyTypeGet(void* event);
@@ -219,8 +221,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_3() {
 
 // @f4 0x142b19b50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_objectEncodingGet(void* event);
@@ -236,8 +236,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5() {
 
 // @f4 0x142b19b80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_proxyTypeGet(void* event);
@@ -253,8 +251,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_7() {
 
 // @f4 0x142b19bb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_uriGet(void* event);
@@ -270,8 +266,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_9() {
 
 // @f4 0x142b19be0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_usingTLSGet(void* event);
@@ -287,8 +281,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10() {
 
 // @f4 0x142b19c10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_Object {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_clientGet(void* event);
@@ -304,8 +296,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_Object() {
 
 // @f4 0x142b19c40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_close(void* event);
@@ -321,18 +311,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13() {
 
 // @f4 0x142b19c70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_SharedObject_2_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -351,8 +329,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_SharedObject_2_Object()
 
 // @f4 0x142b19ca0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_objectEncodingGet(void* event);
@@ -368,8 +344,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5() {
 
 // @f4 0x142b19cd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_sizeGet(void* event);
@@ -385,8 +359,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7() {
 
 // @f4 0x142b19d00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_clear(void* event);
@@ -402,8 +374,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8() {
 
 // @f4 0x142b19d30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_close(void* event);
@@ -419,8 +389,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9() {
 
 // @f4 0x142b19d60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_SharedObject_0_Object {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_clientGet(void* event);
@@ -436,8 +404,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_SharedObject_0_Object() {
 
 // @f4 0x142b19d90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesPendingGet(void* event);
@@ -453,8 +419,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1() {
 
 // @f4 0x142b19dc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_connectedGet(void* event);
@@ -470,8 +434,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2() {
 
 // @f4 0x142b19df0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_endianGet(void* event);
@@ -487,8 +449,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_3() {
 
 // @f4 0x142b19e20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_localAddressGet(void* event);
@@ -504,8 +464,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_5() {
 
 // @f4 0x142b19e50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_localPortGet(void* event);
@@ -521,8 +479,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_6() {
 
 // @f4 0x142b19e80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingGet(void* event);
@@ -538,8 +494,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7() {
 
 // @f4 0x142b19eb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_remoteAddressGet(void* event);
@@ -555,8 +509,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_9() {
 
 // @f4 0x142b19ee0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_remotePortGet(void* event);
@@ -572,8 +524,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_10() {
 
 // @f4 0x142b19f10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesAvailableGet(void* event);
@@ -589,8 +539,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong() {
 
 // @f4 0x142b19f40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBoolean(void* event);
@@ -606,8 +554,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16() {
 
 // @f4 0x142b19f70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_17 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readByte(void* event);
@@ -623,8 +569,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_17() {
 
 // @f4 0x142b19fa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_19 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readDouble(void* event);
@@ -640,8 +584,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_19() {
 
 // @f4 0x142b19fd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readFloat(void* event);
@@ -657,8 +599,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_20() {
 
 // @f4 0x142b1a000
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readInt(void* event);
@@ -674,8 +614,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21() {
 
 // @f4 0x142b1a030
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readObject(void* event);
@@ -691,8 +629,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23() {
 
 // @f4 0x142b1a060
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_24 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readShort(void* event);
@@ -708,8 +644,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_24() {
 
 // @f4 0x142b1a090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedByte(void* event);
@@ -725,8 +659,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25() {
 
 // @f4 0x142b1a0c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedInt(void* event);
@@ -742,8 +674,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_26() {
 
 // @f4 0x142b1a0f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedShort(void* event);
@@ -759,8 +689,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27() {
 
 // @f4 0x142b1a120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_28 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTF(void* event);
@@ -776,8 +704,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_28() {
 
 // @f4 0x142b1a150
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutGet(void* event);
@@ -793,8 +719,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11() {
 
 // @f4 0x142b1a180
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_close(void* event);
@@ -810,18 +734,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13() {
 
 // @f4 0x142b1a1b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -840,8 +752,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15()
 
 // @f4 0x142b1a1e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_close(void* event);
@@ -857,8 +767,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader() {
 
 // @f4 0x142b1a210
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_cacheResponseGet(void* event);
@@ -874,18 +782,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2() {
 
 // @f4 0x142b1a240
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -904,8 +800,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_4()
 
 // @f4 0x142b1a270
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_dataGet(void* event);
@@ -921,8 +815,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6() {
 
 // @f4 0x142b1a2a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_digestGet(void* event);
@@ -938,18 +830,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_8() {
 
 // @f4 0x142b1a2d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -968,8 +848,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10()
 
 // @f4 0x142b1a300
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_authenticateGet(void* event);
@@ -985,18 +863,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0() {
 
 // @f4 0x142b1a330
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1015,18 +881,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_Array()
 
 // @f4 0x142b1a360
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1045,8 +899,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_18()
 
 // @f4 0x142b1a390
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_useCacheGet(void* event);
@@ -1062,8 +914,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20() {
 
 // @f4 0x142b1a3c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_22 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_userAgentGet(void* event);
@@ -1079,8 +929,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_22() {
 
 // @f4 0x142b1a3f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_manageCookiesGet(void* event);
@@ -1096,18 +944,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12() {
 
 // @f4 0x142b1a420
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1126,18 +962,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_14()
 
 // @f4 0x142b1a450
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLVariables {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1156,8 +980,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_URLVariables()
 
 // @f4 0x142b1a480
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_NetConnection {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_clientSet(void* event);
@@ -1173,8 +995,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_NetConnection() {
 
 // @f4 0x142b1a4b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_defaultObjectEncodingSet(void* event);
@@ -1190,8 +1010,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_4() {
 
 // @f4 0x142b1a4e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_objectEncodingSet(void* event);
@@ -1207,8 +1025,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_6() {
 
 // @f4 0x142b1a510
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_proxyTypeSet(void* event);
@@ -1224,8 +1040,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_8() {
 
 // @f4 0x142b1a540
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_clientSet(void* event);
@@ -1241,8 +1055,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_1() {
 
 // @f4 0x142b1a570
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_defaultObjectEncodingSet(void* event);
@@ -1258,18 +1070,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_3() {
 
 // @f4 0x142b1a5a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1288,8 +1088,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_4()
 
 // @f4 0x142b1a5d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_objectEncodingSet(void* event);
@@ -1305,18 +1103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_6() {
 
 // @f4 0x142b1a600
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1335,8 +1121,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_11()
 
 // @f4 0x142b1a630
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_setDirty(void* event);
@@ -1352,18 +1136,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_13() {
 
 // @f4 0x142b1a660
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1382,8 +1154,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_4()
 
 // @f4 0x142b1a690
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet(void* event);
@@ -1399,8 +1169,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_8() {
 
 // @f4 0x142b1a6c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_29 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTFBytes(void* event);
@@ -1416,8 +1184,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_29() {
 
 // @f4 0x142b1a6f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBoolean(void* event);
@@ -1433,8 +1199,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30() {
 
 // @f4 0x142b1a720
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_31 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeByte(void* event);
@@ -1450,8 +1214,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_31() {
 
 // @f4 0x142b1a750
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_33 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeDouble(void* event);
@@ -1467,8 +1229,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_33() {
 
 // @f4 0x142b1a780
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_34 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeFloat(void* event);
@@ -1484,8 +1244,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_34() {
 
 // @f4 0x142b1a7b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_35 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeInt(void* event);
@@ -1501,8 +1259,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_35() {
 
 // @f4 0x142b1a7e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_37 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeObject(void* event);
@@ -1518,8 +1274,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_37() {
 
 // @f4 0x142b1a810
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_38 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeShort(void* event);
@@ -1535,8 +1289,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_38() {
 
 // @f4 0x142b1a840
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_39 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUnsignedInt(void* event);
@@ -1552,8 +1304,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_39() {
 
 // @f4 0x142b1a870
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_40 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTF(void* event);
@@ -1569,8 +1319,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_40() {
 
 // @f4 0x142b1a8a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_41 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeUTFBytes(void* event);
@@ -1586,8 +1334,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_41() {
 
 // @f4 0x142b1a8d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutSet(void* event);
@@ -1603,18 +1349,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_12() {
 
 // @f4 0x142b1a900
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLLoader {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1633,8 +1367,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLLoader()
 
 // @f4 0x142b1a930
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_authenticateSet(void* event);
@@ -1650,8 +1382,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1() {
 
 // @f4 0x142b1a960
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_cacheResponseSet(void* event);
@@ -1667,18 +1397,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3() {
 
 // @f4 0x142b1a990
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1697,8 +1415,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_5()
 
 // @f4 0x142b1a9c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_dataSet(void* event);
@@ -1714,8 +1430,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_7() {
 
 // @f4 0x142b1a9f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_digestSet(void* event);
@@ -1731,18 +1445,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_9() {
 
 // @f4 0x142b1aa20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_17_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1761,18 +1463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_17_Array()
 
 // @f4 0x142b1aa50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_19 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1791,8 +1481,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_19()
 
 // @f4 0x142b1aa80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_useCacheSet(void* event);
@@ -1808,8 +1496,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21() {
 
 // @f4 0x142b1aab0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_23 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_userAgentSet(void* event);
@@ -1825,18 +1511,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_23() {
 
 // @f4 0x142b1aae0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1855,8 +1529,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11()
 
 // @f4 0x142b1ab10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_manageCookiesSet(void* event);
@@ -1872,18 +1544,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13() {
 
 // @f4 0x142b1ab40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1902,18 +1562,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_15()
 
 // @f4 0x142b1ab70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLVariables {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1932,8 +1580,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_URLVariables()
 
 // @f4 0x142b1aba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_NetConnection_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_call(void* event);
@@ -1949,8 +1595,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_NetConnection_12() {
 
 // @f4 0x142b1abd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_NetConnection_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connect(void* event);
@@ -1966,8 +1610,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_NetConnection_14() {
 
 // @f4 0x142b1ac00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_SharedObject_NetConnection {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_connect(void* event);
@@ -1983,8 +1625,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_SharedObject_NetConnection() {
 
 // @f4 0x142b1ac30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_send(void* event);
@@ -2000,8 +1640,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_12() {
 
 // @f4 0x142b1ac60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_SharedObject_setProperty(void* event);
@@ -2017,8 +1655,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_14() {
 
 // @f4 0x142b1ac90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_22 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readMultiByte(void* event);
@@ -2034,8 +1670,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_22() {
 
 // @f4 0x142b1acc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_36 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeMultiByte(void* event);
@@ -2051,8 +1685,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_36() {
 
 // @f4 0x142b1acf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_Socket {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_connect(void* event);
@@ -2068,8 +1700,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_Socket() {
 
 // @f4 0x142b1ad20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_NetConnection {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_NetConnection_addHeader(void* event);
@@ -2085,18 +1715,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_NetConnection() {
 
 // @f4 0x142b1ad50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_SharedObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -2115,8 +1733,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_SharedObject()
 
 // @f4 0x142b1ad80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Socket_18 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBytes(void* event);
@@ -2132,8 +1748,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Socket_18() {
 
 // @f4 0x142b1adb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Socket_32 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_Socket_writeBytes(void* event);
@@ -2172,9 +1786,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc4_Method_fl_net()
 
 // @f4 0x142b1ae10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_fl_net {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_addEventListener();

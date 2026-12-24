@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/BSShapeConstructor.h"
 
 // @f4 0x141d03be0
 namespace ns_BSShapeConstructor_dtor {
@@ -200,12 +201,6 @@ typedef BSTArray<NiPoint3, BSScrapArrayAllocator> ShapePoints;
 typedef BSTArray<unsigned short, BSScrapArrayAllocator> ShapeIndices;
 typedef BSTArray<bool, BSScrapArrayAllocator> ShapeEdges;
 
-// src: RTTI for BSBoxConstructor and BSShapeConstructor.
-class BSShapeConstructor
-{
-  public:
-    virtual ~BSShapeConstructor();
-};
 class BSBoxConstructor : public BSShapeConstructor
 {
   public:

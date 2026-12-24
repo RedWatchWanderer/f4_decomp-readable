@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include <DirectXMath.h>
+#include "shared/NiQuaternion.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c434e0
 namespace ns_NiQuaternionInterpolator_CopyMembers {
@@ -353,11 +355,6 @@ private:
 
 static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
-struct NiQuaternion
-{
-    float w, x, y, z;
-};
-
 extern const NiQuaternion NiInterpolator_INVALID_QUATERNION;
 
 class NiRotData;
@@ -673,13 +670,6 @@ void NiQuaternionInterpolator_dtor(Object* apThis)
 
 // @f4 0x141c43e30
 namespace ns_NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -17,6 +17,9 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/IPathFollowerAction.h"
 
 // @f4 0x14248c870
 namespace ns_BSPathing_BuildPath {
@@ -918,14 +921,6 @@ struct BSPathingRestrictions
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-struct BSPathingSearchParameters
-{
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 struct BSPathingActorAttributes
 {
     float fRadius;
@@ -1727,7 +1722,6 @@ enum EDGE_EXTRA_INFO_TYPE
     EIT_ENABLE_DISABLE_PORTAL = 3
 };
 
-
 template<class T> static __forceinline T& item(const BSTArray<T,BSTArrayHeapAllocator>& a, unsigned index)
 {
     return static_cast<T*>(a.data)[index];
@@ -1780,12 +1774,10 @@ struct BSNavmeshMath {
     static bool LineSegmentToLine2DIntersection(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d, float& arT);
 };
 
-
 class MovementMessage : public BSIntrusiveRefCounted {
 public:
     virtual ~MovementMessage();
 };
-struct IPathFollowerAction { virtual ~IPathFollowerAction(); };
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:
     MovementMessageJump(float afJumpHeight, bool abClampJumpDistance);
@@ -1918,21 +1910,6 @@ public:
     BSPathingNode(const BSPathingNode& arSource);
 
     char cData[0x48];
-};
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
 };
 
 template <class T, class Allocator>

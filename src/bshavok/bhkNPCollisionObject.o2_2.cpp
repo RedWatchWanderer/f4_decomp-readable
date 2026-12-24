@@ -4,6 +4,9 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x141d82040
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -108,8 +111,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -370,36 +371,6 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(Stream*
 
 // @f4 0x141d824e0
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -608,14 +579,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key)
 
 // @f4 0x141d826c0
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);

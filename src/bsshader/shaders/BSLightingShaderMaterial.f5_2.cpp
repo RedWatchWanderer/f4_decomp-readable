@@ -3,13 +3,13 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
+#include "shared/NiColor.h"
 
 // @f4 0x142826350
 namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial {
 // Copies the wetness control values from the root material named by a shader property when they are still at
 // their unset value, then lets this material receive the root values it uses.
 // src: PC_PDB_2019 0x142826350
-
 
 namespace BSStringPool
 {
@@ -24,15 +24,6 @@ public:
     const char* QString() const;
 
     BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (class and members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 class NiTexture;

@@ -4,6 +4,12 @@
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "shared/BSTDerivedCreator.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IPackageData.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1406b2350
 namespace ns_BGSPackageDataTopic_lambda_3763db3e_ctor {
@@ -267,9 +273,6 @@ public:
     void Assign( const char* text );
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
-
 struct PackageDataFactoryTable; // src: reasoned
 
 extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
@@ -386,12 +389,6 @@ bool QueueItemVisitor::Visit(void* const* item)
 
 // @f4 0x1406b2840
 namespace ns_BGSPackageDataTopic_lambda_3697b6e7_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -416,15 +413,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -443,13 +431,6 @@ bool BGSPackageDataTopic_lambda_36f35599_operator_call(void* unused, Record** re
 
 // @f4 0x1406b2920
 namespace ns_BGSPackageDataTopic_lambda_36f35599_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -763,10 +744,6 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 template<class Base>
 class BGSNamedPackageData : public Base {
     union { size_t nameTag; unsigned char nameStorage[sizeof(BSFixedString)]; };
@@ -823,10 +800,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageData* product)

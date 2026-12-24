@@ -6,6 +6,13 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "shared/EntryManager.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RefObject.h"
 
 // @f4 0x14074c1b0
 namespace ns_NavMeshInfo_ctor {
@@ -87,12 +94,6 @@ void NavMeshInfo_SetAltered()
 
 // @f4 0x14074d070
 namespace ns_NavMeshInfo_lambda_019986e9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -107,12 +108,6 @@ bool NavMeshInfo_lambda_019986e9_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x14074d0f0
 namespace ns_NavMeshInfo_lambda_050480f9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -160,11 +155,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -186,13 +176,6 @@ bool NavMeshInfo_lambda_af45bc5b_operator_call(void* context, Entry** item)
 
 // @f4 0x14074d280
 namespace ns_NavMeshInfo_lambda_af45bc5b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -258,10 +241,6 @@ int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_Arra
 
 // @f4 0x14074d440
 namespace ns_Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -338,12 +317,6 @@ Cls* Cls::BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRe
 
 // @f4 0x14074d520
 namespace ns_BSTSmartPointer_operator_assign_NavMeshInfo {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -616,17 +589,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfo()
 
 // @f4 0x142bbdab0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfo {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

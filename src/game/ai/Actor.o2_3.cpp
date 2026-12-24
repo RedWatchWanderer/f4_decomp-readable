@@ -17,6 +17,17 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <cstdint>
+#include "shared/ArenaPage.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/FactoryCreator.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ObjectArena.h"
+#include "shared/OwnedObject.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/RefObject.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -3340,7 +3351,6 @@ Holder* Holder::BSTArray_ctor_BSTTuple_BSPathingSolution()
 
 // @f4 0x140de09d0
 namespace ns_BSTArray_ctor_IMovementPlayIdleResult {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_IMovementPlayIdleResult(InitializedOwner* self)
@@ -3355,7 +3365,6 @@ InitializedOwner* BSTArray_ctor_IMovementPlayIdleResult(InitializedOwner* self)
 
 // @f4 0x140de0a00
 namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_ctor_Actor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_ctor_Actor(InitializedOwner* self)
@@ -3426,7 +3435,6 @@ BGSObjectInstanceScrapBSTArray* BGSObjectInstanceScrapBSTArray::BSTArray(uint32_
 
 // @f4 0x140de0b10
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_EquippedWeapon_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -4081,7 +4089,6 @@ void* BSTObjectArena_ctor_BGSBodyPartDefs(void* apArg1)
 
 // @f4 0x140de1450
 namespace ns_BSTPathingSmartPointerMap_ctor_BSPathingRequest {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTPathingSmartPointerMap_ctor_BSPathingRequest(InitializedOwner* self)
@@ -5207,11 +5214,6 @@ void ActorMovementMessageMap_16_dtor(char* p0)
 
 // @f4 0x140de2db0
 namespace ns_BSScrapArray_TESPackage_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5238,11 +5240,6 @@ void AllocatorArray::BSScrapArray_TESPackage_dtor()
 
 // @f4 0x140de2de0
 namespace ns_BSScrapArray_AnimationSpeedInformationTypes_RequestedSpeed_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5636,11 +5633,6 @@ void SmallArray::BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_dtor()
 
 // @f4 0x140de3390
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5766,11 +5758,6 @@ void BSTArray_dtor_IMovementPlayIdleResult(int64_t argument1)
 
 // @f4 0x140de34e0
 namespace ns_BSTArray_dtor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6550,25 +6537,6 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_dtor(Object* object) {
 
 // @f4 0x140de4000
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -6922,12 +6890,6 @@ StaticScatterTable::~StaticScatterTable()
 
 // @f4 0x140de4580
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSResponse {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x8.  src: reasoned name
 struct Holder {
     char unknown000[0x8];
@@ -7392,12 +7354,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IHandlerFunctor_Acto
 
 // @f4 0x140de4f70
 namespace ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7422,12 +7378,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_IMovementParameters_Actor(RefObj
 
 // @f4 0x140de4fb0
 namespace ns_BSTSmartPointer_operator_assign_MovementControllerNPC {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7452,12 +7402,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_MovementControllerNPC(RefObject*
 
 // @f4 0x140de4ff0
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7482,12 +7426,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(R
 
 // @f4 0x140de5030
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -8182,13 +8120,6 @@ struct BSTTuple_TESBoundObject_SecondData
 		void* pExtra;
 		unsigned int uiStackID;
 	} Second;
-};
-
-// BGSObjectInstance // src: PDB 1.10.155
-struct BGSObjectInstance
-{
-	void* pObject;
-	void* spInstanceData; // BSTSmartPointer<TBO_InstanceData>, just the raw pointer
 };
 
 // TBO_InstanceData (minimal) // src: PDB 1.10.155
@@ -10079,13 +10010,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTFreeListElem {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -11699,12 +11623,6 @@ uint32_t BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add(Array* a_this, con
 
 // @f4 0x140de8b00
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -12618,9 +12536,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct BSPathingSolution {
-    volatile long refCount;
-};
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 
 struct BSScrapArrayAllocator {
@@ -13512,13 +13427,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingRequest_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingRequest(FactoryManager* manager, const BSFixedString& name);
 
@@ -14365,12 +14273,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Actor_6(TableEntry* table, ui
 
 // @f4 0x140deab00
 namespace ns_BSTScatterTableKernel_GetAt_Actor_7 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -14401,12 +14303,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Actor_7(TableEntry* table, ui
 
 // @f4 0x140deab60
 namespace ns_BSTScatterTableKernel_GetAt_Actor_8 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;

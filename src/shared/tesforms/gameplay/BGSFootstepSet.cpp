@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/DispatchView.h"
+#include "shared/IFormFactory.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x1404aa6d0
 namespace ns_BGSFootstepSet_ctor {
@@ -383,12 +386,6 @@ bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(Fo
 
 // @f4 0x1404ab120
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -427,26 +424,7 @@ Obj* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet(Obj* self)
 
 // @f4 0x1404ab1c0
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor {
-class TESForm;
 class BGSFootstepSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -496,26 +474,7 @@ void BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1404ab290
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_dtor {
-class TESForm;
 class BGSFootstepSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -859,7 +818,6 @@ OBJECT_TYPE GetBGSFootstepSetFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1404ab6a0
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 

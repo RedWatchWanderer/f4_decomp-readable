@@ -18,6 +18,14 @@
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/CombatPathT.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x1410e0190
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -1090,7 +1098,6 @@ public:
     T* m_pObject;
 };
 
-
 // NiPoint3::ZERO.
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -1508,7 +1515,6 @@ struct CombatActorPtr
     Actor* pActor;
 };
 
-
 class CombatBehaviorAccessors
 {
 public:
@@ -1531,11 +1537,6 @@ public:
         pThread->SetFailed(true);
         pThread->Ascend();
     }
-};
-
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
 };
 
 template <class TContext, class TParent>
@@ -1921,8 +1922,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -1987,9 +1986,6 @@ public:
     bool bUnknown10;                // meaning unknown
     bool bLargeCreature;
     bool bUnknown12, bUnknown13, bUnknown14;   // request flag bits, meaning unknown
-};
-
-class CombatPathDestinationNone {
 };
 
 template<class GoalPolicy, class SearchPolicy>
@@ -2347,7 +2343,6 @@ public:
     CombatSharedPathT() { CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this); }
     virtual ~CombatSharedPathT();
 };
-class CombatPathingRequest;
 class CombatPathingGoalPolicyAvoidThreat {
     CombatPathingRequest* pRequest;
     float fCurrentThreatScore, fActorHealth;
@@ -2364,21 +2359,8 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-template<class Goal, class Search>
-class CombatPathRequestGeneric {
-    CombatPathingRequest* pRequest;
-    Goal GoalData;
-    Search SearchData;
-public:
-    CombatPathRequestGeneric() : pRequest(nullptr) {}
-};
 class CombatPathDestinationNone {};
 
-template<class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-};
 typedef CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
 template<class Base>
@@ -2443,7 +2425,6 @@ public:
     CombatSharedPathT() { CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this); }
     virtual ~CombatSharedPathT();
 };
-class CombatPathingRequest;
 class CombatPathingGoalPolicyAvoidThreat {
     CombatPathingRequest* pRequest;
     float fCurrentThreatScore, fActorHealth;
@@ -2460,21 +2441,8 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-template<class Goal, class Search>
-class CombatPathRequestGeneric {
-    CombatPathingRequest* pRequest;
-    Goal GoalData;
-    Search SearchData;
-public:
-    CombatPathRequestGeneric() : pRequest(nullptr) {}
-};
 class CombatPathDestinationNone {};
 
-template<class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-};
 typedef CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
 template<class Base>
@@ -2666,17 +2634,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {
@@ -2884,13 +2843,6 @@ template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT {
 public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack

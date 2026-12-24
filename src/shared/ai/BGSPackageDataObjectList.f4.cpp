@@ -13,6 +13,9 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/IAIWorldLocation.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406aef50
 namespace ns_BGSPackageDataObjectList_GetDescription {
@@ -411,10 +414,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
 };
 
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
 class AIWorldLocationContext {
 public:
     TESObjectREFR& rUser;
@@ -423,10 +422,6 @@ class IAIWorldLocationHandle {
 public:
     virtual ~IAIWorldLocationHandle();
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const = 0;
-};
-class IPackageData {
-public:
-    virtual ~IPackageData();
 };
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 struct BSStringPool { struct Entry; };
@@ -636,8 +631,6 @@ TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
 // @f4 0x1406b0470
 namespace ns_BGSPackageDataObjectList_ctor {
 class BSFixedString { public: BSFixedString(); const char* data; };
-class IAIWorldLocationHandle { public: virtual ~IAIWorldLocationHandle(); };
-class IPackageData { public: virtual ~IPackageData(); };
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
 template<class Base> class BGSNamedPackageData : public Base {

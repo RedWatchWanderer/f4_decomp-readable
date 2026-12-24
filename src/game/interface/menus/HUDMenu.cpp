@@ -17,6 +17,23 @@
 #include "MemoryManager.h"
 #include <memory>
 #include <atomic>
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueState.h"
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ItemBase.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerObj.h"
+#include "shared/Part.h"
+#include "shared/Scratch.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x141278360
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
@@ -37,11 +54,6 @@ namespace ns_HUDMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1162,11 +1174,6 @@ void PreloadPowerArmor_UnregisterSink(Object* object)
 namespace ns_PreloadPowerArmor_NotifyOfPreloadPowerArmor {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* PreloadPowerArmor_QEventSource();
 void BSTEventSource_PreloadPowerArmor_Event_Notify(Manager* manager, Scratch* scratch);
 
@@ -1209,11 +1216,6 @@ void ExitPowerArmor_UnregisterSink(Object* object)
 // @f4 0x141279e70
 namespace ns_ExitPowerArmor_NotifyOfExitPowerArmor {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* ExitPowerArmor_QEventSource();
 void BSTEventSource_ExitPowerArmor_Event_Notify(Manager* manager, Scratch* scratch);
@@ -3948,13 +3950,6 @@ bool HUDMenu_lambda_38394bd2_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x14127deb0
 namespace ns_HUDMenu_lambda_2dd11a3b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3975,13 +3970,6 @@ bool HUDMenu_lambda_2dd11a3b_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x14127df00
 namespace ns_HUDMenu_lambda_2dd11a3b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4031,7 +4019,6 @@ bool HUDMenu_lambda_859ee5d4_helper_func_cdecl(void* item)
 
 // @f4 0x14127e010
 namespace ns_HUDMenu_lambda_b37a0710_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int HUDMenu_lambda_b37a0710_operator_call(const EntryFilter* self, const void* const* entry)
@@ -4067,11 +4054,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4118,10 +4100,6 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_HUDComponentBase
 
 // @f4 0x14127e420
 namespace ns_HUDMenu_AddHUDObject_FlashHitIndicator {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
 struct OwnerObj {
     uint64_t unk00;
     uint64_t unk08;
@@ -4232,15 +4210,6 @@ void ContainerObj::AddItem(void* arg) {
 
 // @f4 0x14127e580
 namespace ns_HUDMenu_AddHUDObject_FlashVaultBoyCondition {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4425,15 +4394,6 @@ void HUDMenu_AddHUDObject_HUDActionPointMeter(HitIndicatorOwner* owner, void* ar
 
 // @f4 0x14127e840
 namespace ns_HUDMenu_AddHUDObject_HUDActiveEffectsDisplay {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4539,15 +4499,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* arg) {
 
 // @f4 0x14127e9a0
 namespace ns_HUDMenu_AddHUDObject_HUDAmmoCounter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4653,15 +4604,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDAmmoCounter(void* arg) {
 
 // @f4 0x14127eb00
 namespace ns_HUDMenu_AddHUDObject_HUDCompass {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4767,15 +4709,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDCompass(void* arg) {
 
 // @f4 0x14127ec60
 namespace ns_HUDMenu_AddHUDObject_HUDCriticalMeter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4881,15 +4814,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDCriticalMeter(void* arg) {
 
 // @f4 0x14127edc0
 namespace ns_HUDMenu_AddHUDObject_HUDCrosshair {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4995,15 +4919,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDCrosshair(void* arg) {
 
 // @f4 0x14127ef20
 namespace ns_HUDMenu_AddHUDObject_HUDEnemyHealthMeter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5109,15 +5024,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* arg) {
 
 // @f4 0x14127f080
 namespace ns_HUDMenu_AddHUDObject_HUDExperienceMeter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5223,15 +5129,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDExperienceMeter(void* arg) {
 
 // @f4 0x14127f1e0
 namespace ns_HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5337,15 +5234,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* arg) {
 
 // @f4 0x14127f340
 namespace ns_HUDMenu_AddHUDObject_HUDFatigueWarning {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5588,15 +5476,6 @@ template void HUDMenu::AddHUDObject<HUDFlashLightWidget>(char const* apMemberNam
 
 // @f4 0x14127f620
 namespace ns_HUDMenu_AddHUDObject_HUDFloatingQuestMarkers {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5702,15 +5581,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* arg) {
 
 // @f4 0x14127f910
 namespace ns_HUDMenu_AddHUDObject_HUDMessages {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5816,15 +5686,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDMessages(void* arg) {
 
 // @f4 0x14127fa70
 namespace ns_HUDMenu_AddHUDObject_HUDObjectiveUpdates {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -5930,15 +5791,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* arg) {
 
 // @f4 0x14127fbd0
 namespace ns_HUDMenu_AddHUDObject_HUDPerkVaultBoy {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6044,15 +5896,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* arg) {
 
 // @f4 0x14127fd30
 namespace ns_HUDMenu_AddHUDObject_HUDPlayerHealthMeter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6158,15 +6001,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* arg) {
 
 // @f4 0x14127fe90
 namespace ns_HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6272,15 +6106,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* 
 
 // @f4 0x14127fff0
 namespace ns_HUDMenu_AddHUDObject_HUDQuestUpdates {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6386,15 +6211,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDQuestUpdates(void* arg) {
 
 // @f4 0x141280150
 namespace ns_HUDMenu_AddHUDObject_HUDQuestVaultBoy {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6500,15 +6316,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* arg) {
 
 // @f4 0x1412802b0
 namespace ns_HUDMenu_AddHUDObject_HUDQuickContainer {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6614,15 +6421,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDQuickContainer(void* arg) {
 
 // @f4 0x141280410
 namespace ns_HUDMenu_AddHUDObject_HUDRadiationMeter {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6728,15 +6526,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDRadiationMeter(void* arg) {
 
 // @f4 0x141280570
 namespace ns_HUDMenu_AddHUDObject_HUDRollover {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6842,15 +6631,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDRollover(void* arg) {
 
 // @f4 0x141280850
 namespace ns_HUDMenu_AddHUDObject_HUDSubtitleText {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -6956,15 +6736,6 @@ void ContainerObj::HUDMenu_AddHUDObject_HUDSubtitleText(void* arg) {
 
 // @f4 0x1412809b0
 namespace ns_HUDMenu_AddHUDObject_HUDTutorialText {
-struct ItemBase {
-    virtual void Delete(int flags);
-};
-
-struct OwnerObj {
-    uint64_t unk00;
-    uint64_t sub;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -7719,10 +7490,6 @@ namespace ns_BSTGlobalEvent_Notify_HUDModeEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -7749,10 +7516,6 @@ namespace ns_BSTGlobalEvent_Notify_HUDReinitializedEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -7778,10 +7541,6 @@ void BSTGlobalEvent_Notify_HUDReinitializedEvent(Item* item)
 namespace ns_BSTGlobalEvent_Notify_PowerArmorLightData {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -7894,10 +7653,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExplosiveIndicatorResult
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -7923,10 +7678,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(It
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PipboyLightEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -8526,19 +8277,6 @@ struct SinkVtableSlot {
     SinkVtableSlot() : vtable(BSTValueEventSink_DirectionalHitIndicatorResultEvent_vftable) {}
 };
 
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
-};
-
 // BSTValueEventSink<DirectionalHitIndicatorResultEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 class BSTValueEventSink_DirectionalHitIndicatorResultEvent {
 public: // members
@@ -8593,19 +8331,6 @@ extern const void* const BSTValueEventSink_ExplosiveIndicatorResultEvent_vftable
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_ExplosiveIndicatorResultEvent_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<ExplosiveIndicatorResultEvent>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -8685,16 +8410,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -8704,13 +8419,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
@@ -9615,12 +9323,6 @@ LocalRecord::~LocalRecord()
 
 // @f4 0x141283710
 namespace ns_HUDLocationText_dtor {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 struct OwnedMember
 {
     uint8_t data[8];
@@ -10469,23 +10171,6 @@ HUDLocationText* HUDLocationText::HUDLocationText_scalar_deleting_dtor(uint32_t 
 namespace ns_HUDMenu_scalar_deleting_dtor {
 extern "C" void HUDMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -10617,23 +10302,6 @@ void* PowerArmorGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141284690
 namespace ns_PowerArmorHUDMenu_scalar_deleting_dtor {
 extern "C" void PowerArmorHUDMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -11731,23 +11399,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -11889,23 +11540,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -12049,23 +11683,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12207,23 +11824,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -12367,23 +11967,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12525,23 +12108,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -12685,23 +12251,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12843,23 +12392,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -13003,23 +12535,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -13161,23 +12676,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -16131,19 +15629,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDMenu()
 
 // @f4 0x142bf1a60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

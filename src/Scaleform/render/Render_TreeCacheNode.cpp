@@ -11,6 +11,8 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/Matrix.h"
+#include "shared/Matrix3x4.h"
 
 // @f4 0x14235ee10
 namespace ns_j_free {
@@ -5333,11 +5335,6 @@ void NodeOwner::Scaleform_Render_TreeCacheNode_updateMaskTransform(RenderState* 
 
 // @f4 0x142b31730
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeCacheNode {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5352,9 +5349,6 @@ void InitIdentityMatrix()
 
 // @f4 0x142b31770
 namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_TreeCacheNode {
-struct Matrix {
-    float m[4][4];
-};
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity.

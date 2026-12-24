@@ -12,21 +12,24 @@
 #include <type_traits>
 #include <string.h>
 #include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CountedRefObject.h"
+#include "shared/DeletableObject.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/Registrant.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -46,13 +49,6 @@ bool CombatTunnelPath_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 
 // @f4 0x1409b94f0
 namespace ns_CombatTunnelPath_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -614,17 +610,6 @@ bool CanTunnel(void* key)
 namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -644,17 +629,6 @@ bool CombatTunnelPath_lambda_8f3d73de_operator_call(const RegistryKey* key, Regi
 // @f4 0x1409bac30
 namespace ns_CombatTunnelPath_lambda_a1923cab_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -698,13 +672,6 @@ bool CombatTunnelPath_lambda_1c546336_helper_func_cdecl(void* object) {
 
 // @f4 0x1409bad30
 namespace ns_CombatTunnelPath_lambda_e72e52a5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -725,13 +692,6 @@ bool CombatTunnelPath_lambda_e72e52a5_operator_call(void* context, ManagedObject
 
 // @f4 0x1409bad80
 namespace ns_CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -819,11 +779,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -837,12 +792,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1031,20 +980,6 @@ struct BSAutoReadLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
-};
-
 // src: PC_PDB_2019
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
@@ -1135,11 +1070,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1153,12 +1083,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1333,20 +1257,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
-};
-
 // src: PC_PDB_2019
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
@@ -1463,10 +1373,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatTunnelPathController;
@@ -1649,10 +1555,6 @@ CombatBlackboardKeyView_AITimer* CombatBlackboardKey_AITimer_ctor(CombatBlackboa
 namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_ctor {
 extern char CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBlackboardMemberBase_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -1725,10 +1627,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1758,10 +1656,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
 {
@@ -1790,10 +1684,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
@@ -1896,16 +1786,6 @@ void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apAr
 
 // @f4 0x1409bb830
 namespace ns_CombatPathController_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2130,12 +2010,6 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_Comb
 
 // @f4 0x1409bb9d0
 namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -2588,10 +2462,6 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatTunnelPath()
 namespace ns_init_CombatTunnelPathRestrictTimerKey {
 extern char str_CombatTunnelPathRestrictTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatTunnelPathRestrictTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -2740,17 +2610,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath()
 
 // @f4 0x142bc5e70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

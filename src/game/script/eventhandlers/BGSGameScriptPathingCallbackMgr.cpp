@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/HashMap.h"
 
 // @f4 0x14133fc10
 namespace ns_GameScript_Internal_LatentPathingCallback_Save {
@@ -1968,16 +1969,6 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTSc
 
 // @f4 0x141342030
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_LatentPathingCallback(HashMap* map);

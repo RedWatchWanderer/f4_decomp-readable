@@ -10,6 +10,10 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/InitObject.h"
+#include "shared/InitializedOwner.h"
 
 // @f4 0x1424e21b0
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
@@ -757,7 +761,6 @@ extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableScrapAllocat
 
 // @f4 0x1424e2d00
 namespace ns_BSScrapArray_ctor_InjectNewNavmeshes {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_ctor_InjectNewNavmeshes(InitializedOwner* self)
@@ -772,7 +775,6 @@ InitializedOwner* BSScrapArray_ctor_InjectNewNavmeshes(InitializedOwner* self)
 
 // @f4 0x1424e2d30
 namespace ns_BSScrapArray_DynamicNavmesh_NavmeshPartition_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_DynamicNavmesh_NavmeshPartition_ctor(InitializedOwner* self)
@@ -787,7 +789,6 @@ InitializedOwner* BSScrapArray_DynamicNavmesh_NavmeshPartition_ctor(InitializedO
 
 // @f4 0x1424e2d60
 namespace ns_BSScrapArray_ctor_ConnectExternalPortals {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_ctor_ConnectExternalPortals(InitializedOwner* self)
@@ -834,7 +835,6 @@ void* BSTArray_ctor_InjectedNavmeshRecord(void* array)
 
 // @f4 0x1424e2dd0
 namespace ns_BSTArray_ctor_InjectNewNavmeshes {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_InjectNewNavmeshes(InitializedOwner* self)
@@ -849,7 +849,6 @@ InitializedOwner* BSTArray_ctor_InjectNewNavmeshes(InitializedOwner* self)
 
 // @f4 0x1424e2e00
 namespace ns_BSTArray_DynamicNavmesh_NavmeshPartition_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_DynamicNavmesh_NavmeshPartition_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -912,7 +911,6 @@ void* BSTArray_ctor_PrecutActivationRecord(void* array)
 
 // @f4 0x1424e2e90
 namespace ns_BSTArray_ctor_ConnectExternalPortals {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_ConnectExternalPortals(InitializedOwner* self)
@@ -1067,26 +1065,6 @@ Entry* BSTDefaultScrapScatterTable_unsigned_short_unsigned_short_ctor(Entry* ent
 
 // @f4 0x1424e3150
 namespace ns_BSTHashMapBase_ctor_ushort {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
@@ -1201,26 +1179,6 @@ void* BSTScatterTableScrapAllocator_ctor_ushort(void* apArg1)
 
 // @f4 0x1424e32b0
 namespace ns_BSTScrapHashMap_unsigned_short_unsigned_short_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
@@ -1493,11 +1451,6 @@ OperationRecord::OperationRecord() : scale(1.0f), navmesh(0)
 
 // @f4 0x1424e3660
 namespace ns_BSScrapArray_dtor_InjectNewNavmeshes {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1524,11 +1477,6 @@ void AllocatorArray::BSScrapArray_dtor_InjectNewNavmeshes()
 
 // @f4 0x1424e3690
 namespace ns_BSScrapArray_DynamicNavmesh_NavmeshPartition_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1555,11 +1503,6 @@ void AllocatorArray::BSScrapArray_DynamicNavmesh_NavmeshPartition_dtor()
 
 // @f4 0x1424e36c0
 namespace ns_BSScrapArray_dtor_ConnectExternalPortals {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1679,11 +1622,6 @@ void BSTArray_dtor_InjectedNavmeshRecord(EntryArray* arr)
 
 // @f4 0x1424e37c0
 namespace ns_BSTArray_dtor_InjectNewNavmeshes {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1710,11 +1648,6 @@ void AllocatorArray::BSTArray_dtor_InjectNewNavmeshes()
 
 // @f4 0x1424e37f0
 namespace ns_BSTArray_DynamicNavmesh_NavmeshPartition_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1816,11 +1749,6 @@ void DynamicNavmesh_PrecutActivationRecordArray::BSTArray_dtor_PrecutActivationR
 
 // @f4 0x1424e38e0
 namespace ns_BSTArray_dtor_ConnectExternalPortals {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

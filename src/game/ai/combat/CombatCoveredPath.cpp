@@ -21,21 +21,70 @@
 #include <atomic>
 #include <float.h>
 #include <cstdint>
+#include "shared/AStarNode.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathDestination.h"
+#include "shared/CombatPathDestinationActor.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathDestinationPoint.h"
+#include "shared/CombatPathDestinationRef.h"
+#include "shared/CombatPathIntrusiveObject.h"
+#include "shared/CombatPathIntrusivePointer.h"
+#include "shared/CombatPathPolicyPointer.h"
+#include "shared/CombatPathRefCounted.h"
+#include "shared/CombatPathRefOffset.h"
+#include "shared/CombatPathRequestCovered.h"
+#include "shared/CombatPathRequestLanding.h"
+#include "shared/CombatPathRequestOrbit.h"
+#include "shared/CombatPathRequestRotatePath.h"
+#include "shared/CombatPathRequestStandard.h"
+#include "shared/CombatPathRequestStraightPath.h"
+#include "shared/CombatPathSmartPointer.h"
+#include "shared/CombatPathT.h"
+#include "shared/CombatPathingGoalPolicyAvoidThreat.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "shared/CombatPathingGoalPolicyFindFlankCover.h"
+#include "shared/CombatPathingGoalPolicyFindValidLocation.h"
+#include "shared/CombatPathingGoalPolicyFlee.h"
+#include "shared/CombatPathingGoalPolicyRetreat.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/DeletableObject.h"
+#include "shared/EntryManager.h"
+#include "shared/Factory.h"
+#include "shared/FactoryManager.h"
+#include "shared/FactoryRegistry.h"
+#include "shared/Less.h"
+#include "shared/LocationPoint.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member40_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ObjectRegistration.h"
+#include "shared/OwnedRef.h"
+#include "shared/Params.h"
+#include "shared/PathSource.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/Registrant.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1408ab200
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -59,11 +108,6 @@ namespace ns_CombatCoveredPath_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -839,11 +883,6 @@ bool CombatCoveredPath_CheckFinalPathSegment(GatedObject* object)
 // @f4 0x1408abc70
 namespace ns_CombatCoveredPath_SaveGame {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Member70_Object
 {
@@ -2459,10 +2498,6 @@ uint32_t CombatPathingRequestCovered_GetType(void* owner)
 namespace ns_CombatPathBuilderCovered_ctor {
 extern char CombatPathBuilderCovered_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatPathBuilder_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -2878,17 +2913,6 @@ unsigned int lambda_b88b80e0adc4c0d35a57bdfba70d6777::operator()(const BSFastNav
 namespace ns_CombatCoveredPath_lambda_cff169a1_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -2908,17 +2932,6 @@ bool CombatCoveredPath_lambda_cff169a1_operator_call(const RegistryKey* key, Reg
 // @f4 0x1408af570
 namespace ns_CombatCoveredPath_lambda_824baab8_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -2962,13 +2975,6 @@ bool CombatCoveredPath_lambda_2b9a5c18_helper_func_cdecl(void* object) {
 
 // @f4 0x1408af670
 namespace ns_CombatCoveredPath_lambda_c06c2dbc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2989,13 +2995,6 @@ bool CombatCoveredPath_lambda_c06c2dbc_operator_call(void* context, ManagedObjec
 
 // @f4 0x1408af6c0
 namespace ns_CombatCoveredPath_lambda_c06c2dbc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3190,13 +3189,6 @@ struct LocalReference {
     Object handleRef;
 };
 
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
 struct Params {
     uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18; uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38; uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58; uint64_t field60; uint64_t field68; uint64_t field70;
     PathSource* source;
@@ -3266,20 +3258,6 @@ struct ReferenceCopy {
     Object handleRef;
 };
 
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
-struct Params {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    PathSource* source;
-    uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    float radius;
-};
-
 struct Filter {
     Params* params;
 };
@@ -3345,13 +3323,6 @@ namespace ns_BSTArray_Add_Cone {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320> >, its vtable set by hand.
 struct Unknown_Functor {
@@ -3505,13 +3476,6 @@ namespace ns_BSTArray_Add_Sphere {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_320_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<320> >, its vtable set by hand.
 struct Unknown_Functor {
@@ -3713,22 +3677,6 @@ struct ScrapArrayFunctor
 
     const unsigned char* vftable;
     BSScrapArrayAllocator* allocator;
-};
-
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
 };
 
 template <class T, class Allocator>
@@ -4058,9 +4006,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -4186,9 +4131,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -4681,9 +4623,6 @@ namespace ns_CombatPathUtilities_CreateCustomPath {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered(void* a_first, void* a_last, Less a_pred);
 
 void CombatPathUtilities_CreateCustomPath(void* a_first, void* a_last, Less a_pred)
@@ -5082,21 +5021,6 @@ void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(CombatPath
 
 // @f4 0x1408b1b90
 namespace ns_CombatObjectT_Load_CombatCoverLocation {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -5119,21 +5043,6 @@ void CombatObjectT_Load_CombatCoverLocation(void* owner, CountedRefHolder* resul
 
 // @f4 0x1408b1bd0
 namespace ns_CombatObjectT_Load_CombatCoverSearch {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -5156,21 +5065,6 @@ void CombatObjectT_Load_CombatCoverSearch(void* owner, CountedRefHolder* result)
 
 // @f4 0x1408b1c10
 namespace ns_CombatObjectT_Load_CombatCoverSearchDebugData {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -5193,21 +5087,6 @@ void CombatObjectT_Load_CombatCoverSearchDebugData(void* owner, CountedRefHolder
 
 // @f4 0x1408b1c50
 namespace ns_CombatObjectT_Load_CombatCoverSearchResult_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -5230,21 +5109,6 @@ void CombatObjectT_Load_CombatCoverSearchResult_NiPointer(void* owner, CountedRe
 
 // @f4 0x1408b1c90
 namespace ns_CombatObjectT_Load_CombatCoveredPath {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -5419,20 +5283,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathRequestCovered {
 extern char AutoRegisterFactory_vftable_CombatPathRequestCovered;
 extern char AutoRegisterCombatObject_vftable_CombatPathRequestCovered;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5474,10 +5324,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatCoveredPathDebugData;
@@ -5885,10 +5731,6 @@ template AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathi
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestCovered {
 extern const uint8_t AutoRegisterFactory_vftable_CombatPathingRequestCovered;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingRequestCovered;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -6462,10 +6304,6 @@ template <> CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingS
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCovered;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -6480,10 +6318,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyCovered(Vtab
 // @f4 0x1408b2a80
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard {
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyStandard;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(VtableObject* object);
 
@@ -6500,10 +6334,6 @@ VtableObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard(Vta
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyCovered;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatPathBuilderOpen_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -6518,10 +6348,6 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyCovered(VtableObjec
 // @f4 0x1408b2ae0
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard {
 extern char CombatPathBuilderT_vftable_CombatPathingGoalPolicyStandard;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatPathBuilderStandard_ctor(VtableObject* object);
 
@@ -6654,48 +6480,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -6723,27 +6507,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -6751,95 +6514,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -6882,14 +6560,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -6948,41 +6618,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -6994,18 +6629,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -7124,48 +6747,6 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
 
-// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
-struct CombatPathDestinationPoint {
-    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
-        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
-    float x;
-    float y;
-    float z;
-    void* data;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathDestination)
-class CombatPathDestination : public CombatPathDestinationPoint {
-public:
-    virtual ~CombatPathDestination();
-};
-
-// Offset of a reference destination.  src: reasoned
-struct CombatPathRefOffset {
-    float x;
-    float y;
-};
-
-// src: RTTI (CombatPathDestinationRef)
-class CombatPathDestinationRef : public CombatPathDestination {
-public:
-    virtual ~CombatPathDestinationRef();
-    uint32_t refHandle;
-    CombatPathRefOffset offset;
-};
-
-// src: RTTI (CombatPathDestinationActor)
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    virtual ~CombatPathDestinationActor();
-    uint32_t actorHandle;
-};
-
-// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
-class CombatPathDestinationLocation : public CombatPathDestinationPoint {
-};
-
 // src: RTTI (CombatPath)
 class __declspec(novtable) CombatPath {
 public:
@@ -7193,27 +6774,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestStandard)
-class CombatPathRequestStandard {
-public:
-    void* request;
-    CombatPathRequestStandard() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestRotatePath)
-class CombatPathRequestRotatePath {
-public:
-    void* request;
-    CombatPathRequestRotatePath() : request(0) {}
-};
-
-// src: RTTI (CombatPathRequestStraightPath)
-class CombatPathRequestStraightPath {
-public:
-    void* request;
-    CombatPathRequestStraightPath() : request(0) {}
-};
-
 // src: RTTI (CombatPathRequestFlight)
 class CombatPathRequestFlight {
 public:
@@ -7221,95 +6781,10 @@ public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
-// A reference-counted object held by a combat path request.  src: reasoned
-class CombatPathRefCounted {
-public:
-    virtual ~CombatPathRefCounted();
-    volatile long refCount;
-};
-
-// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathSmartPointer {
-    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathRefCounted* object;
-};
-
-// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
-struct CombatPathPolicyPointer {
-    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
-    {
-        CombatPathRefCounted* target = other.object;
-        if (target) _InterlockedIncrement(&target->refCount);
-        object = target;
-    }
-    CombatPathRefCounted* object;
-};
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
     char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindCover)
-class CombatPathingGoalPolicyFindCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
-class CombatPathingGoalPolicyFindFlankCover {
-public:
-    void* owner;
-    CombatPathPolicyPointer cover;
-    uint32_t flags;
-};
-
-// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
-class CombatPathingGoalPolicyFindValidLocation {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    bool found;
-    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyFlee)
-class CombatPathingGoalPolicyFlee {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
-};
-
-// src: RTTI (CombatPathingGoalPolicyRetreat)
-class CombatPathingGoalPolicyRetreat {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float distance;
-    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
 };
 
 // src: RTTI (CombatPathingGoalPolicySearch)
@@ -7352,14 +6827,6 @@ class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
-
-// src: RTTI (CombatPathingSearchPolicyStandard)
-class CombatPathingSearchPolicyStandard {
-public:
-    void* a;
-    void* b;
-    void* c;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -7418,41 +6885,6 @@ public:
     CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
 };
 
-// src: RTTI (CombatPathDestinationNone)
-class CombatPathDestinationNone {
-};
-
-// Reference-counted object with the count first (no vtable).  src: reasoned
-struct CombatPathIntrusiveObject {
-    volatile long refCount;
-};
-
-// Pointer to it; the copy takes a reference through the source pointer.  src: reasoned
-struct CombatPathIntrusivePointer {
-    CombatPathIntrusivePointer(const CombatPathIntrusivePointer& other) : object(other.object)
-    {
-        if (other.object) _InterlockedIncrement(&other.object->refCount);
-    }
-    CombatPathIntrusiveObject* object;
-};
-
-// src: RTTI (CombatPathRequestLanding)
-class CombatPathRequestLanding {
-public:
-    CombatPathSmartPointer request;
-    float x;
-    float y;
-    float z;
-    float heading;
-};
-
-// src: RTTI (CombatPathRequestOrbit)
-class CombatPathRequestOrbit {
-public:
-    CombatPathSmartPointer request;
-    float radius;
-};
-
 // Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
@@ -7464,18 +6896,6 @@ class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathSmartPointer request;
     CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathRequestCovered)
-class CombatPathRequestCovered {
-public:
-    CombatPathSmartPointer request;
-    CombatPathPolicyPointer cover;
-    CombatPathIntrusivePointer data;
-    float x;
-    float y;
-    float z;
-    float radius;
 };
 
 // src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
@@ -7753,11 +7173,6 @@ void BSTTupleFloatCombatControllerArray::BSTArray_BSTTuple_float_CombatControlle
 
 // @f4 0x1408b3490
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7784,11 +7199,6 @@ void AllocatorArray::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_dtor
 
 // @f4 0x1408b34c0
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8523,13 +7933,6 @@ NiPointer* NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath(NiPoi
 
 // @f4 0x1408b3c70
 namespace ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -8685,13 +8088,6 @@ NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, Ni
 
 // @f4 0x1408b3db0
 namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -8753,10 +8149,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathRequestCovered(PolymorphicObject* object, uint32_t flags)
 {
@@ -8815,10 +8207,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathRequestCovered(PolymorphicObject* object, uint32_t flags)
@@ -8883,10 +8271,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestCovered(PolymorphicObject* object, uint32_t flags)
 {
@@ -8915,10 +8299,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatPathRequestCovered(PolymorphicObject* object, uint32_t flags)
@@ -8949,10 +8329,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatCoveredPathDebugData(PolymorphicObject* object, uint32_t flags)
 {
@@ -8981,10 +8357,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatPathingRequestCovered(PolymorphicObject* object, uint32_t flags)
@@ -9015,10 +8387,6 @@ extern char IPathBuilderFactoryBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatPathingRequestCovered(PolymorphicObject* object, uint32_t flags)
 {
@@ -9048,10 +8416,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingRequestCovered(PolymorphicObject* object, uint32_t flags)
 {
@@ -9080,10 +8444,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_320(PolymorphicObject* object, uint32_t flags)
@@ -9182,10 +8542,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestCovered(PolymorphicObject* object, uint32_t flags)
 {
@@ -9207,16 +8563,6 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestCovered(Polymor
 
 // @f4 0x1408b4440
 namespace ns_BSTTuple_scalar_deleting_dtor_CombatCoverSearchDebugData {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 // src: reasoned name. A heap object holding one counted reference at +8.
 struct CountedRefHolderAt8 {
     void* unk00;               // 00
@@ -9249,16 +8595,6 @@ CountedRefHolderAt8* BSTTuple_scalar_deleting_dtor_CombatCoverSearchDebugData(Co
 
 // @f4 0x1408b44b0
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9293,16 +8629,6 @@ CountedRefMemberHolder1d8* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathi
 
 // @f4 0x1408b4530
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingSearchPolicyCovered {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9337,16 +8663,6 @@ CountedRefMemberHolder1d8* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathi
 
 // @f4 0x1408b45b0
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9427,16 +8743,6 @@ void* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyStandard_
 
 // @f4 0x1408b46f0
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyCovered {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11892,11 +11198,6 @@ public:
     CombatPathRequestCovered() : spRequest(nullptr), spCoverSearch(nullptr), spPath(nullptr), Parameters() {}
 };
 class CombatPathDestinationNone {};
-template<class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-};
 typedef CombatPathT<CombatPath, CombatPathRequestCovered, CombatPathDestinationNone> CoveredPath;
 
 template<class Base>
@@ -12191,12 +11492,6 @@ void BSTSmallArrayHeapAllocator_320_Deallocate(void)
 
 // @f4 0x1408b8b70
 namespace ns_BSTDerivedCreator_Destroy_CombatPathRequestCovered {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatPathRequestCovered(DeletableObject* object) const;
@@ -12210,12 +11505,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_CombatPathRequestCovered(Deletable
 
 // @f4 0x1408b8b90
 namespace ns_BSTDerivedCreator_CombatCoveredPathDebugData_CombatObjectBase_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatCoveredPathDebugData_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -12229,12 +11518,6 @@ void ObjectDeleter::BSTDerivedCreator_CombatCoveredPathDebugData_CombatObjectBas
 
 // @f4 0x1408b8bb0
 namespace ns_BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Destroy(DeletableObject* object) const;
@@ -14947,13 +14230,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -14979,12 +14255,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -15073,14 +14343,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -15129,31 +14391,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -15259,13 +14496,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -15291,12 +14521,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -15385,14 +14609,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -15441,37 +14657,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -15571,13 +14756,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -15603,12 +14781,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -15697,14 +14869,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -15753,37 +14917,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -15873,13 +15006,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -15905,12 +15031,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -15997,14 +15117,6 @@ public:
         }
         return true;
     }
-};
-
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
 };
 
 template <class Node, class Edge, uint32_t MaxConnected>
@@ -16145,13 +15257,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -16177,12 +15282,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -16271,14 +15370,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -16327,12 +15418,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -17796,17 +16881,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 
 // @f4 0x142bc59d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoveredPath {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -15,6 +15,26 @@
 #include "BSIntrusiveRefCounted.h"
 #include <type_traits>
 #include "BSSpinLock.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/Bucket.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/EntryNode.h"
+#include "shared/Extra.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/Ring.h"
+#include "shared/SlotBlock.h"
+#include "shared/Token.h"
+#include "shared/TreeNode.h"
+#include "shared/VolInt.h"
 
 // @f4 0x14066b440
 namespace ns_BSFaceGenDB_lambda_3917b636_ctor {
@@ -28,12 +48,6 @@ unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigne
 
 // @f4 0x14066b450
 namespace ns_BSFaceGenDB_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -56,15 +70,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -624,7 +629,6 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -649,14 +653,6 @@ public:
             size = 0;
         }
     }
-};
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
 };
 
 class Table_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
@@ -1888,12 +1884,6 @@ BSResource::ErrorCode Request(const char *apNameText,
 
 // @f4 0x14066ca30
 namespace ns_BSFaceGenDB_lambda_d885973e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -1918,15 +1908,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
@@ -1945,13 +1926,6 @@ bool BSFaceGenDB_lambda_587e5655_operator_call(void* unused, Record** recordSlot
 
 // @f4 0x14066cb10
 namespace ns_BSFaceGenDB_lambda_587e5655_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -2429,18 +2403,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> struct BSTSmartPointer {
   T *pPtr;
@@ -2657,18 +2619,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> struct BSTSmartPointer {
   T *pPtr;
@@ -2878,10 +2828,6 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 
 // @f4 0x14066db80
 namespace ns_BSResource_EntryDBBase_CachedForEach_BSFaceGenDB_FG {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_CoordData(void* apQueue, EntryNode* apEntry);
 
@@ -2947,10 +2893,6 @@ void CacheOwner::CachedForEach(void* apArg) {
 
 // @f4 0x14066dc00
 namespace ns_BSResource_EntryDBBase_CachedForEach_TRI {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_TRI(void* apQueue, EntryNode* apEntry);
 
@@ -3016,25 +2958,16 @@ void CacheOwner::CachedForEach(void* apArg) {
 
 // @f4 0x14066de20
 namespace ns_BSResource_REntryCache_ForEach_CoordData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_ForEachImpl_CoordData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3063,7 +2996,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3074,25 +3006,16 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x14066ded0
 namespace ns_BSResource_REntryCache_ForEach_TRI {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_ForEachImpl_TRI(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3121,7 +3044,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3512,27 +3434,6 @@ bool RBTree::BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_R
 
 // @f4 0x14066e4f0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(TreeNode** root, TreeNode* node);
 
@@ -3592,26 +3493,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x14066e630
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3684,26 +3565,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x14066e780
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -4454,26 +4315,6 @@ struct Entry {
     }
 };
 
-struct Ring {
-    void* buf[1024];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
-    }
-};
-
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_CoordData(Ring* r, Entry* e);
 
 struct LockFreeEntryMap {
@@ -4506,26 +4347,6 @@ struct Entry {
         f10[3] = 0;
         f10[4] = 0;
         f10[5] = 0;
-    }
-};
-
-struct Ring {
-    void* buf[1024];
-    volatile long f10000;
-    uint8_t pad0[0x7c];
-    volatile long f10080;
-    uint8_t pad1[0x7c];
-    volatile long f10100;
-    uint8_t pad2[0x7c];
-    volatile long f10180;
-    uint8_t pad3[0x7c];
-
-    Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
     }
 };
 
@@ -5772,10 +5593,6 @@ void BSResource_REntryCache_dtor_TRI(NiAVObject* object)
 
 // @f4 0x140670710
 namespace ns_BSResource_RHandleType_dtor_CoordData {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_CoordData(void* apQueue, EntryNode* apEntry);
 
@@ -6864,25 +6681,16 @@ uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t argument1,int64_t ar
 
 // @f4 0x140671770
 namespace ns_BSResource_REntryCache_AcquireIfAvail_BSTSmartPointer {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSTSmartPointer(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -6911,7 +6719,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -6954,25 +6761,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x1406718a0
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSTSmartPointer {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSTSmartPointer(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -7001,7 +6799,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -7044,25 +6841,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x1406719d0
 namespace ns_BSResource_REntryCache_AcquireIfExist_CoordData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_CoordData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -7091,7 +6879,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -7102,25 +6889,16 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x140671a80
 namespace ns_BSResource_REntryCache_AcquireIfExist_TRI {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_TRI(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -7149,7 +6927,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -7254,16 +7031,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireReadCtrl_CoordData(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	long iExpected = apCtrl->iValue & 0x7fffffff;
@@ -7299,16 +7066,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -7350,16 +7107,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireWriteCtrl_CoordData(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
@@ -7385,16 +7132,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -7485,12 +7222,6 @@ uint32_t Unknown::BSTArray_Add_BSFaceGenDB(Unknown_Item& item)
 
 // @f4 0x140672000
 namespace ns_BSTObjectArena_Add_CoordData {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_CoordData(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -7505,12 +7236,6 @@ uint32_t BSTObjectArena_Add_CoordData(PointerBlockPool* pool, void* const* value
 
 // @f4 0x140672030
 namespace ns_BSTObjectArena_Add_TRI {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_TRI(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -7601,24 +7326,6 @@ uint32_t Array::BSTArray_AddUninitialized_BSFaceGenDB()
 
 // @f4 0x140672210
 namespace ns_BSTObjectArena_Begin_CoordData {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -7793,12 +7500,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_bool(void* owner, void* first, voi
 
 // @f4 0x1406723f0
 namespace ns_BSResource_EntryDBBase_CallWaitForEntry_CoordData {
-// An 8-byte record passed by value.
-struct Extra
-{
-	void* m_ptr;  // 00
-};
-
 void BSResource_EntryDBBaseUtil_WaitForEntry(void* a_target, bool a_flag, unsigned int a_value, Extra a_extra);
 
 // A handler that forwards to BSResource_EntryDBBaseUtil_WaitForEntry; it keeps no state used here.
@@ -7816,12 +7517,6 @@ void Handler::BSResource_EntryDBBase_CallWaitForEntry_CoordData(void* a_target, 
 
 // @f4 0x140672420
 namespace ns_BSResource_EntryDBBase_CallWaitForEntry_TRI {
-// An 8-byte record passed by value.
-struct Extra
-{
-	void* m_ptr;  // 00
-};
-
 void BSResource_EntryDBBaseUtil_WaitForEntry(void* a_target, bool a_flag, unsigned int a_value, Extra a_extra);
 
 // A handler that forwards to BSResource_EntryDBBaseUtil_WaitForEntry; it keeps no state used here.
@@ -7839,10 +7534,6 @@ void Handler::BSResource_EntryDBBase_CallWaitForEntry_TRI(void* a_target, bool a
 
 // @f4 0x140672450
 namespace ns_BSResource_EntryDBBase_CancelEntry_CoordData {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_CoordData(void* apQueue, EntryNode* apEntry);
 
@@ -7883,10 +7574,6 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 
 // @f4 0x1406724a0
 namespace ns_BSResource_EntryDBBase_CancelEntry_TRI {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_TRI(void* apQueue, EntryNode* apEntry);
 
@@ -8200,11 +7887,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_CoordData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_CoordData: clears the object's 0x2000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_CoordData();
 
@@ -8226,11 +7908,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_CoordData()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TRI {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_TRI: clears the object's 0x2000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_TRI();
@@ -8454,12 +8131,6 @@ namespace ns_BSTObjectArena_ClearFront_TRI {
 // BSTObjectArena_ClearFront_TRI: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -10514,10 +10185,6 @@ void EntryDBBase::Release(Entry *apEntry)
 
 // @f4 0x140675910
 namespace ns_BSResource_RHandleType_Release_CoordData {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_CoordData(void* apQueue, EntryNode* apEntry);
 
@@ -11292,11 +10959,6 @@ BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSmartPointerIntr
 
 // @f4 0x1406763c0
 namespace ns_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Request {
-struct Token {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 struct Owner {
     uint8_t unk00[0x100];
     uint8_t inner[8];
@@ -12069,11 +11731,6 @@ void BSResource_Streamer_Reschedule_TRI(Streamer* queue, unsigned fromPriority, 
 
 // @f4 0x1406772e0
 namespace ns_BSTObjectArena_Reserve_CoordData {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;
@@ -12115,11 +11772,6 @@ void** BSTObjectArena_Reserve_CoordData(SlotQueue* queue)
 
 // @f4 0x140677370
 namespace ns_BSTObjectArena_Reserve_TRI {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

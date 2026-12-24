@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141c2bcc0
 namespace ns_NiInterpolator_CopyMembers {
@@ -390,16 +392,6 @@ namespace ns_NiInterpolator_scalar_deleting_dtor {
 // NiInterpolator_scalar_deleting_dtor: NiInterpolator, virtual function slot 0 (deleting destructor): the
 // NiRefObject teardown (drops the global object count), then returns the object to the
 // small-block pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

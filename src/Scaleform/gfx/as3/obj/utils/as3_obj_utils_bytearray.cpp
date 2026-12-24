@@ -3,6 +3,19 @@
 #include <new>
 #include <cstdint>
 #include <string.h>
+#include "shared/CallbackBaseFirst.h"
+#include "shared/CallbackBaseSecond.h"
+#include "shared/Condition.h"
+#include "shared/ConstructedObject.h"
+#include "shared/FirstBase.h"
+#include "shared/InstTraits.h"
+#include "shared/ObjectSlot.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/SecondBase.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x14229bb50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_4 {
@@ -579,11 +592,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -641,11 +649,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -724,11 +727,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -778,10 +776,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -1146,12 +1140,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Timer_6(int32_t first, void* second, Obje
 
 // @f4 0x14229ceb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_29 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1630,10 +1618,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -1693,10 +1677,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4401,11 +4381,6 @@ template class HashsetCachedNodeEntry<AS3HashNode, AS3HashNode::NodeHashF>;
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -4496,12 +4471,6 @@ UnboxArgV1::UnboxArgV1(void* vm, Value& result, unsigned int argc,
 
 // @f4 0x14229f220
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -5931,18 +5900,6 @@ Object* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Object* apArg1
 
 // @f4 0x14229ffe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6323,18 +6280,6 @@ void* Scaleform_GFx_AS3_Classes_fl_utils_Endian_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1422a02d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IDataInput_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6411,18 +6356,6 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
 
 // @f4 0x1422a0420
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Proxy_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6522,18 +6455,6 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Proxy_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1422a0510
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14054,12 +13975,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Utils_All()
 
 // @f4 0x142b213d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingGet();
@@ -14076,12 +13991,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ulong()
 
 // @f4 0x142b21400
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ASString {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianGet();
@@ -14098,12 +14007,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_1_ASString()
 
 // @f4 0x142b21430
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthGet();
@@ -14120,12 +14023,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3()
 
 // @f4 0x142b21460
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingGet();
@@ -14142,12 +14039,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5()
 
 // @f4 0x142b21490
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_positionGet();
@@ -14164,12 +14055,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7()
 
 // @f4 0x142b214c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_9 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_clear();
@@ -14186,12 +14071,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_9()
 
 // @f4 0x142b214f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_ulong {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_bytesAvailableGet();
@@ -14208,12 +14087,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_ulong()
 
 // @f4 0x142b21520
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_16 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readDouble();
@@ -14230,12 +14103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_16()
 
 // @f4 0x142b21550
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_17 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readFloat();
@@ -14252,12 +14119,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_17()
 
 // @f4 0x142b21580
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_18 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readInt();
@@ -14274,12 +14135,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_18()
 
 // @f4 0x142b215b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_20 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readObject();
@@ -14296,12 +14151,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_20()
 
 // @f4 0x142b215e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_21 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readShort();
@@ -14318,12 +14167,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_21()
 
 // @f4 0x142b21610
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_22 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUnsignedByte();
@@ -14340,12 +14183,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_22()
 
 // @f4 0x142b21640
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_23 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUnsignedInt_ulong();
@@ -14362,12 +14199,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_23()
 
 // @f4 0x142b21670
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_24 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUnsignedShort();
@@ -14384,12 +14215,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_24()
 
 // @f4 0x142b216a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_25 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTF();
@@ -14406,12 +14231,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_25()
 
 // @f4 0x142b216d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_27 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_toString();
@@ -14428,12 +14247,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_27()
 
 // @f4 0x142b21700
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_11 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_deflate();
@@ -14450,12 +14263,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_11()
 
 // @f4 0x142b21730
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_12 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_inflate();
@@ -14472,12 +14279,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_12()
 
 // @f4 0x142b21760
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_13 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readBoolean();
@@ -14494,12 +14295,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_13()
 
 // @f4 0x142b21790
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readByte();
@@ -14516,12 +14311,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14()
 
 // @f4 0x142b217c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_1 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_delayGet();
@@ -14538,12 +14327,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_1()
 
 // @f4 0x142b217f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_3 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_repeatCountGet();
@@ -14560,12 +14343,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_3()
 
 // @f4 0x142b21820
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_5 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_runningGet();
@@ -14582,12 +14359,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_5()
 
 // @f4 0x142b21850
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_reset();
@@ -14604,12 +14375,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_6()
 
 // @f4 0x142b21880
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Timer_7 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_start();
@@ -14626,12 +14391,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Timer_7()
 
 // @f4 0x142b218b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_8 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_stop();
@@ -14648,12 +14407,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_8()
 
 // @f4 0x142b218e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_long {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_currentCountGet();
@@ -14670,12 +14423,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_Timer_long()
 
 // @f4 0x142b21910
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_utils_ByteArray_2 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_readFile();
@@ -14692,12 +14439,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_utils_ByteArray_2()
 
 // @f4 0x142b21940
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_0 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingSet();
@@ -14714,12 +14455,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_0()
 
 // @f4 0x142b21970
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_ByteArray_2_ASString {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianSet();
@@ -14736,12 +14471,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_ByteArray_2_ASString()
 
 // @f4 0x142b219a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_4 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value();
@@ -14758,12 +14487,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_4()
 
 // @f4 0x142b219d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet();
@@ -14780,12 +14503,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_6()
 
 // @f4 0x142b21a00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_8 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_positionSet();
@@ -14802,18 +14519,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_8()
 
 // @f4 0x142b21a30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_26 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14832,8 +14537,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_26()
 
 // @f4 0x142b21a60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_29 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeBoolean();
@@ -14848,8 +14551,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_29()
 
 // @f4 0x142b21a90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_30 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeByte();
@@ -14864,18 +14565,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_30()
 
 // @f4 0x142b21ac0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_32 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14894,18 +14583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_32()
 
 // @f4 0x142b21af0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_33 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14954,18 +14631,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_34()
 
 // @f4 0x142b21b50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14984,18 +14649,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36()
 
 // @f4 0x142b21b80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_37 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15014,18 +14667,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_37()
 
 // @f4 0x142b21bb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_38 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15044,18 +14685,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_38()
 
 // @f4 0x142b21be0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_39 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15074,18 +14703,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_39()
 
 // @f4 0x142b21c10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15104,18 +14721,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40()
 
 // @f4 0x142b21c40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_41 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15134,18 +14739,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_41()
 
 // @f4 0x142b21c70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15164,18 +14757,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_1()
 
 // @f4 0x142b21ca0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15194,18 +14775,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2()
 
 // @f4 0x142b21cd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15224,18 +14793,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3()
 
 // @f4 0x142b21d00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15254,8 +14811,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_4()
 
 // @f4 0x142b21d30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_5 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxyisAttribute();
@@ -15270,18 +14825,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_5()
 
 // @f4 0x142b21d60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15300,18 +14843,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_6()
 
 // @f4 0x142b21d90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15330,18 +14861,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_7()
 
 // @f4 0x142b21dc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_8 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15360,8 +14879,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_8()
 
 // @f4 0x142b21df0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Timer_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_delaySet();
@@ -15376,8 +14893,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Timer_2()
 
 // @f4 0x142b21e20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Timer_4 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_utils_Timer_repeatCountSet();
@@ -15392,18 +14907,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Timer_4()
 
 // @f4 0x142b21e50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_ByteArray {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15422,18 +14925,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_ByteArray()
 
 // @f4 0x142b21e80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_19 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15452,18 +14943,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_19()
 
 // @f4 0x142b21eb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_28 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15482,18 +14961,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_28()
 
 // @f4 0x142b21ee0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_35 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15512,18 +14979,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_ByteArray_35()
 
 // @f4 0x142b21f10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_Proxy_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15542,18 +14997,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_Proxy_9()
 
 // @f4 0x142b21f40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_Proxy_0 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15572,18 +15015,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_utils_Proxy_0()
 
 // @f4 0x142b21f70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_utils_31 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -15602,18 +15033,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_utils_31()
 
 // @f4 0x142b21fa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_utils_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

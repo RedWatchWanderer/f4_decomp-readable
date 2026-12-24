@@ -6,6 +6,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "shared/ConditionCheckParams.h"
 
 // @f4 0x1404f0f90
 namespace ns_Script_SetActorValueFunction {
@@ -933,30 +934,9 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14050d530
 namespace ns_Script_IsSmallBumpFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -993,30 +973,9 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14050d9e0
 namespace ns_Script_IsRotatingFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1053,30 +1012,9 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x14050f850
 namespace ns_Script_IsInWaterFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1110,30 +1048,9 @@ bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x14050f8d0
 namespace ns_Script_IsUnderWaterFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {

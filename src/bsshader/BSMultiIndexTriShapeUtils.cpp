@@ -8,6 +8,9 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/HandleOwner.h"
+#include "shared/Member38_Object.h"
+#include "shared/Scratch.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -128,9 +131,6 @@ extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(Cls* s
 
 // @f4 0x1428418d0
 namespace ns_BSMultiIndexTriShapeUtils_ClearMultiIndexData {
-struct Scratch {
-    void* value;
-};
 void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, Scratch* scratch);
 
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
@@ -246,12 +246,6 @@ unsigned int VectorToHash(const NiPoint3& arVector, float afThreshold)
 
 // @f4 0x142841b60
 namespace ns_BSMultiIndexTriShapeUtils_lambda_f81ffd9b_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -365,11 +359,6 @@ int ItemArray::BSTArray_ForEach_NiProperty(Context* ctx)
 // @f4 0x142841cf0
 namespace ns_BSMaterialObject_ForEachProperty {
 class Object;
-
-struct Member38_Object
-{
-	char data[0x8];
-};
 
 class Object
 {

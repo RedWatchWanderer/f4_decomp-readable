@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141935bd0
 namespace ns_hkTypeManager_Type_asString {
@@ -151,10 +152,6 @@ hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* type, Type* newTermina
 // @f4 0x1419372e0
 namespace ns_hkTypeManager_ctor {
 // src: PC_PDB_2019 0x1419372e0
-
-struct hkStringMapOperations
-{
-};
 
 // String hash map header: 0x18 bytes, constructor takes the operations by value.
 struct StringHashMap

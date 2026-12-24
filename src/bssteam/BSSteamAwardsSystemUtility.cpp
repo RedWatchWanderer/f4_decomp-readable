@@ -1,15 +1,10 @@
 // Functions of bssteam/BSSteamAwardsSystemUtility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <windows.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141482080
 namespace ns_BSSteamAwardsSystemUtility_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSAwardsSystemUtility_ctor(ConstructedObject* object);
 

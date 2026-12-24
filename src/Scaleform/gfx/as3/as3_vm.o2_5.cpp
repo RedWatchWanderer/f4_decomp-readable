@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include <new>
 #include <stddef.h>
+#include "shared/MovieDefRootNode.h"
 
 // @f4 0x1420b3590
 namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
@@ -3253,11 +3254,6 @@ bool Scaleform_List_IsNull_AS3(void* self, const void* p) {
 // @f4 0x1420b4530
 namespace ns_Scaleform_List_IsNull_MovieDefRootNode {
 // src: PC_PDB_2019 0x1420b4530
-
-struct MovieDefRootNode
-{
-    void* m_pValue; // 0x00
-};
 
 // A list node wrapper: the node it wraps sits just before the list object.
 class List

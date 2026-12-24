@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "shared/CapsuleShape.h"
+#include "shared/PointShape.h"
+#include "shared/SphereShape.h"
 
 // @f4 0x1409380e0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3 {
@@ -3565,12 +3568,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB(co
 
 // @f4 0x14098baa0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3583,13 +3580,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Po
 
 // @f4 0x14098bad0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3606,12 +3596,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Sp
 
 // @f4 0x14098bc40
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3624,13 +3608,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Poi
 
 // @f4 0x14098bc70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3647,14 +3624,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Sph
 
 // @f4 0x14098bcb0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3671,20 +3640,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
 
 // @f4 0x14098be30
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -3702,27 +3657,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
 
 // @f4 0x14098be70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -3739,12 +3673,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
 
 // @f4 0x14098c000
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3757,13 +3685,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Po
 
 // @f4 0x14098c030
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3780,12 +3701,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Sp
 
 // @f4 0x14098c320
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_AABB {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3798,12 +3713,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_A
 
 // @f4 0x14098c350
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Box {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3844,12 +3753,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_C
 
 // @f4 0x14098c3c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Cone {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4145,27 +4048,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 
 // @f4 0x14098d200
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -4454,12 +4336,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB(co
 
 // @f4 0x14098fc80
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4472,13 +4348,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Po
 
 // @f4 0x14098fcb0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4495,12 +4364,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Sp
 
 // @f4 0x14098fec0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4513,13 +4376,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Poi
 
 // @f4 0x14098fef0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4536,14 +4392,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Sph
 
 // @f4 0x14098ff30
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4653,20 +4501,6 @@ float SphereShape::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDis
 
 // @f4 0x140990190
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -4684,27 +4518,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule
 
 // @f4 0x1409901d0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -4721,12 +4534,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule
 
 // @f4 0x140990400
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4739,13 +4546,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_Po
 
 // @f4 0x140990430
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4845,12 +4645,6 @@ float CalculateDistanceDispatcher3<Point, SweptShape<Sphere> >::CalculateDistanc
 
 // @f4 0x140990890
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_AABB {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4863,12 +4657,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_A
 
 // @f4 0x1409908c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_Box {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4881,27 +4669,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_B
 
 // @f4 0x1409908f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -4918,12 +4685,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_C
 
 // @f4 0x140990930
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_Cone {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4978,27 +4739,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 
 // @f4 0x140990ad0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -5048,12 +4788,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB(con
 
 // @f4 0x14099cfc0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5066,13 +4800,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Poi
 
 // @f4 0x14099cff0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -5089,12 +4816,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Sph
 
 // @f4 0x14099d160
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5107,13 +4828,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Poin
 
 // @f4 0x14099d190
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -5157,20 +4871,6 @@ float ComputeSphereGap(const Sphere* a, const Sphere* b) {
 
 // @f4 0x14099d350
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -5188,27 +4888,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_
 
 // @f4 0x14099d390
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -5225,12 +4904,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_
 
 // @f4 0x14099d520
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Point {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5243,13 +4916,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Poi
 
 // @f4 0x14099d550
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -5317,12 +4983,6 @@ float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Sh
 
 // @f4 0x14099d840
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_AABB {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5335,12 +4995,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_AA
 
 // @f4 0x14099d870
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Box {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5353,27 +5007,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Bo
 
 // @f4 0x14099d8a0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -5390,12 +5023,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Ca
 
 // @f4 0x14099d8e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Cone {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5548,27 +5175,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_B
 
 // @f4 0x14099db60
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -5709,12 +5315,6 @@ float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape&
 
 // @f4 0x14099dcd0
 namespace ns_CombatMathUtilities_CalculateDistance_Point_AABB {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5727,12 +5327,6 @@ float CombatMathUtilities_CalculateDistance_Point_AABB(PointShape* other, const 
 
 // @f4 0x14099dd00
 namespace ns_CombatMathUtilities_CalculateDistance_Point_Box {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5745,27 +5339,6 @@ float CombatMathUtilities_CalculateDistance_Point_Box(PointShape* other, const v
 
 // @f4 0x14099dd30
 namespace ns_CombatMathUtilities_CalculateDistance_Point_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -5782,12 +5355,6 @@ float CombatMathUtilities_CalculateDistance_Point_Capsule(PointShape* other, Cap
 
 // @f4 0x14099dd70
 namespace ns_CombatMathUtilities_CalculateDistance_Point_Cone {
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5842,27 +5409,6 @@ float CombatMathUtilities_CalculateDistance_Sphere_Box(const SphereBound* sphere
 
 // @f4 0x14099ded0
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.

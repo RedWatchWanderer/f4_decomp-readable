@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/Factory.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1407985f0
 namespace ns_PathingRequestSafeStraightLine_ctor {
@@ -268,10 +270,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestSafeStrai
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestSafeStraightLine;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestSafeStraightLine;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -319,10 +317,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)
 {
@@ -352,10 +346,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)
 {
@@ -384,10 +374,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14285c3c0
 namespace ns_BSLight_InsertUnusedFence {
@@ -148,12 +149,6 @@ class NiCamera {
 
     char objectData[0x70];
     NiTransform m_kWorld;
-};
-
-class NiFrustum {
-  public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
 };
 
 namespace DirectX {

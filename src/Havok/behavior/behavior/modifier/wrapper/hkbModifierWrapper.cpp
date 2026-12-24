@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <new>
 #include <xmmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141ef0f80
 namespace ns_hkbModifierWrapper_ctor_hkbNodeType {
@@ -153,18 +154,8 @@ struct Object
     void* m58; // +0x58
 };
 
-
 extern unsigned char hkbModifierWrapper_vftable[];
 void hkbNode_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

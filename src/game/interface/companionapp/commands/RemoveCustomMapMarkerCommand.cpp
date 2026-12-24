@@ -3,21 +3,16 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1409f9ad0
 namespace ns_RemoveCustomMapMarkerCommand_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -37,13 +32,6 @@ bool RemoveCustomMapMarkerCommand_lambda_3917b636_operator_call(const RegistryKe
 
 // @f4 0x1409f9b20
 namespace ns_RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -65,10 +53,6 @@ bool RemoveCustomMapMarkerCommand_lambda_4b841932_operator_call(void* context, M
 // @f4 0x1409f9b70
 namespace ns_RemoveCustomMapMarkerCommand_ctor {
 extern char RemoveCustomMapMarkerCommand_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PipboyCommand_ctor(VtableObject* object);
 
@@ -118,17 +102,6 @@ void RemoveCustomMapMarkerCommand_DoExecute(Object* apThis)
 namespace ns_RemoveCustomMapMarkerCommand_lambda_ee239789_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -148,17 +121,6 @@ bool RemoveCustomMapMarkerCommand_lambda_ee239789_operator_call(const RegistryKe
 // @f4 0x1409f9ca0
 namespace ns_RemoveCustomMapMarkerCommand_lambda_988ef5b7_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -248,13 +210,6 @@ bool Visitor::RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call(Item* c
 
 // @f4 0x1409f9df0
 namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -407,17 +362,6 @@ void init_bhkConvert_vHk2BSScaleSC_RemoveCustomMapMarkerCommand()
 
 // @f4 0x142bc7500
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RemoveCustomMapMarkerCommand {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

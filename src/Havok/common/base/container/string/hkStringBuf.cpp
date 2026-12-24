@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include <atomic>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x14175b850
 namespace ns_hkStringBuf_ctor_char {
@@ -1780,12 +1781,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

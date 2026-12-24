@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1401c8f80
 namespace ns_BSAttachRefController_lambda_3763db3e_ctor {
@@ -246,11 +248,6 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
 
 // @f4 0x1401c9100
 namespace ns_BSAttachRefController_SetParent {
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct RefCounted2 {
     uint8_t unk00[0x28];
     volatile long refCount;
@@ -472,13 +469,6 @@ bool BSAttachRefController_lambda_ffe574b2_operator_call(const uint32_t& key, vo
 
 // @f4 0x1401c95b0
 namespace ns_BSAttachRefController_lambda_d0e237ef_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -499,13 +489,6 @@ bool BSAttachRefController_lambda_d0e237ef_operator_call(void* context, ManagedO
 
 // @f4 0x1401c9600
 namespace ns_BSAttachRefController_lambda_d0e237ef_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141988850
 namespace ns_hkaSkeletonMapperData_ctor {
@@ -276,12 +277,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData(ValueBuffer* buffer, Allocator* allocator)

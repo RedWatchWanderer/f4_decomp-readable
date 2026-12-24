@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <intrin.h>
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1417bf590
 namespace ns_hkMath_quadAsin_hkpConstraintDataUtils {
@@ -136,13 +137,6 @@ __m128 quadAcos(__m128 xx) {
 // @f4 0x1417c05a0
 namespace ns_hkpConstraintDataUtils_getLargestLinearImpulse {
 struct hkpConstraintRuntime;
-// src: Havok (hkpSolverResults; each constraint runtime starts with an array of them)
-class hkpSolverResults
-{
-public:
-    float m_impulseApplied;
-    float m_internalSolverData;
-};
 
 // src: Havok (hkpConstraintData::ConstraintType, the values used here)
 class hkpConstraintData

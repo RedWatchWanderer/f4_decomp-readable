@@ -19,6 +19,9 @@
 #include "BSTSingletonSDM.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/RefObj.h"
+#include "shared/VarType.h"
 
 // @f4 0x1412c8bb0
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -5383,13 +5386,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -5523,10 +5519,6 @@ struct FixedStr {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline ~SmartPtr() {
@@ -5543,8 +5535,6 @@ struct ScatterEntry {
     ScatterEntry* next;
     __forceinline ~ScatterEntry() { next = 0; }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;

@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclCollidable.h"
+#include "shared/hclRegularContactHandler.h"
 
 // @f4 0x14202de80
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -9,11 +11,6 @@ namespace ns_collectParticles_hclCapsuleShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection
 
 class hclCapsuleShape;
-
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
 
 struct hclSimClothData
 {
@@ -98,10 +95,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;
@@ -324,11 +317,6 @@ namespace ns_collectParticles_hclConvexGeometryShape {
 
 class hclConvexGeometryShape;
 
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
-
 struct hclSimClothData
 {
     struct ParticleData
@@ -412,10 +400,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;
@@ -753,10 +737,6 @@ public:
     }
 };
 
-class hclRegularContactHandler
-{
-};
-
 static size_t _g_ro_sink;
 
 // @f4-second-body
@@ -987,11 +967,6 @@ namespace ns_collectParticles_hclConvexPlanesShape {
 
 class hclConvexPlanesShape;
 
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
-
 struct hclSimClothData
 {
     struct ParticleData
@@ -1075,10 +1050,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;
@@ -1301,11 +1272,6 @@ namespace ns_collectParticles_hclPlaneShape {
 
 class hclPlaneShape;
 
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
-
 struct hclSimClothData
 {
     struct ParticleData
@@ -1389,10 +1355,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;
@@ -1615,11 +1577,6 @@ namespace ns_collectParticles_hclPointContactPlanesShape {
 
 class hclPointContactPlanesShape;
 
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
-
 struct hclSimClothData
 {
     struct ParticleData
@@ -1703,10 +1660,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;
@@ -1928,11 +1881,6 @@ namespace ns_collectParticles_hclSphereShape {
 
 class hclSphereShape;
 
-struct hclCollidable
-{
-    char m_pad[0x90];
-};
-
 struct hclSimClothData
 {
     struct ParticleData
@@ -2016,10 +1964,6 @@ public:
         , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
     {
     }
-};
-
-class hclRegularContactHandler
-{
 };
 
 static size_t _g_ro_sink;

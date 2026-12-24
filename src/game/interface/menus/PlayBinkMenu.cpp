@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "shared/ManagedObject.h"
+#include "shared/RegisteredObject.h"
 
 // @f4 0x140ba13b0
 namespace ns_PlayBinkMenu_dtor {
@@ -251,13 +253,6 @@ bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140ba1ac0
 namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -278,13 +273,6 @@ bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140ba1b10
 namespace ns_PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -705,7 +693,6 @@ void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(Object* object) {
 
 // @f4 0x140ba23a0
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;

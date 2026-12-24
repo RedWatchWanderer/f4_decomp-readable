@@ -5,6 +5,13 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/EntryManager.h"
+#include "shared/Factory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140792ff0
 namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor {
@@ -419,12 +426,6 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
 
 // @f4 0x140793660
 namespace ns_PathingRequestFlyAction_lambda_2feccaa0_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -439,12 +440,6 @@ bool PathingRequestFlyAction_lambda_2feccaa0_operator_call(uint32_t* key, uint64
 
 // @f4 0x1407936e0
 namespace ns_PathingRequestFlyAction_lambda_ec1ee69e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -463,11 +458,6 @@ namespace ns_PathingRequestFlyAction_lambda_64845043_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -491,13 +481,6 @@ bool PathingRequestFlyAction_lambda_64845043_operator_call(void* context, Entry*
 
 // @f4 0x1407937c0
 namespace ns_PathingRequestFlyAction_lambda_64845043_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -670,10 +653,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyAction;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyAction;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -752,10 +731,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(PolymorphicObject* object, uint32_t flags)
@@ -985,17 +960,6 @@ void init_autoRegisterPathingRequestFlyAction()
 
 // @f4 0x142bbe440
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyAction {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

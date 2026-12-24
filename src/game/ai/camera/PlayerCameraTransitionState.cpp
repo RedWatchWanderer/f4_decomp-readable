@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <float.h>
+#include "shared/RefCounted.h"
 
 // @f4 0x1412504e0
 namespace ns_PlayerCameraTransitionState_SetTargets {
@@ -164,11 +165,6 @@ struct Vec3 {
     float x;
     float y;
     float z;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Cls {

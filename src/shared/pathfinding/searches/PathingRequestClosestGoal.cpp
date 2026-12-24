@@ -6,6 +6,9 @@
 #include "BSScrapArray.h"
 #include <cstdint>
 #include <atomic>
+#include "shared/Factory.h"
+#include "shared/FixedString.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14078ef20
 namespace ns_PathingRequestClosestGoal_ctor {
@@ -405,10 +408,6 @@ namespace ns_AutoRegisterCreator_ctor_PathingRequestClosestGoal {
 extern const void* const AutoRegisterFactory_vftable_PathingRequestClosestGoal[];
 extern const void* const AutoRegisterCreator_vftable_PathingRequestClosestGoal[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -536,10 +535,6 @@ template AutoRegisterPathBuilderFactory<PathingRequestClosestGoal, PathingReques
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestClosestGoal;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosestGoal;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -903,10 +898,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)
 {
@@ -935,10 +926,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)
@@ -1001,10 +988,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosestGoal(PolymorphicObject* object, uint32_t flags)

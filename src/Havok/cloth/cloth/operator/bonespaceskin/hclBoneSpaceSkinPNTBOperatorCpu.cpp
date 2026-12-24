@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/Member38_Object.h"
+#include "shared/hkTimerCommand.h"
 
 // @f4 0x141e74890
 namespace ns_hclBoneSpaceSkinPNTBOperator_ctor_hclBoneSpaceSkinPNTBOperatorCpu {
@@ -85,11 +87,6 @@ unsigned char* hclBoneSpaceSkinPNTBOperator_spuSupported(const void* context, un
 // @f4 0x141e749e0
 namespace ns_hclBoneSpaceSkinPNTBOperator_getBufferUsage {
 struct Object;
-
-struct Member38_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -11155,11 +11152,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -11372,11 +11364,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {
@@ -11593,11 +11580,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -11810,11 +11792,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {
@@ -12031,11 +12008,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -12248,11 +12220,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {
@@ -12469,11 +12436,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -12686,11 +12648,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {
@@ -12907,11 +12864,6 @@ struct hkMonitorStream {
     uint8_t* m_capacityMinus16;   // +0x18
 };
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
-};
-
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -13124,11 +13076,6 @@ struct hkMonitorStream {
     uint8_t* m_end;               // +0x08
     uint8_t unk10[8];
     uint8_t* m_capacityMinus16;   // +0x18
-};
-
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    uint32_t m_time0;
 };
 
 struct hkMemoryAllocator {

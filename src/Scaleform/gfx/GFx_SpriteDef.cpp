@@ -4,15 +4,13 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <new>
+#include "shared/ArrayData.h"
+#include "shared/Member38_Object.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142314030
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3949,11 +3947,6 @@ uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(ByteStreamReader* reader
 namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef {
 struct Object;
 
-struct Member38_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x30];
@@ -4309,13 +4302,6 @@ void Scaleform::GFx::TimelineSnapshot::Remove(int depth)  // src: PC_PDB_2019 0x
 
 // @f4 0x142317110
 namespace ns_Scaleform_ArrayBase_RemoveAt_TimelineSnapshot {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();

@@ -10,6 +10,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
 #include <new>
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14078ce40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -135,11 +136,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
     int iEdgeIndex;
 };
 
-struct INavmeshSearchFilterSet
-{
-    virtual ~INavmeshSearchFilterSet();
-};
-
 namespace BSPathManagerUtils
 {
     bool QIsTaskletThread();
@@ -211,7 +207,6 @@ public:
         }
         return pNode;
     }
-
 
     uint64_t unk08;
     uint64_t unk10;

@@ -9,6 +9,8 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "havok_base.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1415007d0
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
@@ -2503,12 +2505,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -2609,12 +2605,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -2644,12 +2634,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -2677,12 +2661,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -2808,12 +2786,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3054,12 +3026,6 @@ public:
     mutable unsigned short m_externalCount; // 08
     mutable short m_memSize;                // 0a
     mutable int m_count;                    // 0c
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 class hkDataClassImpl : public hkDataRefCounted
@@ -3463,11 +3429,6 @@ void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
 
 // @f4 0x1415046e0
 namespace ns_hkDataObject_getHandle {
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 class hkDataObjectImpl {
 public:
     virtual void dummy0();

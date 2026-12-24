@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <type_traits>
 #include <stdarg.h>
+#include "shared/AbsoluteIndex.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/SlotInfo.h"
 
 // @f4 0x1420a6ed0
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
@@ -4047,16 +4050,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_Traits_GetNamespace(Object* apArg1)
 
 // @f4 0x1420a8ec0
 namespace ns_Scaleform_GFx_AS3_Value_GetNamespace {
-// Scaleform_GFx_AS3_Value_GetNamespace: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_GFx_AS3_Value_GetNamespace(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -8028,23 +8021,10 @@ namespace ns_Scaleform_GFx_AS3_Slots_GetSlotInfo {
 // Scaleform::GFx::AS3::Slots::GetSlotInfo, from Src/GFx/AS3/AS3_Traits.h (public GFx 4.3.28).
 struct ASStringNode;
 
-struct SlotInfo {
-    char pad_0x28[0x28];
-};
-
 struct SlotPair {
     ASStringNode* Key;
     long long Prev;
     SlotInfo Value;
-};
-
-struct AbsoluteIndex {
-    long long Index;
-    unsigned int Get() const { return static_cast<unsigned int>(Index); }
-    bool operator<(unsigned long long other) const
-    {
-        return Index < 0 ? true : static_cast<unsigned long long>(Index) < other;
-    }
 };
 
 template<class T>
@@ -8088,21 +8068,10 @@ namespace ns_Scaleform_GFx_AS3_Traits_GetSlotInfo {
 
 struct GASRefCountBase { char pad_0x28[0x28]; };
 
-struct SlotInfo { char pad_0x28[0x28]; };
-
 struct SlotPair {
     void* Key;
     long long Prev;
     SlotInfo Value;
-};
-
-struct AbsoluteIndex {
-    long long Index;
-    unsigned int Get() const { return static_cast<unsigned int>(Index); }
-    bool operator<(unsigned long long other) const
-    {
-        return Index < 0 ? true : static_cast<unsigned long long>(Index) < other;
-    }
 };
 
 template<class T>
@@ -8156,10 +8125,6 @@ struct ASString {
     ASStringNode* pNode;
 
     explicit ASString(ASStringNode* node) : pNode(node) { node->AddRef(); }
-};
-
-struct SlotInfo {
-    char pad_0x28[0x28];
 };
 
 struct SlotPair {
@@ -8219,21 +8184,10 @@ namespace ns_Scaleform_GFx_AS3_Slots_GetSlotNameNode {
 
 struct ASStringNode;
 
-struct SlotInfo { char pad_0x28[0x28]; };
-
 struct SlotPair {
     ASStringNode* Key;
     long long Prev;
     SlotInfo Value;
-};
-
-struct AbsoluteIndex {
-    long long Index;
-    unsigned int Get() const { return static_cast<unsigned int>(Index); }
-    bool operator<(unsigned long long other) const
-    {
-        return Index < 0 ? true : static_cast<unsigned long long>(Index) < other;
-    }
 };
 
 template<class T>
@@ -9159,16 +9113,6 @@ void* Scaleform_GFx_AS3_Traits_GetStringManager(Outer* obj)
 
 // @f4 0x1420ad5e0
 namespace ns_Scaleform_GFx_AS3_VM_GetStringManager {
-// Scaleform_GFx_AS3_VM_GetStringManager: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_GFx_AS3_VM_GetStringManager(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -9177,16 +9121,6 @@ uint64_t Scaleform_GFx_AS3_VM_GetStringManager(Scaleform_ArrayDataBase_GetCapaci
 
 // @f4 0x1420ad5f0
 namespace ns_Scaleform_GFx_AS3_Value_GetStringNode {
-// Scaleform_GFx_AS3_Value_GetStringNode: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_GFx_AS3_Value_GetStringNode(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -9513,16 +9447,6 @@ void* Scaleform_GFx_AS3_MovieRoot_GetTextAllocator(Object* self)
 
 // @f4 0x1420adb80
 namespace ns_Scaleform_Render_Image_GetTexture {
-// Scaleform_Render_Image_GetTexture: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_Render_Image_GetTexture(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -9741,16 +9665,6 @@ struct Scaleform::GFx::AS3::ThunkInfo const & Scaleform::GFx::AS3::Value::VU::Ge
 
 // @f4 0x1420adc00
 namespace ns_Scaleform_GFx_AS3_Value_GetThunkFunct {
-// Scaleform_GFx_AS3_Value_GetThunkFunct: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_GFx_AS3_Value_GetThunkFunct(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

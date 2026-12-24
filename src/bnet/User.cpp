@@ -2,14 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/TwoPointers.h"
 
 // @f4 0x1425df270
 namespace ns_bnet_User_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* bnet_User_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;

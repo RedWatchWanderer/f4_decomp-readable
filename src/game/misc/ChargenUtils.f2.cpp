@@ -10,6 +10,8 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cacea0
 namespace ns_BGSChargenUtils_ConvertTriangleCoordToWeight {
@@ -231,11 +233,6 @@ struct BSTScatterTableDefaultHashPolicy<const BSFixedString&>
         BSCRC32::GenerateCRC(uiCRC, reinterpret_cast<unsigned __int64>(aKey.pData), 0);
         return uiCRC;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
@@ -610,7 +607,6 @@ void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 extern void BSTScatterTableBase_Rehash_BSFixedString_float(void *);
 inline unsigned __int64 KeyValue(const BGSCharacterMorph::Group *group) { return (unsigned __int64)group; }
 inline unsigned __int64 KeyValue(const BSFixedString &key) { return (unsigned __int64)key.pData; }
-struct NoOpPreviousValueFunctor {};
 template <class K, class V> struct ScatterKernel {
     struct Entry {
         K key;

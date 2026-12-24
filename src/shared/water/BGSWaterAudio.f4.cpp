@@ -5,6 +5,8 @@
 #include <string.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x1407d3210
 namespace ns_BGSWaterAudio_dtor {
@@ -311,12 +313,6 @@ public:
     virtual ~BSISoundDescriptor();
 };
 
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-};
-
 class BSSoundHandle
 {
 public:
@@ -469,13 +465,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include <stdint.h>
+#include "shared/BSIMusicType.h"
 
 // @f4 0x1410855d0
 namespace ns_CombatManager_CheckExplosionAttack {
@@ -82,11 +83,6 @@ bool CombatManager::CheckExplosionAttack(Actor* apAttacker, BGSExplosion* apExpl
 
 // @f4 0x1410856b0
 namespace ns_CombatManager_UpdateCombatMusic {
-class BSIMusicType {
-public:
-    virtual ~BSIMusicType();
-};
-
 class BGSMusicType : public TESForm, public BSIMusicType {};
 
 extern BGSMusicType *BGSAudio_QBattleMusic();

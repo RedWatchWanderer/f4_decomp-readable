@@ -10,15 +10,27 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/BGSMovableStatic.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x140598410
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,15 +53,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -92,14 +95,6 @@ public:
 
     uint8_t pad000[0x2b8];
     uint32_t m_chunkSize;   // 2b8
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);            // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 class TESForm;
@@ -902,12 +897,6 @@ void DialogueAction::BGSSceneActionDialogue_lambda_2633b694_operator_call(BSFixe
 
 // @f4 0x14059a6f0
 namespace ns_BGSSceneActionDialogue_lambda_7a3e9d57_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -948,15 +937,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -975,13 +955,6 @@ bool BGSSceneActionDialogue_lambda_4a20d651_operator_call(void* unused, Record**
 
 // @f4 0x14059a850
 namespace ns_BGSSceneActionDialogue_lambda_4a20d651_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1028,18 +1001,6 @@ bool BGSSceneActionDialogue_lambda_90ad7b1c_helper_func_cdecl(void* const& item)
 
 // @f4 0x14059a960
 namespace ns_BGSSceneActionDialogue_lambda_eb77ba5f_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1068,12 +1029,6 @@ int BGSSceneActionDialogue_lambda_73eded0c_operator_call(void* apArg1)
 
 // @f4 0x14059a9e0
 namespace ns_BGSSceneActionDialogue_lambda_7955090d_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1118,21 +1073,6 @@ void BSInputEnableManager_AllocateNewLayer_lambda_2633b694(void* a, void* b, voi
 
 // @f4 0x14059aa50
 namespace ns_BSTScatterTableBase_KillTable_BGSSceneActionDialogue {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1173,19 +1113,6 @@ void BSTScatterTableBase_KillTable_BGSSceneActionDialogue(PoolOwner* owner, void
 
 // @f4 0x14059ab10
 namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1261,14 +1188,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA
 
 // @f4 0x14059ac80
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionDialogue_FOVDATA_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSceneActionDialogue(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1368,10 +1287,6 @@ extern char BSInputEnableManager_DebugNameFunctor_lambda_2633b694_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_2633b694(PolymorphicObject* object, uint32_t flags)
@@ -1693,13 +1608,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionDialogue()
 
 // @f4 0x14059b250
 namespace ns_BGSSceneActionDialogue_QUseSubtype {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
 uint8_t BGSSceneActionDialogue_QUseSubtype(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
@@ -1814,22 +1722,6 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
 
 // @f4 0x14059b390
 namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1899,11 +1791,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1917,12 +1804,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)

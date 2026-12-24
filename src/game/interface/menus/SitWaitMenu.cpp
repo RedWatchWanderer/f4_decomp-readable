@@ -5,6 +5,11 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "shared/AllocatorStub.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1412afc60
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
@@ -25,11 +30,6 @@ namespace ns_SitWaitMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -143,12 +143,6 @@ void SitWaitMenu_OnMenuStackChanged(char* arg0)
 // @f4 0x1412afff0
 namespace ns_SitWaitMenu_ProcessMessage {
 struct InputLayer;
-
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
 
 // Message delivered to a menu.
 struct UIMessage
@@ -389,12 +383,6 @@ void SitWaitMenu_UpdateSitWaitVisibilityAndInputContext(Target* p) {
 
 // @f4 0x1412b0400
 namespace ns_SitWaitMenu_lambda_2b934b1a_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -500,11 +488,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -526,13 +509,6 @@ bool SitWaitMenu_lambda_943e8778_operator_call(void* context, Entry** item)
 
 // @f4 0x1412b0750
 namespace ns_SitWaitMenu_lambda_943e8778_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -578,13 +554,6 @@ bool SitWaitMenu_lambda_b71f9a50_operator_call(void* unused, RefTarget** targetR
 
 // @f4 0x1412b0800
 namespace ns_SitWaitMenu_lambda_b71f9a50_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -680,23 +649,6 @@ Registration* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_ctor(Registration* re
 // @f4 0x1412b0970
 namespace ns_SitWaitMenu_scalar_deleting_dtor {
 extern "C" void SitWaitMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

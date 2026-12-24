@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141ec3320
 namespace ns_hclCollidable_createCopy {
@@ -177,15 +178,6 @@ struct Object2
 extern unsigned char hclCollidable_vftable[];
 void hkStringPtr_ctor(void*);
 void hkStringPtr_operator_assign(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkAddReference(void* p)
 {

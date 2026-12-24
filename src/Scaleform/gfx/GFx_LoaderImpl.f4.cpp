@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "shared/MemoryHeap.h"
 
 // @f4 0x14212a620
 namespace ns_Scaleform_GFx_LoaderImpl_ctor {
@@ -4054,24 +4055,6 @@ namespace ns_Scaleform_GFx_LoaderImpl_UnRegisterLoadProcess {
 typedef struct _CRITICAL_SECTION_X { void* opaque[5]; } CRITICAL_SECTION_X;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_X*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_X*);
-
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

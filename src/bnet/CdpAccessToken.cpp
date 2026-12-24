@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
+#include "shared/SmallBufferArray.h"
 
 // @f4 0x1425df530
 namespace ns_bnet_CdpAccessToken_dtor {
@@ -102,15 +103,6 @@ BnetStringHolder::BnetStringHolder(const BnetStringHolder& arOther)
 
 // @f4 0x1426bf320
 namespace ns_bnet_CdpAccessToken_operator_assign {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_1800_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 

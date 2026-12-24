@@ -9,6 +9,10 @@
 #include <string.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x141336910
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
@@ -1499,10 +1503,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1853,10 +1853,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2202,11 +2198,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -2250,15 +2241,6 @@ public:
     unsigned int uiFree;        // 0x08
     unsigned int uiGood;        // 0x0c
     Entry* pSentinel;           // 0x10
-};
-
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor keeps the iterator in its home slot through the optimizer, as the game's code does (the remove
-// path keeps its null test of the current entry)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class Traits>
@@ -3200,13 +3182,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSTScatterTable building blocks)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3217,10 +3192,6 @@ struct BSTScatterTableEntry
     Key key;
     Value value;
     BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits
@@ -3266,7 +3237,6 @@ namespace BSScript
 class Object;
 }
 typedef BSTSmartPointer<BSScript::Object> ObjectPtr;
-
 
 namespace GameScript
 {

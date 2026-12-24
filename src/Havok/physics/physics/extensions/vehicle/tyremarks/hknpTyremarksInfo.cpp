@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x141f94670
 namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo {
@@ -340,11 +341,6 @@ void hkArrayBase_hknpTyremarkPoint_pushBack(EntryArray* array, hkMemoryAllocator
 
 // @f4 0x141f94f20
 namespace ns_hkArrayBase_hknpTyremarksWheel_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

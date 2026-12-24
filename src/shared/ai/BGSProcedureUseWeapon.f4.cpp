@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140711700
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
@@ -18,7 +19,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -78,11 +78,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

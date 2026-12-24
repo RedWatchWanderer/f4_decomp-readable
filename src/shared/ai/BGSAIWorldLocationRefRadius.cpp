@@ -8,6 +8,10 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14000b220
 namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor {
@@ -683,11 +687,6 @@ struct Cls {
     void* unk_b8;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void* BGSAIWorldLocationRefRadius_GetParentCell(Cls* self)
 {
     void* result = nullptr;
@@ -946,11 +945,6 @@ struct Cls {
     uint8_t unk08[0x18];
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(Cls* self)
 {
     void* result = nullptr;
@@ -1006,11 +1000,6 @@ struct Member10_Object
 struct Member14_Object
 {
 	char data[0x4];
-};
-
-struct Member18_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1332,12 +1321,6 @@ public:
     T* m_pObject;
 };
 
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-};
-
 class BGSAIWorldLocation : public IAIWorldLocation {};
 template <class T, class Base> class BGSTypedItem : public Base {};
 
@@ -1430,13 +1413,6 @@ bool BGSAIWorldLocationRefRadius_lambda_8c96de9a_operator_call(const uint32_t& k
 
 // @f4 0x14000c250
 namespace ns_BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1457,13 +1433,6 @@ bool BGSAIWorldLocationRefRadius_lambda_d3b3fbed_operator_call(void* context, Ma
 
 // @f4 0x14000c2a0
 namespace ns_BGSAIWorldLocationRefRadius_lambda_d3b3fbed_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

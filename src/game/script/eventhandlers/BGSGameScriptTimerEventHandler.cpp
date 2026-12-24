@@ -13,6 +13,12 @@
 #include <wchar.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefObj.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x14146c770
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -29,13 +35,6 @@ bool BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call(unsigned int* 
 
 // @f4 0x14146c7c0
 namespace ns_BGSGameScriptTimerEventHandler_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2568,12 +2567,6 @@ void FormatLabel(void*** a, void* dst) {
 
 // @f4 0x141470480
 namespace ns_BGSGameScriptTimerEventHandler_lambda_8c989522_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2634,13 +2627,6 @@ bool BGSGameScriptTimerEventHandler_lambda_7878732c_helper_func_cdecl(void* apAr
 
 // @f4 0x141470600
 namespace ns_BGSGameScriptTimerEventHandler_lambda_e3e7217e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2661,13 +2647,6 @@ bool BGSGameScriptTimerEventHandler_lambda_e3e7217e_operator_call(void* context,
 
 // @f4 0x141470650
 namespace ns_BGSGameScriptTimerEventHandler_lambda_e3e7217e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4891,12 +4870,6 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x141471e40
 namespace ns_BSTBinaryHeap_ctor_BSTSmartPointer {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -4997,12 +4970,6 @@ EntryArray* BSTPriorityQueue_ctor_WaitingTimer(EntryArray* array, uint32_t capac
 
 // @f4 0x141471fc0
 namespace ns_BSTPriorityQueue_ctor_BSTSmartPointer {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -6900,16 +6867,6 @@ BSFixedString* ReadCachedScriptErrorMessage(CachedScriptErrorMessage* message, B
 
 // @f4 0x1414736e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -6977,16 +6934,6 @@ void CachedLambdaErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_5
 
 // @f4 0x1414737e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7014,16 +6961,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_GetErrorMsg(Messa
 
 // @f4 0x141473860
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e5af306_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7106,16 +7043,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_914ba33a_GetErrorMsg(Cache
 
 // @f4 0x1414739b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7143,16 +7070,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_92d8ddaf_GetErrorMsg(Messa
 
 // @f4 0x141473a30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9bb0063a_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7219,16 +7136,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_GetErrorMsg(Cached
 
 // @f4 0x141473b30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad594db7_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7312,16 +7219,6 @@ void CachedErrorMessageImpl::GetErrorMsg(LocalBSFixedString* arMessage) const {
 
 // @f4 0x141473c80
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f81463f1_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -8212,10 +8109,6 @@ void BSTArray_RemoveFast_TimerEventHandler(WaitingTimerArray* arr, uint32_t aiIn
 
 // @f4 0x141474650
 namespace ns_BSTArray_RemoveFast_ScriptTimer {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct Arr {
     RefObj** data;
     uint32_t capacity;

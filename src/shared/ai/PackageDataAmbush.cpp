@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x14071fa20
 namespace ns_TESAmbushPackageData_ctor {
@@ -90,7 +91,6 @@ namespace ns_TESAmbushPackageData_Compare {
 // only one has data at +8, or when PackageLocation_Compare says the two differ.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // The object at +8 of an ambush package data (its type is not named by an allowed source)
@@ -98,13 +98,6 @@ class AmbushPackageData008
 {
 public:
     bool PackageLocation_Compare(const AmbushPackageData008* other) const;   // whether the two differ
-};
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: RTTI (TESAmbushPackageData; TESPackageData first); its field is named by its offset

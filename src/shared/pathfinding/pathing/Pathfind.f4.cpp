@@ -26,6 +26,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSPathingLocation.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -1695,11 +1696,6 @@ public:
     BSIntrusiveRefCounted refCount;     // 0x08
 };
 
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
-
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 };
 
@@ -1879,10 +1875,6 @@ class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
     long *refs() { return reinterpret_cast<long *>(&uiRefCount); }
-};
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
@@ -3100,13 +3092,6 @@ public:
     virtual ~BSNavmesh();
 };
 
-// src: PC_PDB_2019 (TESChildCell)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
 // src: PC_PDB_2019 (NavMesh: TESForm, TESChildCell at 0x20, BSNavmesh at 0x28)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
@@ -3744,12 +3729,6 @@ public:
     char pad18[0x8];
 };
 
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
 class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
@@ -3851,11 +3830,6 @@ public:
     long DecRefCount() { return _InterlockedDecrement(&uiRefCount); }
 
     volatile long uiRefCount;
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {

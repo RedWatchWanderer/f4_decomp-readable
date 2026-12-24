@@ -8,6 +8,7 @@
 #include <cstring>
 #include <new>
 #include <assert.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x1425e9030
 namespace ns_bnet_ConfigurationEntryFloat_ctor {
@@ -52,7 +53,6 @@ bnet::ConfigurationEntryFloat::ConfigurationEntryFloat(
 
 // @f4 0x1425e9680
 namespace ns_bnet_ConfigurationEntryFloat_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char bnet_ConfigurationEntry_vftable[];
 void bnet_impl_OneToManyObservable_bnet_ConfigurationEntry_dtor(DispatchObject* self);
 

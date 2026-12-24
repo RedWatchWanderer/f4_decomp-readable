@@ -5,6 +5,8 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorEventSink.h"
 
 // @f4 0x1411c0b20
 namespace ns_CombatBehaviorAttackFromCover_Enter {
@@ -541,11 +543,6 @@ public:
     bool bAttackLocationInvalid;                                       // +0x22
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -560,11 +557,6 @@ public:
 template <class TContext>
 class CombatBehaviorContextAction
     : public CombatBehaviorContextChild<TContext, CombatBehaviorAction>
-{
-};
-
-template <class TClass, class TEvent>
-class CombatBehaviorEventSink
 {
 };
 

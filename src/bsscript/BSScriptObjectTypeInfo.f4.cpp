@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSScrapArray.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1426f45d0
 namespace ns_BSScript_ObjectTypeInfo_ConstructObjectMemberVars {
@@ -781,21 +782,6 @@ public:
     BSFixedString(const BSFixedString& arSource);
 
     void* pData;
-};
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
 };
 
 template <class T, class Allocator>

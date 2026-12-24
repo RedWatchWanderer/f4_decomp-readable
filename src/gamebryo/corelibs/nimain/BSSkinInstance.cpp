@@ -17,6 +17,10 @@
 #include <DirectXMath.h>
 #include <stddef.h>
 #include <new>
+#include "shared/Member20_Object.h"
+#include "shared/OwnedRef.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x141bb25f0
 namespace ns_BSSkin_BoneData_LoadBinary {
@@ -2873,21 +2877,6 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b(ElementLis
 
 // @f4 0x141bb4730
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSSkinInstance_lambda_19fcde81_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -3001,11 +2990,6 @@ struct Object;
 struct Member10_Object
 {
 	char data[0x10];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -3158,13 +3142,6 @@ void BSSkin_Instance_operator_delete(void* block)
 
 // @f4 0x141bb4c10
 namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

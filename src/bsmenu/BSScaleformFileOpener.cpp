@@ -13,6 +13,13 @@
 #include "MemoryManager.h"
 #include <stdarg.h>
 #include "BSTArray.h"
+#include "shared/Ctrl.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryNode.h"
+#include "shared/SlotBlock.h"
+#include "shared/StreamRequest.h"
+#include "shared/StreamRequestKey.h"
+#include "shared/VolInt.h"
 
 // @f4 0x142114650
 namespace ns_BSScaleformFileOpener_ctor {
@@ -43,7 +50,6 @@ extern "C" Cls* BSScaleformFileOpener_ctor(Cls* self)
 
 // @f4 0x142114690
 namespace ns_BSScaleformFileOpener_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(DispatchObject* self);
 
@@ -2056,10 +2062,6 @@ void BSResource_REntryCache_dtor_ScaleformFile(Object* apArg1)
 
 // @f4 0x1421168b0
 namespace ns_BSResource_RHandleType_dtor_ScaleformFile {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
 
@@ -2873,25 +2875,16 @@ uint64_t BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t argument1,int64_
 
 // @f4 0x142117180
 namespace ns_BSResource_REntryCache_AcquireIfExist_ScaleformFile {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2920,7 +2913,6 @@ struct Lock {
     // src: PC_PDB_2019 0x142117180
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3059,16 +3051,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -3364,10 +3346,6 @@ void EntryDBBaseStandIn::BSResource_EntryDBBase_CallFactoryCreate_ScaleformFile(
 
 // @f4 0x1421175b0
 namespace ns_BSResource_EntryDBBase_CancelEntry_ScaleformFile {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
 
@@ -3580,12 +3558,6 @@ namespace ns_BSTObjectArena_ClearFront_ScaleformFile {
 // BSTObjectArena_ClearFront_ScaleformFile: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -5068,10 +5040,6 @@ int Scaleform_MemoryFile_Read(Object* self, void* src, int count)
 
 // @f4 0x142119210
 namespace ns_BSResource_EntryDBBase_Release_ScaleformFile {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
 
@@ -5112,10 +5080,6 @@ void EntryDBBase::Release(EntryNode* apEntry) {
 
 // @f4 0x142119260
 namespace ns_BSResource_RHandleType_Release_ScaleformFile {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_ScaleformFile(void* apQueue, EntryNode* apEntry);
 
@@ -5951,27 +5915,8 @@ namespace ns_BSResource_Streamer_ScheduleRequest_ScaleformFile {
 // src: PC_PDB_2019 0x1400f31f0
 // src: public symbol name, PC_PDB_2019 0x1400f31f0
 
-struct StreamRequest
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_ScaleformFile;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey
-{
-    StreamRequest* pReq;
-
-    StreamRequestKey(StreamRequest* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
 
 // BSTIntrusiveRBTree::Insert
 void BSTIntrusiveRBTree_Insert_ScaleformFile(StreamRequest*& aprRoot, StreamRequest* apNode, StreamRequest*& aprCurr);

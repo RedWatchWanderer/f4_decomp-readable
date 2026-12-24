@@ -1,5 +1,7 @@
 // Functions of bsdevices/BSGamepadDevice in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
 
 // @f4 0x141b2e1e0
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
@@ -127,21 +129,6 @@ float BSGamepadDevice_FLerp01(float start, float end, float value)
 
 // @f4 0x141b2e600
 namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;

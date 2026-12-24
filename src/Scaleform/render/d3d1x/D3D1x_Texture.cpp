@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <d3d11.h>
+#include "shared/ArrData.h"
 
 // @f4 0x142142490
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
@@ -3383,12 +3384,6 @@ void ViewData::Resize(size_t newSize) {
 
 // @f4 0x142144f30
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11Resource {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3405,12 +3400,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x142144f90
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ID3D11View {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ID3D11View(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

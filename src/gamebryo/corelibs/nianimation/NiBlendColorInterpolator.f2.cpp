@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c31b00
 namespace ns_NiBlendColorInterpolator_LoadBinary {
@@ -119,16 +120,6 @@ namespace ns_NiBlendColorInterpolator_StoreSingleValue {
 // src: PC_PDB_2019 0x141c31e80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 class NiObjectNET;
-
-// src: PDB 1.10.155 (members)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // NiInterpolator::INVALID_COLORA and NiBlendInterpolator::INVALID_TIME (src: PDB 1.10.155), static members the
 // shared map does not name

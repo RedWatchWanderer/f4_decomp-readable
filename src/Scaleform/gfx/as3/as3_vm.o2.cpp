@@ -5,6 +5,18 @@
 #include <string.h>
 #include <intrin.h>
 #include <type_traits>
+#include "shared/AllocatorStub.h"
+#include "shared/CountedHandle.h"
+#include "shared/CountedObject.h"
+#include "shared/GMemoryHeap.h"
+#include "shared/Member10_Object.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ObjectData.h"
+#include "shared/ObjectSlot.h"
+#include "shared/RefCounted.h"
+#include "shared/StringView.h"
+#include "shared/TwoPointers.h"
+#include "shared/WeakProxy.h"
 
 // @f4 0x142063570
 namespace ns_Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All_2 {
@@ -977,11 +989,6 @@ PairB220* Scaleform_StringDataPtr_ctor_uint64(PairB220* self, void* first, void*
 
 // @f4 0x142063970
 namespace ns_Scaleform_StringDataPtr_ctor_AS3_All_2 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_StringDataPtr_ctor_AS3_All_2(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -2845,12 +2852,6 @@ void Scaleform_GFx_AS3_AbcMultinameHash_dtor(void* apArg1)
 namespace ns_Scaleform_Array_dtor_AS3 {
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void* first, void* second);
 
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
-
 struct VirtualObject
 {
     virtual void unknown000();
@@ -2927,12 +2928,6 @@ void Scaleform_ArrayBase_dtor_AmpMovieObjectDesc(ObjectArray* object)
 
 // @f4 0x1420664f0
 namespace ns_Scaleform_ArrayBase_dtor_InteractiveObject_323 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -2985,12 +2980,6 @@ extern "C" void Scaleform_ArrayBase_dtor_Multiname(Container* self)
 // @f4 0x142066700
 namespace ns_Scaleform_ArrayBase_dtor_AS3_Value_AllocatorGH {
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void* first, void* second);
-
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
 
 struct VirtualObject
 {
@@ -3162,12 +3151,6 @@ void Scaleform_ArrayBase_dtor_AS3_Value_AllocatorDH(void** apThis)
 namespace ns_Scaleform_ArrayCPP_dtor_Value {
 void Scaleform_ConstructorCPP_Scaleform_GFx_Value_DestructArray(void* first, void* second);
 
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
-
 struct VirtualObject
 {
     virtual void unknown000();
@@ -3227,12 +3210,6 @@ void Scaleform_ArrayDH_dtor_AS3(void** apThis)
 
 // @f4 0x142066c80
 namespace ns_Scaleform_ArrayData_dtor_AmpMovieObjectDesc {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -3257,12 +3234,6 @@ void Scaleform_ArrayData_dtor_AmpMovieObjectDesc(GArray* self) {
 
 // @f4 0x142066ce0
 namespace ns_Scaleform_ArrayData_dtor_InteractiveObject_323 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -3315,12 +3286,6 @@ extern "C" void Scaleform_ArrayData_dtor_Multiname(Container* self)
 // @f4 0x142066ef0
 namespace ns_Scaleform_ArrayData_dtor_AS3_Value_AllocatorGH {
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void* first, void* second);
-
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
 
 struct VirtualObject
 {
@@ -3411,12 +3376,6 @@ void Scaleform_ArrayData_dtor_AS3_331(void** apThis)
 // @f4 0x142066f90
 namespace ns_Scaleform_ArrayData_dtor_Value_AllocatorGH_CPP {
 void Scaleform_ConstructorCPP_Scaleform_GFx_Value_DestructArray(void* first, void* second);
-
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
 
 struct VirtualObject
 {
@@ -3836,12 +3795,6 @@ void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(EntryArray* array)
 
 // @f4 0x142067570
 namespace ns_Scaleform_ArrayDataBase_dtor_AmpMovieObjectDesc {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -3866,12 +3819,6 @@ void Scaleform_ArrayDataBase_dtor_AmpMovieObjectDesc(GArray* self) {
 
 // @f4 0x1420675d0
 namespace ns_Scaleform_ArrayDataBase_dtor_InteractiveObject_323 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -4341,12 +4288,6 @@ void Scaleform_ArrayDataBase_dtor_Value_AllocatorDH(void** apThis)
 namespace ns_Scaleform_ArrayDataBase_dtor_Value_AllocatorGH {
 void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void* first, void* second);
 
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
-
 struct VirtualObject
 {
     virtual void unknown000();
@@ -4437,12 +4378,6 @@ void Scaleform_ArrayDataBase_dtor_Value_331(void** apThis)
 namespace ns_Scaleform_ArrayDataBase_dtor_Value_AllocatorGH_CPP {
 void Scaleform_ConstructorCPP_Scaleform_GFx_Value_DestructArray(void* first, void* second);
 
-struct ObjectData
-{
-    void* unknown000;
-    void* unknown008;
-};
-
 struct VirtualObject
 {
     virtual void unknown000();
@@ -4502,12 +4437,6 @@ void Scaleform_ArrayDataDH_dtor_AS3(void** apThis)
 
 // @f4 0x142067ef0
 namespace ns_Scaleform_ArrayLH_dtor_AmpMovieObjectDesc {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -4532,12 +4461,6 @@ void Scaleform_ArrayLH_dtor_AmpMovieObjectDesc(GArray* self) {
 
 // @f4 0x142067f50
 namespace ns_Scaleform_ArrayLH_dtor_InteractiveObject_323 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -6884,24 +6807,6 @@ template HashSetBase<
 
 // @f4 0x1420697c0
 namespace ns_Scaleform_HashSetBase_dtor_ASStringNode_ASStringNodePtrHashFunc {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -8164,11 +8069,6 @@ struct Cls {
     uint64_t unk10;
     void** unk18;
     uint64_t unk20;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void Scaleform_AmpMovieObjectDesc_dtor(Cls* self)
@@ -11310,10 +11210,6 @@ struct MemoryHeap {
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct WeakProxy {
-    int32_t refCount;
-};
-
 // A script value: the low five bits of flags give its kind, bit 9 marks a weak reference.
 struct ScriptValue {
     uint32_t flags;
@@ -11382,11 +11278,6 @@ public:
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// A weak reference's shared proxy.  src: modding community (Scaleform WeakProxy)
-struct WeakProxy {
-    int32_t refCount;
-};
 
 // A script value: kind in the low five bits, weak flag at bit 9.  src: modding community (Scaleform AS3 Value)
 struct ScriptValue;
@@ -11465,11 +11356,6 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// A weak reference's shared proxy.  src: modding community (Scaleform WeakProxy)
-struct WeakProxy {
-    int32_t refCount;
-};
-
 // A script value: kind in the low five bits, weak flag at bit 9.  src: modding community (Scaleform AS3 Value)
 struct ScriptValue;
 
@@ -11546,11 +11432,6 @@ public:
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// A weak reference's shared proxy.  src: modding community (Scaleform WeakProxy)
-struct WeakProxy {
-    int32_t refCount;
-};
 
 // A script value: kind in the low five bits, weak flag at bit 9.  src: modding community (Scaleform AS3 Value)
 struct ScriptValue;
@@ -13065,11 +12946,6 @@ public:
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// What a weakly held value points at: a count of holders comes first.
-struct WeakProxy {
-    int32_t refCount;
-};
 
 class ScriptValue;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value) throw();
@@ -14714,11 +14590,6 @@ namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_PtrReleaseProxy_328_operator_assign
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_PtrReleaseProxy_328_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -14849,11 +14720,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_AS3_All_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -15303,11 +15169,6 @@ namespace ns_Scaleform_Ptr_Scaleform_Log_operator_assign_AS3_All {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Log_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -15347,11 +15208,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_operator_assign_A
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_operator_assign_AS3_All_2 {
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -15417,11 +15273,6 @@ namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC_operator_assign_AS3
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -15463,11 +15314,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC_operator_a
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_AS3_All {
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -15851,20 +15697,6 @@ ReferenceHolder* Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_A
 
 // @f4 0x1420711a0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_ClassTraits {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16070,20 +15902,6 @@ void *Scaleform_GFx_AS3_SPtr_Scaleform_GFx_DisplayObject_operator_assign(void *o
 
 // @f4 0x142071360
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16114,20 +15932,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject(CountedHandl
 
 // @f4 0x1420713e0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Function {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16158,20 +15962,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Function(CountedHandle* de
 
 // @f4 0x142071450
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_operator_assign_AS3_All {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16277,20 +16067,6 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCount
 
 // @f4 0x142071530
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16321,20 +16097,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript(Counted
 
 // @f4 0x1420715b0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2 {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16515,20 +16277,6 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_oper
 
 // @f4 0x142071720
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTraits {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -16634,20 +16382,6 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTrait
 
 // @f4 0x142071810
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_operator_assign {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -17483,11 +17217,6 @@ struct Arg1
 	Member10_Arg1 k10;
 };
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -17864,12 +17593,6 @@ bool LocalWeakPtr::operator==(Object* p)
 // @f4 0x142072cb0
 namespace ns_Scaleform_StringDataPtr_operator_eq {
 int strncmp_2(const char* a, const char* b, size_t count);
-
-struct StringView
-{
-    const char* data;   // 0x00
-    size_t length;      // 0x08
-};
 
 // src: PC_PDB_2019 0x142072cb0
 bool Scaleform_StringDataPtr_operator_eq(const StringView& a, const StringView& b)
@@ -19296,23 +19019,6 @@ void Scaleform_GFx_ASStringNodeHolder_default_ctor_closure(Obj* self) { self->m_
 namespace ns_Scaleform_GFx_ASStringHash_Scaleform_GFx_AS3_Value_scalar_deleting_dtor {
 extern "C" void Scaleform_HashSetBase_dtor_ASString_ASStringHashFunctor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -19422,23 +19128,6 @@ extern "C" Scaleform_ArrayLH_scalar_deleting_dtor_Accelerometer_Struct* Scalefor
 // @f4 0x142075460
 namespace ns_Scaleform_ArrayLH_scalar_deleting_dtor_WeakPtr {
 extern "C" void Scaleform_ArrayDataBase_dtor_DisplayObject(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

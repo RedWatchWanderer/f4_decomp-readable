@@ -7,6 +7,15 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <float.h>
+#include "shared/CopiedObject.h"
+#include "shared/FunctorObject.h"
+#include "shared/HeldObject.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/OwnedObject.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefOwner.h"
+#include "shared/RefPtr.h"
+#include "shared/WordPair.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
@@ -3809,13 +3818,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatMagicEffectData {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -3838,23 +3840,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -3890,23 +3875,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -3940,23 +3908,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -3992,23 +3943,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4042,23 +3976,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4094,23 +4011,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4144,23 +4044,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4196,23 +4079,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4246,23 +4112,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4298,23 +4147,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4348,23 +4180,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4446,23 +4261,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4496,23 +4294,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4587,23 +4368,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4637,23 +4401,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4689,23 +4436,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4739,23 +4469,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4838,23 +4551,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4888,23 +4584,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -4940,23 +4619,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -4990,23 +4652,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5082,23 +4727,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5132,23 +4760,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5184,23 +4795,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5234,23 +4828,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5329,23 +4906,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5379,23 +4939,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemP
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5473,23 +5016,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5612,23 +5138,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5662,23 +5171,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5774,23 +5266,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5825,23 +5300,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -5872,27 +5330,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074af0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -5975,27 +5415,9 @@ ScrollRestoreInventoryItem* ScrollRestoreInventoryItem::CombatInventoryItemMagic
 
 // @f4 0x141074bf0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6027,27 +5449,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074c70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6079,27 +5483,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074cf0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6184,27 +5570,9 @@ CombatInventoryItemScroll* CombatInventoryItemScroll::CombatInventoryItemMagicT_
 
 // @f4 0x141074df0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6236,27 +5604,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074e70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6288,27 +5638,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074ef0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6340,27 +5672,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074f70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6392,27 +5706,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074ff0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
-
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6448,23 +5744,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -6498,23 +5777,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6550,23 +5812,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -6600,23 +5845,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6652,23 +5880,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -6702,23 +5913,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6794,23 +5988,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -6845,23 +6022,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -6895,23 +6055,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -6991,23 +6134,6 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -7041,23 +6167,6 @@ namespace ns_CombatInventoryItemPotion_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -7093,23 +6202,6 @@ namespace ns_CombatInventoryItemScroll_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -7143,23 +6235,6 @@ namespace ns_CombatInventoryItemStaff_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -8309,12 +7384,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 
 // src: RTTI (.?AVCombatMagicItemSkillChecker@@)
 class CombatMagicItemSkillChecker : public MagicItemTraversalFunctor {
@@ -9790,21 +8859,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -9905,21 +8959,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -9953,21 +8992,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -10000,21 +9024,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10113,21 +9122,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -10160,21 +9154,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10286,21 +9265,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -10333,21 +9297,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10382,21 +9331,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -10429,21 +9363,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10478,21 +9397,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
-
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
@@ -10518,7 +9422,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141078070
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterWard {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10526,21 +9429,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10564,12 +9452,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x141078120
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterArmor {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10577,21 +9463,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10615,12 +9486,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x1410781d0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10628,21 +9497,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10666,12 +9520,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x141078280
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10679,21 +9531,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10717,12 +9554,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x141078330
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterCloak {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10730,21 +9565,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10768,12 +9588,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x1410783e0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10781,21 +9599,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10819,12 +9622,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x141078490
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10832,21 +9633,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10870,12 +9656,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x141078540
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterLight {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10883,21 +9667,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10921,12 +9690,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x1410785f0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10934,21 +9701,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -10972,12 +9724,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x1410786a0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -10985,21 +9735,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11023,12 +9758,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x141078750
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11036,21 +9769,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11074,12 +9792,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x141078800
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterRestore {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11087,21 +9803,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11125,12 +9826,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x1410788b0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterScript {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11138,21 +9837,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11176,12 +9860,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x141078960
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterStagger {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11189,21 +9871,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11227,12 +9894,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x141078a10
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterSummon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11240,21 +9905,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11278,12 +9928,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x141078ac0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11291,21 +9939,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11329,12 +9962,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x141078b70
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterWard {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11342,21 +9973,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11380,12 +9996,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x141078c20
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterArmor {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11393,21 +10007,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11431,12 +10030,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x141078cd0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11444,21 +10041,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11482,12 +10064,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x141078d80
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11495,21 +10075,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11533,12 +10098,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x141078e30
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterCloak {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11546,21 +10109,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11584,12 +10132,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x141078ee0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11597,21 +10143,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11635,12 +10166,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x141078f90
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11648,21 +10177,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11686,12 +10200,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x141079040
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterLight {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11699,21 +10211,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11737,12 +10234,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x1410790f0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11750,21 +10245,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11788,12 +10268,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x1410791a0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11801,21 +10279,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11839,12 +10302,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x141079250
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11852,21 +10313,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11890,12 +10336,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x141079300
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterRestore {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11903,21 +10347,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11941,12 +10370,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x1410793b0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterScript {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -11954,21 +10381,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -11992,12 +10404,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x141079460
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterStagger {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12005,21 +10415,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12043,12 +10438,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x141079510
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterSummon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12056,21 +10449,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12093,7 +10471,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     }
     return 0;
 }
-
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterSummon
 
@@ -12155,7 +10532,6 @@ void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCaste
 
 // @f4 0x141079670
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterWard {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12163,21 +10539,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12200,7 +10561,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     }
     return 0;
 }
-
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterWard
 
@@ -12269,7 +10629,6 @@ ArmorStaffItem* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410797d0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12277,21 +10636,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12315,12 +10659,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x141079880
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12328,21 +10670,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12366,12 +10693,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x141079930
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterCloak {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12379,21 +10704,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12417,12 +10727,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x1410799e0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12430,21 +10738,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12468,12 +10761,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x141079a90
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12481,21 +10772,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12518,7 +10794,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     }
     return 0;
 }
-
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
@@ -12580,7 +10855,6 @@ CombatInventoryItemMagicT_StaffLight* CombatInventoryItemMagicT_StaffLight::Clon
 
 // @f4 0x141079bf0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12588,21 +10862,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12626,12 +10885,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141079ca0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12639,21 +10896,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12676,7 +10918,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     }
     return 0;
 }
-
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
@@ -12730,7 +10971,6 @@ CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemSta
 
 // @f4 0x141079e00
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterRestore {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12738,21 +10978,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12776,12 +11001,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141079eb0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterScript {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12789,21 +11012,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12827,12 +11035,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x141079f60
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterStagger {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12840,21 +11046,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12878,12 +11069,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x14107a010
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterSummon {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12891,21 +11080,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12929,12 +11103,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x14107a0c0
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12942,21 +11114,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -12980,12 +11137,10 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     return 0;
 }
 
-
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x14107a170
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard {
-
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
@@ -12993,21 +11148,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct WordPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct CopiedObject {
-    const void* vtable;
-    char base_fields[0x30];
-    void* field_38;
-    uint32_t field_40;
-    uint32_t field_44;
-    uint32_t field_48;
-    WordPair field_4c;
-};
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
@@ -13030,7 +11170,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     }
     return 0;
 }
-
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard
 
@@ -16496,55 +14635,6 @@ extern char CombatMagicCasterArmor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor(RefOwner* owner)
 {
@@ -16576,55 +14666,6 @@ extern char CombatMagicCasterBoundItem_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterBoundItem(RefOwner* owner)
@@ -16658,55 +14699,6 @@ extern char CombatMagicCasterChameleon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterChameleon(RefOwner* owner)
 {
@@ -16738,55 +14730,6 @@ extern char CombatMagicCasterCloak_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterCloak(RefOwner* owner)
@@ -16820,55 +14763,6 @@ extern char CombatMagicCasterDisarm_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm(RefOwner* owner)
 {
@@ -16901,55 +14795,6 @@ extern char CombatMagicCasterInvisibility_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility(RefOwner* owner)
 {
@@ -16981,55 +14826,6 @@ extern char CombatMagicCasterLight_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterLight(RefOwner* owner)
@@ -17084,55 +14880,6 @@ extern char CombatMagicCasterParalyze_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterParalyze(RefOwner* owner)
@@ -17219,55 +14966,6 @@ extern char CombatMagicCasterScript_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript(RefOwner* owner)
 {
@@ -17300,55 +14998,6 @@ extern char CombatMagicCasterStagger_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterStagger(RefOwner* owner)
 {
@@ -17380,55 +15029,6 @@ extern char CombatMagicCasterSummon_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon(RefOwner* owner)

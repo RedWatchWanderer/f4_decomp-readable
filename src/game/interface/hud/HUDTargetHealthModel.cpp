@@ -9,15 +9,14 @@
 #include <type_traits>
 #include <stdlib.h>
 #include "TESForm.h"
+#include "shared/HeldLazyCache.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -32,13 +31,6 @@ bool HUDTargetHealthModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140ad9a20
 namespace ns_HUDTargetHealthModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -839,17 +831,6 @@ void* HUDTargetHealthModel_lambda_aa5ded43_operator_call(const ChainHolder* hold
 
 // @f4 0x140adadc0
 namespace ns_HUDTargetHealthModel_lambda_d13a8730_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -883,17 +864,6 @@ bool HUDTargetHealthModel_lambda_d13a8730_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140adae20
 namespace ns_HUDTargetHealthModel_lambda_a6951061_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -932,17 +902,6 @@ uint32_t HUDTargetHealthModel_lambda_a6951061_operator_call(HeldLazyCache** hold
 
 // @f4 0x140adaee0
 namespace ns_HUDTargetHealthModel_lambda_026517e8_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -1014,17 +973,6 @@ bool HUDTargetHealthModel_lambda_026517e8_operator_call(TwoLazyCaches* functor)
 
 // @f4 0x140adaf70
 namespace ns_HUDTargetHealthModel_lambda_6ad64a4d_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 bool Actor_GetCanDoFavor(CachedObject* object, bool flag);  // the call
@@ -1059,17 +1007,6 @@ bool HUDTargetHealthModel_lambda_6ad64a4d_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140adafd0
 namespace ns_HUDTargetHealthModel_lambda_bb52476c_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_ba986178_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2063,17 +2000,6 @@ void* HUDTargetHealthModel_lambda_55370293_operator_call(const ChainHolder* hold
 
 // @f4 0x140adb6d0
 namespace ns_HUDTargetHealthModel_lambda_dbafc51c_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2114,17 +2040,6 @@ bool HUDTargetHealthModel_lambda_dbafc51c_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140adb740
 namespace ns_HUDTargetHealthModel_lambda_dd470f01_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2165,17 +2080,6 @@ bool HUDTargetHealthModel_lambda_dd470f01_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140adb7b0
 namespace ns_HUDTargetHealthModel_lambda_3c71c23d_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2469,17 +2373,6 @@ extern "C" void HUDTargetHealthModel_lambda_fccb8c66_operator_call(Cls* self)
 
 // @f4 0x140adba70
 namespace ns_HUDTargetHealthModel_lambda_711500ec_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2798,17 +2691,6 @@ bool HUDTargetHealthModel_lambda_5dbb9043_operator_call(Lambda* a_this)
 
 // @f4 0x140adbd50
 namespace ns_HUDTargetHealthModel_lambda_db3130bb_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -4123,17 +4005,6 @@ bool HUDTargetHealthModel_lambda_52100ce3_operator_call(Object* apArg1)
 
 // @f4 0x140adc690
 namespace ns_HUDTargetHealthModel_lambda_de98560c_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_bf069a7c_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 bool ActorUtils_IsLegendaryNPC(CachedObject* object);  // the call
@@ -4219,12 +4090,6 @@ bool HUDTargetHealthModel_lambda_c802a36f_operator_call(StampSourceHolder* holde
 
 // @f4 0x140adc770
 namespace ns_HUDTargetHealthModel_lambda_0fcf9aec_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4239,12 +4104,6 @@ bool HUDTargetHealthModel_lambda_0fcf9aec_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140adc7f0
 namespace ns_HUDTargetHealthModel_lambda_de02b083_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -4259,13 +4118,6 @@ bool HUDTargetHealthModel_lambda_de02b083_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140adc880
 namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4946,17 +4798,6 @@ LookupCachedByte* BSTCachedCalculation_lambda_3b525078_operator_call(LookupCache
 
 // @f4 0x140ade070
 namespace ns_BSTCachedCalculation_lambda_3c71c23d_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
     bool value;              // 00
@@ -5694,17 +5535,6 @@ CachedFieldU32_0* BSTCachedCalculation_lambda_689881a7_operator_call(CachedField
 
 // @f4 0x140ade460
 namespace ns_BSTCachedCalculation_lambda_6ad64a4d_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
     bool value;              // 00
@@ -5951,17 +5781,6 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
 
 // @f4 0x140ade680
 namespace ns_BSTCachedCalculation_lambda_a6951061_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
     bool value;              // 00
@@ -6842,17 +6661,6 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t arg1)
 
 // @f4 0x140adf160
 namespace ns_BSTCachedCalculation_lambda_de98560c_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
     bool value;              // 00
@@ -7765,17 +7573,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDTargetHealthModel()
 
 // @f4 0x142bcb320
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTargetHealthModel {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

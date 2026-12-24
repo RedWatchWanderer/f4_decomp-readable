@@ -26,6 +26,33 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ChainTarget.h"
+#include "shared/CombatPathController.h"
+#include "shared/CountedList.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefBase.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14089c520
 namespace ns_CombatController_lambda_3763db3e_ctor {
@@ -91,17 +118,6 @@ Handle32& Handle32::CombatController_lambda_3917b636_ctor(const Handle32& other)
 namespace ns_CombatController_lambda_3917b636_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -120,13 +136,6 @@ bool CombatController_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 
 // @f4 0x14089c5e0
 namespace ns_CombatController_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3424,7 +3433,6 @@ public:
     char stateData[0x6d];
     bool bFleeing;
 };
-class CombatPathController {};
 class CombatTunnelPathController : public CombatPathController {
 public:
     char pathState[0x48];
@@ -3504,12 +3512,6 @@ struct TESObjectREFR
     uintptr_t unknownReferenceC8;
 
     __m128 position;
-};
-
-// src: reasoned name
-struct ReferenceHandle
-{
-    uint32_t value;
 };
 
 // src: reasoned name
@@ -3811,14 +3813,6 @@ const CombatBehaviorTree* CombatController::GetBehaviorTree(const BSFixedString&
 
 // @f4 0x1408a24c0
 namespace ns_CombatController_SetBehaviorTree {
-// One 0x18-byte entry of the table's bucket chains: the key, the value it maps
-// to and the next entry of the same chain.  src: reasoned name
-struct HashEntry {
-    uint64_t key;     // 0x00
-    uint64_t value;   // 0x08
-    HashEntry* next;  // 0x10
-};
-
 // The table walked by the lookup and the insert: the bucket count, the end of
 // every chain and the bucket array.  src: reasoned name
 struct HashTable {
@@ -3954,23 +3948,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64&)kKey, 0);
         return uiHash;
     }
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -5249,17 +5226,6 @@ uint32_t CombatController_lambda_9d2c03ea_operator_call(Visitor* visitor, const 
 namespace ns_CombatController_lambda_62bece0d_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -5280,17 +5246,6 @@ bool CombatController_lambda_62bece0d_operator_call(const RegistryKey* key, Regi
 namespace ns_CombatController_lambda_ff8103a3_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -5310,17 +5265,6 @@ bool CombatController_lambda_ff8103a3_operator_call(const RegistryKey* key, Regi
 // @f4 0x1408a3730
 namespace ns_CombatController_lambda_42c75d95_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -5370,11 +5314,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -5396,13 +5335,6 @@ bool CombatController_lambda_43a17ecf_operator_call(void* context, Entry** item)
 
 // @f4 0x1408a3880
 namespace ns_CombatController_lambda_43a17ecf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5423,13 +5355,6 @@ bool CombatController_lambda_43a17ecf_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1408a3900
 namespace ns_CombatController_lambda_d7fcad8f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5450,13 +5375,6 @@ bool CombatController_lambda_d7fcad8f_operator_call(void* context, ManagedObject
 
 // @f4 0x1408a3950
 namespace ns_CombatController_lambda_d7fcad8f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5477,12 +5395,6 @@ bool CombatController_lambda_d7fcad8f_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1408a3a10
 namespace ns_CombatController_lambda_38d04cf3_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5599,12 +5511,6 @@ int CombatController_lambda_67d7e98f_operator_call(Owner* self, Input* in)
 
 // @f4 0x1408a3bc0
 namespace ns_CombatController_lambda_8c019724_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -6650,20 +6556,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8cc20052
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8cc20052(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -7220,13 +7112,6 @@ extern "C" int BSTArray_ForEachReverse_CombatViewController(Cls* self)
 
 // @f4 0x1408a5080
 namespace ns_BSTScatterTableKernel_GetAt_CombatController {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t entryCount;
@@ -7684,21 +7569,6 @@ void CombatObjectT_Load_CombatObject_CombatAimController(ResultSource* source, R
 
 // @f4 0x1408a5a10
 namespace ns_CombatObjectT_Load_CombatArea {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -7721,21 +7591,6 @@ void CombatObjectT_Load_CombatArea(void* owner, CountedRefHolder* result)
 
 // @f4 0x1408a5a50
 namespace ns_CombatObjectT_Load_CombatObject_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -7772,21 +7627,6 @@ void CombatObjectT_Load_CombatObject_CombatTargetSelector(ResultSource* source, 
 
 // @f4 0x1408a5ab0
 namespace ns_CombatObjectT_Load_CombatTargetSelector_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -7823,13 +7663,6 @@ void CombatObjectT_Load_CombatViewController(ResultSource* source, ResultValue**
 
 // @f4 0x1408a6310
 namespace ns_QuickSort_CombatTargetSelector {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -8243,14 +8076,6 @@ bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(ScatterEntr
 
 // @f4 0x1408a69c0
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatController {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CombatController(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -8686,19 +8511,6 @@ void CombatViewControllerPtrArray::BSTArray_CombatViewController_BSTArrayHeapAll
 
 // @f4 0x1408a7420
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -8737,19 +8549,6 @@ void ScrapArr::BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x1408a7490
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -9337,10 +9136,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_384(PolymorphicObject* object, uint32_t flags)
@@ -10327,16 +10122,6 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_Const
 
 // @f4 0x1408a8c80
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatController {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -10523,12 +10308,6 @@ void BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems(ElementOwner* o
 
 // @f4 0x1408a8fb0
 namespace ns_BSTScatterTableKernel_GetAt_CombatController_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11282,26 +11061,9 @@ namespace ns_BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance {
 // src: PC_PDB_2019 0x1408a95c0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IAIWorldLocation>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IAIWorldLocation;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_3;
@@ -11433,13 +11195,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -11882,15 +11637,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatController_2(Entry* entr
 
 // @f4 0x1408aa070
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatController_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatController(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatController(HashMap* map);
@@ -12642,19 +12388,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatController()
 
 // @f4 0x142bc56b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

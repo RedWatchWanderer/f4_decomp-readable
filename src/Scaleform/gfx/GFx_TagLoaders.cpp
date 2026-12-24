@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include <string.h>
+#include "shared/ArrData.h"
+#include "shared/DataDesc.h"
+#include "shared/MemoryHeap.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x14212f990
 namespace ns_Scaleform_GFx_GFx_NullLoader {
@@ -3490,24 +3494,6 @@ void Scaleform_ArrayLH_dtor_TextureGlyph(int64_t *argument1)
 
 // @f4 0x1421346f0
 namespace ns_Scaleform_HashSetBase_dtor_ResourcePtr {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -4303,7 +4289,6 @@ struct Heap {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-struct DataDesc { uint64_t a; int32_t RefCount; };
 extern Heap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
@@ -5987,16 +5972,6 @@ __int64 Obj::Scaleform_ArrayConstPolicy_32_16_0_GetCapacity()
 
 // @f4 0x142135f40
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ExecuteTag {
-// Scaleform_ArrayDataBase_GetCapacity_ExecuteTag: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ExecuteTag(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -6005,16 +5980,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ExecuteTag(Scaleform_ArrayDataBase_
 
 // @f4 0x142135f50
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_FrameLabelInfo {
-// Scaleform_ArrayDataBase_GetCapacity_FrameLabelInfo: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_FrameLabelInfo(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -6023,16 +5988,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_FrameLabelInfo(Scaleform_ArrayDataB
 
 // @f4 0x142135f60
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ImportData {
-// Scaleform_ArrayDataBase_GetCapacity_ImportData: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ImportData(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -6041,16 +5996,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ImportData(Scaleform_ArrayDataBase_
 
 // @f4 0x142135f70
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_AllocatorGH {
-// Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_AllocatorGH: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_AllocatorGH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -6059,16 +6004,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_AllocatorGH(Scaleform_
 
 // @f4 0x142135f80
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_261 {
-// Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_261: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextureGlyph_261(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -8396,12 +8331,6 @@ template void ArrayDataBase<Render::TextureGlyph, AllocatorLH<Render::TextureGly
 
 // @f4 0x142136db0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ExecuteTag {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExecuteTag(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

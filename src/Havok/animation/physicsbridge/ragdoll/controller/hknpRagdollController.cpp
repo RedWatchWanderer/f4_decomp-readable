@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141a74c90
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -92,7 +97,6 @@ class hknpCollisionQueryDispatcherBase;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpContactConstraintSolver;
 struct hknpContactSolverType;
@@ -733,10 +737,6 @@ public:
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;   // 0x68a
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
-// havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h:15  (size 0x1)
-struct hknpConstraintIdDiscriminant
-{
-};
 // havok/source/animation/animation/rig/hkaskeleton.h:29  (size 0x88)
 class hkaSkeleton : public hkReferencedObject
 {
@@ -752,7 +752,6 @@ public:
     hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
     hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
 };
-
 
 void hknpRagdollController::calcDesiredPoseWorldSpace(hkArrayBase<hkQsTransformf>& outPoseWorldSpace, const hkQsTransformf& modelToWorld) const
 {
@@ -775,27 +774,6 @@ namespace ns_hknpRagdollController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hknpRagdollController_operator_delete(GameObject* object, uint64_t index)
 {
@@ -823,12 +801,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

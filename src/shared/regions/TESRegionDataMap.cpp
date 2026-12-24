@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/Member10_Object.h"
 
 // @f4 0x14028e650
 namespace ns_TESRegionDataMap_ctor {
@@ -64,11 +65,6 @@ struct Arg1
 {
 	char pad00[0x10];
 	Member10_Arg1 k10;
-};
-
-struct Member10_Object
-{
-	char data[0x8];
 };
 
 struct Object

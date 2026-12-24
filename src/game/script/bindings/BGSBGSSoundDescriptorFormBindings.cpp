@@ -10,6 +10,8 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "shared/ManagedObject.h"
+#include "shared/Sink.h"
 
 // @f4 0x14144d420
 namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor {
@@ -581,18 +583,6 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
 
 // @f4 0x14144d960
 namespace ns_GameScript_BindBGSSoundDescriptorFormTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -810,13 +800,6 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_3a6ba85f_operator_call(unsigned in
 
 // @f4 0x14144de10
 namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -837,13 +820,6 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_operator_call(void* conte
 
 // @f4 0x14144de60
 namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_2a0b12d4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

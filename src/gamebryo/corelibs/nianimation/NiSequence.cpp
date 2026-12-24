@@ -8,6 +8,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c44c90
 namespace ns_NiSequence_LoadBinary {
@@ -736,13 +737,6 @@ NiTPrimitiveArray_char* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_char* 
 
 // @f4 0x141c457e0
 namespace ns_NiPointer_NiTransformController_operator_assign_NiSequence {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

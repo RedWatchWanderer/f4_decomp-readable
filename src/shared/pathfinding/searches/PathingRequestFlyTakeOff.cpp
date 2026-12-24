@@ -6,14 +6,12 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/PolymorphicObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1407960a0
 namespace ns_PathingRequestFlyTakeOff_ctor {
 extern char PathingRequestFlyTakeOff_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PathingRequestFly_ctor(VtableObject* object);
 
@@ -29,10 +27,6 @@ VtableObject* PathingRequestFlyTakeOff_ctor(VtableObject* object)
 // @f4 0x1407960d0
 namespace ns_PathingRequestFlyTakeOff_ctor_2 {
 extern char PathingRequestFlyTakeOff_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PathingRequestFly_ctor_2(VtableObject* object);
 
@@ -318,10 +312,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)
 {
@@ -351,10 +341,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)
 {
@@ -383,10 +369,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)

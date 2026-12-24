@@ -6,10 +6,14 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/FixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14252f780
 namespace ns_MovementAgentSaveLoadCompatibility_InitSDM {
-struct FixedString { const char* data; };
 struct FactoryDispatch;
 struct Creator { const FactoryDispatch* dispatch; };
 struct Entry { FixedString key; Creator* value; Entry* next; };
@@ -371,16 +375,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAngleCont
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -404,16 +398,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentLargeDelt
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -439,16 +423,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTranslati
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -469,12 +443,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentTransla
 
 // @f4 0x14252feb0
 namespace ns_MovementHandlerAgentAngleControllerLoadScrapper_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void MovementAgent_ctor(ConstructedObject* object);
 
@@ -1103,10 +1071,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadSc
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentAngleControllerLoadScrapper(void*, MovementAgent* product)
@@ -1123,10 +1087,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrappe
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentLargeDeltaLoadScrapper(void*, MovementAgent* product)
@@ -1143,10 +1103,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationController
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentTranslationControllerLoadScrapper(void*, MovementAgent* product)

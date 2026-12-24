@@ -6,6 +6,12 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x142418d80
 namespace ns_BSTranslator_AddTranslation {
@@ -72,19 +78,6 @@ uint32_t BSCRC32_CRC_BSFixedStringWCS_BSIntToType(uint64_t* source, uint32_t sca
 
 // @f4 0x142418df0
 namespace ns_BSTScatterTableKernel_GetAt_BSTranslator {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSFixedStringWCS_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -193,14 +186,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStrW* 
 
 // @f4 0x142418fd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedStringWCS(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -337,12 +322,6 @@ Entry* BSTScatterTableKernel_GetAt_BSTranslator_2(const EntryTable* table, Entry
 
 // @f4 0x142419210
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringWCS {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -507,13 +486,6 @@ void BSTScatterTableBase_Rehash_BSFixedStringWCS(ScatterTable* table)
 
 // @f4 0x1424194c0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -564,15 +536,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_BSTScatterTableHeapAllocator(S
 
 // @f4 0x142419610
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedStringWCS(HashMap* map);

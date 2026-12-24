@@ -6,15 +6,21 @@
 #include <new>
 #include <atomic>
 #include <string.h>
+#include "shared/AnimationContext.h"
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Counted.h"
+#include "shared/Less.h"
+#include "shared/MovieRoot.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
+#include "shared/ScaleformVMState.h"
 
 // @f4 0x1423d7320
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -70,12 +76,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423d7390
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_10 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -213,12 +213,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_11(void* first, Object* 
 
 // @f4 0x1423d7520
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BevelFilter_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -274,12 +268,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423d7590
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -335,78 +323,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423d7600
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_12)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -910,12 +837,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter(void* unus
 
 // @f4 0x1423d7b90
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BevelFilter_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1236,78 +1157,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_3(const void* formal, As3Vm* 
 
 // @f4 0x1423d7e40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_8)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -1326,78 +1186,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* state
 
 // @f4 0x1423d7eb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_16)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -1416,12 +1215,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16(void* self, CallState
 
 // @f4 0x1423d7f20
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1805,78 +1598,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_5(void* handler, MovieContext
 
 // @f4 0x1423d82c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_10)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -1950,12 +1682,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_18(void* unused, Context
 
 // @f4 0x1423d83a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_6 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2220,12 +1946,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_12(void* unused, Context* cont
 
 // @f4 0x1423d85e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_20 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2281,12 +2001,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423d8650
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_8 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2633,12 +2347,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_9(void* first, Object* object
 
 // @f4 0x1423d8960
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_14 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -3363,78 +3071,17 @@ Pickable<ClassTraits::fl_filters::DisplacementMapFilterMode> ClassTraits::fl_fil
 
 // @f4 0x1423d8f70
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_12)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -3621,12 +3268,6 @@ void ThunkFunc1<Instances::fl_filters::BevelFilter, 15, Value, long>::Func(Thunk
 
 // @f4 0x1423d9120
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_16 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -3723,12 +3364,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_17(void* first, Object* objec
 
 // @f4 0x1423d9220
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DisplacementMapFilter_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4027,12 +3662,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_2(void* unused, Con
 
 // @f4 0x1423d9470
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_20 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4522,11 +4151,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -4794,12 +4418,6 @@ Pickable<ClassTraits::fl_filters::DropShadowFilter> ClassTraits::fl_filters::Dro
 
 // @f4 0x1423d9b40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BlurFilter_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5031,10 +4649,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_MakeCla
 struct MovieHeap;
 struct MovieLoadContext;
 struct ObjectDefinition;
-struct MovieRoot
-{
-    const void* dispatch;
-};
 struct MovieChild
 {
     const void* dispatch;
@@ -5238,12 +4852,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData(void* un
 
 // @f4 0x1423d9ef0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BlurFilter_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5584,12 +5192,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_4(void* unused, Context* conte
 
 // @f4 0x1423da350
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DropShadowFilter_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5763,11 +5365,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -5917,12 +5514,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DropShadowFilter(void* first, 
 
 // @f4 0x1423da6e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_DropShadowFilter_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5978,12 +5569,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423da750
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_14 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -6327,12 +5912,6 @@ Pickable<ClassTraits::fl_filters::GlowFilter> ClassTraits::fl_filters::GlowFilte
 
 // @f4 0x1423daaa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -6552,12 +6131,6 @@ void SetScaleY(void* self, PropertyOwner* owner, PropertyMirror* mirror, void* v
 
 // @f4 0x1423daca0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_6 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -6768,12 +6341,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_7(const ThunkInfo& info,
 
 // @f4 0x1423dae50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -7121,9 +6688,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_BevelFilter {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_BevelFilter(void* a_first, void* a_last, Less a_pred)
@@ -7137,9 +6701,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_BitmapFilter {
 // Scaleform_GFx_AS3_Value_Pick_BitmapFilter: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -7155,9 +6716,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_BlurFilter {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_BlurFilter(void* a_first, void* a_last, Less a_pred)
@@ -7171,9 +6729,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ColorMatrixFilter {
 // Scaleform_GFx_AS3_Value_Pick_ColorMatrixFilter: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -7189,9 +6744,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_DisplacementMapFilter {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_DisplacementMapFilter(void* a_first, void* a_last, Less a_pred)
@@ -7206,9 +6758,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_DropShadowFilter {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_DropShadowFilter(void* a_first, void* a_last, Less a_pred)
@@ -7222,9 +6771,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_GlowFilter {
 // Scaleform_GFx_AS3_Value_Pick_GlowFilter: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -8134,12 +7680,6 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(Object* apAr
 
 // @f4 0x1423dbbd0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -9671,11 +9211,6 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_operator_assign_fl_filters(SP
 
 // @f4 0x1423dc9b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BevelFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -9790,11 +9325,6 @@ extern "C" Cls* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_scalar_deleti
 
 // @f4 0x1423dcab0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -9909,11 +9439,6 @@ extern "C" Cls* Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_scalar_delet
 
 // @f4 0x1423dcbb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterQuality_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -9996,11 +9521,6 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterQuality_scalar_deleting_d
 
 // @f4 0x1423dcc60
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BitmapFilterType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10083,11 +9603,6 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_scalar_deleting_dtor
 
 // @f4 0x1423dcd10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_BlurFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10228,11 +9743,6 @@ HeapObject* HeapObject::Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_scalar
 
 // @f4 0x1423dce10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ColorMatrixFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10366,11 +9876,6 @@ Scaleform__GFx__AS3__Instances__fl_filters__ColorMatrixFilter* Scaleform_GFx_AS3
 
 // @f4 0x1423dcf10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_ConvolutionFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10588,11 +10093,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_del
 
 // @f4 0x1423dd0b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilterMode_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10675,11 +10175,6 @@ void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_scalar_dele
 
 // @f4 0x1423dd160
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_DropShadowFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -10961,11 +10456,6 @@ void* Obj::Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_scalar_deleting_dto
 
 // @f4 0x1423dd360
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -11016,11 +10506,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientBevelFilter_scalar_dele
 
 // @f4 0x1423dd3d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_filters_GradientGlowFilter_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;

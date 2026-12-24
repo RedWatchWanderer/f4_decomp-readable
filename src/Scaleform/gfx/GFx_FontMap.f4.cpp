@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/AllocInfo.h"
 
 // @f4 0x1422e4220
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_FontMap_GFx_FontMap {
@@ -1368,10 +1369,6 @@ bool FontMap::MapFont(const wchar_t* pfontName, const wchar_t* pnewFontName,
 
 // @f4 0x1422e54d0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontMap {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

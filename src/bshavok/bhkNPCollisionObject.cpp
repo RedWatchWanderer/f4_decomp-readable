@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/CFilter.h"
+#include "shared/HashMap.h"
 
 // @f4 0x141d80350
 namespace ns_bhkNPCollisionObject_SetTransform {
@@ -424,10 +426,6 @@ struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
     hknpBodyId() : hkHandle(InvalidValue) {}
 };
 
-class CFilter {
-public:
-    unsigned int uiFilter;
-};
 class hknpWorld {
 public:
     enum RebuildCachesMode { REBUILD_COLLISION_CACHES };
@@ -2181,15 +2179,6 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntr
 
 // @f4 0x141d83650
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(HashMap* map);

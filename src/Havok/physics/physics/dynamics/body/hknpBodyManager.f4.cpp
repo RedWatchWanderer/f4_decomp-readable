@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x1416e3880
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -72,7 +75,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
 struct hknpCollisionCache;
@@ -92,7 +94,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -141,7 +142,6 @@ class hknpShapeManager;
 struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
@@ -759,9 +759,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 struct hknpCollisionFlags : public hkFlags<void,int>
 {
 };
@@ -795,11 +792,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSimulation
-{
-public:
-	virtual ~hknpSimulation();
-};
 class hknpSpaceSplitter : public hkBaseObject
 {
 public:
@@ -808,11 +800,6 @@ public:
 	hkPadSpu<unsigned int> m_type;
 	hkPadSpu<int> m_numGridCells;
 	hkPadSpu<int> m_numLinks;
-};
-class hknpBroadPhase
-{
-public:
-	virtual ~hknpBroadPhase();
 };
 namespace hkBlockStreamBase {
 	class Range

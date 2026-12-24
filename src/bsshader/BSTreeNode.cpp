@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <math.h>
+#include "shared/PointerEntry.h"
+#include "shared/SourceStruct.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1427d3cc0
 namespace ns_BSTreeNode_CreateClone {
@@ -977,21 +981,6 @@ bool BSTArray_CopyTo_NiAVObject(const Unknown_Array* source, Unknown_Array* targ
 
 // @f4 0x1427d4970
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoFindBones {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int DoFindBones_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1090,12 +1079,6 @@ VisitResult BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(SceneObject*
 
 // @f4 0x1427d4b10
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1290,13 +1273,6 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, v
 
 // @f4 0x1427d4da0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

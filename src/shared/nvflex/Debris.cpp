@@ -23,6 +23,10 @@
 #include <locale>
 #include <cstdio>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x14025dfc0
 namespace ns_NVFlex_StringToDebrisType {
@@ -608,13 +612,6 @@ bool Debris_lambda_dac6b0aa_operator_call(const uint32_t& key, void* const& item
 
 // @f4 0x1402600e0
 namespace ns_Debris_lambda_21c9cc1a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -635,13 +632,6 @@ bool Debris_lambda_21c9cc1a_operator_call(void* context, ManagedObject* const& o
 
 // @f4 0x140260130
 namespace ns_Debris_lambda_21c9cc1a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -687,21 +677,6 @@ bool Debris_lambda_dd4abb8e_helper_func_cdecl(void** handle)
 
 // @f4 0x140260520
 namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1713,10 +1688,6 @@ extern char std_error_category_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1776,10 +1747,6 @@ extern char std_error_category_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryPathFollowing.h"
 
 // @f4 0x142542f70
 namespace ns_MovementAgentPathFollowerVirtual_StopMoving {
@@ -68,10 +71,6 @@ public:
     void* pUnknown08;
     void* pUnknown10;
 };
-
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
-class IMovementQueryPathFollowing { public: virtual ~IMovementQueryPathFollowing(); };
 
 class IMovementSetPathFollowing {
 public:

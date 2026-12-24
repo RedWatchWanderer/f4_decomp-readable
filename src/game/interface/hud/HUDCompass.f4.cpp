@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -109,7 +110,6 @@ struct BSTObjectArenaScrapAllocBase {
   ScrapHeap *pScrapHeap;
 };
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
-struct BSTObjectArenaHeapAlloc {};
 
 // The arena destructor for the scrap instance has no map name; its kept copy is 0x140a1eb00.
 extern void BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_dtor(void *apArena);

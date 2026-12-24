@@ -9,6 +9,15 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/FixedString.h"
+#include "shared/InitObject.h"
+#include "shared/MessageObject.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x14278aa00
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -1545,13 +1554,6 @@ void Function::SetLocal(unsigned int auiIndex, const BSFixedString& arsName, con
 
 // @f4 0x14278ce80
 namespace ns_BSScript_UnlinkedTypes_Function_SignatureMatches {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
 
 struct FixedStringDefault : BSFixedString_dtor_
@@ -1673,10 +1675,6 @@ void BSScript_UnlinkedTypes_Function_AddToStringTable(Object* apArg1, void* arSt
 
 // @f4 0x14278eb00
 namespace ns_BSScript_UnlinkedTypes_Property_Clear {
-struct FixedString {
-    const char* data;
-};
-
 // The function-local static empty BSFixedString and its guard bits.
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -4186,26 +4184,6 @@ Entry* BSTDefaultScrapScatterTable_unsigned_int_unsigned_int_ctor(Entry* entry)
 
 // @f4 0x142791220
 namespace ns_BSTHashMapBase_ctor_uint_BSTDefaultScrapScatterTable {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
@@ -4657,11 +4635,6 @@ BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *argument1,uint64
 
 // @f4 0x142791860
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4688,11 +4661,6 @@ void AllocatorArray::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor(
 
 // @f4 0x142791890
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4751,11 +4719,6 @@ void ScrapArray::BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor()
 
 // @f4 0x1427918f0
 namespace ns_BSTArray_dtor_FunctionDebugInfo {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4782,11 +4745,6 @@ void AllocatorArray::BSTArray_dtor_FunctionDebugInfo()
 
 // @f4 0x142791920
 namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4813,11 +4771,6 @@ void AllocatorArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
 
 // @f4 0x142791950
 namespace ns_BSTArray_dtor_StructOrderInfo {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6745,16 +6698,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSTScatterTableScrapAllocator(const void
 
 // @f4 0x142793030
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -6782,16 +6725,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_101df2fa_GetErrorMsg(Messa
 
 // @f4 0x1427930b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2941130b_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7002,16 +6935,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3f09d96f_GetErrorMsg(Object
 
 // @f4 0x142793360
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_642ffada_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7088,16 +7011,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_GetErrorMsg(Opcode
 
 // @f4 0x142793490
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a2cee023_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7443,21 +7356,6 @@ void Holder::BSScript_UnlinkedTypes_Function_SetArgumentCount(uint32_t count)
 
 // @f4 0x142793990
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)

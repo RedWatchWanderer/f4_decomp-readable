@@ -3,6 +3,7 @@
 #include <new>
 #include <stddef.h>
 #include <string.h>
+#include "shared/BufferAllocator.h"
 namespace Umbra { class OutOfMemoryException {}; }
 
 // @f4 0x1428f2000
@@ -582,14 +583,6 @@ void Umbra_Array_unsigned_int_release(OwnedBlock* self)
 
 // @f4 0x1428f2c00
 namespace ns_Umbra_Array_int_release_2 {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -611,14 +604,6 @@ void* AllocatorBuffer_Release_1428f2c00(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2c30
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -640,14 +625,6 @@ void* AllocatorBuffer_Release_1428f2c30(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2c60
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -669,14 +646,6 @@ void* AllocatorBuffer_Release_1428f2c60(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2c90
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -698,14 +667,6 @@ void* AllocatorBuffer_Release_1428f2c90(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2cc0
 namespace ns_Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -727,14 +688,6 @@ void* AllocatorBuffer_Release_1428f2cc0(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2cf0
 namespace ns_Umbra_Array_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -756,14 +709,6 @@ void* AllocatorBuffer_Release_1428f2cf0(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2d20
 namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -785,14 +730,6 @@ void* AllocatorBuffer_Release_1428f2d20(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2d50
 namespace ns_Umbra_Array_Umbra_DataPtr_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -814,14 +751,6 @@ void* AllocatorBuffer_Release_1428f2d50(AllocatorBuffer* buffer)
 
 // @f4 0x1428f2d80
 namespace ns_Umbra_Array_Umbra_Portal_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
+#include "shared/CombatEvent.h"
 
 // @f4 0x1411db230
 namespace ns_CombatPath_GetSpeedName {
@@ -470,11 +471,6 @@ public:
     NiPointer<CombatPathController> spNextController;  // 10
 };
 
-// src: PDB 1.10.155 (the empty base)
-class CombatEvent
-{
-};
-
 // src: PDB 1.10.155 (the class template, from its instance CombatEventT<CombatPathStateChangeEvent> (the
 // parameter names are ours), base, static member, the size, 0x1)
 template <class TEvent>
@@ -623,7 +619,6 @@ public:
     NiPointer<CombatPathController> spPathController;              // 30
     CombatFlagsT<int> Flags;                                       // 38
 };
-
 
 // The speed names indexed by CombatPath::SPEED (src: PDB 1.10.155): the table at 0x1437efc80 with no name in
 // the shared map, read through its placeholder

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c1e530
 namespace ns_NiColorData_LoadBinary {
@@ -380,13 +381,6 @@ void CreateNS_NiColorData_Create(void)
 
 // @f4 0x141c1eb00
 namespace ns_NiPointer_NiColorData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

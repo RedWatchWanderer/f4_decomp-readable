@@ -11,6 +11,9 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include <emmintrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/SearchValue.h"
 
 // @f4 0x141dc27e0
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -2785,11 +2788,6 @@ uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& array, BSTEventSink
 
 // @f4 0x141dc67c0
 namespace ns_Find_bhkCharProxyController_160 {
-struct SearchValue
-{
-    void* value;
-};
-
 struct SearchArray
 {
     uint32_t unknown000;
@@ -4290,23 +4288,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -4448,23 +4429,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -5467,15 +5431,6 @@ struct Object
     void* m38; // +0x38
     uint8_t pad40[0xf8];
     unsigned char m138; // +0x138
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
 };
 
 static inline void HkAddReference(void* p)

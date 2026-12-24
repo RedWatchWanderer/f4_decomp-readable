@@ -3,14 +3,10 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141a7b0a0
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl(const Vector4* vector)
 {

@@ -28,6 +28,38 @@
 #include <new>
 #include <utility>
 #include "MemoryManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CFilter.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/Collector.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/EntryManager.h"
+#include "shared/Filter.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/ManagedObject.h"
+#include "shared/QueryFilterData.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/Shape.h"
+#include "shared/TESEnchantableForm.h"
+#include "shared/Vector3.h"
+#include "shared/Walker.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x140fc80e0
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -44,13 +76,6 @@ bool Projectile_lambda_3917b636_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x140fc8130
 namespace ns_Projectile_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4263,13 +4288,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-// src: PC_PDB_2019 (CFilter: the collision filter info, 4 bytes)
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
-
 // src: Havok SDK (hknpBodyId)
 struct hknpBodyId
 {
@@ -5231,12 +5249,6 @@ void Projectile_InitializeImpl(BarrierProjectile* object)
 
 // @f4 0x140fd33f0
 namespace ns_Projectile_InitializeFromLaunch {
-// src: PC_PDB_2019
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
-
 class TESObjectREFR;
 
 // src: PC_PDB_2019 CreateHandle signature
@@ -5853,13 +5865,6 @@ void Projectile::AddInitialVelocity()
 
 // @f4 0x140fd5350
 namespace ns_Projectile_SetMovementDelta {
-// A three-component float vector.  src: reasoned name
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 // The object the vector is stored in.  src: reasoned name
 struct VectorOwner {
     char pad00[0x180];
@@ -5900,11 +5905,6 @@ struct Cls {
     uint32_t unk_1a8;
     uint8_t unk_1ac[0x44];
     void* unk_1f0;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void Projectile_SpawnMuzzleFlash(Cls* self)
@@ -6440,12 +6440,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -6456,11 +6450,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -6615,7 +6604,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -6799,34 +6787,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -6861,43 +6821,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -7163,18 +7086,6 @@ void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext*
 
 // @f4 0x140fd8cb0
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_Projectile {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Projectile(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -7192,10 +7103,8 @@ void hknpClosestPointFuncs_compoundVsCompound_Projectile(void* object, DispatchS
 namespace ns_hknpCastShapeFuncs_castShapeConvex_Projectile {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -7827,11 +7736,6 @@ namespace ns_UpdateJob {
 extern "C" void* CELLJobs_GetJobData();
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" void Projectile_Update(void* a, void* b);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 extern "C" void UpdateJob()
 {
@@ -9050,12 +8954,6 @@ extern "C" uint32_t Projectile_lambda_198dabe5_operator_call(Cls* self, RefCount
 
 // @f4 0x140fdaa20
 namespace ns_Projectile_lambda_123b9b57_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -9110,11 +9008,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -9136,13 +9029,6 @@ bool Projectile_lambda_52b130d0_operator_call(void* context, Entry** item)
 
 // @f4 0x140fdac00
 namespace ns_Projectile_lambda_52b130d0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -9188,13 +9074,6 @@ bool Projectile_lambda_f4504bd4_helper_func_cdecl(void* entry)
 
 // @f4 0x140fdacf0
 namespace ns_Projectile_lambda_3c86ea2e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -9215,13 +9094,6 @@ bool Projectile_lambda_3c86ea2e_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140fdad40
 namespace ns_Projectile_lambda_3c86ea2e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -9242,12 +9114,6 @@ bool Projectile_lambda_3c86ea2e_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140fdae00
 namespace ns_Projectile_lambda_cf24051f_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -9350,11 +9216,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9883,11 +9744,6 @@ Unknown_Result Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Fo
 
 // @f4 0x140fdbdf0
 namespace ns_BGSInventoryList_ForEach_lambda_e1a4d50e {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10131,11 +9987,6 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t argumen
 
 // @f4 0x140fdc120
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
-
 struct Node {
     virtual void* slot_00();
     virtual void* slot_01();
@@ -10790,23 +10641,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -10835,14 +10669,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_Projectile(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -11541,12 +11367,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
-
 // src: RTTI (.?AVApplyTypedDamageFunctor@?A0x3b4f66ec@@; in an anonymous namespace in the original)
 class ApplyTypedDamageFunctor : public MagicItemTraversalFunctor {
 public:
@@ -11599,12 +11419,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVMagicItemTraversalFunctor@@)
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 
 // src: RTTI (.?AVHealthDamageFunctor@@)
 class HealthDamageFunctor : public MagicItemTraversalFunctor {
@@ -12294,23 +12108,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12452,23 +12249,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -13936,19 +13716,6 @@ void init_bhkConvert_vHk2BSScaleSC_Projectile()
 
 // @f4 0x142be8bb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Projectile {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

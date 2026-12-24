@@ -21,6 +21,7 @@
 #include "MemoryManager.h"
 #include "BSPathingLocation.h"
 #include "NiPointer.h"
+#include "shared/CombatProblematicTargets.h"
 
 // @f4 0x1408467a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2469,14 +2470,6 @@ class CombatBehaviorContextCloseMovement : public CombatBehaviorContext<CombatBe
 public:
     NiPointer<CombatTrackTargetAimController> spAimController;      // +0x000
     NiPointer<CombatTargetLocation> spTargetLocation;               // +0x008
-};
-
-class CombatProblematicTargets
-{
-public:
-    unsigned long long Targets000;
-    unsigned long long Targets008;
-    unsigned long long Targets010;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextChargingMovement

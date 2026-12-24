@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c7ded0
 namespace ns_WeaponEnchantmentController_GetParticleAttachExtent {
@@ -111,12 +112,6 @@ static inline float GetDistance(const NiPoint3& arA, const NiPoint3& arB)
     float fX = arA.x - arB.x; float fY = arA.y - arB.y; float fZ = arA.z - arB.z;
     return sqrtf(fX * fX + fY * fY + fZ * fZ);
 }
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-};
 
 class WeaponEnchantmentController : public ReferenceEffectController
 {

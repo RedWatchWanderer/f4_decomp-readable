@@ -16,6 +16,9 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1426e2200
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
@@ -520,10 +523,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019 (class name)
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     unsigned int operator()(const K& aKey) const
@@ -540,11 +539,6 @@ struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry* pNext;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 // src: PC_PDB_2019 (class name)
@@ -980,11 +974,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -1553,7 +1542,6 @@ void BSScript::ObjectBindPolicy::AddBoundInfo(unsigned __int64 auiCObjHandle, co
 namespace ns_BSScript_ObjectBindPolicy_ClearBoundInfo {
 // src: PC_PDB_2019 0x14131cbc0
 
-
 // The current thread's memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1688,10 +1676,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019 (class name)
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     unsigned int operator()(const K& aKey) const
@@ -1708,11 +1692,6 @@ struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry* pNext;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1777,7 +1756,6 @@ public:
         traits_type;
 
 };
-
 
 // src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -2043,7 +2021,6 @@ void Self::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
 namespace ns_BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo {
 // src: PC_PDB_2019 0x1426e39a0
 
-
 // The current thread's memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2157,7 +2134,6 @@ class BoundScript;
 // BSTSmartPointer<BSScript::BoundScript>'s scalar deleting destructor (??_G).
 void* BSTSmartPointer_scalar_deleting_dtor_BoundScript(void* apThis, unsigned int auiFlags);
 
-
 // src: PC_PDB_2019 (class name)
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -2219,10 +2195,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019 (class name)
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     unsigned int operator()(const K& aKey) const
@@ -2239,11 +2211,6 @@ struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry* pNext;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 // src: PC_PDB_2019 (class name)
@@ -3218,10 +3185,6 @@ public:
 // The scatter table's empty-chain sentinel.
 extern char BSTScatterTableKernel_deadbeef_SimpleValue;
 
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
-
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aValue, unsigned int auiStart);
 }
@@ -3934,10 +3897,6 @@ public:
 
 // The scatter table's empty-chain sentinel.
 extern char BSTScatterTableKernel_deadbeef_SimpleValue;
-
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class K>

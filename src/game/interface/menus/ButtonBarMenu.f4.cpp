@@ -8,6 +8,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/BSTOptional.h"
+#include "shared/IMenu.h"
 
 // @f4 0x140b05150
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -1815,23 +1817,6 @@ public:
     const char* pString;
 };
 
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2103,10 +2088,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class ButtonBarMenu : public IMenu {

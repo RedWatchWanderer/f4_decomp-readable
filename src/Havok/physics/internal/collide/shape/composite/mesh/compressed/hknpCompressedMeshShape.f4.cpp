@@ -9,6 +9,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 
 // @f4 0x14157ca90
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
@@ -2847,12 +2850,6 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
     hkArray<Section, hkContainerHeapAllocator> m_sections;
     hkArray<Primitive, hkContainerHeapAllocator> m_primitives;
     hkArray<unsigned short, hkContainerHeapAllocator> m_sharedVerticesIndex;
-};
-
-// src: PDB 1.10.155 (classes, bases, members and layouts)
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;
 };
 
 // src: PDB 1.10.155 (class, base and layout)
@@ -7254,11 +7251,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -7434,7 +7426,6 @@ public:
     }
 
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {

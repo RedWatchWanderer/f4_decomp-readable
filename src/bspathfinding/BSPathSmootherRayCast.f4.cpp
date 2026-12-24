@@ -1,6 +1,7 @@
 // Functions of bspathfinding/BSPathSmootherRayCast in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x14252a4f0
 namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh {
@@ -262,8 +263,6 @@ private:
     uint8_t traversalFlags;
     bool allowClosedDoors;
 };
-
-class FindMatchingEdgeFunctorUseHandles {};
 
 class BSNavmeshRaycast {
 public:

@@ -8,6 +8,11 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
 
 // @f4 0x140cfc8e0
 namespace ns_BGSCellNumericIDArrayMap_dtor {
@@ -708,21 +713,6 @@ bool BSTScatterTableKernel_GetAt_BGSSaveLoadReferencesMap_2(TableHeader* table, 
 
 // @f4 0x140cfd820
 namespace ns_BSTScatterTableBase_KillTable_uint_BSTArray {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -763,21 +753,6 @@ void BSTScatterTableBase_KillTable_uint_BSTArray(PoolOwner* owner, void (*releas
 
 // @f4 0x140cfd8e0
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSCellNumericIDArrayMap {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1358,13 +1333,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableD
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -1660,14 +1628,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSTArray(HashTable* table, const uint32_
 // @f4 0x140cfe930
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSCellNumericIDArrayMap {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -2309,16 +2269,6 @@ bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAll
 
 // @f4 0x140cff200
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BSTArray(HashMap* map);
@@ -2343,16 +2293,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTArray_BSTScatterTableHeapAllocator(Ha
 
 // @f4 0x140cff290
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCellNumericIDArrayMap(HashMap* map);

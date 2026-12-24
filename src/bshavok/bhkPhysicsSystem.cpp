@@ -14,6 +14,9 @@
 #include "Setting.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x141d83730
 namespace ns_bhkPhysicsSystem_LoadBinary {
@@ -149,18 +152,8 @@ struct Object
     unsigned char m20; // +0x20
 };
 
-
 extern unsigned char bhkPhysicsSystem_vftable[];
 void NiObject_ctor(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1721,11 +1714,6 @@ Object* bhkRagdollSystem_ctor(Object* apThis)
 
 // @f4 0x141d87b80
 namespace ns_BSScrapArray_hknpMaterialId_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1752,11 +1740,6 @@ void AllocatorArray::BSScrapArray_hknpMaterialId_dtor()
 
 // @f4 0x141d87bb0
 namespace ns_BSScrapArray_hknpMotionId_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1783,11 +1766,6 @@ void AllocatorArray::BSScrapArray_hknpMotionId_dtor()
 
 // @f4 0x141d87be0
 namespace ns_BSScrapArray_hknpMotionPropertiesId_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1814,11 +1792,6 @@ void AllocatorArray::BSScrapArray_hknpMotionPropertiesId_dtor()
 
 // @f4 0x141d87c10
 namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1845,11 +1818,6 @@ void AllocatorArray::BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor()
 
 // @f4 0x141d87c40
 namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1876,11 +1844,6 @@ void AllocatorArray::BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor()
 
 // @f4 0x141d87c70
 namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1907,17 +1870,6 @@ void AllocatorArray::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor(
 
 // @f4 0x141d87e30
 namespace ns_hkRefPtr_hknpPhysicsSystem_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpPhysicsSystem_dtor(SharedObject** slot)
@@ -2023,15 +1975,6 @@ struct Object
 
 extern long NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -2246,17 +2189,6 @@ void hknpShapeScalingUtil_ShapePair_operator_delete(void* p)
 
 // @f4 0x141d88070
 namespace ns_hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkReferencedObject_operator_assign_bhkPhysicsSystem(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {

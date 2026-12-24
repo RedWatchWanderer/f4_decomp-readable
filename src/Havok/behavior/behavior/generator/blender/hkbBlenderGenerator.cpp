@@ -5,6 +5,12 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1418cb3e0
 namespace ns_hkbBlenderGenerator_ctor {
@@ -958,14 +964,6 @@ namespace ns_hkAllocateStack_hkbGenerator {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkbGenerator(int n, const char*) {
@@ -987,14 +985,6 @@ namespace ns_hkAllocateStack_hkbGeneratorSyncInfo {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -1435,27 +1425,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbBlenderGenerator_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1473,27 +1442,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbBlenderGeneratorChild_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1510,27 +1458,6 @@ namespace ns_hkbBoneWeightArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbBoneWeightArray_operator_delete(GameObject* object, uint64_t index)
 {
@@ -1560,12 +1487,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbBlenderGenerator_dtor(self);
     if (flags & 1) {
@@ -1593,12 +1514,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1696,12 +1611,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -1730,12 +1639,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -1762,12 +1665,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

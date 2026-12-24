@@ -11,6 +11,18 @@
 #include "BSTSingletonImplicit.h"
 #include <new>
 #include <string.h>
+#include "shared/BGSPackageDataList.h"
+#include "shared/Form.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeItem.h"
+#include "shared/InternedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x14071fe20
 namespace ns_PackageDataCustom_lambda_3763db3e_ctor {
@@ -67,12 +79,6 @@ unsigned int* PackageDataCustom_lambda_3917b636_ctor(unsigned int* self, const u
 
 // @f4 0x14071fe90
 namespace ns_PackageDataCustom_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -87,13 +93,6 @@ bool PackageDataCustom_lambda_3917b636_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x14071fee0
 namespace ns_PackageDataCustom_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -728,13 +727,6 @@ public:
 
 class TESFile;
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t pad00[0x18];
-};
-
 // src: symbol map (IProcedure)
 class IProcedure
 {
@@ -792,13 +784,6 @@ public:
     };
 
     ParameterArray Parameters;          // 08
-};
-
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
 };
 
 // src: symbol map (BGSProcedureTreeProcedure)
@@ -859,13 +844,6 @@ inline IProcedureTreeItem* CreateProcedureTreeItem(const BSFixedString& arTypeNa
 extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     // a procedure leaf
 
 class TESPackage;
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
@@ -992,13 +970,6 @@ public:
 
 class TESFile;
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t pad00[0x18];
-};
-
 // src: symbol map (IProcedure)
 class IProcedure
 {
@@ -1056,13 +1027,6 @@ public:
     };
 
     ParameterArray Parameters;          // 08
-};
-
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
 };
 
 // src: symbol map (BGSProcedureTreeProcedure)
@@ -1123,13 +1087,6 @@ inline IProcedureTreeItem* CreateProcedureTreeItem(const BSFixedString& arTypeNa
 extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     // a procedure leaf
 
 class TESPackage;
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
@@ -1224,12 +1181,6 @@ public:
     virtual void UnknownVirtual48();   // unused here
     virtual void UnknownVirtual50();   // unused here
     virtual const BSFixedString& GetTypeName() const;
-};
-
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
@@ -1488,13 +1439,6 @@ public:
 
 class TESFile;
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    uint8_t pad00[0x18];
-};
-
 // src: symbol map (IProcedure)
 class IProcedure
 {
@@ -1552,13 +1496,6 @@ public:
     };
 
     ParameterArray Parameters;          // 08
-};
-
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
 };
 
 // src: symbol map (BGSProcedureTreeProcedure)
@@ -1620,13 +1557,6 @@ extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     
 extern const BSFixedString BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;     // a branch
 
 class TESPackage;
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
@@ -1692,13 +1622,6 @@ __forceinline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 // stand-in: the first package data type of the template (a 32-bit value at +0x10)
 class PackageDataValue : public IPackageData
@@ -1840,13 +1763,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
-
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
 {
@@ -1968,8 +1884,6 @@ public:
     static T& QInstance();
 };
 
-class IPackageData;
-
 // src: PC_PDB_2019 (BGSPackageDataList)
 class BGSPackageDataList
 {
@@ -1977,13 +1891,6 @@ public:
     uint8_t Add(IPackageData* apData, uint8_t auiUID);
 
     uint8_t pad00[0x18];
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // stand-in: a package data holding a float at +0x10 (the radii)
@@ -2208,13 +2115,6 @@ public:
     bool bProtectLeader;                // 38
 };
 
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-};
-
 // src: symbol map (BGSProcedureTreeProcedure)
 class BGSProcedureTreeProcedure : public IProcedureTreeItem
 {
@@ -2261,13 +2161,6 @@ extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     
 extern const BSFixedString kPackageDataRef2TypeName_2;     // target data
 extern const BSFixedString kPackageDataFloatTypeName;     // float data
 extern const BSFixedString kPackageDataBoolTypeName;     // flag data
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: PC_PDB_2019 (TESCustomPackageData)
 class TESCustomPackageData : public TESPackageData
@@ -2678,12 +2571,6 @@ void TESCustomPackageData::InitFleePackageData(TESObjectREFR* apFleeFromRef, flo
 
 // @f4 0x140721ee0
 namespace ns_PackageDataCustom_lambda_5ee6b090_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2698,12 +2585,6 @@ bool PackageDataCustom_lambda_5ee6b090_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x140721f60
 namespace ns_PackageDataCustom_lambda_3bba2379_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2745,13 +2626,6 @@ bool PackageDataCustom_lambda_742ddbc3_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407220c0
 namespace ns_PackageDataCustom_lambda_1d025aa7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2772,13 +2646,6 @@ bool PackageDataCustom_lambda_1d025aa7_operator_call(void* context, ManagedObjec
 
 // @f4 0x140722110
 namespace ns_PackageDataCustom_lambda_1d025aa7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2849,12 +2716,6 @@ int PackageDataCustom_lambda_5b7eddbe_operator_call(void* apArg1)
 
 // @f4 0x140722210
 namespace ns_PackageDataCustom_lambda_294508c2_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2952,12 +2813,6 @@ struct OwnedObject;
 // Allocator instance used for the block and the lock word that guards it.
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BGSPackageDataNameMap_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
@@ -3597,11 +3452,6 @@ int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_PackageDataCust
 
 // @f4 0x142a62f20
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom {
-struct InternedString
-{
-    const char* text;
-};
-
 extern InternedString BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_PackageDataCustom();
 
@@ -3787,17 +3637,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageDataCustom()
 
 // @f4 0x142bbcb30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataCustom {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

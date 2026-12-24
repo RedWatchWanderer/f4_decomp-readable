@@ -9,15 +9,26 @@
 #include <atomic>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "shared/BGSNamedPackageData.h"
+#include "shared/ChainTarget.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1406a93d0
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -40,15 +51,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -357,12 +359,6 @@ public:
     virtual bool InitializeRuntimeData();
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
-};
-
-template <class Base>
-class BGSNamedPackageData : public Base {
-protected:
-    uint64_t nameAndFlags;
 };
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
@@ -1839,12 +1835,6 @@ void UnitTestBGSPackageDataFactory() {
 
 // @f4 0x1406aa600
 namespace ns_BGSPackageData_lambda_ab0418bf_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1859,12 +1849,6 @@ bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x1406aa680
 namespace ns_BGSPackageData_lambda_7d4d007a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1889,15 +1873,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1916,13 +1891,6 @@ bool BGSPackageData_lambda_d1926287_operator_call(void* unused, Record** recordS
 
 // @f4 0x1406aa780
 namespace ns_BGSPackageData_lambda_d1926287_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1970,18 +1938,6 @@ bool BGSPackageData_lambda_3afa466a_helper_func_cdecl(void* const& item)
 
 // @f4 0x1406aa8b0
 namespace ns_BGSPackageData_lambda_e0539b55_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2022,12 +1978,6 @@ uint32_t Visitor::BGSPackageData_lambda_8502e2d7_operator_call()
 
 // @f4 0x1406aa930
 namespace ns_BGSPackageData_lambda_79b180f1_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4862,10 +4812,6 @@ extern char IAIWorldLocationHandle_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAIWorldLocationHandle_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -4993,13 +4939,6 @@ extern "C" bool BGSNamedPackageData_IAITarget_Compare(Cls* self, void* obj)
 
 // @f4 0x1406ace60
 namespace ns_BGSNamedPackageData_IPackageData_Compare {
-// src: RTTI
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // src: RTTI
 template <class Base>
 class BGSNamedPackageData : public Base
@@ -5290,16 +5229,6 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
 
 // @f4 0x1406ad240
 namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -5531,10 +5460,6 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 template<class Base>
 class BGSNamedPackageData : public Base {
     union { size_t nameTag; unsigned char nameStorage[sizeof(BSFixedString)]; };
@@ -5589,10 +5514,6 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 template<class Base>
 class BGSNamedPackageData : public Base {
     union { size_t nameTag; unsigned char nameStorage[sizeof(BSFixedString)]; };
@@ -5650,10 +5571,6 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 template<class Base>
 class BGSNamedPackageData : public Base {
     union { size_t nameTag; unsigned char nameStorage[sizeof(BSFixedString)]; };
@@ -5742,16 +5659,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class PackageLocation;
 
@@ -5804,14 +5711,6 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 template<class Base>
 class BGSNamedPackageData : public Base {
@@ -5923,10 +5822,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageData* product)
@@ -5943,10 +5838,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageData* product)
@@ -5963,10 +5854,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageData* product)
@@ -5983,10 +5870,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPackageData* product)
@@ -6003,10 +5886,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destro
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*, IPackageData* product)
@@ -6023,10 +5902,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackageData* product)
@@ -6043,10 +5918,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, IPackageData* product)
@@ -6919,22 +6790,6 @@ void BSTHashMapBase_SetAt_IPackageData(Object* apArg1)
 
 // @f4 0x1406ae140
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IPackageData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -7244,8 +7099,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataBool;
     extern uint64_t kPackageDataBoolTypeName;
@@ -7294,8 +7147,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataFloat;
@@ -7346,8 +7197,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataInt;
     extern uint64_t kPackageDataIntTypeName;
@@ -7396,8 +7245,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataLocation;
@@ -7485,8 +7332,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataLocationWrapper;
     extern uint64_t kPackageDataLocationWrapperTypeName;
@@ -7536,8 +7381,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataRefOLD;
     extern uint64_t kPackageDataRefTypeName_2;
@@ -7586,8 +7429,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* autoRegBGSPackageDataTargetSelector;
@@ -7747,19 +7588,6 @@ void init_kPackageDataTargetSelectorTypeName()
 
 // @f4 0x142bb8430
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

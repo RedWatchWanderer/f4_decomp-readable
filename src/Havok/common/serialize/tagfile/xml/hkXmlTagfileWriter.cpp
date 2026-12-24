@@ -4,6 +4,9 @@
 #include <cstdint>
 #include "havok_base.h"
 #include <string.h>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417f2020
 namespace ns_SeenObjects_dtor {
@@ -434,12 +437,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -523,11 +520,6 @@ void hkArrayBase_hkDataClass_pushBack(Object* apArg1, void* apArg2, Object2* apA
 
 // @f4 0x1417f2490
 namespace ns_hkArrayBase_hkDataClass_MemberInfo_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -961,12 +953,6 @@ struct ResultSlot
 
 extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(void* self, ResultSlot* pResult, hkMemoryAllocator& alloc, int newcap);
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -1075,12 +1061,6 @@ struct hkResult
     __forceinline hkResult(const hkResult& other) : m_enum(other.m_enum) {}
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 namespace
 {
     struct HandleOps {};
@@ -1150,12 +1130,6 @@ int SeenObjects_getObjectId(void* map, Provider* const* provider)
 
 // @f4 0x1417f2eb0
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault {
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 namespace
 {
 struct HandleOps

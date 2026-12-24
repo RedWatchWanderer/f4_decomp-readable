@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a23d00
 namespace ns_HUDCrosshair_UpdateCrosshairColor {
@@ -676,7 +677,6 @@ public:
     virtual ~BSTValueEventSink(){BSTGlobalEvent::EventSource<T>* source=GlobalSource<T>();if(source)source->source.UnregisterSink(this);}
 };
 struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject {unsigned char storage[72];public:virtual ~BSGFxDisplayObject();};
 class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class NiPoint2 {public:float x,y;};

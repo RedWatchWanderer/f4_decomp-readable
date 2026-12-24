@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/XMMATRIX.h"
 
 // @f4 0x140ebc6c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -93,10 +94,6 @@ extern const __m128 DirectX_g_XMNegateX; // (-1, 1, 1, 1)
 extern const __m128 DirectX_g_XMIdentityR2; // row 2 of the identity
 extern const __m128 DirectX_g_XMIdentityR0; // row 0 of the identity
 extern const __m128 DirectX_g_XMNegateY; // (1, -1, 1, 1)
-
-struct XMMATRIX {
-    __m128 r[4];
-};
 
 inline XMMATRIX XMMatrixRotationZ(float Angle)
 {

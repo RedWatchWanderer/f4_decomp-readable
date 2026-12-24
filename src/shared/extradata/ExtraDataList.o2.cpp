@@ -17,6 +17,16 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/Counts.h"
+#include "shared/DispatchObject.h"
+#include "shared/Form.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/Member28_Object.h"
+#include "shared/RefBase.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ReferenceHandle.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -2759,11 +2769,6 @@ struct ObjectReference
     ExtraDataList* extras;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct InventoryVisitor
 {
     InventoryOwner* owner;
@@ -3032,13 +3037,6 @@ bool ExtraDataList_lambda_31202f68_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1400a31c0
 namespace ns_ExtraDataList_lambda_5b3449ef_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3059,13 +3057,6 @@ bool ExtraDataList_lambda_5b3449ef_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1400a3210
 namespace ns_ExtraDataList_lambda_5b3449ef_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3111,13 +3102,6 @@ bool ExtraDataList_lambda_1ca9b53e_helper_func_cdecl(void** handle)
 
 // @f4 0x1400a32e0
 namespace ns_ExtraDataList_lambda_54d1f634_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3138,13 +3122,6 @@ bool ExtraDataList_lambda_54d1f634_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1400a3330
 namespace ns_ExtraDataList_lambda_54d1f634_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3372,11 +3349,6 @@ struct ReferenceVisitor
     const uint8_t* entryType;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 ObjectReference* ExtraLinkedRef_GetReferenceFromData(LookupContext* context, LookupEntry* entry, uint8_t type);
 const ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* handle);
 void ExtraDataList_RemoveLinkedRefChild(ExtraDataList* extras, const ReferenceHandle* handle, const void* matchingEntry);
@@ -3484,12 +3456,6 @@ int ForwardValueToIndexedDestination(void*** state, void** value)
 
 // @f4 0x1400a38c0
 namespace ns_ExtraDataList_lambda_34d1833a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -8211,11 +8177,6 @@ struct Member18_Object
 	char data[0x10];
 };
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -8512,11 +8473,6 @@ S* ExtraPreVisRefs_ctor(S* self)
 namespace ns_ExtraTextDisplayData_ctor_BGSMessage {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -8735,7 +8691,6 @@ void* ForEachLinkedRefChildFunctor_ctor(void** self, void* value) { *self = valu
 
 // @f4 0x1400aa430
 namespace ns_TESObjectREFRDef_IAliasFunctor_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char TESObjectREFRDef_IAliasFunctor_vftable[];
 
 DispatchObject* TESObjectREFRDef_IAliasFunctor_ctor(DispatchObject* self)
@@ -8953,11 +8908,6 @@ void ListNode::BSSimpleList_REF_ACTIVATE_DATA_dtor()
 
 // @f4 0x1400aa7a0
 namespace ns_BSSimpleList_RunOncePackage_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -9027,11 +8977,6 @@ void PointerList::BSSimpleList_Crime_dtor()
 
 // @f4 0x1400aa8e0
 namespace ns_BSSimpleList_TESObjectREFR_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -9586,19 +9531,6 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* se
 
 // @f4 0x1400aaf10
 namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; uint64_t unk10; };
 
 struct ScrapArr {
@@ -9721,11 +9653,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -9778,11 +9705,6 @@ namespace ns_BSTScatterTableBase_dtor_TESObjectREFR_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -10091,12 +10013,6 @@ namespace ns_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BipedAnim_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);

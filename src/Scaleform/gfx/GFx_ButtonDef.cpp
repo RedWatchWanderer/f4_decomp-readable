@@ -3,15 +3,12 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x14231e1d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -26,11 +23,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef(Obje
 // @f4 0x14231e210
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef_2(ObjectSlot* slot, void* replacement)
 {
@@ -682,16 +674,6 @@ Object* Scaleform_GFx_ButtonDef_GetBoundsLocal(void* context, Object* object)
 
 // @f4 0x14231e9c0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase {
-// Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

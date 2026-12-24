@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/RefStub.h"
 
 // @f4 0x141b0a550
 namespace ns_BSByteBuffer_ctor {
@@ -201,15 +202,6 @@ void std_Func_class_dtor_uchar_uint64(OwnerBlock239D* self)
 
 // @f4 0x141b0a9a0
 namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;

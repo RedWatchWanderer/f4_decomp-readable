@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/IMenu.h"
 
 // @f4 0x140b935c0
 namespace ns_PipboyMenu_ProcessMessage {
@@ -528,10 +529,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class PipboyMenu : public IMenu {

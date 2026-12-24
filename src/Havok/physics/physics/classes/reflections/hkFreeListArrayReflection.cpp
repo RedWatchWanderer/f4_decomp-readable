@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141994850
 namespace ns_finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations {
@@ -48,12 +49,6 @@ public:
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre(ValueBuffer* buffer)
 {

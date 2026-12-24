@@ -4,6 +4,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTOptional.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // @f4 0x140a3dae0
 #pragma push_macro("SF_INLINE")
@@ -201,11 +203,6 @@ public:
 };
 struct ApplyColorUpdateEvent;
 
-// The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)
-class UsesBSGFXFunctionHandler {
-public:
-    uint8_t pad00[0x18];
-};
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -1897,23 +1894,6 @@ public:
     const char* pString;
 };
 
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2064,23 +2044,6 @@ public:
     ~BSFixedString();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

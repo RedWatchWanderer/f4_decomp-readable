@@ -8,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include <xlocale>
+#include "shared/BSTArrayIterator.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x142486d40
 namespace ns_BSMusicEvent_ProcessEvent {
@@ -432,12 +434,6 @@ RecordArray* BSTArray_BSTEventSink_BSMusicEvent_BSTArrayHeapAllocator_ctor(Recor
 
 // @f4 0x142487930
 namespace ns_BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -462,12 +458,6 @@ PointerEntryArray* BSTArray_BSIMusicType_BSTArrayHeapAllocator_ctor(PointerEntry
 
 // @f4 0x1424879b0
 namespace ns_BSTBinaryHeap_ctor_BSIMusicType {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -578,12 +568,6 @@ LockedLists142487A80::LockedLists142487A80() : flag(false)
 
 // @f4 0x142487af0
 namespace ns_BSTPriorityQueue_ctor_BSIMusicType {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1321,23 +1305,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

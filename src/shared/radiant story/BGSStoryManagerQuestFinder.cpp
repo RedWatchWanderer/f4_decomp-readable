@@ -5,15 +5,15 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1407f23a0
 namespace ns_BGSStoryManagerQuestFinder_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -28,13 +28,6 @@ bool BGSStoryManagerQuestFinder_lambda_3917b636_operator_call(uint32_t* key, uin
 
 // @f4 0x1407f23f0
 namespace ns_BGSStoryManagerQuestFinder_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -774,12 +767,6 @@ int BGSStoryManagerQuestFinder_lambda_e37ddb7f_helper_func_cdecl(Closable221* se
 
 // @f4 0x1407f3660
 namespace ns_BGSStoryManagerQuestFinder_lambda_d637b4e9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -794,12 +781,6 @@ bool BGSStoryManagerQuestFinder_lambda_d637b4e9_operator_call(uint32_t* key, uin
 
 // @f4 0x1407f36e0
 namespace ns_BGSStoryManagerQuestFinder_lambda_c6f99800_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -841,13 +822,6 @@ bool BGSStoryManagerQuestFinder_lambda_dd5dc2e4_helper_func_cdecl(void* const& i
 
 // @f4 0x1407f37e0
 namespace ns_BGSStoryManagerQuestFinder_lambda_a67ec6ab_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -868,13 +842,6 @@ bool BGSStoryManagerQuestFinder_lambda_a67ec6ab_operator_call(void* context, Man
 
 // @f4 0x1407f3830
 namespace ns_BGSStoryManagerQuestFinder_lambda_a67ec6ab_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1709,13 +1676,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -1859,22 +1819,6 @@ void BSTScatterTableBase_Rehash_TESQuest_BSTSetKeyValuePolicy(Table_BSTScatterTa
 
 // @f4 0x1407f4940
 namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQuestNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1982,15 +1926,6 @@ bool BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableHe
 
 // @f4 0x1407f4c30
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(HashMap* map);
@@ -2008,15 +1943,6 @@ void BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTable
 
 // @f4 0x1407f4cc0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESQuest_BSTSetKeyValuePolicy(HashMap* map);

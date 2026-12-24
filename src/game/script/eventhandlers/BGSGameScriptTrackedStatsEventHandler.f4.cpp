@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/AlwaysMatch.h"
 
 // @f4 0x141474b60
 namespace ns_GameScript_TrackedStatsEventHandler_LoadGame {
@@ -928,8 +929,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;

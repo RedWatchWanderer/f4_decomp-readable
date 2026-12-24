@@ -9,12 +9,11 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x141b456b0
 namespace ns_FilePathUtilities_Join {
 // src: PC_PDB_2019 0x141b456b0
-
-class FixedLengthMemoryManagementPol {};
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy {
@@ -114,8 +113,6 @@ bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStati
 // @f4 0x141b458a0
 namespace ns_FilePathUtilities_SplitExt {
 // src: PC_PDB_2019 0x141b458a0
-
-class FixedLengthMemoryManagementPol {};
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy {
@@ -258,8 +255,6 @@ bool FilePathUtilities_NormPath(const char* path, void* dest, bool backslash)
 
 // @f4 0x141b45e10
 namespace ns_FindLastSlash {
-class FixedLengthMemoryManagementPol {};
-
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy
 {

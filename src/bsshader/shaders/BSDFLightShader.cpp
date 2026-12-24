@@ -11,6 +11,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x1428c0130
 namespace ns_BSDFLightShader_ctor {
@@ -1194,12 +1195,6 @@ void BSDFLightShader::GetTechniqueName(uint32_t flags, char* output, uint32_t si
 
 // @f4 0x1428c4450
 namespace ns_BSDFLightShader_lambda_c9393e93_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

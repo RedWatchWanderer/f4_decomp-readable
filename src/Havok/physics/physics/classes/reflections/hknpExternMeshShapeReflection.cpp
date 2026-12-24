@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141e00ac0
 namespace ns_finishLoadedObjecthknpExternMeshShape {
@@ -84,17 +85,6 @@ void init_hknpExternMeshShapeGeometryClass()
 
 // @f4 0x142b0e1a0
 namespace ns_init_hknpExternMeshShapeTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hknpExternMeshShapeTypeInfo;
 const void* getVtablehknpExternMeshShape();
 void finishLoadedObjecthknpExternMeshShape(void* object, int finishing);

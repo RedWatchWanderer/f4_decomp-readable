@@ -9,6 +9,11 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/IFormFactory.h"
+#include "shared/InstancePool.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
 
 // @f4 0x14028ad10
 namespace ns_TESRegion_ctor {
@@ -1426,13 +1431,6 @@ bool TESRegion_lambda_13ffb26a_helper_func_cdecl(void** handle)
 
 // @f4 0x14028bc40
 namespace ns_TESRegion_lambda_14e14262_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1453,13 +1451,6 @@ bool TESRegion_lambda_14e14262_operator_call(void* context, ManagedObject* const
 
 // @f4 0x14028bc90
 namespace ns_TESRegion_lambda_14e14262_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1480,26 +1471,7 @@ bool TESRegion_lambda_14e14262_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14028bd30
 namespace ns_ConcreteFormFactory_TESRegion_61_ctor {
-class TESForm;
 class TESRegion;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1524,11 +1496,6 @@ ConcreteFormFactory<TESRegion, 61>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14028bd60
 namespace ns_BSSimpleList_TESRegionPointList_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1594,16 +1561,6 @@ namespace ns_BSSimpleList_TESRegionPointList_scalar_deleting_dtor {
 // BSSimpleList_TESRegionPointList_scalar_deleting_dtor: the deleting
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -1722,16 +1679,6 @@ void* TESRegionDataList_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_TESRegionPointList_scalar_deleting_dtor {
 // TESRegionPointList_scalar_deleting_dtor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

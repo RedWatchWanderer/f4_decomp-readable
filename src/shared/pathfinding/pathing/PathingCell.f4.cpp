@@ -1,6 +1,7 @@
 // Functions of shared/pathfinding/pathing/PathingCell in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/PathingCellInfo.h"
 
 // @f4 0x140776650
 namespace ns_PathingCell_GetSpace {
@@ -74,12 +75,6 @@ public:
     virtual ~BSPathingCell();
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace>& aspRetSpace) const = 0;
     volatile long uiRefCount;
-};
-
-struct PathingCellInfo
-{
-    unsigned int uiWorldSpaceID;   // +0x10
-    unsigned int uiCellID;         // +0x14
 };
 
 class PathingCell : public BSPathingCell

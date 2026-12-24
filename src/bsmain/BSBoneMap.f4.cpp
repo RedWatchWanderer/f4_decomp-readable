@@ -1,5 +1,7 @@
 // Functions of bsmain/BSBoneMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BSTScatterTableBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141cdd7d0
 namespace ns_BSBoneMap_dtor {
@@ -12,10 +14,6 @@ class BSFixedString
 public:
     ~BSFixedString();
     const char* pData;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -44,13 +42,6 @@ struct BSTScatterTableTraits
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(void* apEntry, void* apValue);
-
-template <class Traits>
-class BSTScatterTableBase
-{
-protected:
-    ~BSTScatterTableBase();
-};
 
 typedef BSTScatterTableEntry<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage> BoneEntry;
 typedef BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject*, BSTScatterTableDefaultKVStorage,

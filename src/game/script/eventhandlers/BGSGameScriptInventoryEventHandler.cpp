@@ -14,6 +14,25 @@
 #include <new>
 #include "MemoryManager.h"
 #include <functional>
+#include "shared/BSStringT.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/InstancePool.h"
+#include "shared/InternedString.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/PoolState.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StringHandle.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x141326980
 namespace ns_GameScript_InventoryEventHandler_ctor {
@@ -266,9 +285,6 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
 
 // @f4 0x141328a50
 namespace ns_GameScript_InventoryEventHandler_DumpEventInformationToLog {
-// src: PC_PDB_2019 0x140a18c60
-class FixedLengthMemoryManagementPol {};
-
 template <class Char, unsigned int Capacity, class MemoryPolicy>
 class BSStringT {
 public:
@@ -680,10 +696,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key>
 struct BSTSetEntry
 {
@@ -776,7 +788,6 @@ template <class Key, template <class> class HashPolicy>
 class BSTSet : public HashPolicy<Key>, public BSTSetKeyValuePolicy, public BSTSetTable<Key>
 {
 };
-
 
 class BSIntrusiveRefCounted
 {
@@ -2355,13 +2366,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInvento
 
 // @f4 0x14132aba0
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2382,13 +2386,6 @@ bool BGSGameScriptInventoryEventHandler_lambda_9d351c54_operator_call(void* cont
 
 // @f4 0x14132abf0
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_9d351c54_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3301,19 +3298,6 @@ void FormIDSet::BSTScatterTableBase_ForEachImpl_lambda_1db04ca2<SetForEachShimFu
 
 // @f4 0x14132c2e0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_InventoryFilter(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -3703,14 +3687,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x14132c7e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_InventoryFilter(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3752,10 +3728,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -3770,12 +3742,6 @@ struct ScriptArrayCallbackImpl_0bc23d5b {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_0bc23d5b7c7de87ef94325d843ed86e3>, BSTThreadScrapSTLAllocator<void>,
@@ -3814,10 +3780,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -3832,12 +3794,6 @@ struct ScriptArrayCallbackImpl_3786e970 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_3786e9703307cff26b8fe5f52b4734d0>, BSTThreadScrapSTLAllocator<void>,
@@ -3876,10 +3832,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3894,12 +3846,6 @@ struct ScriptArrayCallbackImpl_ce7b2ef8 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_ce7b2ef8d4e279bcf8c6300eb2f2a029>, BSTThreadScrapSTLAllocator<void>,
@@ -3938,10 +3884,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -3956,12 +3898,6 @@ struct ScriptArrayCallbackImpl_fde5815b {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_fde5815b1f49c19cc09e8cd360ecf410>, BSTThreadScrapSTLAllocator<void>,
@@ -4056,10 +3992,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -4074,12 +4006,6 @@ struct ScriptArrayCallbackImpl_0bc23d5b {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_0bc23d5b7c7de87ef94325d843ed86e3>, BSTThreadScrapSTLAllocator<void>,
@@ -4118,10 +4044,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -4136,12 +4058,6 @@ struct ScriptArrayCallbackImpl_3786e970 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_3786e9703307cff26b8fe5f52b4734d0>, BSTThreadScrapSTLAllocator<void>,
@@ -4180,10 +4096,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -4198,12 +4110,6 @@ struct ScriptArrayCallbackImpl_fde5815b {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_fde5815b1f49c19cc09e8cd360ecf410>, BSTThreadScrapSTLAllocator<void>,
@@ -4897,11 +4803,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambd
 struct MemoryManager;
 struct CachedErrorMessage;
 
-struct InternedString
-{
-    const char* text;
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -5344,24 +5245,12 @@ void BSTScatterTableHeapAllocator_Deallocate_InventoryFilter(void*, void* block)
 
 // @f4 0x14132e560
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -5391,12 +5280,6 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSSc
 
 // @f4 0x14132e5c0
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryFilter {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -5460,19 +5343,6 @@ class FixedLengthMemoryManagementPol
 {
 };
 
-template <class T, unsigned int SIZE, class POLICY>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];        // 000
-    char* pString;             // 400
-    unsigned int uiLength;     // 408
-};
-
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 
 struct InventoryFiltersMessageFunctor
@@ -5526,16 +5396,6 @@ void CachedInventoryFiltersMessage::GetErrorMsg(BSFixedString& arMessage) const
 
 // @f4 0x14132e730
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -5563,16 +5423,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg(Messa
 
 // @f4 0x14132e7b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -5984,15 +5834,6 @@ bool ScatterTable::BSTScatterTableKernel_Remove_InventoryFilter(Entry* table, ui
 
 // @f4 0x14132ec60
 namespace ns_BSTScatterTableBase_RemoveImpl_InventoryFilter {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -6065,22 +5906,6 @@ void BSTScatterTableBase_ReserveImpl_InventoryFilter(H185* h, uint32_t count)
 
 // @f4 0x14132edc0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_InventoryFilter(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -6119,15 +5944,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x14132ef10
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_InventoryFilter(HashMap* map);
@@ -6451,16 +6267,6 @@ namespace ns_std_Func_impl_Delete_this_lambda_3786e970 {
 // std_Func_impl_Delete_this_lambda_3786e970: std::function implementation slot 4 (delete this) for a callable stored with the
 // thread scrap allocator: destroys the callable, then frees its block to the scrap heap when
 // a_deallocate is set.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

@@ -10,6 +10,18 @@
 #include <atomic>
 #include "BaseFormComponent.h"
 #include "NiPoint3.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Collector.h"
+#include "shared/ContainerObject.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/Writer.h"
 
 // @f4 0x140e1b9b0
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -30,11 +42,6 @@ namespace ns_ActorEquipManager_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -74,15 +81,6 @@ struct Object
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* writer, const void* value, bool flag);
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
-
-struct Writer
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
-};
 
 inline void WriterU32(Writer* writer, uint32_t value)
 {
@@ -1644,13 +1642,6 @@ bool ActorEquipManager_lambda_0d679f4f_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e1dc50
 namespace ns_ActorEquipManager_lambda_3fd66d13_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1671,13 +1662,6 @@ bool ActorEquipManager_lambda_3fd66d13_operator_call(void* context, ManagedObjec
 
 // @f4 0x140e1dca0
 namespace ns_ActorEquipManager_lambda_3fd66d13_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1698,13 +1682,6 @@ bool ActorEquipManager_lambda_3fd66d13_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x140e1dd40
 namespace ns_ActorEquipManager_lambda_90722ac7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1725,13 +1702,6 @@ bool ActorEquipManager_lambda_90722ac7_operator_call(void* context, ManagedObjec
 
 // @f4 0x140e1dd90
 namespace ns_ActorEquipManager_lambda_90722ac7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1802,12 +1772,6 @@ bool ActorEquipManager_lambda_2c431e29_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e1deb0
 namespace ns_ActorEquipManager_lambda_b97f6098_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2209,11 +2173,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -2239,20 +2198,6 @@ uint32_t ActorEquipManager_lambda_9d242117_operator_call(Functor* self, Form** f
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_0ca8c5cb(PointerList* list, MatchContext* context) {
@@ -2452,20 +2397,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_55d3c39f(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -2516,20 +2447,6 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_59e4fc32(ItemList
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd(PointerList* list, MatchContext* context) {
@@ -2583,11 +2500,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(Elem
 
 // @f4 0x140e1f590
 namespace ns_BGSInventoryList_ForEach_lambda_66e60d31 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3234,8 +3146,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
-
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
 class BGSInventoryItem
 {
@@ -3250,13 +3160,6 @@ public:
 
     TESBoundObject* pObject;
     Stack* pStackData;
-};
-
-// src: PC_PDB_2019 (ContainerObject: the count, then the object)
-struct ContainerObject
-{
-    unsigned int uiCount;
-    TESBoundObject* pObject;
 };
 
 // src: PC_PDB_2019 (TESContainer, 24 bytes)
@@ -3692,23 +3595,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -4116,17 +4002,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorEquipManager()
 
 // @f4 0x142bdf020
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

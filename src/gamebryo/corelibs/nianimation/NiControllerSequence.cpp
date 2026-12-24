@@ -15,6 +15,9 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/FixedString.h"
+#include "shared/Member10_Object.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c125c0
 namespace ns_NiControllerSequence_LinkObject {
@@ -3803,13 +3806,6 @@ uint64_t NiTextKeyMatch_dtor(uint64_t arg1)
 
 // @f4 0x141c190d0
 namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3903,13 +3899,6 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 
 // @f4 0x141c19190
 namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4618,12 +4607,6 @@ template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequ
 
 // @f4 0x141c19e20
 namespace ns_NiControllerSequence_IDTag_AreValuesClear {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 // Five names that must all be resolved.
 struct NameSet
 {
@@ -4850,11 +4833,6 @@ uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t arg1, uint64_t arg2)
 namespace ns_NiControllerSequence_IDTag_IsTransformController {
 struct Object;
 struct Result0;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

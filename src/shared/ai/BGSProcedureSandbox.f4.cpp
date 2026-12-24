@@ -11,6 +11,11 @@
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406f3170
 namespace ns_SandBoxTarget_ctor {
@@ -342,13 +347,6 @@ private:
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
@@ -701,12 +699,6 @@ public:
     Actor* pActor;
 };
 
-// src: PC_PDB_2019 IProcedureTreeExecState
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 // src: PC_PDB_2019 BGSProcessContext
 class BGSProcessContext {
 public:
@@ -1030,22 +1022,7 @@ struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
     BSReadWriteLock lock;    // +30
 };
 
-// The state of one running procedure of an actor's package.  src: PC_PDB_2019 (class name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 class BSFixedString;
-// A handle to a world location.  src: PC_PDB_2019 (class name)
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-// One value of a package.  src: PC_PDB_2019 (class name)
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 // The type name of package reference data.  src: PC_PDB_2019 (bound name)
 extern const BSFixedString kPackageDataRef2TypeName;
 class IAITarget;
@@ -1301,11 +1278,6 @@ class IProcedureTreeExecState
 public:
     virtual ~IProcedureTreeExecState() {}
     virtual void RecycleChildren();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 class BGSProcedureSandboxExecState : public BGSTypedItem<BGSProcedureSandboxExecState, IProcedureTreeExecState>
@@ -2353,14 +2325,6 @@ public:
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData {
 public:
     const char* pName; // inferred from string initialization
@@ -2379,13 +2343,6 @@ public:
     float fTime; // name inferred
 };
 
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
 class BGSProcedureSandboxExecState : public BGSTypedItem<BGSProcedureSandboxExecState, IProcedureTreeExecState> {
 protected:
     BGSSandbox::STATE eState;

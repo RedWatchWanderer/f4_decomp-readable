@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/NiColor.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ namespace ns_BSShadowParabolicLight_UpdateCamerasI {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 
@@ -229,15 +229,6 @@ public:
         float m_fRadius;
         uint8_t unknown00c[0x4];
     };
-};
-
-// src: PDB 1.10.155 (members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 // src: PDB 1.10.155 (members)

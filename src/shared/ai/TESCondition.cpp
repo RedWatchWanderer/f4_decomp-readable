@@ -4,6 +4,13 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "shared/EntryManager.h"
+#include "shared/FUNCTION_DATA.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x14072a680
 namespace ns_TESCondition_lambda_3917b636_operator_call {
@@ -23,13 +30,6 @@ bool TESCondition_lambda_3917b636_operator_call(A* a, B* b)
 
 // @f4 0x14072a6d0
 namespace ns_TESCondition_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1288,12 +1288,6 @@ bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, Object* b, void* c)
 
 // @f4 0x14072b350
 namespace ns_TESCondition_lambda_22b1477d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1308,12 +1302,6 @@ bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, uint64_t* value) 
 
 // @f4 0x14072b3d0
 namespace ns_TESCondition_lambda_21a93c65_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1332,11 +1320,6 @@ namespace ns_TESCondition_lambda_71f97289_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1360,13 +1343,6 @@ bool TESCondition_lambda_71f97289_operator_call(void* context, Entry** item)
 
 // @f4 0x14072b4d0
 namespace ns_TESCondition_lambda_71f97289_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1414,12 +1390,6 @@ bool TESCondition_lambda_9f5a6668_helper_func_cdecl(void* const& item)
 
 // @f4 0x14072b600
 namespace ns_TESCondition_lambda_d8b929e0_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1453,12 +1423,6 @@ int TESCondition_lambda_6c3ac024_operator_call(void* apArg1)
 
 // @f4 0x14072b680
 namespace ns_TESCondition_lambda_0c7fb8cc_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1506,12 +1470,6 @@ extern __declspec(thread) const TESQuest* Script_pScopeQuest;
 extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
 extern __declspec(thread) Actor* Script_pScopeActor;
 extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
-
-// src: modding community
-struct FUNCTION_DATA {
-    uint16_t iFunction;
-    void* pParam[2];
-};
 
 // src: modding community
 struct CONDITION_ITEM_DATA {
@@ -1622,12 +1580,6 @@ extern __declspec(thread) const TESQuest* Script_pScopeQuest;
 extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
 extern __declspec(thread) Actor* Script_pScopeActor;
 extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
-
-// src: modding community
-struct FUNCTION_DATA {
-    uint16_t iFunction;
-    void* pParam[2];
-};
 
 // src: modding community
 struct CONDITION_ITEM_DATA {
@@ -1968,17 +1920,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
 
 // @f4 0x142bbcf30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

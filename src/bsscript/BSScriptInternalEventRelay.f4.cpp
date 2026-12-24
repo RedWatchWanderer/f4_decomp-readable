@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x142795030
 namespace ns_BSScript_Internal_EventRelay_AddRelay {
@@ -108,10 +112,6 @@ struct BSTScatterTableEntry
 	Key key;
 	Value value;
 	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -1191,8 +1191,6 @@ public:
     void* pData;
 };
 
-class FixedLengthMemoryManagementPol {};
-
 // A string in a fixed buffer of N characters.  src: PC_PDB_2019 (BSStringT<char,1024,FixedLengthMemoryManagementPol>)
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy {
@@ -1429,11 +1427,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -1477,15 +1470,6 @@ public:
     unsigned int uiFree;        // 0x08
     unsigned int uiGood;        // 0x0c
     Entry* pSentinel;           // 0x10
-};
-
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor keeps the iterator in its home slot through the optimizer, as the game's code does (the remove
-// path keeps its null test of the current entry)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class Traits>

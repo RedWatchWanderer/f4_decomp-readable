@@ -27,6 +27,17 @@
 #include "MemoryManager.h"
 #include <Windows.h>
 #include <windows.h>
+#include "shared/Batch.h"
+#include "shared/Bucket.h"
+#include "shared/Counts.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/Less.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/SavedContext.h"
+#include "shared/SharedObject.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d6c650
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -783,9 +794,6 @@ namespace ns_hknpBSWorld_setBodyCollisionFilterInfo {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void hknpWorld_setBodyCollisionFilterInfo(void* a_first, void* a_last, Less a_pred);
 
 void hknpBSWorld_setBodyCollisionFilterInfo(void* a_first, void* a_last, Less a_pred)
@@ -888,9 +896,6 @@ namespace ns_hknpBSWorld_setBodyMotion {
 // hknpBSWorld_setBodyMotion: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyMotion. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void hknpWorld_setBodyMotion(void* a_first, void* a_last, Less a_pred);
 
@@ -999,9 +1004,6 @@ namespace ns_hknpBSWorld_setBodyMass {
 // hknpBSWorld_setBodyMass: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyMass. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void hknpWorld_setBodyMass(void* a_first, void* a_last, Less a_pred);
 
@@ -1171,9 +1173,6 @@ namespace ns_hknpBSWorld_rebuildBodyCollisionCaches {
 // hknpBSWorld_rebuildBodyCollisionCaches: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_rebuildBodyCollisionCaches. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void hknpWorld_rebuildBodyCollisionCaches(void* a_first, void* a_last, Less a_pred);
 
@@ -1346,11 +1345,6 @@ namespace ns_hknpBSWorld_deferActivationForPendingBody {
 // Private stand-ins for Havok types the shared headers do not define yet.
 struct hknpBodyId {
     int value;
-};
-
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();   // 0x1414b2500
-    void releaseReadAccess();   // 0x1414b2640
 };
 
 struct hknpBody {
@@ -5424,11 +5418,6 @@ struct ScatterTable {
     ScatterEntry* pTable;
 };
 // src: Havok Content Tools 2012.1.0
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();  // 0x1414b2500
-    void releaseReadAccess();  // 0x1414b2640
-};
-// src: Havok Content Tools 2012.1.0
 struct hknpBody { char reserved0[0x40]; uint8_t flags; char reserved1[0x90 - 0x41]; };
 // src: Havok Content Tools 2012.1.0
 struct hknpWorld {
@@ -5903,21 +5892,6 @@ void WorldSet::BSTScatterTableBase_ForEachImpl_lambda_dfcf8f7c<LockWorldsDfcf8f7
 
 // @f4 0x141d74e40
 namespace ns_BSTScatterTableBase_KillTable_bhkCharProxyController {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5958,21 +5932,6 @@ void BSTScatterTableBase_KillTable_bhkCharProxyController(PoolOwner* owner, void
 
 // @f4 0x141d74f00
 namespace ns_BSTScatterTableBase_KillTable_bhkCharRigidBodyController {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -6198,13 +6157,6 @@ struct Queue {
     int field_18;
 };
 
-struct Batch {
-    uint8_t pad_00[0x20];
-    uint32_t count;
-    uint32_t signalCount;
-    uint32_t releaseCount;
-};
-
 struct Pool;
 
 struct Group {
@@ -6310,13 +6262,6 @@ struct Queue {
     int field_10;
     int field_14;
     int field_18;
-};
-
-struct Batch {
-    uint8_t pad_00[0x20];
-    uint32_t count;
-    uint32_t signalCount;
-    uint32_t releaseCount;
 };
 
 struct Pool;
@@ -6426,13 +6371,6 @@ struct Queue {
     int field_18;
 };
 
-struct Batch {
-    uint8_t pad_00[0x20];
-    uint32_t count;
-    uint32_t signalCount;
-    uint32_t releaseCount;
-};
-
 struct Pool;
 
 struct Group {
@@ -6540,13 +6478,6 @@ struct Queue {
     int field_18;
 };
 
-struct Batch {
-    uint8_t pad_00[0x20];
-    uint32_t count;
-    uint32_t signalCount;
-    uint32_t releaseCount;
-};
-
 struct Pool;
 
 struct Group {
@@ -6652,13 +6583,6 @@ struct Queue {
     int field_10;
     int field_14;
     int field_18;
-};
-
-struct Batch {
-    uint8_t pad_00[0x20];
-    uint32_t count;
-    uint32_t signalCount;
-    uint32_t releaseCount;
 };
 
 struct Pool;
@@ -9605,11 +9529,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -9808,17 +9727,6 @@ void hkArray_hclFullClothJob_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* 
 
 // @f4 0x141d785e0
 namespace ns_hkRefPtr_hclBSClothParameterizedWindAction_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclBSClothParameterizedWindAction_dtor(SharedObject** slot)
@@ -9887,17 +9795,6 @@ void RefCountedHandle::hkRefPtr_hclBSWorld_dtor()
 
 // @f4 0x141d786a0
 namespace ns_hkRefPtr_hknpScaledConvexShape_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpScaledConvexShape_dtor(SharedObject** slot)
@@ -13107,13 +13004,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyControlle
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -14751,17 +14641,8 @@ void BhkIWorldStepListenerPtrArray::Clear(bool freeMemory)
 namespace ns_BSTArray_Clear_hknpBSScaleConvexShapeCommand {
 typedef uint64_t code_t(...);
 
-
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(uint64_t);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 static inline void HkRemoveReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -15249,11 +15130,6 @@ void BSTArray_Clear_hkRefPtr(RefCountedArray* array, bool freeMemory)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_hkBlockStreamBase_Block_4096_0_Clear();
@@ -16349,11 +16225,6 @@ struct JobNode
     volatile long dependencies;
     uint32_t unk10;
     uint16_t firstLink;
-};
-
-struct SavedContext
-{
-    uint32_t value;
 };
 
 struct JobGraph

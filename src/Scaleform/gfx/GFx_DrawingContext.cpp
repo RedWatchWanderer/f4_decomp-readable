@@ -3,15 +3,13 @@
 #include <new>
 #include <float.h>
 #include <string.h>
+#include "shared/ArrData.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1422651d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -1910,16 +1908,6 @@ void Scaleform_GFx_DrawingContext_FinishPath(Object* object)
 
 // @f4 0x142266b80
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_uchar {
-// Scaleform_ArrayDataBase_GetCapacity_uchar: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_uchar(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -3526,12 +3514,6 @@ void ArrayDataBase<unsigned char, AllocatorDH<unsigned char, 2>, ArrayDefaultPol
 
 // @f4 0x142268020
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorDH {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

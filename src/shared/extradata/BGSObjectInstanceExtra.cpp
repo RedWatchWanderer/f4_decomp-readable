@@ -19,6 +19,18 @@
 #include <wchar.h>
 #include <memory>
 #include "BSExtraData.h"
+#include "shared/Collector.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/InitObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RecordTable.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x14003b520
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -38,13 +50,6 @@ bool BGSObjectInstanceExtra_lambda_3917b636_operator_call(const uint32_t& key, v
 
 // @f4 0x14003b570
 namespace ns_BGSObjectInstanceExtra_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1884,7 +1889,6 @@ public:
 class KeywordScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {};
 
 struct ScatterEntry;
-struct NoOpPreviousValueFunctor {};
 
 struct ScatterKernel {
     uint8_t pad[0x20];
@@ -2923,13 +2927,6 @@ bool BGSObjectInstanceExtra_lambda_0bc3f162_operator_call(const uint32_t& key, v
 
 // @f4 0x14003f1d0
 namespace ns_BGSObjectInstanceExtra_lambda_5db3e125_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2950,13 +2947,6 @@ bool BGSObjectInstanceExtra_lambda_5db3e125_operator_call(void* context, Managed
 
 // @f4 0x14003f220
 namespace ns_BGSObjectInstanceExtra_lambda_5db3e125_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2977,13 +2967,6 @@ bool BGSObjectInstanceExtra_lambda_5db3e125_helper_func_cdecl(ManagedObject* con
 
 // @f4 0x14003f280
 namespace ns_BGSObjectInstanceExtra_lambda_1aa752bf_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3004,13 +2987,6 @@ bool BGSObjectInstanceExtra_lambda_1aa752bf_operator_call(void* context, Managed
 
 // @f4 0x14003f2d0
 namespace ns_BGSObjectInstanceExtra_lambda_1aa752bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3056,18 +3032,6 @@ bool BGSObjectInstanceExtra_lambda_57746641_helper_func_cdecl(void** handle)
 
 // @f4 0x14003f3e0
 namespace ns_BGSObjectInstanceExtra_lambda_d8bea1b9_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -3462,11 +3426,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4876,14 +4835,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_d88ac1c4(void* owner, void* value)
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345 {
 void* TESForm_GetFormByNumericID(uint32_t formId);
 
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
-
 // One 8-byte record of the list.
 struct TableEntry {
     uint32_t formId;    // 0x00
@@ -4971,12 +4922,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32 {
 struct TableEntry {
     uint32_t formId;
     uint32_t unk04;
-};
-
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
 };
 
 struct ExtObject {
@@ -5079,12 +5024,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_2ce7cdb6 {
 void* TESForm_GetFormByNumericID(uint32_t formId);
 void* TESForm_GetFormComponent_2(void* record, uint32_t type);
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(void* dest, void* src);
-
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
 
 struct TableEntry {
     uint32_t formId;
@@ -5654,14 +5593,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(ChunkOwner* owne
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_5bf1ea7d {
 void* TESForm_GetFormByNumericID(uint32_t formId);
 
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
-
 // One 8-byte record of the list.
 struct TableEntry {
     uint32_t formId;    // 0x00
@@ -5741,14 +5672,6 @@ scan:
 // @f4 0x140040f00
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_69012f56 {
 void* TESForm_GetFormByNumericID(uint32_t formId);
-
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
 
 // One 8-byte record of the list.
 struct TableEntry {
@@ -5881,14 +5804,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_77bb5691(Owner* self, voi
 // @f4 0x140041080
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3 {
 void* TESForm_GetFormByNumericID(uint32_t formId);
-
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
 
 // One 8-byte record of the list.
 struct TableEntry {
@@ -6121,12 +6036,6 @@ void EntryOwner::BGSObjectInstanceExtra_ForEachModIndexData_lambda_8f9dde89(cons
 
 // @f4 0x1400412b0
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_cf4c8134 {
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint32_t formId;
     uint8_t unk04;
@@ -6595,19 +6504,6 @@ void BGSSaveGameBuffer_SaveSimpleData_unsigned_int(ByteBuffer* buffer, uint32_t 
 
 // @f4 0x140041ac0
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -7173,26 +7069,6 @@ Entry* BSTDefaultScrapScatterTable_BGSKeyword_BGSAttachParentArray_ctor(Entry* e
 
 // @f4 0x1400421f0
 namespace ns_BSTHashMapBase_ctor_BGSAttachParentArray {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BGSKeyword_BGSAttachParentArray;
@@ -8891,13 +8767,6 @@ HashEntry* HashTable::BSTScatterTableKernel_GetAt_BGSObjectInstanceExtra_2(HashE
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeyword_BGSAttachParentArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -10130,22 +9999,6 @@ void BGSMod_Attachment_ModPtrArrayScrap::SetAllocSize(uint32_t newSize)
 
 // @f4 0x140044220
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -10184,15 +10037,6 @@ bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(HashTable* table, Hash
 
 // @f4 0x140044370
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(HashMap* map);

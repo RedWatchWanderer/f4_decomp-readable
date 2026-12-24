@@ -10,6 +10,9 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/InternedString.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417d4c70
 namespace ns_ArrayOfTuplesImplementation_View_getType {
@@ -487,16 +490,6 @@ void Object::ArrayOfTuplesImplementation_View_getWorld()
 
 // @f4 0x1417d4e60
 namespace ns_hkDataClassDict_getWorld {
-// hkDataClassDict_getWorld: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkDataClassDict_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -877,11 +870,6 @@ unsigned __int64 StructArrayImplementation_Object_intern(Object* apThis, unsigne
 
 // @f4 0x1417d5150
 namespace ns_hkDataWorldDict_ObjectTracker_intern {
-struct InternedString
-{
-    const char* text;
-};
-
 struct StringTable
 {
     void* entries;
@@ -1235,7 +1223,6 @@ namespace ns_hkDataClassDict_isSuperClass {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-struct hkStringMapOperations { };
 template<class T0, class T1> class hkCachedHashMap
 {
 public:
@@ -3223,10 +3210,6 @@ protected:
     int m_numElems;
     int m_hashMod;
     MapOps m_ops;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>

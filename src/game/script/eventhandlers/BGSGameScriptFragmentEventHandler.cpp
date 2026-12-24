@@ -10,15 +10,17 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefStub.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x141307560
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -41,13 +43,6 @@ bool BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call(HandleOwner
 
 // @f4 0x1413075b0
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1720,13 +1715,6 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
 
 // @f4 0x14130a570
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_44da882c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1747,13 +1735,6 @@ bool BGSGameScriptFragmentEventHandler_lambda_44da882c_operator_call(void* conte
 
 // @f4 0x14130a5c0
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_44da882c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2417,10 +2398,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint32_t field00;
@@ -2436,12 +2413,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -3179,10 +3150,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint32_t field00;
@@ -3198,12 +3165,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -3428,10 +3389,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3446,12 +3403,6 @@ struct ScriptArrayCallbackImpl_099db766 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_099db76688b3e7d9a1ba0689b7c86b3f>, BSTThreadScrapSTLAllocator<void>,
@@ -3490,10 +3441,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3508,12 +3455,6 @@ struct ScriptArrayCallbackImpl_44d85ecd {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_44d85ecd6175de7e9a3f9e6d25689f33>, BSTThreadScrapSTLAllocator<void>,
@@ -3552,10 +3493,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3570,12 +3507,6 @@ struct ScriptArrayCallbackImpl_53c4cd4f {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_53c4cd4f81ad9e0ce88b1946a0041bb4>, BSTThreadScrapSTLAllocator<void>,
@@ -3681,10 +3612,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3699,12 +3626,6 @@ struct ScriptArrayCallbackImpl_74a5677d {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_74a5677d8445429941d2931>, BSTThreadScrapSTLAllocator<void>,
@@ -3743,10 +3664,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -3761,12 +3678,6 @@ struct ScriptArrayCallbackImpl_79fdf6b8 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_79fdf6b8350d099fe950940aa51b4afc>, BSTThreadScrapSTLAllocator<void>,
@@ -4011,10 +3922,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4029,12 +3936,6 @@ struct ScriptArrayCallbackImpl_099db766 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_099db76688b3e7d9a1ba0689b7c86b3f>, BSTThreadScrapSTLAllocator<void>,
@@ -4073,10 +3974,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4091,12 +3988,6 @@ struct ScriptArrayCallbackImpl_443487bc {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_443487bcb1670fdeccb22dd4dfbf70cd>, BSTThreadScrapSTLAllocator<void>,
@@ -4135,10 +4026,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4153,12 +4040,6 @@ struct ScriptArrayCallbackImpl_44d85ecd {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_44d85ecd6175de7e9a3f9e6d25689f33>, BSTThreadScrapSTLAllocator<void>,
@@ -4197,10 +4078,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4215,12 +4092,6 @@ struct ScriptArrayCallbackImpl_53c4cd4f {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_53c4cd4f81ad9e0ce88b1946a0041bb4>, BSTThreadScrapSTLAllocator<void>,
@@ -4259,10 +4130,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4277,12 +4144,6 @@ struct ScriptArrayCallbackImpl_672a9e28 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_672a9e28d3924c6c989b92853963f20f>, BSTThreadScrapSTLAllocator<void>,
@@ -4321,10 +4182,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4339,12 +4196,6 @@ struct ScriptArrayCallbackImpl_74a5677d {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_74a5677d8445429941d2931>, BSTThreadScrapSTLAllocator<void>,
@@ -4383,10 +4234,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4401,12 +4248,6 @@ struct ScriptArrayCallbackImpl_79fdf6b8 {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_79fdf6b8350d099fe950940aa51b4afc>, BSTThreadScrapSTLAllocator<void>,
@@ -4445,10 +4286,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's two captures.
 struct ScriptArrayCallbackLambda2 {
     void* capture0;
@@ -4463,12 +4300,6 @@ struct ScriptArrayCallbackImpl_eaa26a7c {
     void* capture0;
     void* capture1;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_eaa26a7cf0e1aafa2e7090d8055fcbbc>, BSTThreadScrapSTLAllocator<void>,
@@ -4674,7 +4505,6 @@ void std_Func_class_Reset_alloc_SingleObjectRefrHandleArgument(void* self, GameS
 
 // @f4 0x14130ea60
 namespace ns_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptFragmentEventHandler {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSScript_Variable_ctor_BGSGameScriptFragmentEventHandler(InitializedOwner* self)
@@ -4906,15 +4736,6 @@ void std_Func_impl_dtor_TopicInfoEventArguments(FunctorHandle* self) {
 
 // @f4 0x14130f660
 namespace ns_std_function_dtor_bool_BSScript {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -10387,17 +10208,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptFragmentEventHandler()
 
 // @f4 0x142bf7250
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptFragmentEventHandler {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

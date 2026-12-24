@@ -8,6 +8,24 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "shared/ArrayCount.h"
+#include "shared/DispatchView.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/HashTable.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/MapEntry.h"
+#include "shared/PoolState.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140176400
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -27,13 +45,6 @@ bool BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call(const uint32_t
 
 // @f4 0x140176450
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1572,13 +1583,6 @@ bool BGSConstructFormsInAllFilesMap_lambda_72f7b464_helper_func_cdecl(void** han
 
 // @f4 0x140179b10
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_985cba07_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1599,13 +1603,6 @@ bool BGSConstructFormsInAllFilesMap_lambda_985cba07_operator_call(void* context,
 
 // @f4 0x140179b60
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1626,18 +1623,6 @@ bool BGSConstructFormsInAllFilesMap_lambda_985cba07_helper_func_cdecl(ManagedObj
 
 // @f4 0x140179c00
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_1de65e9d_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1666,12 +1651,6 @@ int BGSConstructFormsInAllFilesMap_lambda_ae8c45bd_operator_call(void* apArg1)
 
 // @f4 0x140179c80
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_05e086ff_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2796,11 +2775,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSConstructCellBlocksMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2844,11 +2818,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSConstructCellSubBlocksMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2892,11 +2861,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSConstructCellsMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2940,11 +2904,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSConstructFormsMap(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2988,11 +2947,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_ConstructFormData(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -3031,16 +2985,6 @@ namespace ns_BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BS
 // BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator: clears a hash map. Every occupied entry is passed to a_visitor and unlinked.
 // When a_release is set the entry block goes back to the pool. The free and good counts are
 // reset to the remaining capacity.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -3888,19 +3832,6 @@ bool Table::Insert(Entry* entries, uint32_t hash, const Key& key, const Val& val
 
 // @f4 0x14017b8d0
 namespace ns_BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -4106,14 +4037,6 @@ void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableKernel(
 
 // @f4 0x14017bd10
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4331,11 +4254,6 @@ void ConstructFormDataArray::BSTArray_ConstructFormData_BSTArrayHeapAllocator_dt
 
 // @f4 0x14017c680
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4509,14 +4427,6 @@ inline void GameHeapFree(void* memory)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
-
-// One 24-byte slot of the table: key, value, then the chain link (null while free).
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;  // 0x08
-    MapEntry* next;  // 0x10
-};
 
 // Scatter table on the game heap (BSTHashMap layout).
 struct HeapHashMap
@@ -4738,11 +4648,6 @@ void BGSConstructedForms_dtor(uint64_t arg1)
 
 // @f4 0x14017ce50
 namespace ns_BGSOffsetDataArray_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4872,16 +4777,6 @@ int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* a1, void
 namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap {
 // BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap: deleter callback: tears down the given object and returns its block to the
 // small-block pool; always reports success.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -6076,12 +5971,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMa
 
 // @f4 0x14017e310
 namespace ns_BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMap_10 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -6113,14 +6002,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructFormsInAllFilesMa
 // @f4 0x14017e370
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructCellBlocksMap {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -6164,14 +6045,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellBlocksMap(const HashMap* a_ma
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructCellSubBlocksMap {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -6214,14 +6087,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellSubBlocksMap(const HashMap* a
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructCellsMap {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -6263,14 +6128,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructCellsMap(const HashMap* a_map, co
 // @f4 0x14017e520
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructFormsMap {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -6372,13 +6229,6 @@ bool BSTScatterTableBase_GetAtImpl_ConstructFormData(HashTable* table, const uin
 // @f4 0x14017e650
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSConstructFormsInFileMap {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -6655,7 +6505,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESFile_Hash(void* unused, const uint6
 
 // @f4 0x14017ec00
 namespace ns_BSTArray_OffsetData_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -7083,23 +6932,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTabl
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSConstructCellBlocksMap(unsigned char* table)
@@ -7157,23 +6993,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterT
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSConstructCellSubBlocksMap(unsigned char* table)
@@ -7318,23 +7141,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeap
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSConstructFormsMap(unsigned char* table)
@@ -7392,23 +7202,10 @@ extern bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAll
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_ConstructFormData(unsigned char* table)
@@ -7466,23 +7263,10 @@ extern bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTSc
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(unsigned char* table)
@@ -7900,22 +7684,6 @@ bool BSTScatterTableKernel_SetAt_ConstructFormData_BSTScatterTableHeapAllocator(
 
 // @f4 0x14017fe80
 namespace ns_BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSConstructFormsInFileMap(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -7954,16 +7722,6 @@ bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_BSTScatterTa
 
 // @f4 0x14017ffd0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSConstructCellBlocksMap(HashMap* map);
@@ -8021,16 +7779,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterT
 
 // @f4 0x1401800f0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellsMap_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSConstructCellsMap(HashMap* map);
@@ -8086,16 +7834,6 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_uint_BGSConstructFormsMap_BSTSc
 
 // @f4 0x140180210
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ConstructFormData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_ConstructFormData(HashMap* map);
@@ -8120,15 +7858,6 @@ void BSTScatterTableBase_SetAtImpl_uint_ConstructFormData_BSTScatterTableHeapAll
 
 // @f4 0x1401802a0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFile_BGSConstructFormsInFileMap_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFile_BGSConstructFormsInFileMap_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSConstructFormsInFileMap(HashMap* map);

@@ -6,6 +6,11 @@
 #include <new>
 #include <xmmintrin.h>
 #include <math.h>
+#include "shared/AllocatorStub.h"
+#include "shared/DataDesc.h"
+#include "shared/MemoryHeap.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
@@ -410,23 +415,6 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_scalar_deleting_dt
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ComplexFill {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -449,23 +437,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_ComplexFill(unsign
 // @f4 0x142075a10
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MovieImpl {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -490,23 +461,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_MovieImpl(unsigned
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_RefCountCollector {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -529,23 +483,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_RefCountCollector(
 // @f4 0x142075a90
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASIntervalTimerIntf {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -570,23 +507,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_ASIntervalTimerInt
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASMovieRootBase {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -610,23 +530,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_ASMovieRootBase(un
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AmpMovieObjectDesc {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -649,23 +552,6 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_AmpMovieObjectDesc
 // @f4 0x142075b50
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ShapeDataInterface {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -707,23 +593,6 @@ extern "C" void* Scaleform_GFx_AS3_RefCountBaseGC_328_scalar_deleting_dtor(void*
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_ImageDesc {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -746,23 +615,6 @@ void *ObjectStub::Scaleform_RefCountBaseNTS_scalar_deleting_dtor_ImageDesc(unsig
 // @f4 0x142075c10
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Allocator {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -787,23 +639,6 @@ void *ObjectStub::Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Allocator(unsig
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_323 {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -826,23 +661,6 @@ void *ObjectStub::Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountIm
 // @f4 0x142075c90
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_327 {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -867,23 +685,6 @@ void *ObjectStub::Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountIm
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_328 {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -907,23 +708,6 @@ void *ObjectStub::Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountIm
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_71 {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -946,23 +730,6 @@ void *ObjectStub::Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountIm
 // @f4 0x142075d50
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_74 {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -4687,7 +4454,6 @@ struct Heap {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void* p);
 };
-struct DataDesc { uint64_t a; int32_t RefCount; };
 extern Heap* Scaleform_Memory_pGlobalHeap;
 struct String {
     uint64_t HeapTypeBits;
@@ -4875,18 +4641,6 @@ void* Scaleform_GFx_AS3_Traits_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142077bc0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -14170,24 +13924,6 @@ void HashSetBase<FunctionNode, FunctionNode::NodeHashF, FunctionNode::NodeAltHas
 
 // @f4 0x142083d60
 namespace ns_Scaleform_HashSetBase_Clear_int64 {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap

@@ -7,6 +7,9 @@
 #include <new>
 #include <intrin.h>
 #include <type_traits>
+#include "shared/Member18_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/QueuedObject.h"
 
 // @f4 0x1407c8530
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -422,11 +425,6 @@ void BGSQueuedTerrainDowngrade_Perform(Downgrade* self)
 namespace ns_BGSQueuedTerrainDowngrade_Cancel {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x14];
@@ -447,12 +445,6 @@ void BGSQueuedTerrainDowngrade_Cancel(Object* apThis)
 
 // @f4 0x1407c8a00
 namespace ns_BGSQueuedTerrainInitialLoad_QReady {
-// The object whose state is tested.  src: reasoned name
-struct QueuedObject {
-    uint8_t m_pad00[0x0c];
-    uint32_t m_uFlags0c;   // +0x0c
-};
-
 // The load task holding the object.  src: RTTI (BGSQueuedTerrainInitialLoad)
 struct QueuedTerrainInitialLoad {
     uint8_t m_pad00[0x18];
@@ -936,12 +928,6 @@ void BGSQueuedObjectUpgrade::Cancel() {
 
 // @f4 0x1407c8f40
 namespace ns_BGSQueuedObjectDowngrade_QReady {
-// The object whose state is tested.  src: reasoned name
-struct QueuedObject {
-    uint8_t m_pad00[0x0c];
-    uint32_t m_uFlags0c;   // +0x0c
-};
-
 // The downgrade task holding the object.  src: RTTI (BGSQueuedObjectDowngrade)
 struct QueuedObjectDowngrade {
     uint8_t m_pad00[0x18];
@@ -1018,11 +1004,6 @@ void BGSQueuedObjectDowngrade::Perform()
 namespace ns_BGSQueuedObjectDowngrade_Cancel {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x14];
@@ -1043,12 +1024,6 @@ void BGSQueuedObjectDowngrade_Cancel(Object* apThis)
 
 // @f4 0x1407c9080
 namespace ns_BGSQueuedObjectInitialLoad_QReady {
-// The object whose state is tested.  src: reasoned name
-struct QueuedObject {
-    uint8_t m_pad00[0x0c];
-    uint32_t m_uFlags0c;   // +0x0c
-};
-
 // The initial-load task holding the object.  src: RTTI (BGSQueuedObjectInitialLoad)
 struct QueuedObjectInitialLoad {
     uint8_t m_pad00[0x18];
@@ -2390,10 +2365,6 @@ extern char BGSQueuedTerrainUpdate_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSQueuedTerrainUpdate_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

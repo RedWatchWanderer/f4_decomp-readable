@@ -7,6 +7,7 @@
 #include "hknpSolverInfo.h"
 #include "hkAabb16.h"
 #include "havok_base.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x14191e1c0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ struct hknpCollisionFlags : public hkFlags<void, int>
 struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdDiscriminant {};
-struct hknpMaterialIdDiscriminant {};
 struct hknpSolverIdDiscriminant {};
 
 struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>

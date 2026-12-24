@@ -9,6 +9,12 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/SortList.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402e11d0
 namespace ns_BGSAddonNode_ctor {
@@ -1016,10 +1022,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1029,19 +1031,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1497,12 +1486,6 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc
 
 // @f4 0x1402e2d50
 namespace ns_QuickSort_BGSAddonNodeSoundHandleExtra {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1976,11 +1959,6 @@ void BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScra
 
 // @f4 0x1402e3590
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2007,11 +1985,6 @@ void AllocatorArray::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor(
 
 // @f4 0x1402e35c0
 namespace ns_BSTArray_dtor_BGSAddonNodeSoundHandleExtra {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2693,12 +2666,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*,
 
 // @f4 0x1402e3fd0
 namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;

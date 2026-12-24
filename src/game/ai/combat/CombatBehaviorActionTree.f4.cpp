@@ -5,6 +5,11 @@
 #include <new>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/NodeData.h"
 
 // @f4 0x1410d9b30
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
@@ -81,8 +86,6 @@ public:
     uint32_t childCapacity;
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
-
-class CombatBehaviorTree {};
 
 class CombatBehaviorPause;
 class CombatBehaviorSequence;
@@ -335,12 +338,6 @@ struct BSFixedString
     const char* data;
     BSFixedString(const char* text);
     ~BSFixedString();
-};
-
-struct NodeData
-{
-    void* first;
-    void* second;
 };
 
 struct NodeBase
@@ -835,18 +832,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
-
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <memory>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140bdacb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -61,10 +62,6 @@ public:
   T* m_pObject;
 };
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:

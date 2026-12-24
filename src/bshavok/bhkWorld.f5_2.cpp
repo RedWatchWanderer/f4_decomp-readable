@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141d6ec00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -107,11 +108,6 @@ public:
             m_pObject->DecRefCount();
     }
     T* m_pObject;
-};
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 template <class T>

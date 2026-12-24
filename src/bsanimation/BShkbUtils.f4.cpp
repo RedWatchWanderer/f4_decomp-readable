@@ -16,6 +16,9 @@
 #include "BSNonReentrantSpinLock.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/hkbEventBase.h"
 
 // @f4 0x141703050
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -105,7 +108,6 @@ public:
   static bool ReleaseEntryAction(EntryBase *);
 };
 }
-class FixedLengthMemoryManagementPol {};
 template <class T, int N, class Policy>
 class BSStringT : public Policy {
   T buffer[N];
@@ -1754,10 +1756,6 @@ class hkbStateMachine : public hkbNode
 {
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2815,15 +2813,6 @@ class hkaDefaultAnimationControl : public hkaAnimationControl
 {
 };
 
-class hkbEventPayload;
-
-class hkbEventBase
-{
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-};
-
 class hkbClipTriggerArray;
 
 // Stand-in: hkbGenerator's own and inherited (hkbNode, hkbBindable) members are not used here; the filler only
@@ -2882,7 +2871,6 @@ public:
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int auiSeed);
 }
-
 
 namespace BSStringPool {
     class Entry;
@@ -2952,7 +2940,6 @@ public:
     unsigned __int64 uiAllocator;    // 0x20
     BSTScatterTableEntry* pTable;    // 0x28
 };
-
 
 namespace {
 
@@ -3512,10 +3499,6 @@ class ScrapHeap {
 public:
     // src: PC_PDB_2019 (symbol name)
     void Deallocate(void* block);
-};
-
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
 };
 
 // src: PC_PDB_2019 (class name)

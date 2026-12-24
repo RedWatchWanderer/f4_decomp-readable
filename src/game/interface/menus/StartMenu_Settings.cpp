@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x140bc3700
 #pragma push_macro("SF_INLINE")
@@ -489,12 +490,6 @@ public:
     virtual const char* GetFullName() const;
     virtual unsigned int GetFullNameLength() const;
     uint8_t pad08[0x8];
-};
-
-// The audio side of a sound category.  src: PC_PDB_2019 (class name)
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
 };
 
 // A sound category, with its volume and whether the settings menu shows it.  src: PC_PDB_2019 (class name and bases);

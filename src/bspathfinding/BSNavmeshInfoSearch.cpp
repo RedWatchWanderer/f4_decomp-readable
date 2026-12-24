@@ -10,6 +10,8 @@
 #include <stdint.h>
 #include <atomic>
 #include <cstdint>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x1424fba90
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -47,7 +49,6 @@ NavmeshInfoSearch* NavmeshInfoSearch_Init(NavmeshInfoSearch* self)
 
 // @f4 0x1424fbae0
 namespace ns_BSNavmeshInfoSearch_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSNavmeshInfoSearch_vftable[];
 void AStarSearch_dtor(DispatchObject* self);
 
@@ -123,7 +124,6 @@ BSPrecomputedNavmeshInfoSearch* BSPrecomputedNavmeshInfoSearch_ctor(BSPrecompute
 
 // @f4 0x1424fc690
 namespace ns_BSPrecomputedNavmeshInfoSearch_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSNavmeshInfoSearch_vftable[];
 void AStarSearch_dtor(DispatchObject* self);
 
@@ -152,8 +152,6 @@ bool BSPrecomputedNavmeshInfoSearch_IsGoalNode(BSPrecomputedNavmeshInfoSearch* o
 
 // @f4 0x1424fc6d0
 namespace ns_BSTObjectArena_Allocate_AStarNode_BSNavmeshInfo_BSTSmartPointer_BSNavmeshInfoSearch {
-struct BSTObjectArenaHeapAlloc {};
-
 class BSNavmeshInfo;
 class BSPathingDoor;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2124,8 +2122,6 @@ Block* BSTObjectArena_Allocate_BSNavmeshInfo(void* pool)
 
 // @f4 0x1424fdfe0
 namespace ns_AStarNodeHeap_AllocateNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch {
-struct BSTObjectArenaHeapAlloc {};
-
 class BSNavmeshInfo;
 class BSPathingDoor;
 struct BSTSmartPointerIntrusiveRefCount;

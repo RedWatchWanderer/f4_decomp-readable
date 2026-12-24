@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418b1e20
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
@@ -1658,10 +1659,6 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator;
 
 template<typename OPS, typename Allocator>
@@ -1740,10 +1737,6 @@ public:
     T*  m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-
-struct hkStringMapOperations
-{
 };
 
 struct hkContainerHeapAllocator;

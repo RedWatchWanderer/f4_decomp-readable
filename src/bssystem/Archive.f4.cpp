@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <stdlib.h>
 #include <new>
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x141b5a370
 namespace ns_ArchiveManager_OpenMasterArchives {
@@ -258,12 +259,6 @@ public:
     uint64_t* pDirectoryStringOffsets;
     char* pFileNameStringArray;
     uint64_t** pFileNameStringOffsets;
-};
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>
@@ -984,12 +979,6 @@ public:
 
 private:
     T* m_pObject;
-};
-
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the current element)

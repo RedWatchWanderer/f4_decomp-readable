@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1402cd340
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -23,13 +27,6 @@ bool BGSComponent_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1402cd390
 namespace ns_BGSComponent_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -557,13 +554,6 @@ bool BGSComponent_lambda_4ac3abc6_helper_func_cdecl(void* const& item)
 
 // @f4 0x1402cda60
 namespace ns_BGSComponent_lambda_b2d37a97_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -584,13 +574,6 @@ bool BGSComponent_lambda_b2d37a97_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402cdab0
 namespace ns_BGSComponent_lambda_b2d37a97_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -680,26 +663,7 @@ bool TESForm_InitItemTT_TESObjectMISC(FormReference<TESObjectMISC>& reference, u
 
 // @f4 0x1402cdc60
 namespace ns_ConcreteFormFactory_BGSComponent_8_ctor {
-class TESForm;
 class BGSComponent;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -724,26 +688,7 @@ ConcreteFormFactory<BGSComponent, 8>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402cdcd0
 namespace ns_ConcreteFormFactory_BGSComponent_8_dtor {
-class TESForm;
 class BGSComponent;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1183,17 +1128,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 
 // @f4 0x142b62450
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSComponent {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -10,6 +10,7 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -159,12 +160,6 @@ class NiBound
         float m_fRadius;
         int m_iRadiusAsInt;
     };
-};
-// src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject>
-template <class T, class Owner> class NiTFlags
-{
-  public:
-    T Flags;
 };
 // src: PC_PDB_2019 NiAVObject
 class NiAVObject : public NiObjectNET

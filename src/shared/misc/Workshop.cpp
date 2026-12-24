@@ -24,6 +24,26 @@
 #include <emmintrin.h>
 #include <utility>
 #include <float.h>
+#include "shared/BlockTree.h"
+#include "shared/CallbackCapture.h"
+#include "shared/CallbackImpl.h"
+#include "shared/CallbackOwner.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/Form.h"
+#include "shared/LookupKey.h"
+#include "shared/MessageData.h"
+#include "shared/PoolState.h"
+#include "shared/QueryFilterData.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TargetHandle.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x14021d3b0
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -38,11 +58,6 @@ struct InspectedObject {
 // Second argument: one reference to the inspected object.
 struct ObjectReference {
     InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
 };
 
 // First argument: the handle under test and the context the fallback call needs.
@@ -806,12 +821,6 @@ int Workshop_lambda_ecc49ca6_operator_call(Target** slot)
 
 // @f4 0x14021dbb0
 namespace ns_Workshop_lambda_85e211b4_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1282,11 +1291,6 @@ extern "C" void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserv
 struct Cls {
     uint8_t unk00[0x38];
     uint32_t count;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" uint32_t BSTObjectArena_Add_BSPointerHandleSmartPointer(Cls* self, void** out)
@@ -3403,10 +3407,6 @@ int Find_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR(const ArrQword* self,
 
 // @f4 0x1402212e0
 namespace ns_Find_TESObjectREFR_BSScrapArrayAllocator_BSPointerHandleSmartPointer {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -5647,11 +5647,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x140222e80
 namespace ns_BGSInventoryList_ForEach_lambda_b936e10c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -9196,11 +9191,6 @@ namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca {
 struct VisitContext;
 struct BGSKeyword;
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct LinkedReference
 {
     BGSKeyword* keyword;
@@ -9722,10 +9712,6 @@ class Lambda0d86108d;
 typedef Lambda0d86108d LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -9808,10 +9794,6 @@ class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a
 typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -10797,11 +10779,6 @@ struct ChangeListOwner
         uint64_t mutationState;
     } extra;
     ReadLock lock;
-};
-
-struct ReferenceHandle
-{
-    uint32_t value;
 };
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -13310,11 +13287,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BSTSet_PowerUtils_GridConnection(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -13358,11 +13330,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSTTuple3(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -13467,7 +13434,6 @@ void BSTScatterTableBase_KillTable_PowerUtils_GridConnection(ScatterTable* table
 
 // @f4 0x140229d30
 namespace ns_BSTScatterTableBase_KillTable_BSTSet_PowerUtils_GridConnection_BSContainer {
-struct PoolState { int state; };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -14587,19 +14553,6 @@ bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_NoOpPreviousVa
 
 // @f4 0x14022a970
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple3(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -14792,14 +14745,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSet_Workshop(Fo
 
 // @f4 0x14022acd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSTTuple3(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -16138,28 +16083,6 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16185,28 +16108,6 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16234,28 +16135,6 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16281,28 +16160,6 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16330,28 +16187,6 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16377,28 +16212,6 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16426,28 +16239,6 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16473,28 +16264,6 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16522,28 +16291,6 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16569,28 +16316,6 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16618,28 +16343,6 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -16665,28 +16368,6 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* capture)
@@ -16715,14 +16396,6 @@ struct MessageKey
     uint16_t unknown00;
     uint32_t unknown04;
     uint64_t unknown08;
-};
-
-struct MessageData
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint32_t unknown18;
 };
 
 struct Message
@@ -17077,23 +16750,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -17122,14 +16778,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_Workshop(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -23246,23 +22894,6 @@ Obj* BSTArray_ctor_BSTSmartPointer_Workshop(Obj* self)
 
 // @f4 0x140234680
 namespace ns_BSTBTree_ctor_TESObjectREFR_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -24193,23 +23824,6 @@ void* BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 
 // @f4 0x1402350a0
 namespace ns_BSTScrapSet_TESObjectREFR_ctor_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 

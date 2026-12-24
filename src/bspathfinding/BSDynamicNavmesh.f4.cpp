@@ -29,6 +29,10 @@
 #include "NiPoint3A.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x1424d75d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1489,7 +1493,6 @@ namespace ns_DynamicNavmesh_BuildThread_Finish {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-
 struct MemoryContextScope {
     MemoryContextScope(uint32_t uiContext) : uiPrevious(etMemContextS) { etMemContextS = uiContext; }
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
@@ -1600,11 +1603,6 @@ class NavMeshInfo;
 class NavMesh;
 
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* apNavmesh);
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
 
 struct BSNavmeshExternalConnection {
     uint32_t uiUnk00;
@@ -1927,10 +1925,6 @@ public:
     char tail[0x150 - 0x110];
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* ptr;
     BSTArrayIterator(T* p) : ptr(p) {}
@@ -3226,12 +3220,6 @@ public:
     BSTArray<BSNavmeshEdgeExtraInfo> ExtraEdgeInfo;
 };
 
-// src: PDB 1.10.155
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
-
 class TESObjectCELL;
 class NavMeshArray;
 
@@ -3368,7 +3356,6 @@ struct ValidPortalLink {
     float Score;
 };
 
-
 int DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CompareScores(const ValidPortalLink& first, const ValidPortalLink& second);   // ValidPortalLink::CompareScores
 void ArrayBuildHeap_ConnectExternalPortals(BSTArray<ValidPortalLink, BSScrapArrayAllocator>& array, unsigned start, unsigned count,
                    int (&compare)(const ValidPortalLink&, const ValidPortalLink&));   // ArrayBuildHeap
@@ -3450,7 +3437,6 @@ DynamicNavmesh::BuildThread::NavmeshReplacementRecord* DynamicNavmesh::BuildThre
 // src: PC_PDB_2019 0x1424dbe00
 void DynamicNavmesh::BuildThread::ConnectExternalPortals()
 {
-
 
     BSScrapArray<ValidPortalLink> validLinks;
     for (const InjectedNavmeshRecord& injected : InjectedNavmeshesA) {
@@ -3645,21 +3631,6 @@ public:
 
 typedef NiPointer<BSNavmeshObstacleData> ObstaclePointer;
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -3729,13 +3700,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

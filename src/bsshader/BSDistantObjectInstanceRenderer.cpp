@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "shared/HandleOwner.h"
 
 // @f4 0x14282fb00
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -964,12 +965,6 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls* self)
 
 // @f4 0x142830b50
 namespace ns_BSDistantObjectInstanceRenderer_lambda_e44a435a_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

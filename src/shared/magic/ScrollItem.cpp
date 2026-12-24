@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14007c770
 namespace ns_ScrollItem_ctor {
@@ -279,13 +280,6 @@ bool ScrollItem_lambda_8fe6ef03_helper_func_cdecl(void** handle)
 
 // @f4 0x14007cce0
 namespace ns_ScrollItem_lambda_e1f14d73_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -306,13 +300,6 @@ bool ScrollItem_lambda_e1f14d73_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x14007cd30
 namespace ns_ScrollItem_lambda_e1f14d73_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

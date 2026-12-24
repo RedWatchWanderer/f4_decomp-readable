@@ -14,6 +14,15 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BGSChangeFlags.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140147d40
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -33,13 +42,6 @@ bool TESActorBaseData_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x140147d90
 namespace ns_TESActorBaseData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1323,10 +1325,6 @@ namespace ns_TESActorBaseData_SetFlagBit {
 // Sets or clears one flag bit of the actor base data. For the first flag, and when a record is
 // set, it also tells the owning form that it changed (marking the save game change when one exists).
 
-struct BGSChangeFlags {
-    uint32_t flags;
-};
-
 class TESForm {
 public:
     virtual ~TESForm();
@@ -2386,13 +2384,6 @@ bool TESActorBaseData_lambda_479fe448_operator_call(const uint32_t& key, void* c
 
 // @f4 0x14014a640
 namespace ns_TESActorBaseData_lambda_91d0013b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2413,13 +2404,6 @@ bool TESActorBaseData_lambda_91d0013b_operator_call(void* context, ManagedObject
 
 // @f4 0x14014a690
 namespace ns_TESActorBaseData_lambda_91d0013b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2844,19 +2828,6 @@ void BSTScatterTableBase_KillTable_TESLevCharacter(Map* m, DestroyFn fn, bool fr
 
 // @f4 0x14014ae40
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -2932,14 +2903,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCh
 
 // @f4 0x14014afb0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESLevCharacter(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3494,10 +3457,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1024(PolymorphicObject* object, uint32_t flags)
@@ -4083,12 +4042,6 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::DestructItems(
 
 // @f4 0x14014bd30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -4713,22 +4666,6 @@ void Array::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize(uint32_t co
 
 // @f4 0x14014c4f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4775,15 +4712,6 @@ void Map::NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt(unsigned _
 
 // @f4 0x14014c710
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESLevCharacter(HashMap* map);

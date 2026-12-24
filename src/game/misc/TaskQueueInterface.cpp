@@ -21,6 +21,14 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiColor.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140d57f00
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -41,11 +49,6 @@ namespace ns_TaskQueueInterface_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -283,13 +286,6 @@ public:
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
-
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -6640,12 +6636,6 @@ uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* arg0, char* arg1
 
 // @f4 0x140d63bb0
 namespace ns_TaskQueueInterface_lambda_d371b116_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6720,13 +6710,6 @@ bool TaskQueueInterface_lambda_ab6930e9_operator_call(unsigned int* apValue, voi
 
 // @f4 0x140d63e60
 namespace ns_TaskQueueInterface_lambda_2900124f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6747,13 +6730,6 @@ bool TaskQueueInterface_lambda_2900124f_operator_call(void* context, ManagedObje
 
 // @f4 0x140d63eb0
 namespace ns_TaskQueueInterface_lambda_2900124f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6799,13 +6775,6 @@ bool TaskQueueInterface_lambda_9e5c1624_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d63f80
 namespace ns_TaskQueueInterface_lambda_38709a48_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6826,13 +6795,6 @@ bool TaskQueueInterface_lambda_38709a48_operator_call(void* context, ManagedObje
 
 // @f4 0x140d63fd0
 namespace ns_TaskQueueInterface_lambda_38709a48_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6903,12 +6865,6 @@ bool TaskQueueInterface_lambda_139e19a0_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d64130
 namespace ns_TaskQueueInterface_lambda_6efa06ed_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -6949,11 +6905,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9168,17 +9119,6 @@ void init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface()
 
 // @f4 0x142bdc6f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TaskQueueInterface {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

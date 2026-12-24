@@ -13,15 +13,22 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/RefCounted.h"
+#include "shared/Scratch.h"
 
 // @f4 0x140df6010
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -48,11 +55,6 @@ namespace ns_Actor_ActorValueOwner_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2712,13 +2714,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -2756,11 +2751,6 @@ LocalBSTEventSource* GetEventSource()
 // @f4 0x140df9740
 namespace ns_DragonSoulGained_NotifyOfDragonSoulGained {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* DragonSoulGained_QEventSource();
 void BSTEventSource_DragonSoulGained_Event_Notify(Manager* manager, Scratch* scratch);
@@ -3870,13 +3860,6 @@ bool Actor_ActorValueOwner_lambda_789c3fc2_operator_call(unsigned int* apValue, 
 
 // @f4 0x140dfa3f0
 namespace ns_Actor_ActorValueOwner_lambda_33fb3024_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3897,13 +3880,6 @@ bool Actor_ActorValueOwner_lambda_33fb3024_operator_call(void* context, ManagedO
 
 // @f4 0x140dfa440
 namespace ns_Actor_ActorValueOwner_lambda_33fb3024_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3949,13 +3925,6 @@ bool Actor_ActorValueOwner_lambda_297fc744_helper_func_cdecl(void* apArg)
 
 // @f4 0x140dfa530
 namespace ns_Actor_ActorValueOwner_lambda_3d4dee58_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3976,13 +3945,6 @@ bool Actor_ActorValueOwner_lambda_3d4dee58_operator_call(void* context, ManagedO
 
 // @f4 0x140dfa580
 namespace ns_Actor_ActorValueOwner_lambda_3d4dee58_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4003,12 +3965,6 @@ bool Actor_ActorValueOwner_lambda_3d4dee58_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x140dfa650
 namespace ns_Actor_ActorValueOwner_lambda_178637ea_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4124,11 +4080,6 @@ namespace ns_Actor_ActorValueOwner_lambda_9e2b9b08_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void Actor_ResetDamagePerSecond(void* self, void* arg);
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     void*** vtblSlot;
 };
@@ -4229,11 +4180,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4372,20 +4318,6 @@ int HandleArray::BSTArray_ForEach_lambda_9e2b9b08(ResetFunctor& functor)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_f6fdfcdd {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_f6fdfcdd(PointerList* list, MatchContext* context) {
@@ -6032,23 +5964,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -6774,17 +6689,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner()
 
 // @f4 0x142bde7c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

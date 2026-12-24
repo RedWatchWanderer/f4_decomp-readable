@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/CombatBehaviorStackFrame.h"
 
 // @f4 0x140899ba0
 namespace ns_CombatBehaviorContextThrow_StartThrow {
@@ -916,13 +917,6 @@ struct CombatBehaviorTree
 {
 	uint8_t pad00[0x68];
 	CombatController* pController;
-};
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
 };
 
 struct CombatBehaviorStack

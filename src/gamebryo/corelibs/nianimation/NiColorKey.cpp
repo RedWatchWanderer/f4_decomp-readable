@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2d620
 namespace ns_NiColorKey_RegisterLoader {
@@ -193,11 +194,6 @@ struct NiColorA
 };
 extern const NiColorA NiColorA_BLACK;    // black with full alpha
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiColorKey : public NiAnimationKey
 {
 protected:

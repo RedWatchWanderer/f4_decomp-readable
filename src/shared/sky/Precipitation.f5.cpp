@@ -8,6 +8,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14064a050
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -18,9 +19,7 @@ namespace ns_Precipitation_ComputeProjection {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-
 class NiCamera;
-class NiFrustum;
 class NiUpdateData {
 public:
     float fTime;
@@ -50,12 +49,6 @@ public:
         const NiPoint4& row = m_kWorld.m_Rotate.m_pEntry[0];
         return NiPoint3(row.v.x, row.v.y, row.v.z);
     }
-};
-
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
 };
 
 class NiPlane {

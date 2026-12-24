@@ -20,6 +20,17 @@
 #include <atomic>
 #include <xutility>
 #include <vector>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/Point3.h"
+#include "shared/RefCounted.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/TargetHandle.h"
 
 // @f4 0x1401ee010
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -39,13 +50,6 @@ bool Workshop_lambda_3917b636_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x1401ee060
 namespace ns_Workshop_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1555,11 +1559,6 @@ extern "C" void Workshop_RequestScrapRef(void* self, void* arg);
 extern "C" char Workshop_hPlacementItem;
 extern "C" uint8_t Workshop_MultiSelect;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool Workshop_RequestScrapPlacementItem(void* arg)
 {
     void* result = nullptr;
@@ -2024,10 +2023,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2037,19 +2032,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -3312,7 +3294,6 @@ namespace ns_Workshop_ExtraData_SaveGame {
 
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-
 class TESForm;
 class TESObjectREFR;
 class Actor;
@@ -3330,12 +3311,6 @@ public:
     BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char cEtype;
-};
-
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 class BGSSaveGameBuffer
@@ -3960,13 +3935,6 @@ struct SpatialQuery;
 struct SpatialSource;
 struct Cell;
 struct WorldSpace;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct SpatialDispatch
 {
@@ -5696,11 +5664,6 @@ struct WorldReference
     ReferenceCounter counter;
     unsigned char referenceData[0xd0];
     LinkedReferenceList* linkedReferences;
-};
-
-struct ReferenceHandle
-{
-    uint32_t value;
 };
 
 struct ReferencePointer
@@ -11466,11 +11429,6 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" uint32_t Workshop_hPlacementItem;
 extern "C" uint8_t Workshop_CurrentPlacementItemData;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void Workshop_DestroyCurrentItem(void* self, uint8_t flag)
 {
     Workshop_PlacementItemData_Clear(&Workshop_CurrentPlacementItemData);
@@ -12863,11 +12821,6 @@ extern "C" bool Workshop_IsReferenceWithinBuildableArea(void* self, void* arg);
 extern "C" void* Workshop_hLastWorkshop;
 extern "C" void* pPlayer_2;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool Workshop_GetPlayerInPlayableArea()
 {
     void* result = nullptr;
@@ -14030,11 +13983,6 @@ struct Cls {
     uint8_t unk00[8];
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Extra {
     uint8_t unk00[0x100];
     void* unk100;
@@ -14203,11 +14151,6 @@ extern "C" void TESObjectREFR_Enable(void* self, bool flag);
 
 struct Cls {
     uint8_t* unk00;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" int Workshop_lambda_7de2ebf9_operator_call(Cls* self, void* arg)
@@ -15127,11 +15070,6 @@ struct Cls {
     uint8_t* unk_e0;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int Workshop_lambda_9b3c5070_operator_call(void** self, void* a)
 {
     void* result = nullptr;
@@ -15536,11 +15474,6 @@ struct Cls {
 
 struct Other {
     uint32_t unk00;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" uint32_t Workshop_lambda_c37305b3_operator_call(Cls* self, Other* other)
@@ -16350,13 +16283,6 @@ bool Workshop_lambda_cb12c6b5_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x14021c570
 namespace ns_Workshop_lambda_3f23b66f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -16377,13 +16303,6 @@ bool Workshop_lambda_3f23b66f_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x14021c5c0
 namespace ns_Workshop_lambda_3f23b66f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -16429,13 +16348,6 @@ bool Workshop_lambda_c65fb5ce_helper_func_cdecl(void** handle)
 
 // @f4 0x14021c6d0
 namespace ns_Workshop_lambda_156586a5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -16456,13 +16368,6 @@ bool Workshop_lambda_156586a5_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x14021c720
 namespace ns_Workshop_lambda_156586a5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -16535,18 +16440,6 @@ bool Workshop_lambda_2060867f_helper_func_cdecl(void** handle)
 
 // @f4 0x14021c880
 namespace ns_Workshop_lambda_71967b72_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -16586,11 +16479,6 @@ struct InspectedObject {
 // Second argument: one reference to the inspected object.
 struct ObjectReference {
     InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
 };
 
 // First argument: the handle under test and the context the fallback call needs.
@@ -16704,11 +16592,6 @@ struct ObjectReference {
     InspectedObject* object;
 };
 
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
-};
-
 // First argument: the handle under test and the context the fallback call needs.
 struct EvaluationState {
     TargetHandle* handle;
@@ -16745,11 +16628,6 @@ struct InspectedObject {
 // Second argument: one reference to the inspected object.
 struct ObjectReference {
     InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
 };
 
 // First argument: the handle under test and the context the fallback call needs.
@@ -16825,11 +16703,6 @@ struct InspectedObject {
 // Second argument: one reference to the inspected object.
 struct ObjectReference {
     InspectedObject* object;
-};
-
-// Handle held by the first argument; the predicate may clear the instance.
-struct TargetHandle {
-    void* instance;
 };
 
 // First argument: the handle under test and the context the fallback call needs.

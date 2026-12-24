@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include <cmath>
 #include <math.h>
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141bb59d0
 namespace ns_NiLight_IsEqual {
@@ -38,15 +40,6 @@ public:
     }
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 bool NiBound_operator_ne(const NiColorA& kColorA, const NiColorA& kOther);
 
 class NiLight : public NiAVObject
@@ -78,7 +71,6 @@ bool NiLight::IsEqual(NiObject* pObject)
 // @f4 0x141bb5c30
 namespace ns_NiLight_UpdateWorldBound {
 // NiLight::UpdateWorldBound  // src: PC_PDB_2019 0x141bb5c30
-
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 // src: PDB 1.10.155 (members, the constructors and assignment it declares, operator==)
@@ -159,15 +151,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-// src: PDB 1.10.155 (members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 // src: PDB 1.10.155 (members, SetCenter, SetCenterAndRadius, operator== and their parameters)

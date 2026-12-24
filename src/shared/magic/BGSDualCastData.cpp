@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <cstring>
+#include "shared/ManagedObject.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x14006b480
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -154,14 +156,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -447,13 +441,6 @@ bool BGSDualCastData_lambda_470534c6_operator_call(const uint32_t& key, void* co
 
 // @f4 0x14006bab0
 namespace ns_BGSDualCastData_lambda_9ee78ffb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -474,13 +461,6 @@ bool BGSDualCastData_lambda_9ee78ffb_operator_call(void* context, ManagedObject*
 
 // @f4 0x14006bb00
 namespace ns_BGSDualCastData_lambda_9ee78ffb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

@@ -7,6 +7,12 @@
 #include <new>
 #include <stdint.h>
 #include <windows.h>
+#include "shared/ByteBuffer.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1417dfdc0
 namespace ns_hkBinaryPackfileWriter_ctor {
@@ -785,12 +791,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkInplaceArray_char_32_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -905,27 +905,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkBinaryPackfileWriter_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -961,27 +940,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkSubStreamWriter_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1008,12 +966,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1070,12 +1022,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1380,11 +1326,6 @@ void hkArrayBase<hkRelocationInfo::Local>::_pushBack(hkMemoryAllocator& alloc, h
 
 // @f4 0x1417e1cc0
 namespace ns_hkArrayBase_hkRelocationInfo_Global_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

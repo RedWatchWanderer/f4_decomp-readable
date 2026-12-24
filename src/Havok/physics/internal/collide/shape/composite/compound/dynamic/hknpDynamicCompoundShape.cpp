@@ -12,6 +12,26 @@
 #include "hkcdRay.h"
 #include "hkAabb16.h"
 #include <windows.h>
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Filter.h"
+#include "shared/ItemList.h"
+#include "shared/QueryFilterData.h"
+#include "shared/Shape.h"
+#include "shared/TimerBuffer.h"
+#include "shared/TimerEntry.h"
+#include "shared/Walker.h"
+#include "shared/hknpDynamicCompoundShapeInternals.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x141522210
 namespace ns_hknpDynamicCompoundShape_optimize {
@@ -704,11 +724,6 @@ public:
         hknpCollisionQueryCollector* collector);
 };
 
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
-};
-
 struct hknpShapeQueryInfo {
     hkPadSpu<const hknpBody*> m_body;
     hkPadSpu<const hknpShape*> m_rootShape;
@@ -768,8 +783,6 @@ struct hkcdTreeQueries {
     template <class TREE, class QUERY>
     static hkSimdFloat32 closest(const TREE& tree, const hkAabb& aabb, QUERY& query, const hkSimdFloat32& maxDistSq);
 };
-
-struct hknpDynamicCompoundShapeInternals {};
 
 template <class INTERNALS>
 struct hknpCompoundShapeInternals : public INTERNALS {
@@ -1534,12 +1547,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -1550,11 +1557,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -1709,7 +1711,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -1894,34 +1895,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -1956,43 +1929,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -2258,18 +2194,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisio
 
 // @f4 0x1415251b0
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpDynamicCompoundShape {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -3078,19 +3002,6 @@ int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperExt, hknpDynamicCompou
 namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct TimerEntry {
-    const char* label;
-    uint32_t ticks;
-    uint32_t field_0c;
-};
-
-struct TimerBuffer {
-    uint64_t field_00;
-    TimerEntry* cursor;
-    uint64_t field_10;
-    TimerEntry* end;
-};
-
 struct Context {
     uint8_t field_00[8];
     void* field_08;
@@ -3619,23 +3530,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -3664,14 +3558,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -6048,7 +5934,6 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShape;
 class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
-struct hknpDynamicCompoundShapeInternals {};
 class hknpBody;
 class hkcdVertex;
 
@@ -6067,7 +5952,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -6633,7 +6517,6 @@ __forceinline void processShapeCastLeaf(ShapeCastT* sc, const NodeContextT& leaf
 
     castShapeBody<USE_MASK>(sc, instance, instanceId);
 }
-
 
 // src: PC_PDB_2019 0x14152d6c0
 template <>
@@ -8785,7 +8668,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -9338,7 +9220,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -9920,7 +9801,6 @@ class hknpStaticCompoundShapeInternals;
 struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
 
-
 struct hkMonitorStreamLite {
     struct Entry {
         const char* m_name;
@@ -9952,7 +9832,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -10496,7 +10375,6 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShape;
 class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
-struct hknpDynamicCompoundShapeInternals {};
 class hknpBody;
 class hkcdVertex;
 
@@ -10515,7 +10393,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -11082,7 +10959,6 @@ __forceinline void processShapeCastLeaf(ShapeCastT* sc, const NodeContextT& leaf
     castShapeBody<USE_MASK>(sc, instance, instanceId);
 }
 
-
 // src: PC_PDB_2019 0x141531170
 template <>
 template <>
@@ -11112,7 +10988,6 @@ class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
 struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
-
 
 struct hkMonitorStreamLite {
     struct Entry {
@@ -11145,7 +11020,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -11693,7 +11567,6 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShape;
 class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
-struct hknpDynamicCompoundShapeInternals {};
 class hknpBody;
 class hkcdVertex;
 
@@ -11712,7 +11585,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -12288,7 +12160,6 @@ __forceinline void processShapeCastLeaf(ShapeCastT* sc, const NodeContextT& leaf
 
     castShapeBody<USE_MASK>(sc, instance, instanceId);
 }
-
 
 // src: PC_PDB_2019 0x141531dd0
 template <>
@@ -14613,7 +14484,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -15157,7 +15027,6 @@ class hknpStaticCompoundShapeInternals;
 struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
 
-
 struct hkMonitorStreamLite {
     struct Entry {
         const char* m_name;
@@ -15189,7 +15058,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -15742,7 +15610,6 @@ class hknpStaticCompoundShapeInternals;
 struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
 
-
 struct hkMonitorStreamLite {
     struct Entry {
         const char* m_name;
@@ -15774,7 +15641,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -24913,12 +24779,6 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
-};
-
 struct Entry {
     ItemList items;
     uint8_t unk10[0x30];
@@ -25060,13 +24920,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 // One 64-byte entry holding such a list.

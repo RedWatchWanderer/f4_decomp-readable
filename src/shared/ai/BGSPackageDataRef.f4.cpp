@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <new>
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406b13b0
 namespace ns_BGSPackageDataRef_GetObjectA {
@@ -346,20 +348,6 @@ namespace BGSAIWorldLocationUtils
     bool IsRefAtLocationRef(TESObjectREFR& arRef, TESObjectREFR& arThatRef, float afRadius);
 }
 
-// src: RTTI (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // src: RTTI (IAITarget: IAIWorldLocationHandle at 0, IPackageData at 08)
 class IAITarget : public IAIWorldLocationHandle, public IPackageData
 {
@@ -415,12 +403,6 @@ namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& arCRC, unsigned __int64 aValue, unsigned int aSeed);
 }
-
-class IPackageData
-{
-public:
-	virtual ~IPackageData();
-};
 
 class BSIntrusiveRefCountedLike
 {

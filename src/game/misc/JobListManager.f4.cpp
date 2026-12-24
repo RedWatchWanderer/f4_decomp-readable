@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x140cbc250
 namespace ns_JobListManager_Init {
@@ -295,13 +296,6 @@ template <class T, class Op>
 struct BSTSingletonSDM
 {
     Op Storage;
-};
-
-// src: PC_PDB_2019 (BSEventFlag)
-class BSEventFlag
-{
-public:
-    void* hEvent;
 };
 
 // src: PC_PDB_2019 0x140cbd190

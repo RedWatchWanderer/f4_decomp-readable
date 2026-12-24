@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
+#include "shared/IPathBuilder.h"
 
 // @f4 0x142520750
 namespace ns_BSPathBuilder_BuildPath {
@@ -598,13 +599,6 @@ extern const char str_BuildNavMeshInfoPath_returning_only_1_Vi[];
 void IPathBuilderTracker_Error(IPathBuilderTracker* apTracker, const char* apFormatString, ...);  // IPathBuilderTracker::Error
 
 class ScrapHeap;
-
-// src: PC_PDB_2019 IPathBuilder
-class IPathBuilder
-{
-  public:
-    virtual ~IPathBuilder();
-};
 
 // src: PC_PDB_2019 BSPathBuilder
 class BSPathBuilder : public IPathBuilder
@@ -1202,11 +1196,6 @@ extern CHECK_END_LOCATION_RESULT CheckEndLocationAgainstHighLevelPath(const BSPa
 // `anonymous namespace'::MakePathFromNodeCenters
 extern void MakePathFromNodeCenters(const BSScrapArray<BSFastNavmeshTriLocation> &arNodes, BSPathingSolution &arPathSoFar);
 
-class IPathBuilder {
-public:
-  virtual ~IPathBuilder();
-};
-
 class BSPathBuilder : public IPathBuilder {
   enum ADD_NODES_FROM_NAVMESH_RESULT {
     ADD_NODES_NONE = -1,
@@ -1674,12 +1663,6 @@ public:
     float fUnknownBC;                       // 0xbc  32.0 by default
     float fUnknownC0;                       // 0xc0  meaning unknown
     unsigned __int64 uiUnknownC8;           // 0xc8  meaning unknown
-};
-
-class IPathBuilder
-{
-public:
-    virtual ~IPathBuilder();
 };
 
 class BSPathBuilder : public IPathBuilder

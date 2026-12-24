@@ -8,6 +8,12 @@
 #include <windows.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "shared/ByteBuffer.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1414e2d40
 namespace ns_hknpCompositeShape_ctor {
@@ -152,12 +158,6 @@ public:
 
 extern Object hkContainerTempAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkArray_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -225,12 +225,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_char_128_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
@@ -305,27 +299,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpCompositeShape_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -396,12 +369,6 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, Object* allocator)
 {
     int32_t count = buffer->count;
@@ -470,11 +437,6 @@ namespace ns_hkArrayBase_unsigned_short_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -506,11 +468,6 @@ HashSlot* hkArrayBase_unsigned_short_reserve(HashTable* table, HashSlot* slot, v
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -589,12 +546,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkArray_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {
@@ -719,11 +670,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

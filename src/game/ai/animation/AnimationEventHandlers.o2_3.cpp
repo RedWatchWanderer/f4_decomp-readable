@@ -4,6 +4,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140f8ad30
 namespace ns_BSTDerivedCreator_Destroy_ArrowDetachHandler {
@@ -5205,13 +5208,6 @@ void BSTScatterTableBase_Rehash_IHandlerFunctor_256(void* self)
 
 // @f4 0x140f8c080
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5482,17 +5478,6 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers()
 
 // @f4 0x142be7300
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationEventHandlers {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

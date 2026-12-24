@@ -8,6 +8,14 @@
 #include <string.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "shared/ChainTarget.h"
+#include "shared/EntryManager.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140c1db40
 namespace ns_PipboyLogData_ctor {
@@ -420,11 +428,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -446,13 +449,6 @@ bool PipboyLogData_lambda_91ebde67_operator_call(void* context, Entry** item)
 
 // @f4 0x140c1e130
 namespace ns_PipboyLogData_lambda_91ebde67_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -639,14 +635,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPr
 
 // @f4 0x140c1e3e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -765,16 +753,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_PipboyObject(ArrayAllo
 
 // @f4 0x140c1e6e0
 namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyObject {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -790,12 +768,6 @@ void BSTScatterTableKernel_ConstructEntry_PipboyObject(ChainTarget* target, void
 
 // @f4 0x140c1e740
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_PipboyObject_PipboyLogData_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -827,13 +799,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 // @f4 0x140c1e7a0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -935,13 +900,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -1072,15 +1030,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_BST
 
 // @f4 0x140c1eb90
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyObject_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyObject_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_PipboyObject(HashMap* map);

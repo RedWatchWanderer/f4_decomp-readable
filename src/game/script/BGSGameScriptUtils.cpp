@@ -17,6 +17,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdio.h>
+#include "shared/BSStringT.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/Scratch.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StringHandle.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x141358bb0
 namespace ns_BGSGameScriptUtils_lambda_3763db3e_ctor {
@@ -91,13 +98,6 @@ bool BGSGameScriptUtils_lambda_3917b636_operator_call(unsigned int* apValue, voi
 
 // @f4 0x141358c90
 namespace ns_BGSGameScriptUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2356,13 +2356,6 @@ bool BGSGameScriptUtils_lambda_13ab586e_operator_call(void*, ScriptObjectEntry* 
 
 // @f4 0x14135cfd0
 namespace ns_BGSGameScriptUtils_lambda_13ab586e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2981,10 +2974,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -3002,12 +2991,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -3068,11 +3051,6 @@ char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Keyw
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3116,10 +3094,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<LocationStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -3137,12 +3111,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_LocationStoryEventArgConverter_EmptyStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -3209,11 +3177,6 @@ Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BG
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_3 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3271,11 +3234,6 @@ Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BG
 // @f4 0x14135fae0
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_4 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -3361,11 +3319,6 @@ Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BG
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_7 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3430,11 +3383,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 // @f4 0x14135fe50
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_8 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -3501,11 +3449,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_9 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3568,11 +3511,6 @@ extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor
 // @f4 0x14135ffa0
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_10 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -3639,11 +3577,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_11 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3706,11 +3639,6 @@ Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BG
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_12 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3772,11 +3700,6 @@ Object* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BG
 // @f4 0x1413601d0
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_13 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -3843,11 +3766,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_14 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3913,11 +3831,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_15 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -3972,10 +3885,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -3993,12 +3902,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_11), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -4070,11 +3973,6 @@ extern "C" void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variabl
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_19 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -4137,11 +4035,6 @@ extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor
 // @f4 0x141360800
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_20 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -4217,11 +4110,6 @@ extern "C" BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_BGSGameScriptUtils_22 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -4275,10 +4163,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -4296,12 +4180,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -4340,10 +4218,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -4361,12 +4235,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_FormStoryEventArgConverter_EmptyStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -4526,10 +4394,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<LocationStoryEventArgConverter, FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -4548,12 +4412,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_16), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -4676,10 +4534,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<LocationStoryEventArgConverter, RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -4698,12 +4552,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_5), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -4742,10 +4590,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -4764,12 +4608,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_8), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5186,10 +5024,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, BoolStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5208,12 +5042,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_RefStoryEventArgConverter_BoolStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5252,10 +5080,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5273,12 +5097,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_11), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5317,10 +5135,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, FormStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5339,12 +5153,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_RefStoryEventArgConverter_FormStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5460,10 +5268,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, LocationStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5482,12 +5286,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_19), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5567,10 +5365,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<RefStoryEventArgConverter, UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5589,12 +5383,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_12), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -5633,10 +5421,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript StoryEventArguments<UIntStoryEventArgConverter, EmptyStoryEventArgConverter, ...> (anonymous namespace): the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct StoryEventArgumentsCallable {
     uint32_t field00;
@@ -5654,12 +5438,6 @@ struct StoryEventFunctionImpl {
     StoryEventArgumentsCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit StoryEventFunctionImpl(const StoryEventArgumentsCallable& source) : vtable(std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the StoryEventArguments callable whose _Func_impl vtable it stores)
@@ -11339,16 +11117,6 @@ void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
 
 // @f4 0x14136c0d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -11376,16 +11144,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_GetErrorMsg(Messa
 
 // @f4 0x14136c150
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -11413,16 +11171,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_GetErrorMsg(Messa
 
 // @f4 0x14136c1d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -11450,16 +11198,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_GetErrorMsg(Messa
 
 // @f4 0x14136c250
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -11504,19 +11242,6 @@ public:
 
 class FixedLengthMemoryManagementPol
 {
-};
-
-template <class T, unsigned int SIZE, class POLICY>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];
-    char* pString;
-    unsigned int uiLength;
 };
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
@@ -11573,16 +11298,6 @@ void CachedQuestTrackingErrorMessage::GetErrorMsg(BSFixedString& arMessage) cons
 
 // @f4 0x14136c3a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -11610,16 +11325,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_GetErrorMsg(Messa
 
 // @f4 0x14136c420
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;

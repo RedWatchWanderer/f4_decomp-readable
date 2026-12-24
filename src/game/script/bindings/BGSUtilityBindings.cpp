@@ -7,6 +7,9 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "shared/MessageObject.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x141451a60
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
@@ -3101,23 +3104,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(ItemSource
 
 // @f4 0x141455cd0
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -3217,23 +3203,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, void*
 
 // @f4 0x141455ec0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -3384,16 +3353,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 
 // @f4 0x141456100
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;

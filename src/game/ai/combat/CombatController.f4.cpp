@@ -21,6 +21,12 @@
 #include <new>
 #include <stdlib.h>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatEvent.h"
+#include "shared/CombatEventT.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -914,7 +920,6 @@ public:
     uint32_t uiRefCount;
 };
 
-
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -922,7 +927,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 // src: PC_PDB_2019 Actor
 class Actor : public TESObjectREFR {
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -1047,7 +1051,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // The handle that points at nothing.
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
@@ -1120,11 +1123,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 class EffectItem;
-
-// The base of combat events.  src: PC_PDB_2019 CombatEventT
-template <class T>
-class CombatEventT {
-};
 
 // Sent when the actor is hit.  src: PC_PDB_2019 CombatActorHitEvent
 class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent> {
@@ -1210,14 +1208,6 @@ void CombatController::TakeHit(Actor* apAttacker, EffectItem*)
 
 // @f4 0x14089da50
 namespace ns_CombatController_AttackedBy {
-// How an actor stands.  src: PC_PDB_2019 ActorStance
-class ActorStance {
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
-
 // src: PC_PDB_2019 Actor
 class Actor : public TESObjectREFR {
 public:
@@ -1226,7 +1216,6 @@ public:
     // src: f4decomp_symbols.json (Actor::GetFullStance)
     ActorStance GetFullStance() const;
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -1350,7 +1339,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
 
 // The handle that points at nothing.
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
@@ -1656,7 +1644,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1677,8 +1664,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value, template <class, class> class Table>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2193,12 +2178,6 @@ void CombatController::SetTarget(Actor *apTarget) {
 
 // @f4 0x14089e680
 namespace ns_CombatController_CanChangeTarget {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 
 class BSHandleRefObject : public NiRefObject
@@ -4006,14 +3985,6 @@ void CombatController::InitLoadGame(BGSLoadFormBuffer *) {
 
 // @f4 0x1408a0000
 namespace ns_CombatController_SetInactive {
-// How an actor stands.  src: PC_PDB_2019 ActorStance
-class ActorStance {
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
-
 // src: PC_PDB_2019 Actor
 class Actor : public TESObjectREFR {
 public:
@@ -4022,7 +3993,6 @@ public:
     // src: f4decomp_symbols.json (Actor::GetFullStance)
     ActorStance GetFullStance() const;
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -4146,7 +4116,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
 
 // The handle that points at nothing.
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
@@ -4304,14 +4273,6 @@ void CombatController::SetInactive(bool abValue)
 
 // @f4 0x1408a0420
 namespace ns_CombatController_CheckAim {
-// How an actor stands.  src: PC_PDB_2019 ActorStance
-class ActorStance {
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
-
 // src: PC_PDB_2019 Actor
 class Actor : public TESObjectREFR {
 public:
@@ -4320,7 +4281,6 @@ public:
     // src: f4decomp_symbols.json (Actor::GetFullStance)
     ActorStance GetFullStance() const;
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -4444,7 +4404,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
 
 // The handle that points at nothing.
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
@@ -5242,8 +5201,6 @@ void CombatController::StartHoldPosition(TESPackage* apPackage, const IAIWorldLo
 
 // @f4 0x1408a1210
 namespace ns_CombatController_CheckLocation {
-
-
 // src: PC_PDB_2019 0x1408a1210 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names, bases and layouts of the stand-in types; bytes no member names are gaps named by their offset)
 
@@ -5266,7 +5223,6 @@ public:
         return *this;
     }
 };
-
 
 // src: PDB 1.10.155 (the smart pointer: its constructors, the destructor and the conversions)
 template <class T>
@@ -5510,11 +5466,6 @@ protected:
     template <class TEvent> bool NotifyInternal(const TEvent& arEvent);
 };
 
-// src: PDB 1.10.155 (members, the constructor, the static event id)
-class CombatEvent
-{
-};
-
 // src: PDB 1.10.155 (the typed event: its static event id)
 template <class T>
 class CombatEventT : public CombatEvent
@@ -5579,13 +5530,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 // src: PDB 1.10.155 (the magic item: its base)
 class MagicItem : public TESForm
 {
-};
-
-// src: PDB 1.10.155 (the equip index: its index)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 namespace MagicSystem

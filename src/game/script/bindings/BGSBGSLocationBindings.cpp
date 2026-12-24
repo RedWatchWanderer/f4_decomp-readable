@@ -9,6 +9,14 @@
 #include <utility>
 #include <new>
 #include <cstdint>
+#include "shared/BSScriptStackFrame.h"
+#include "shared/HashMap.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1413aa5f0
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -1087,21 +1095,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLo
 
 // @f4 0x1413abbb0
 namespace ns_BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1223,14 +1216,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashT
 
 // @f4 0x1413ac060
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1888,23 +1873,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool(ArrayAllocator*, ui
 
 // @f4 0x1413ad6b0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -2650,12 +2618,6 @@ void* UnpackScriptForm_1413ade50(const void* var) {
 
 // @f4 0x1413adf20
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2733,13 +2695,6 @@ bool Map::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const uint64_t* key, ui
 
 // @f4 0x1413ae020
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -4028,13 +3983,6 @@ void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table)
 
 // @f4 0x1413aec70
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -4085,15 +4033,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(S
 
 // @f4 0x1413aedc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSLocation_bool(HashMap* map);

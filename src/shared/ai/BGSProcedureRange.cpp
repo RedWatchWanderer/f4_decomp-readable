@@ -21,6 +21,24 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include "hkPlanarPrelude.h"
+#include "shared/ActorHandle.h"
+#include "shared/BGSProcedureRange.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Collector.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleManager.h"
+#include "shared/HashMap.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/Page.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/Position.h"
+#include "shared/QueueNode.h"
+#include "shared/RefCounted.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -123,13 +141,6 @@ bool BGSProcedureRange_lambda_3917b636_operator_call(const uint32_t& key, void* 
 
 // @f4 0x140014ae0
 namespace ns_BGSProcedureRange_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -643,9 +654,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -1205,12 +1213,6 @@ public:
 // src: RTTI (Actor)
 class Actor : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -1832,11 +1834,6 @@ struct Cls {
     uint8_t unk00[0x94];
     uint8_t unk94[0x24];
     uint32_t unk_b8;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct PathHolder {
@@ -2597,13 +2594,6 @@ bool BGSProcedureRange_lambda_07d5c107_operator_call(const uint32_t& key, void* 
 
 // @f4 0x14001bd30
 namespace ns_BGSProcedureRange_lambda_4ff0e854_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2711,18 +2701,6 @@ bool BGSProcedureRange_lambda_7036b973_helper_func_cdecl(void* const& item)
 
 // @f4 0x14001beb0
 namespace ns_BGSProcedureRange_lambda_4f851cc7_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2759,11 +2737,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -5832,11 +5805,6 @@ void BSPointerHandleSmartPointer_dtor(RefPtr* reference)
 
 // @f4 0x14001fbd0
 namespace ns_BSSimpleList_Setting_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -6343,11 +6311,6 @@ void BSTBTreePolicy_EntryAccum_dtor_BSFixedString(void* self) { BSFixedString_dt
 
 // @f4 0x140020320
 namespace ns_FindTriangleForLocationTraversableFilter_dtor {
-// Object whose vtable is installed here (src: RTTI FindTriangleForLocationFilter).
-struct FindTriangleForLocationFilter {
-    const void* const* vtable;
-};
-
 // vtable of FindTriangleForLocationFilter (src: RTTI .?AUFindTriangleForLocationFilter@@)
 extern const void* const FindTriangleForLocationFilter_vftable[];
 
@@ -6940,10 +6903,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -7004,10 +6963,6 @@ extern char BSTEventSink_MovementMessageUpdateRequestImmediate_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_MovementMessageUpdateRequestImmediate_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7166,10 +7121,6 @@ extern char SettingCollection_Setting_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* SettingCollection_Setting_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7673,17 +7624,6 @@ void operator_delete_array(void* block)
 
 // @f4 0x140022110
 namespace ns_BSSimpleList_Setting_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -7843,20 +7783,6 @@ void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator
 namespace ns_BSTObjectArena_Begin_BSNavmesh {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
 
 class PagedBuffer
 {
@@ -8359,12 +8285,6 @@ void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* other, bool flag)
 
 // @f4 0x140022cb0
 namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
 class BGSProcedureRangeCreator
 {
 public:
@@ -8529,20 +8449,6 @@ void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProced
 
 // @f4 0x140022e00
 namespace ns_BSTObjectArena_End_BSNavmesh {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -9605,11 +9511,6 @@ struct HandleEntry
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-// Owns the slot table BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries; the lookup is done in the interface below.
-class HandleManager
-{
-};
 
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface
@@ -11707,23 +11608,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_RemoveFast_Act
 
 // @f4 0x140025c40
 namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -12068,16 +11952,6 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointer
 
 // @f4 0x140026280
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_RangeLeaderInfo(HashMap* map);
@@ -12630,20 +12504,6 @@ Object2* BSTArray_begin_Actor(Object* apArg1, Object2* apArg2)
 namespace ns_BSTObjectArena_begin_BSNavmesh {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
 
 class PagedBuffer
 {

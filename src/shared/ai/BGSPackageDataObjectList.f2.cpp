@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <atomic>
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406ae9e0
 namespace ns_ObjectListItem_operator_gt {
@@ -55,13 +57,6 @@ class BSTArray
 public:
     Allocator allocator;  // 0x00 data, 0x08 capacity
     BSTArrayBase base;    // 0x10 size
-};
-
-// The interface every package data item implements.  src: RTTI
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // The AI target a package data item is bound to.  src: RTTI
@@ -177,18 +172,6 @@ template <class T, class Handle>
 class BSPointerHandle {
 public:
     Handle hHandle;
-};
-
-// The AI world-location interface.  src: RTTI (vtable ??_7IAIWorldLocationHandle@@6B@)
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-// The package-data interface.  src: RTTI (vtable ??_7IAITarget@@6BIPackageData@@@)
-class IPackageData {
-public:
-    virtual ~IPackageData();
 };
 
 // A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ConstructedObject.h"
 
 // @f4 0x142326220
 namespace ns_Scaleform_Render_FilterState_ctor {
@@ -70,12 +71,6 @@ Object* Scaleform_Render_OrigScale9ParentState_Interface_ctor(Object* apThis)
 
 // @f4 0x1423262d0
 namespace ns_Scaleform_Render_StateData_Interface_RefCountImpl_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_Render_StateData_Interface_ctor(ConstructedObject* object);
 

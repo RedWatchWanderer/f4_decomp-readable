@@ -20,6 +20,7 @@
 #include <cfloat>
 #include <cmath>
 #include "Actor.h"
+#include "shared/CombatRange.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -2492,10 +2493,6 @@ public:
   char collision[0xe8 - 0xcc];
   BGSExplosion *explosion;
 };
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-};
 class MagicItem {
 public:
   typedef TBO_InstanceData InstanceData;
@@ -2924,7 +2921,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
         return EquippedIterator(!size ? 0 : static_cast<const EquippedItem*>(data) + size);
     }
 };
-class CombatRange { public: float fMinRange, fMaxRange;  };
 class CombatUtilities {
 public:
     static bool IsOffensiveItem(const BGSObjectInstance&) throw();
@@ -3049,10 +3045,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
     return EquippedIterator(
         !size ? 0 : static_cast<const EquippedItem *>(data) + size);
   }
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
 };
 class CombatUtilities {
 public:
@@ -3187,7 +3179,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
         return EquippedIterator(!size ? 0 : static_cast<const EquippedItem*>(data) + size);
     }
 };
-class CombatRange { public: float fMinRange, fMaxRange;  };
 class CombatUtilities {
 public:
     static void CalculateItemRanges(Actor*,const BGSObjectInstance&,CombatRange&,TESForm*) throw();

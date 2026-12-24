@@ -29,6 +29,10 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include <xmmintrin.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x141024020
 namespace ns_CombatActor_SaveGame {
@@ -191,13 +195,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: PDB 1.10.155 (base)
 class Actor : public TESObjectREFR
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
@@ -452,13 +449,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: PDB 1.10.155 (base)
 class Actor : public TESObjectREFR
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
@@ -4781,7 +4771,6 @@ template bool BSTArray<CombatTarget, BSTArrayHeapAllocator>::
 namespace ns_BSTArray_ForEach_lambda_71bcb00b {
 template <class T0, class T1> class BSTArray;
 
-
 // The engine's intrusive smart pointer.
 template <class T>
 class NiPointer
@@ -4898,13 +4887,6 @@ struct LookupActorFunctor
     Ctx* pContext;
 };
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -4969,7 +4951,6 @@ class BSPointerHandle
 public:
     BSPointerHandle() {}
 
-
     BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
 
     Handle m_handle;
@@ -5026,16 +5007,11 @@ struct lambda_7ac1b1199dc419738dd9bbac4837f23e
     void operator()(BSPointerHandle<TESObjectREFR> ahRef) const
     {
 
-
         BGSSaveGameBuffer* pBuffer = rpBuffer;
 
         BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(ahRef));
         pBuffer->SaveFormID(spref, 0);
     }
-};
-
-struct BSTSetKeyValuePolicy
-{
 };
 
 template <class Key>
@@ -5050,11 +5026,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class KeyValuePolicy, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits
 {
@@ -5066,7 +5037,6 @@ class BSTScatterTableBase
 {
 public:
     typedef typename Traits::EntryType EntryType;
-
 
     struct const_iterator
     {
@@ -5086,14 +5056,12 @@ public:
         EntryType* pEnd;
     };
 
-
     const_iterator begin() const
     {
         const_iterator it(0, 0);
         if (pTable) {
             it.pEnd = pTable + uiCapacity;
             it.pEntry = pTable;
-
 
             bool bFound = false;
             while (!bFound && it.pEntry < it.pEnd) {
@@ -5105,7 +5073,6 @@ public:
         }
         return it;
     }
-
 
     const_iterator end() const
     {

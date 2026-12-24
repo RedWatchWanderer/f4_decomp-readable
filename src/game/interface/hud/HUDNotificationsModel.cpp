@@ -12,6 +12,24 @@
 #include "NiObject.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTValueState.h"
+#include "shared/CanDisplayNextHUDObjective.h"
+#include "shared/DispatchObject.h"
+#include "shared/FixedString.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/OptionalEventValue.h"
+#include "shared/OptionalSourceValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
+#include "shared/SearchValue.h"
+#include "shared/ShowingExperienceEvent.h"
 
 // @f4 0x140a64d70
 namespace ns_HUDNotificationsModel_ctor {
@@ -703,8 +721,6 @@ struct ExperienceModelData {
     float previousProgress;
     float currentProgress;
 };
-
-struct BSTObjectArenaHeapAlloc {};
 
 template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : public Allocator {
     struct Page {
@@ -2146,12 +2162,6 @@ bool HUDNotificationsModel_lambda_f971ccf4_operator_call(NotificationCapture* se
 
 // @f4 0x140a67b70
 namespace ns_HUDNotificationsModel_lambda_e17b9097_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2166,12 +2176,6 @@ bool HUDNotificationsModel_lambda_e17b9097_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140a67bf0
 namespace ns_HUDNotificationsModel_lambda_3f1edebe_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2186,13 +2190,6 @@ bool HUDNotificationsModel_lambda_3f1edebe_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140a67c80
 namespace ns_HUDNotificationsModel_lambda_308d7cf7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2213,13 +2210,6 @@ bool HUDNotificationsModel_lambda_308d7cf7_operator_call(void* context, ManagedO
 
 // @f4 0x140a67cd0
 namespace ns_HUDNotificationsModel_lambda_308d7cf7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3692,11 +3682,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* array, SearchValue* target)
 {
     uint32_t count = array->count;
@@ -3944,10 +3929,6 @@ namespace ns_BSTGlobalEvent_Notify_HUDQuestVaultBoySwfName {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -3973,10 +3954,6 @@ void BSTGlobalEvent_Notify_HUDQuestVaultBoySwfName(Item* item)
 namespace ns_BSTGlobalEvent_Notify_HUDTutorialTextEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -4728,7 +4705,6 @@ void* BSTCachedCalculation_lambda_f9bdea5a_ctor(void* rcx, void* rdx)
 
 // @f4 0x140a6a650
 namespace ns_BSTEventSink_HUDNotificationEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_HUDNotificationEvent_vftable[];
 
 DispatchObject* BSTEventSink_HUDNotificationEvent_ctor(DispatchObject* self)
@@ -4740,7 +4716,6 @@ DispatchObject* BSTEventSink_HUDNotificationEvent_ctor(DispatchObject* self)
 
 // @f4 0x140a6a660
 namespace ns_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor(DispatchObject* self)
@@ -4752,7 +4727,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ct
 
 // @f4 0x140a6a670
 namespace ns_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor(DispatchObject* self)
@@ -4764,7 +4738,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent_ct
 
 // @f4 0x140a6a680
 namespace ns_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor(DispatchObject* self)
@@ -4776,7 +4749,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor(
 
 // @f4 0x140a6a690
 namespace ns_BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ctor(DispatchObject* self)
@@ -4788,7 +4760,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ctor(D
 
 // @f4 0x140a6a6a0
 namespace ns_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent_ctor(DispatchObject* self)
@@ -4800,7 +4771,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent_ctor(Disp
 
 // @f4 0x140a6a6b0
 namespace ns_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent_vftable[];
 
 DispatchObject* BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent_ctor(DispatchObject* self)
@@ -4812,7 +4782,6 @@ DispatchObject* BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent_ctor(Di
 
 // @f4 0x140a6a6c0
 namespace ns_BSTEventSink_CanDisplayNextHUDObjective_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_CanDisplayNextHUDObjective_vftable[];
 
 DispatchObject* BSTEventSink_CanDisplayNextHUDObjective_ctor(DispatchObject* self)
@@ -4824,7 +4793,6 @@ DispatchObject* BSTEventSink_CanDisplayNextHUDObjective_ctor(DispatchObject* sel
 
 // @f4 0x140a6a6d0
 namespace ns_BSTEventSink_HUDExperienceUpdateEvent_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSTEventSink_HUDExperienceUpdateEvent_vftable[];
 
 DispatchObject* BSTEventSink_HUDExperienceUpdateEvent_ctor(DispatchObject* self)
@@ -5551,16 +5519,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -5570,13 +5528,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
@@ -5695,12 +5646,6 @@ extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent(
 extern "C" void BSTEventSource_RegisterSink_HUDNotificationDisplayEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDNotificationDisplayEvent_BroadcastEvent(void* self);
 
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
-
 struct PadBase {
     uint8_t pad00[0x10];
     uint8_t flag;
@@ -5739,12 +5684,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HU
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_RegisterSink_HUDObjectiveDisplayEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x10];
@@ -5841,12 +5780,6 @@ extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent(void* g
 extern "C" void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(void* self);
 
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
-
 struct PadBase {
     uint8_t pad00[0x8];
     uint8_t flag;
@@ -5885,12 +5818,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Sh
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x1];
@@ -7224,37 +7151,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -7476,37 +7372,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -7518,12 +7383,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingExperienceEvent): the event; its value is one byte.
-class ShowingExperienceEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingExperienceEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;  // where requests come from
@@ -7624,7 +7483,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_CanDisplayNextHUDObjectiv
 
 // @f4 0x140a6d790
 namespace ns_BSTGlobalEvent_EventSource_dtor_HUDNotificationDisplayEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
@@ -7665,7 +7523,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_HUDObjectiveDisplayEvent(
 
 // @f4 0x140a6d7f0
 namespace ns_BSTGlobalEvent_EventSource_dtor_HUDTutorialTextEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
@@ -7680,7 +7537,6 @@ void BSTGlobalEvent_EventSource_dtor_HUDTutorialTextEvent(RegisteredObject* self
 
 // @f4 0x140a6d820
 namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingExperienceEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
@@ -7695,7 +7551,6 @@ void BSTGlobalEvent_EventSource_dtor_ShowingExperienceEvent(RegisteredObject* se
 
 // @f4 0x140a6d850
 namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_CanDisplayNextHUDObjective_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
@@ -7736,7 +7591,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_HUDExperienceUpdateEvent_dtor(
 
 // @f4 0x140a6d8b0
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_HUDNotificationDisplayEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
@@ -7751,7 +7605,6 @@ void BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_dtor(RegisteredObjec
 
 // @f4 0x140a6d8e0
 namespace ns_BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_HUDObjectiveDisplayEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
@@ -8562,14 +8415,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -8580,12 +8425,6 @@ public:
 
     Event value;    // 08
     bool hasValue;  // 09
-};
-
-// src: RTTI (CanDisplayNextHUDObjective): the event; its value is one byte.
-class CanDisplayNextHUDObjective {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<CanDisplayNextHUDObjective>* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;  // the event's value source
@@ -11081,9 +10920,6 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue(LockedValu
 
 // @f4 0x140a707a0
 namespace ns_BSTOptional_HUDNotificationDisplayData_Create {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString copy constructor.
 void BSFixedStringCS_ctor_2(FixedString* string, const FixedString* source);
 
@@ -11288,31 +11124,6 @@ public:
     }
 
     BSSpinLock* lock;
-};
-
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
@@ -12223,23 +12034,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12381,23 +12175,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -12541,23 +12318,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12699,23 +12459,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

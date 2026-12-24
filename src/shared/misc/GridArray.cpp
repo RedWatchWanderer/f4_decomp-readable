@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1401d2710
 namespace ns_GridArray_ctor {
@@ -304,10 +305,6 @@ extern char GridArray_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* GridArray_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

@@ -4,6 +4,8 @@
 #include <string.h>
 #include <new>
 #include <cstring>
+#include "shared/MemberFnPtr.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1422a6ea0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_ApplicationDomain {
@@ -2787,16 +2789,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_System_1;

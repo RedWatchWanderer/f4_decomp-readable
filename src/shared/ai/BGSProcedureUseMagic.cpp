@@ -11,6 +11,16 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Form.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -67,12 +77,6 @@ unsigned int* BGSProcedureUseMagic_lambda_3917b636_ctor(unsigned int* self, cons
 
 // @f4 0x14070b890
 namespace ns_BGSProcedureUseMagic_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -87,13 +91,6 @@ bool BGSProcedureUseMagic_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x14070b8e0
 namespace ns_BGSProcedureUseMagic_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -349,9 +346,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -1305,13 +1299,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
 class IPackageDataAIWorldLocationHandleBase
 {
@@ -1844,12 +1831,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x14070db10
 namespace ns_BGSProcedureUseMagic_lambda_1b3996f3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1864,12 +1845,6 @@ bool BGSProcedureUseMagic_lambda_1b3996f3_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x14070db90
 namespace ns_BGSProcedureUseMagic_lambda_70fcc996_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1884,12 +1859,6 @@ bool BGSProcedureUseMagic_lambda_70fcc996_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x14070dc10
 namespace ns_BGSProcedureUseMagic_lambda_ffdc6cd4_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1931,13 +1900,6 @@ bool BGSProcedureUseMagic_lambda_d0411e15_helper_func_cdecl(void* const& item)
 
 // @f4 0x14070dd10
 namespace ns_BGSProcedureUseMagic_lambda_990a531e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1958,13 +1920,6 @@ bool BGSProcedureUseMagic_lambda_990a531e_operator_call(void* context, ManagedOb
 
 // @f4 0x14070dd60
 namespace ns_BGSProcedureUseMagic_lambda_990a531e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1985,13 +1940,6 @@ bool BGSProcedureUseMagic_lambda_990a531e_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x14070dde0
 namespace ns_BGSProcedureUseMagic_lambda_24b9299a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2012,13 +1960,6 @@ bool BGSProcedureUseMagic_lambda_24b9299a_operator_call(void* context, ManagedOb
 
 // @f4 0x14070de30
 namespace ns_BGSProcedureUseMagic_lambda_24b9299a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2039,12 +1980,6 @@ bool BGSProcedureUseMagic_lambda_24b9299a_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x14070deb0
 namespace ns_BGSProcedureUseMagic_lambda_51d412c5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2078,12 +2013,6 @@ int BGSProcedureUseMagic_lambda_e9235cfd_operator_call(void* apArg1)
 
 // @f4 0x14070e080
 namespace ns_BGSProcedureUseMagic_lambda_2d018915_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2197,11 +2126,6 @@ int BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(VisitedPairArray* array, void
 
 // @f4 0x14070e220
 namespace ns_BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2627,10 +2551,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicObject* object, uint32_t flags)
 {
@@ -2659,10 +2579,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicObject* object, uint32_t flags)
@@ -2715,10 +2631,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState(PolymorphicObject* object, uint32_t flags)
@@ -2782,10 +2694,6 @@ extern char BSTEventSink_TESSpellCastEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2885,10 +2793,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Destroy(void*, IProcedure* product)
@@ -3731,17 +3635,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseMagic()
 
 // @f4 0x142bbc060
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseMagic {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

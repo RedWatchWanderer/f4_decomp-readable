@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406e2450
 namespace ns_BGSProcedureGuardExecState_ProcessHigh {
@@ -67,7 +68,6 @@ class BSPointerHandle
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-
 
 private:
     Handle handle;
@@ -297,12 +297,6 @@ class BGSProcessParams
 public:
     Actor& rActor;
     TESQuest* quest;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // src: PC_PDB_2019 0x1406e2450.

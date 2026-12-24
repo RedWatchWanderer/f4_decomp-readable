@@ -22,6 +22,10 @@
 #include <stddef.h>
 #include <climits>
 #include <xlocale>
+#include "shared/ArrayCount.h"
+#include "shared/InitializedOwner.h"
+#include "shared/Member18_Object.h"
+#include "shared/Member20_Object.h"
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -225,11 +229,6 @@ Object* BSPathing_ctor(Object* apArg1)
 // @f4 0x14248c830
 namespace ns_BSPathing_dtor {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -2772,11 +2771,6 @@ struct Arg1
 	Member20_Arg1 k20;
 };
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x20];
@@ -3054,7 +3048,6 @@ extern "C" BSNavmeshInfoPathBase_BSScrapArrayAllocator_ctor_Struct* BSNavmeshInf
 
 // @f4 0x142498ac0
 namespace ns_BSScrapArray_IPathingNodeGenerator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_IPathingNodeGenerator_ctor(InitializedOwner* self)
@@ -3132,7 +3125,6 @@ void* BSScrapArray_CrossedTriangle_ctor(void* apThis)
 
 // @f4 0x142498bb0
 namespace ns_BSScrapArray_FastNavMeshEdgeLocationProxy_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_FastNavMeshEdgeLocationProxy_ctor(InitializedOwner* self)
@@ -3230,7 +3222,6 @@ BSPathingNodeScrapArray* BSPathingNodeScrapArray::BSScrapArray(uint32_t count)
 
 // @f4 0x142498d10
 namespace ns_BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -3245,7 +3236,6 @@ InitializedOwner* BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_ctor(Init
 
 // @f4 0x142498d40
 namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -3317,7 +3307,6 @@ ScrapPointerArray* ScrapPointerArray::BSTArray_CrossedTriangle_BSScrapArrayAlloc
 
 // @f4 0x142498e70
 namespace ns_BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -3702,11 +3691,6 @@ Owner* Owner::TrianglePathSegment_ctor()
 
 // @f4 0x142499620
 namespace ns_BSScrapArray_IPathingNodeGenerator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3733,11 +3717,6 @@ void AllocatorArray::BSScrapArray_IPathingNodeGenerator_dtor()
 
 // @f4 0x142499650
 namespace ns_BSScrapArray_ISmoothingRayValidator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3764,11 +3743,6 @@ void AllocatorArray::BSScrapArray_ISmoothingRayValidator_dtor()
 
 // @f4 0x142499680
 namespace ns_BSScrapArray_BSFastNavmeshEdgeLocation_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3795,11 +3769,6 @@ void AllocatorArray::BSScrapArray_BSFastNavmeshEdgeLocation_dtor()
 
 // @f4 0x1424996b0
 namespace ns_BSScrapArray_CrossedTriangle_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3826,11 +3795,6 @@ void AllocatorArray::BSScrapArray_CrossedTriangle_dtor()
 
 // @f4 0x1424996e0
 namespace ns_BSScrapArray_FastNavMeshEdgeLocationProxy_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3884,11 +3848,6 @@ void BSScrapArray_TrianglePathSegment_dtor(void* self)
 
 // @f4 0x142499770
 namespace ns_BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3915,11 +3874,6 @@ void AllocatorArray::BSTArray_IPathingNodeGenerator_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424997a0
 namespace ns_BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3946,11 +3900,6 @@ void AllocatorArray::BSTArray_ISmoothingRayValidator_BSScrapArrayAllocator_dtor(
 
 // @f4 0x1424997d0
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3977,11 +3926,6 @@ void AllocatorArray::BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_dt
 
 // @f4 0x142499800
 namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4126,11 +4070,6 @@ void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_dtor(Owner* owner)
 
 // @f4 0x1424999d0
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

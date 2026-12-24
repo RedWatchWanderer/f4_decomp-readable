@@ -6,6 +6,15 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/BSScriptStackFrame.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x1414467f0
 namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_ctor {
@@ -56,12 +65,6 @@ unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, 
 
 // @f4 0x141446860
 namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -84,13 +87,6 @@ bool BGSTESObjectWEAPBindings_lambda_3917b636_operator_call(HandleOwner* owner, 
 
 // @f4 0x1414468b0
 namespace ns_BGSTESObjectWEAPBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -125,18 +121,6 @@ unsigned __int64 GameScript_mem_Weapon_GetAmmo(void*, void*, const Record* self)
 
 // @f4 0x141446a80
 namespace ns_GameScript_BindTESObjectWEAPTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -182,11 +166,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -208,13 +187,6 @@ bool BGSTESObjectWEAPBindings_lambda_8bd7a934_operator_call(void* context, Entry
 
 // @f4 0x141446dd0
 namespace ns_BGSTESObjectWEAPBindings_lambda_8bd7a934_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -771,26 +743,6 @@ void* BSScript_TypeTraits_TESAmmo_CreateVarFromValue(void* apThis)
 
 // @f4 0x1414476b0
 namespace ns_BSScript_TypeTraits_TESAmmo_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -827,26 +779,6 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x141447770
 namespace ns_BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -883,13 +815,6 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x141447830
 namespace ns_BSScript_TypeTraits_TESAmmo_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -1399,17 +1324,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings()
 
 // @f4 0x142bfad50
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectWEAPBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

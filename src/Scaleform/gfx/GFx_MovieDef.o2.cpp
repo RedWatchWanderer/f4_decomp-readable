@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/AllocInfo.h"
+#include "shared/ArrData.h"
 
 // @f4 0x1421fc040
 namespace ns_Scaleform_AtomicOps_Scaleform_GFx_FrameBindData_Load_Acquire {
@@ -1951,12 +1953,6 @@ void Scaleform::ArrayData<Scaleform::GFx::TimelineDef::Frame, Scaleform::Allocat
 
 // @f4 0x1421fd330
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontResource {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_FontResource(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -1973,12 +1969,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421fd390
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_AllocatorLH {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3856,10 +3846,6 @@ void HashSet::setRawCapacity(void* pheapAddr, UPInt newSize)
 
 // @f4 0x1421ff450
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourceHandle_HashOp {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -4476,10 +4462,6 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 
 // @f4 0x1421ff730
 namespace ns_Scaleform_HashSetBase_setRawCapacity_String_bool {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -4705,10 +4687,6 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x1421ff8c0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_uint {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -4934,10 +4912,6 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x1421ffbf0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

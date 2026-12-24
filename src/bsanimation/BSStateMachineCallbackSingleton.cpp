@@ -8,6 +8,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141710380
 namespace ns_BSStateMachineCallbackSingleton_ctor {
@@ -142,12 +144,6 @@ void StateMachineCallback::BSStateMachineCallbackSingleton_OnDeactivateImpl(Stat
 
 // @f4 0x1417104e0
 namespace ns_BSStateMachineCallbackSingleton_lambda_872be271_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -170,13 +166,6 @@ bool BSStateMachineCallbackSingleton_lambda_872be271_operator_call(HandleOwner* 
 
 // @f4 0x141710570
 namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -197,13 +186,6 @@ bool BSStateMachineCallbackSingleton_lambda_13ef19dc_operator_call(void* context
 
 // @f4 0x1417105c0
 namespace ns_BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

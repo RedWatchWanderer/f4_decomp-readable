@@ -17,6 +17,8 @@
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140dfd890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -57,13 +59,6 @@ struct BSContainer
     enum ForEachResult
     {
     };
-};
-
-// src: PDB 1.10.155 (BGSEquipIndex layout)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
 };
 
 // src: PDB 1.10.155 (NiPointer member)
@@ -884,9 +879,6 @@ enum ACTOR_STANCE { ACTOR_STANCE_DEFAULT };
 enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_DEFAULT };
 enum ACTOR_STANCE_LOCATION { ACTOR_STANCE_LOCATION_DEFAULT };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
-class ActorStance { public: unsigned char ucStance; unsigned char ucStanceModifier; bool bMirrored; };
-
 class TBO_InstanceData { public: virtual void DeleteThis(unsigned int); volatile long uiRefCount; };
 class EquippedItemData { public: virtual ~EquippedItemData(); virtual void DeleteThis(); volatile long uiRefCount; };
 
@@ -1429,11 +1421,6 @@ template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
     T *begin() { if (!size) return 0; else return static_cast<T *>(this->data); }
     T *end() { return size ? static_cast<T *>(this->data) + size : 0; }
-};
-
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
 };
 
 class TBO_InstanceData {

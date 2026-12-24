@@ -6,6 +6,24 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <float.h>
+#include "shared/AutoRegisterFactory.h"
+#include "shared/BGSNamedPackageData.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/Form.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1406da3c0
 namespace ns_BGSProcedureFollow_lambda_3763db3e_ctor {
@@ -62,12 +80,6 @@ unsigned int* BGSProcedureFollow_lambda_3917b636_ctor(unsigned int* self, const 
 
 // @f4 0x1406da430
 namespace ns_BGSProcedureFollow_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -86,11 +98,6 @@ namespace ns_BGSProcedureFollow_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -321,28 +328,12 @@ public:
     IProcedureTreeExecState* execState;
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
-template <class Base>
-class BGSNamedPackageData : public Base {
-protected:
-    uint64_t nameAndFlags;
-};
-
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
 public:
     bool GetValue() const { return (nameAndFlags >> 1) & 1; }
 };
 
 void* PackageDataArray_GetAt(void* parameters, unsigned int index, void* packageData);
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 
 class BGSProcedureBase : public IProcedure {
 protected:
@@ -488,9 +479,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -835,9 +823,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -1585,13 +1570,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
 class IPackageDataAIWorldLocationHandleBase
 {
@@ -1721,18 +1699,6 @@ public:
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
-
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -2257,11 +2223,6 @@ struct Cls {
     uint8_t unk30[0x18];
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(Cls* self, void* a, void* b)
 {
     if (b == TESObjectREFR_pPlayerRefr) {
@@ -2396,12 +2357,6 @@ void UnitTestBGSProcedureFollow()
 
 // @f4 0x1406df840
 namespace ns_BGSProcedureFollow_lambda_928e0092_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2416,12 +2371,6 @@ bool BGSProcedureFollow_lambda_928e0092_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x1406df8c0
 namespace ns_BGSProcedureFollow_lambda_4de2c0dd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2463,13 +2412,6 @@ bool BGSProcedureFollow_lambda_5b5aa13d_helper_func_cdecl(void* const& item)
 
 // @f4 0x1406dfa20
 namespace ns_BGSProcedureFollow_lambda_aa7cdf15_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2490,13 +2432,6 @@ bool BGSProcedureFollow_lambda_aa7cdf15_operator_call(void* context, ManagedObje
 
 // @f4 0x1406dfa70
 namespace ns_BGSProcedureFollow_lambda_aa7cdf15_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2517,12 +2452,6 @@ bool BGSProcedureFollow_lambda_aa7cdf15_helper_func_cdecl(ManagedObject* const& 
 
 // @f4 0x1406dfaf0
 namespace ns_BGSProcedureFollow_lambda_158cdf1c_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2556,12 +2485,6 @@ int BGSProcedureFollow_lambda_59cf5207_operator_call(void* apArg1)
 
 // @f4 0x1406dfb70
 namespace ns_BGSProcedureFollow_lambda_c556db2e_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2768,15 +2691,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollow {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFollow;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -2796,15 +2710,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowTo {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFollowTo;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3285,10 +3190,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollow(PolymorphicObject* object, uint32_t flags)
 {
@@ -3318,10 +3219,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollowTo(PolymorphicObject* object, uint32_t flags)
 {
@@ -3350,10 +3247,6 @@ extern char IPackageDataTypeCheck_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataRef(PolymorphicObject* object, uint32_t flags)
@@ -3429,10 +3322,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFollowExecState(PolymorphicObject* object, uint32_t flags)
@@ -3617,10 +3506,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureFollow_IProcedure_Destroy(void*, IProcedure* product)
@@ -3637,10 +3522,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Destroy(void*, IProcedure* product)
@@ -3735,11 +3616,6 @@ bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 namespace ns_BSPathingGoal_GetGoalAngleToFace {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -3827,13 +3703,6 @@ void ActorState_GetMoveMode(void)
 
 // @f4 0x1406e0910
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void*, uint32_t index)
@@ -3844,13 +3713,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void
 
 // @f4 0x1406e0930
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const void*, uint32_t index)
@@ -3913,13 +3775,6 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataRef()
 
 // @f4 0x1406e0a30
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(const void*, uint32_t index)
@@ -3930,13 +3785,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(cons
 
 // @f4 0x1406e0a50
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes(const void*, uint32_t index)
@@ -4206,13 +4054,6 @@ void BSPathingStream_Trait_Read_BSPathingSolution(__int64 a0)
 
 // @f4 0x1406e0bc0
 namespace ns_MovementParameters_SetParameters {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Transform
 {
     char pad00[0x10];
@@ -4905,17 +4746,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFollow()
 
 // @f4 0x142bba120
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFollow {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

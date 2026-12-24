@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141dcb6a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,10 +67,6 @@ public:
     if (m_pObject)
       m_pObject->DecRefCount();
   }
-};
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {

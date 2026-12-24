@@ -1,6 +1,7 @@
 // Functions of bsmenu/UIMessage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "shared/Member8_Object.h"
 
 // @f4 0x142050220
 namespace ns_UIMessage_ctor_BSFixedString {
@@ -54,11 +55,6 @@ void UIMessage::UIMessage_dtor()
 // @f4 0x142050280
 namespace ns_UIMessage_SetMenuAndType {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

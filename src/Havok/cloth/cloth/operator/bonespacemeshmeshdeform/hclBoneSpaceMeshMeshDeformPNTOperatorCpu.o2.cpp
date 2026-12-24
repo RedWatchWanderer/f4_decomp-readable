@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/Member40_Object.h"
 
 // @f4 0x141eb5930
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu {
@@ -145,11 +146,6 @@ void* hclBoneSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* apA
 // @f4 0x141eb5a90
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

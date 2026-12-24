@@ -17,6 +17,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <atomic>
+#include "shared/LuaState.h"
 
 // @f4 0x141a02b20
 namespace ns_hkbLuaBase_openLua {
@@ -21827,7 +21828,6 @@ void hkbInternal_hks_DebugInstance_OnRegister(Dispatcher* self, void* arg)
 
 // @f4 0x141a11bd0
 namespace ns_hkbInternal_hks_DebugInstance_MethodCreated {
-struct LuaState { unsigned long long opaque; };
 struct Method { unsigned long long opaque; };
 struct DebugInstance;
 

@@ -8,6 +8,7 @@
 #include <cstdint>
 #include "NiPoint3.h"
 #include <new>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4eff0
 namespace ns_NiLinPosKey_RegisterLoader {
@@ -176,11 +177,6 @@ namespace ns_NiLinPosKey_Interpolate {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:
@@ -211,11 +207,6 @@ namespace ns_NiLinPosKey_InterpolateD1 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:
@@ -241,11 +232,6 @@ void NiLinPosKey::InterpolateD1(float /*fraction*/, const NiAnimationKey* startK
 namespace ns_NiLinPosKey_InterpolateD2 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:

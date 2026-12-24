@@ -8,16 +8,14 @@
 #include <Windows.h>
 #include <string.h>
 #include <stdlib.h>
+#include "shared/Member28_Object.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142303650
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3732,11 +3730,6 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageR
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
@@ -6645,11 +6638,6 @@ namespace ns_Scaleform_Render_Font_scalar_deleting_dtor {
 struct Object;
 class Type;
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char* p0;
@@ -7481,24 +7469,6 @@ void ResourceHash::Scaleform_HashSetBase_Clear_FontData()
 
 // @f4 0x1423097d0
 namespace ns_Scaleform_HashSetBase_Clear_ResourcePtr {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap
@@ -10386,11 +10356,6 @@ float Scaleform_GFx_FontDataCompactedSwf_GetKerningAdjustment(uint64_t arg1)
 // @f4 0x14230bc50
 namespace ns_Scaleform_GFx_FontResource_GetKey {
 struct Object;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

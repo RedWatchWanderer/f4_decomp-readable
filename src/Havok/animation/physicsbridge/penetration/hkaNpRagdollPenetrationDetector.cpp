@@ -8,14 +8,12 @@
 #include <cstdint>
 #include <new>
 #include <emmintrin.h>
+#include "shared/HashSlot.h"
+#include "shared/TwoPointers.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141e19e00
 namespace ns_hkaNpRagdollPenetrationDetector_Setup_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* hkaNpRagdollPenetrationDetector_Setup_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -189,13 +187,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkaNpRagdollPenetrationDetector(ValueBuffer* buffer)
@@ -507,11 +498,6 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
 
 // @f4 0x141e1a5a0
 namespace ns_hkArrayBase_reserve_hkaNpRagdollPenetrationDetector {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

@@ -9,15 +9,15 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <xmmintrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerEntry.h"
+#include "shared/XMMATRIX.h"
 
 // @f4 0x1407c0e20
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -32,13 +32,6 @@ bool BGSTerrainManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1407c0e70
 namespace ns_BGSTerrainManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1094,9 +1087,6 @@ public:
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value);
 extern const __m128 DirectX_g_XMNegateX;
 extern const __m128 DirectX_g_XMIdentityR2;
-struct XMMATRIX {
-    __m128 r[4];
-};
 static inline void XMStoreFloat3x4A(NiMatrix3 *pDestination, const XMMATRIX &M) {
     _mm_store_ps(&pDestination->entry[0].v.x, M.r[0]);
     _mm_store_ps(&pDestination->entry[1].v.x, M.r[1]);
@@ -1685,12 +1675,6 @@ uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t arg1, uint
 
 // @f4 0x1407c3cf0
 namespace ns_BGSTerrainManager_lambda_3d684896_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1705,12 +1689,6 @@ bool BGSTerrainManager_lambda_3d684896_operator_call(uint32_t* key, uint64_t* va
 
 // @f4 0x1407c3d70
 namespace ns_BGSTerrainManager_lambda_a79d7a53_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1752,13 +1730,6 @@ bool BGSTerrainManager_lambda_7dd96f9e_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407c3eb0
 namespace ns_BGSTerrainManager_lambda_4308c4c3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1779,13 +1750,6 @@ bool BGSTerrainManager_lambda_4308c4c3_operator_call(void* context, ManagedObjec
 
 // @f4 0x1407c3f00
 namespace ns_BGSTerrainManager_lambda_4308c4c3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2080,12 +2044,6 @@ Obj* BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1407c44d0
 namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -2940,17 +2898,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerrainManager()
 
 // @f4 0x142bbeb70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

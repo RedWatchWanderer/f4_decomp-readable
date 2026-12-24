@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/NiColorA.h"
 
 // @f4 0x1420f1f40
 namespace ns_BSGFxShaderFXTarget_SetGameColors {
@@ -67,16 +68,6 @@ public:
     T m_right;
     T m_top;
     T m_bottom;
-};
-
-// src: PC_PDB_2019 (NiColorA, 16 bytes)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned

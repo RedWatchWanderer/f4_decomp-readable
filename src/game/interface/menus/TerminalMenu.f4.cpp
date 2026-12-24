@@ -14,6 +14,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSFixedString.h"
+#include "shared/BSIntToType.h"
 
 // @f4 0x140bc6dd0
 namespace ns_TerminalMenu_ctor {
@@ -954,12 +955,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

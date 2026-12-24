@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x140887fb0
 namespace ns_CombatBehaviorGrenadeFlushTarget_Enter {
@@ -403,11 +405,6 @@ public:
     uint64_t spInstanceData;
 };
 
-template <class T>
-class CombatBehaviorContext
-{
-};
-
 template <class T, class TEvent>
 class CombatBehaviorEventSink
 {
@@ -430,11 +427,6 @@ public:
     BGSEquipIndex EquipIndex;                                           // +0x20
     float fExplosionRadius;                                             // +0x24
     AITimeStamp fLastThrowTimeStamp;                                    // +0x28
-};
-
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
 };
 
 template <class TContext, class TParent>

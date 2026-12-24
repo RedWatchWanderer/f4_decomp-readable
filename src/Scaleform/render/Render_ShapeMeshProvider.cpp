@@ -6,15 +6,13 @@
 #include <new>
 #include <string.h>
 #include <atomic>
+#include "shared/ArrData.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1421d0580
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -888,11 +886,6 @@ bool HitTestRoundJoinStroke<TransformerBase>(
 namespace ns_Scaleform_Ptr_Scaleform_Render_DashArray_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
@@ -907,11 +900,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DashArray_ctor(ObjectSlot* destinatio
 namespace ns_Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -924,11 +912,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_MorphShapeData_ctor(ObjectSlot* slot,
 // @f4 0x1421d4f60
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_2(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -943,11 +926,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeM
 // @f4 0x1421d4fa0
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3 {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ShapeDataInterface_ctor_Render_ShapeMeshProvider_3(ObjectSlot* slot, void* replacement)
 {
@@ -3731,16 +3709,6 @@ float Scaleform_Render_MeshBase_GetMorphRatio(Object* apArg1)
 
 // @f4 0x1421d7c20
 namespace ns_Scaleform_Render_VertexPath_GetNumVertices {
-// Scaleform_Render_VertexPath_GetNumVertices: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_Render_VertexPath_GetNumVertices(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -7128,12 +7096,6 @@ void Scaleform_ArrayData_Resize_Render_StrokeStyleType(ElementArray* array, uint
 
 // @f4 0x1421d9d80
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH_POD {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -7150,12 +7112,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421d9de0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uint_AllocatorLH_POD {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_uint(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -7172,12 +7128,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421d9e40
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeMeshProvider {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ShapeMeshProvider(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

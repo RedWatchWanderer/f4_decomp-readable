@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c65420
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
@@ -768,11 +769,6 @@ public:
     }
 
     T* m_pObject;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 template <class T, class TAlloc>

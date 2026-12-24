@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/ArrData.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1422f7150
 namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint {
@@ -1474,16 +1476,6 @@ int BGSActionData::Scaleform_GFx_Clipboard_GetAvailableFormats() {
 
 // @f4 0x1422f7df0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextKeyMap {
-// Scaleform_ArrayDataBase_GetCapacity_TextKeyMap: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextKeyMap(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -1928,12 +1920,6 @@ void KeyMapArrayData::Resize(UPInt newSize)
 
 // @f4 0x1422f97f0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextKeyMap {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextKeyMap(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

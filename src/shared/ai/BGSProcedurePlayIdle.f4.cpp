@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BGSTypedItem.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1400132d0
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
@@ -28,7 +30,6 @@ public:
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -186,17 +187,6 @@ template <class T>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink();
-};
-
-// The running state of one procedure in a package's procedure tree.  src: PC_PDB_2019 IProcedureTreeExecState
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 // The running state of a PlayIdle procedure.  src: PC_PDB_2019 BGSProcedurePlayIdleExecState

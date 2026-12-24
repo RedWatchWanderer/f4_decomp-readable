@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x14174c640
 namespace ns_hkRootLevelContainer_staticClass {
@@ -52,17 +53,7 @@ struct Object
     void* m10; // +0x10
 };
 
-
 void hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

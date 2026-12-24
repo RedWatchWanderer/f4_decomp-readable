@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407cb1a0
 namespace ns_BGSTerrainVisibilityData_ctor_BSBitField {
@@ -224,12 +225,6 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(void* apNode,
 
 // @f4 0x1407cb4a0
 namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 

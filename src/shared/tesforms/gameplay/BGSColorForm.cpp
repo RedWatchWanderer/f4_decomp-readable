@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/IFormFactory.h"
+#include "shared/Member38_Object.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1404a87b0
 namespace ns_BGSColorForm_ctor {
@@ -65,11 +68,6 @@ void InitializeFields30And40(uint8_t* fields) {
 // @f4 0x1404a8820
 namespace ns_BGSColorForm_ClearData {
 struct Object;
-
-struct Member38_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -149,14 +147,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -302,7 +292,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-
 // src: symbol map (TESCondition::Load)
 class TESCondition
 {
@@ -387,26 +376,7 @@ bool BGSColorForm::Load(TESFile* file)
 
 // @f4 0x1404a8ac0
 namespace ns_ConcreteFormFactory_BGSColorForm_137_ctor {
-class TESForm;
 class BGSColorForm;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -431,26 +401,7 @@ ConcreteFormFactory<BGSColorForm, 137>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1404a8b30
 namespace ns_ConcreteFormFactory_BGSColorForm_137_dtor {
-class TESForm;
 class BGSColorForm;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

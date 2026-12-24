@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/Sink.h"
 
 // @f4 0x14144d1d0
 namespace ns_BGSTESRaceBindings_lambda_3917b636_operator_call {
@@ -22,13 +24,6 @@ bool BGSTESRaceBindings_lambda_3917b636_operator_call(unsigned int* apValue, voi
 
 // @f4 0x14144d220
 namespace ns_BGSTESRaceBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -49,18 +44,6 @@ bool BGSTESRaceBindings_lambda_4b841932_operator_call(void* context, ManagedObje
 
 // @f4 0x14144d270
 namespace ns_GameScript_BindTESRaceTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -97,13 +80,6 @@ bool BGSTESRaceBindings_lambda_062ac3ec_operator_call(unsigned int* apValue, voi
 
 // @f4 0x14144d330
 namespace ns_BGSTESRaceBindings_lambda_87349f49_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -124,13 +100,6 @@ bool BGSTESRaceBindings_lambda_87349f49_operator_call(void* context, ManagedObje
 
 // @f4 0x14144d380
 namespace ns_BGSTESRaceBindings_lambda_87349f49_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -4,6 +4,7 @@
 #include <new>
 #include <memory>
 #include <stdexcept>
+#include "shared/Input.h"
 
 // @f4 0x14262e010
 namespace ns_bnet_UgcFlagRequest_ctor {
@@ -130,12 +131,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x14262e310
 namespace ns_bnet_UgcFlagRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

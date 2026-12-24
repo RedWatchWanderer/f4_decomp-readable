@@ -3,6 +3,10 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member38_Object.h"
 
 // @f4 0x140c783d0
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
@@ -113,13 +117,6 @@ bool NonActorMagicTarget_lambda_7a0c5f31_operator_call(unsigned int* apValue, vo
 
 // @f4 0x140c78570
 namespace ns_NonActorMagicTarget_lambda_76c6664b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -140,13 +137,6 @@ bool NonActorMagicTarget_lambda_76c6664b_operator_call(void* context, ManagedObj
 
 // @f4 0x140c785c0
 namespace ns_NonActorMagicTarget_lambda_76c6664b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -228,11 +218,6 @@ struct Object;
 struct Member18_Object
 {
 	char data[0x20];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -392,19 +377,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonActorMagicTarget()
 
 // @f4 0x142bd59f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

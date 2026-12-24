@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x141f82920
 namespace ns_hclConvexGeometryShape_dtor {
@@ -285,14 +286,6 @@ struct hkResult
     hkResult(hkResultEnum b) : m_enum(b) {}
 
     hkResultEnum m_enum;
-};
-
-// src: PC_PDB_2019 (hkStridedVertices)
-struct hkStridedVertices
-{
-    const float* m_vertices;   // 00
-    int m_numVertices;         // 08
-    int m_striding;            // 0c
 };
 
 struct hkGeometry;

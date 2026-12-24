@@ -7,6 +7,9 @@
 #include <new>
 #include <intrin.h>
 #include <type_traits>
+#include "shared/Factory.h"
+#include "shared/IPathFollowerAction.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x1425389f0
 namespace ns_MovementMessageJump_ctor {
@@ -417,10 +420,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessageJump {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageJump;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageJump;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -649,10 +648,6 @@ public:
     virtual ~MovementMessage();
 };
 
-struct IPathFollowerAction {
-    virtual ~IPathFollowerAction();
-};
-
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:
     static void* operator new(size_t size) throw()
@@ -693,10 +688,6 @@ namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy {
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageJump_MovementMessage_Destroy(void*, MovementMessage* product)

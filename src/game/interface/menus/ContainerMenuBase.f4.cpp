@@ -19,6 +19,9 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include "Setting.h"
+#include "shared/DisableHeavyItemsFunc.h"
+#include "shared/InvInterfaceStateChangeEvent.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // @f4 0x140b09790
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -2058,16 +2061,6 @@ namespace InventoryUserUIUtils {
     void PopulateItemCardInfo(const InventoryUserUIInterfaceEntry& entry, Scaleform::GFx::Value& menuObject);
 }
 
-// Tells whether an item is too heavy for the side it would go to.  src: PC_PDB_2019 (class name); layout src:
-// reasoned (the weights and capacities of the container and the player)
-class DisableHeavyItemsFunc {
-public:
-    float containerWeight;                   // +00
-    float containerCapacity;                 // +04
-    float playerWeight;                      // +08
-    float playerCapacity;                    // +0C
-};
-
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
 public:
@@ -3004,11 +2997,6 @@ public:
 };
 struct ApplyColorUpdateEvent;
 
-// The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)
-class UsesBSGFXFunctionHandler {
-public:
-    uint8_t pad00[0x18];
-};
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -3353,12 +3341,6 @@ public:
     void* spStackData;
 };
 
-struct InvInterfaceStateChangeEvent {
-    InvInterfaceStateChangeEvent(int aeChange, unsigned int auiIndex) : eChange(aeChange), uiIndex(auiIndex) {}
-    int eChange;
-    unsigned int uiIndex;
-};
-
 class InvInterfaceStateChangeEventSource {
 public:
     void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent& arEvent);
@@ -3607,12 +3589,6 @@ class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
     void* spStackData;
-};
-
-struct InvInterfaceStateChangeEvent {
-    InvInterfaceStateChangeEvent(int aeChange, unsigned int auiIndex) : eChange(aeChange), uiIndex(auiIndex) {}
-    int eChange;
-    unsigned int uiIndex;
 };
 
 class InvInterfaceStateChangeEventSource {

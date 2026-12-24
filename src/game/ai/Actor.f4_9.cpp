@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/XMMATRIX.h"
 
 // @f4 0x140d78420
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -141,9 +142,6 @@ public:
 
 extern const __m128 DirectX_g_XMNegateX;
 extern const __m128 DirectX_g_XMIdentityR2;
-struct XMMATRIX {
-  __m128 r[4];
-};
 static inline void XMStoreFloat3x4A(NiMatrix3 *pDestination,
                                     const XMMATRIX &M) {
   _mm_store_ps(&pDestination->entry[0].v.x, M.r[0]);

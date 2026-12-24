@@ -17,6 +17,15 @@
 #include <windows.h>
 #include <stddef.h>
 #include <float.h>
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCounted.h"
+#include "shared/SharedObject.h"
+#include "shared/TESCameraState.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1412489b0
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -33,13 +42,6 @@ bool PlayerCamera_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x141248a00
 namespace ns_PlayerCamera_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -913,25 +915,6 @@ namespace ns_PlayerCamera_Set3rdPerson {
 class Actor;
 class NiAVObject;
 
-class TESCameraState {
-public:
-    virtual ~TESCameraState();
-
-    uint64_t uiUnk08;    // 0x8
-    uint64_t uiUnk10;    // 0x10
-    uint64_t uiUnk18;    // 0x18
-    unsigned int uiId;   // 0x20
-    unsigned int uiUnk24;   // 0x24
-    uint64_t uiUnk28;    // 0x28
-    uint64_t uiUnk30;    // 0x30
-    uint64_t uiUnk38;    // 0x38
-    uint64_t uiUnk40;    // 0x40
-    uint64_t uiUnk48;    // 0x48
-    uint64_t uiUnk50;    // 0x50
-    uint64_t uiUnk58;    // 0x58
-    float fUnk60;        // 0x60
-};
-
 class ThirdPersonState : public TESCameraState {
 public:
     void InitTransition(bool abToThirdPerson);
@@ -1066,25 +1049,6 @@ void PlayerCamera::Set3rdPerson()
 namespace ns_PlayerCamera_Force3rdPerson {
 class Actor;
 class NiAVObject;
-
-class TESCameraState {
-public:
-    virtual ~TESCameraState();
-
-    uint64_t uiUnk08;    // 0x8
-    uint64_t uiUnk10;    // 0x10
-    uint64_t uiUnk18;    // 0x18
-    unsigned int uiId;   // 0x20
-    unsigned int uiUnk24;   // 0x24
-    uint64_t uiUnk28;    // 0x28
-    uint64_t uiUnk30;    // 0x30
-    uint64_t uiUnk38;    // 0x38
-    uint64_t uiUnk40;    // 0x40
-    uint64_t uiUnk48;    // 0x48
-    uint64_t uiUnk50;    // 0x50
-    uint64_t uiUnk58;    // 0x58
-    float fUnk60;        // 0x60
-};
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -1539,25 +1503,6 @@ namespace ns_PlayerCamera_GetCameraNode {
 class Actor;
 class NiAVObject;
 
-class TESCameraState {
-public:
-    virtual ~TESCameraState();
-
-    uint64_t uiUnk08;    // 0x8
-    uint64_t uiUnk10;    // 0x10
-    uint64_t uiUnk18;    // 0x18
-    unsigned int uiId;   // 0x20
-    unsigned int uiUnk24;   // 0x24
-    uint64_t uiUnk28;    // 0x28
-    uint64_t uiUnk30;    // 0x30
-    uint64_t uiUnk38;    // 0x38
-    uint64_t uiUnk40;    // 0x40
-    uint64_t uiUnk48;    // 0x48
-    uint64_t uiUnk50;    // 0x50
-    uint64_t uiUnk58;    // 0x58
-    float fUnk60;        // 0x60
-};
-
 class ThirdPersonState : public TESCameraState {
 public:
     void InitTransition(bool abToThirdPerson);
@@ -1975,25 +1920,6 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
 namespace ns_PlayerCamera_StopPipboyMode {
 class Actor;
 class NiAVObject;
-
-class TESCameraState {
-public:
-    virtual ~TESCameraState();
-
-    uint64_t uiUnk08;    // 0x8
-    uint64_t uiUnk10;    // 0x10
-    uint64_t uiUnk18;    // 0x18
-    unsigned int uiId;   // 0x20
-    unsigned int uiUnk24;   // 0x24
-    uint64_t uiUnk28;    // 0x28
-    uint64_t uiUnk30;    // 0x30
-    uint64_t uiUnk38;    // 0x38
-    uint64_t uiUnk40;    // 0x40
-    uint64_t uiUnk48;    // 0x48
-    uint64_t uiUnk50;    // 0x50
-    uint64_t uiUnk58;    // 0x58
-    float fUnk60;        // 0x60
-};
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -2660,13 +2586,6 @@ void PlayerCamera_ToggleFreeCameraMode(Object* apArg1, bool apArg2)
 
 // @f4 0x14124af80
 namespace ns_PlayerCamera_ToggleTrailerCameraMode {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Rotation
 {
     float x;
@@ -4635,11 +4554,6 @@ struct Cls {
     uint8_t unk1ac;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void PlayerCamera_RestoreCollidedActorFade(Cls* self)
 {
     void* result = nullptr;
@@ -5274,13 +5188,6 @@ bool PlayerCamera_lambda_91449d16_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x14124ebd0
 namespace ns_PlayerCamera_lambda_738ab4e1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5301,13 +5208,6 @@ bool PlayerCamera_lambda_738ab4e1_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14124ec20
 namespace ns_PlayerCamera_lambda_738ab4e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5353,7 +5253,6 @@ bool PlayerCamera_lambda_e272b9fc_helper_func_cdecl(void* entry)
 
 // @f4 0x14124ed70
 namespace ns_PlayerCamera_lambda_9c90f6ec_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int PlayerCamera_lambda_9c90f6ec_operator_call(const EntryFilter* self, const void* const* entry)
@@ -5389,11 +5288,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -5986,17 +5880,6 @@ extern "C" void PlayerCameraTransitionState_dtor(Cls* self)
 
 // @f4 0x14124f7d0
 namespace ns_hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -6024,17 +5907,6 @@ void hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera(SharedObject** slot, Shar
 
 // @f4 0x14124f860
 namespace ns_hkRefPtr_hknpShape_operator_assign_PlayerCamera {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpShape_operator_assign_PlayerCamera(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -6881,19 +6753,6 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerCamera()
 
 // @f4 0x142bef2d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCamera {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

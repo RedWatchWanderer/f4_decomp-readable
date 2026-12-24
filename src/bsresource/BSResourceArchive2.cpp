@@ -17,6 +17,11 @@
 #include "NiPoint3.h"
 #include <ctype.h>
 #include <wctype.h>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Member8_Object.h"
+#include "shared/PointerEntry.h"
+#include "shared/ResourceId.h"
 
 // @f4 0x141b6f3f0
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
@@ -2400,14 +2405,6 @@ bool BSResource::Archive2::ReaderStream::OpenAsyncReader(StreamPtr<AsyncStream>&
 
 // @f4 0x141b72a90
 namespace ns_BSResourceArchive2_lambda_427b6610_helper_func_cdecl {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
-
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* string) throw();
 
 struct Registry
@@ -3272,12 +3269,6 @@ void* BSTArray_ctor_StreamOpenedEvent(void* array)
 
 // @f4 0x141b73a70
 namespace ns_BSTArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -4082,11 +4073,6 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	Member8_Arg1 k8;
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -7108,13 +7094,6 @@ bool Index::CursorGetAt(CursorWithEntry& cursor) const {
 
 // @f4 0x141b77a90
 namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2 {
-struct ResourceId
-{
-    uint32_t name;
-    uint32_t extension;
-    uint32_t directory;
-};
-
 struct ResourceNode
 {
     ResourceNode* const& Child(uint32_t index) const
@@ -9627,23 +9606,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9786,23 +9748,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9944,23 +9889,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

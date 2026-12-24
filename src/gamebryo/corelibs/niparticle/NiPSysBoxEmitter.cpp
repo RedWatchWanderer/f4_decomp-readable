@@ -11,6 +11,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c6ca80
 namespace ns_NiPSysBoxEmitter_CopyMembers {
@@ -194,15 +195,6 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
 // @f4 0x141c6cd10
 namespace ns_NiPSysBoxEmitter_ctor_char {
 class NiAVObject;
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPSysVolumeEmitter
 {

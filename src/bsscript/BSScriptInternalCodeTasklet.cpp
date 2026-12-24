@@ -11,6 +11,15 @@
 #include <stdint.h>
 #include <functional>
 #include "BSTArray.h"
+#include "shared/Caller.h"
+#include "shared/FixedString.h"
+#include "shared/InternedString.h"
+#include "shared/Machine.h"
+#include "shared/MessageObject.h"
+#include "shared/RefStub.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StringHandle.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x14276e230
 namespace ns_BSScript_Internal_CodeTasklet_ctor {
@@ -2054,18 +2063,7 @@ void BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call(VMCallbackContext
 
 // @f4 0x14277a630
 namespace ns_BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2081,18 +2079,7 @@ void BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call(Caller* caller, O
 
 // @f4 0x14277a690
 namespace ns_BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2108,18 +2095,7 @@ void BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call(Caller* caller, O
 
 // @f4 0x14277a6f0
 namespace ns_BSScriptInternalCodeTasklet_lambda_0036e789_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2135,18 +2111,7 @@ void BSScriptInternalCodeTasklet_lambda_0036e789_operator_call(Caller* caller, O
 
 // @f4 0x14277a750
 namespace ns_BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2162,18 +2127,7 @@ void BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call(Caller* caller, O
 
 // @f4 0x14277a7b0
 namespace ns_BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2189,12 +2143,6 @@ void BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call(Caller* caller, O
 
 // @f4 0x14277a810
 namespace ns_BSScriptInternalCodeTasklet_lambda_8862c08c_operator_call {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 struct ErrorLogger;
 
 // Script object whose error logger is at 0x10.
@@ -2287,18 +2235,7 @@ void ObjectComparison::BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call
 
 // @f4 0x14277a930
 namespace ns_BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2314,18 +2251,7 @@ void BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call(Caller* caller, O
 
 // @f4 0x14277a990
 namespace ns_BSScriptInternalCodeTasklet_lambda_1f696009_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2341,18 +2267,7 @@ void BSScriptInternalCodeTasklet_lambda_1f696009_operator_call(Caller* caller, O
 
 // @f4 0x14277a9f0
 namespace ns_BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2368,18 +2283,7 @@ void BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call(Caller* caller, O
 
 // @f4 0x14277aa50
 namespace ns_BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2395,18 +2299,7 @@ void BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call(Caller* caller, O
 
 // @f4 0x14277aab0
 namespace ns_BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2422,18 +2315,7 @@ void BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call(Caller* caller, O
 
 // @f4 0x14277ab10
 namespace ns_BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2449,18 +2331,7 @@ void BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call(Caller* caller, O
 
 // @f4 0x14277ab70
 namespace ns_BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2476,18 +2347,7 @@ void BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call(Caller* caller, O
 
 // @f4 0x14277abd0
 namespace ns_BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2503,18 +2363,7 @@ void BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call(Caller* caller, O
 
 // @f4 0x14277ac30
 namespace ns_BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2530,18 +2379,7 @@ void BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call(Caller* caller, O
 
 // @f4 0x14277ac90
 namespace ns_BSScriptInternalCodeTasklet_lambda_e13128af_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2557,18 +2395,7 @@ void BSScriptInternalCodeTasklet_lambda_e13128af_operator_call(Caller* caller, O
 
 // @f4 0x14277acf0
 namespace ns_BSScriptInternalCodeTasklet_lambda_05e45791_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2584,18 +2411,7 @@ void BSScriptInternalCodeTasklet_lambda_05e45791_operator_call(Caller* caller, O
 
 // @f4 0x14277ad50
 namespace ns_BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2671,18 +2487,7 @@ void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* a1, BSFixed
 
 // @f4 0x14277af00
 namespace ns_BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -2721,18 +2526,7 @@ void GetNonArrayLengthError(ScriptErrorContext* context, void* result)
 
 // @f4 0x14277afc0
 namespace ns_BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3032,18 +2826,7 @@ void ArrayStartIndexError::BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_
 
 // @f4 0x14277b390
 namespace ns_BSScriptInternalCodeTasklet_lambda_71627b81_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3059,18 +2842,7 @@ void BSScriptInternalCodeTasklet_lambda_71627b81_operator_call(Caller* caller, O
 
 // @f4 0x14277b3f0
 namespace ns_BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3086,18 +2858,7 @@ void BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call(Caller* caller, O
 
 // @f4 0x14277b500
 namespace ns_BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3113,18 +2874,7 @@ void BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call(Caller* caller, O
 
 // @f4 0x14277b560
 namespace ns_BSScriptInternalCodeTasklet_lambda_ab282576_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3140,18 +2890,7 @@ void BSScriptInternalCodeTasklet_lambda_ab282576_operator_call(Caller* caller, O
 
 // @f4 0x14277b5c0
 namespace ns_BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3211,18 +2950,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(BSScri
 
 // @f4 0x14277b6e0
 namespace ns_BSScriptInternalCodeTasklet_lambda_135c095b_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3324,18 +3052,7 @@ notFound:
 
 // @f4 0x14277b8a0
 namespace ns_BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3351,18 +3068,7 @@ void BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call(Caller* caller, O
 
 // @f4 0x14277b900
 namespace ns_BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3379,10 +3085,6 @@ void BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call(Caller* caller, O
 // @f4 0x14277b960
 namespace ns_BSScriptInternalCodeTasklet_lambda_2a657124_operator_call {
 struct ScriptErrorContext;
-struct InternedString
-{
-    const char* text;
-};
 
 struct ScriptRuntime
 {
@@ -3456,18 +3158,7 @@ void Context::BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(BSFixedS
 
 // @f4 0x14277ba80
 namespace ns_BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3483,18 +3174,7 @@ void BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call(Caller* caller, O
 
 // @f4 0x14277bae0
 namespace ns_BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3510,18 +3190,7 @@ void BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call(Caller* caller, O
 
 // @f4 0x14277bb40
 namespace ns_BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3612,18 +3281,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(BSScri
 
 // @f4 0x14277bcf0
 namespace ns_BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3639,18 +3297,7 @@ void BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call(Caller* caller, O
 
 // @f4 0x14277bd50
 namespace ns_BSScriptInternalCodeTasklet_lambda_713d9943_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3666,18 +3313,7 @@ void BSScriptInternalCodeTasklet_lambda_713d9943_operator_call(Caller* caller, O
 
 // @f4 0x14277bdb0
 namespace ns_BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3693,18 +3329,7 @@ void BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call(Caller* caller, O
 
 // @f4 0x14277be10
 namespace ns_BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3720,18 +3345,7 @@ void BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call(Caller* caller, O
 
 // @f4 0x14277be70
 namespace ns_BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3747,18 +3361,7 @@ void BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call(Caller* caller, O
 
 // @f4 0x14277bed0
 namespace ns_BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3844,18 +3447,7 @@ void ClearArrayErrorCapture::BSScriptInternalCodeTasklet_lambda_cb6ba699_operato
 
 // @f4 0x14277c050
 namespace ns_BSScriptInternalCodeTasklet_lambda_31d42345_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -3871,18 +3463,7 @@ void BSScriptInternalCodeTasklet_lambda_31d42345_operator_call(Caller* caller, O
 
 // @f4 0x14277c0b0
 namespace ns_BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -4212,18 +3793,7 @@ extern "C" void* BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(Cls* 
 
 // @f4 0x14277c5a0
 namespace ns_BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -4239,18 +3809,7 @@ void BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call(Caller* caller, O
 
 // @f4 0x14277c600
 namespace ns_BSScriptInternalCodeTasklet_lambda_82350808_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -4343,18 +3902,7 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *arg1, ui
 
 // @f4 0x14277c7b0
 namespace ns_BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -4414,18 +3962,7 @@ void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call_Owner::BSScriptIn
 
 // @f4 0x14277c8e0
 namespace ns_BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call {
-struct Log;
 struct Output;
-
-// The owner of the log at +0x10.  src: reasoned name
-struct Machine {
-    char unknown000[0x10];
-    Log* log;
-};
-
-struct Caller {
-    Machine* machine;
-};
 
 void BSScript_FormatError_Stack(Log* log, const char* text, int severity, char* buffer, uint32_t size);
 void BSFixedString_operator_shl(Output* out, const char* text);
@@ -6565,10 +6102,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -6583,12 +6116,6 @@ struct ScriptArrayCallbackImpl_16114c1d {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_16114c1d7b79d596669e1fd2b8827eef>, BSTThreadScrapSTLAllocator<void>,
@@ -6627,10 +6154,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -6645,12 +6168,6 @@ struct ScriptArrayCallbackImpl_16114c1d {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_16114c1d7b79d596669e1fd2b8827eef>, BSTThreadScrapSTLAllocator<void>,
@@ -7825,15 +7342,6 @@ Object* BSScript_Internal_ScopedVariableLock_ctor(Object* object, void* a, Owner
 
 // @f4 0x1427818e0
 namespace ns_BSTThreadScrapFunction_BSScript_Variable_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -7863,15 +7371,6 @@ void ObjectStub::BSTThreadScrapFunction_BSScript_Variable_cdecl_BSScript_Variabl
 
 // @f4 0x142781930
 namespace ns_BSTThreadScrapFunction_void_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -7901,15 +7400,6 @@ void ObjectStub::BSTThreadScrapFunction_void_cdecl_BSScript_Variable_dtor()
 
 // @f4 0x142781980
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9683,15 +9173,6 @@ void std_Func_class_dtor_bool_Variable(OwnerBlock239D* self)
 
 // @f4 0x1427823d0
 namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9721,15 +9202,6 @@ void ObjectStub::std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor()
 
 // @f4 0x142782420
 namespace ns_std_function_void_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9759,15 +9231,6 @@ void ObjectStub::std_function_void_cdecl_BSScript_Variable_dtor()
 
 // @f4 0x142782470
 namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -12842,10 +12305,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambd
 // engine heap when asked.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct FixedString {
-    const char* data;
-};
-
 struct Object {
     uint8_t unk00[0x10];
     FixedString name;
@@ -13946,10 +13405,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142784b50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -13996,10 +13451,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMs
 
 // @f4 0x142784c00
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;
@@ -14046,16 +13497,6 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMs
 
 // @f4 0x142784cb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -14136,10 +13577,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142784de0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_GetErrorMsg {
-struct FixedString {
-    const char* data;
-};
-
 struct MessageContext {
     void* field_00;
     void* field_08;

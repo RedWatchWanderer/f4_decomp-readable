@@ -3,6 +3,8 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSShader.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428731b0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render {
@@ -116,7 +118,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
     char constantsAndTextures[0x90];
 public:
@@ -154,7 +155,6 @@ public:
     NiTPrimitiveArray<ImageSpaceEffectParam*> pEffectParamList;
     char textureAndOutputState[0x70];
 };
-class BSShader { public: virtual ~BSShader(); char shaderState[0x110]; };
 struct ConstantNames : BSTArrayHeapAllocator, BSTArrayBase {};
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:

@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bed850
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,14 +22,6 @@ namespace ns_NiCapsuleBV_CapsuleTriFindIntersect {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x141bed850 (NiBoundingVolume, 8 B)
-// src: Gamebryo 3.2 source (NiBoundingVolume.h)
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141bed850 (NiSegment, 24 B)
 // src: Gamebryo 3.2 source (NiSegment.h)

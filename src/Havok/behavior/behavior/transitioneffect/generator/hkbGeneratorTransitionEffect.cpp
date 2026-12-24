@@ -5,6 +5,12 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418d3000
 namespace ns_hkbGeneratorTransitionEffect_ctor {
@@ -335,13 +341,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
-class hkbGeneratorPartitionInfo {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbGeneratorPartitionInfo();
-    uint8_t pad00[0x28];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {
 protected:
@@ -462,15 +461,6 @@ struct Object
 
 extern unsigned char hkbGeneratorTransitionEffect_vftable[];
 void hkbGenerator_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -988,17 +978,7 @@ struct Object
     void* m90; // +0x90
 };
 
-
 void hkbGenerator_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1066,27 +1046,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbGeneratorTransitionEffect_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1103,27 +1062,6 @@ namespace ns_hkbTransitionEffect_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbTransitionEffect_operator_delete(GameObject* object, uint64_t index)
 {
@@ -1151,12 +1089,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -8,6 +8,19 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/BGSLoadFormData.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FactoryCreator.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x14108a530
 namespace ns_CombatObjectBase_dtor {
@@ -302,14 +315,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase
 
 // @f4 0x14108a8d0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -328,13 +333,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 
 // @f4 0x14108aa00
 namespace ns_NiPointer_CombatObjectBase_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -377,13 +375,6 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, ui
 namespace ns_BSTCreateFactoryManager_unsigned_int_CombatObjectBase_512_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 FactoryCreator* BSTFactoryManager_GetFactory_CombatObjectBase(FactoryManager* manager, const BSFixedString& name);
@@ -477,24 +468,12 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatObject_2(Entry* entries, 
 
 // @f4 0x14108ac00
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -686,16 +665,11 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed) throw();
 }
 
-
 template <class T1, class T2>
 struct BSTTuple
 {
     T1 first;
     T2 second;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -707,20 +681,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -788,7 +748,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 inline typename BSTScatterTableBase<Traits>::entry_type* BSTScatterTableBase<Traits>::FindImpl(const key_type& kKey) const throw()
 {
@@ -815,7 +774,6 @@ inline typename BSTScatterTableBase<Traits>::entry_type* BSTScatterTableBase<Tra
     return pFound;
 }
 
-
 template <class Traits>
 template <class V>
 inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& rValue) const throw()
@@ -828,7 +786,6 @@ inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& r
     }
     return false;
 }
-
 
 template <class T>
 class NiPointer
@@ -898,16 +855,11 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-
 template <class T1, class T2>
 struct BSTTuple
 {
     T1 first;
     T2 second;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -919,20 +871,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -994,7 +932,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class T>
 class NiPointer
 {
@@ -1038,7 +975,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1164,7 +1100,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1295,10 +1230,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1308,19 +1239,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1439,7 +1357,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1600,7 +1517,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1721,7 +1637,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -1847,10 +1762,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1860,19 +1771,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1991,7 +1889,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -2586,13 +2483,6 @@ namespace ns_CombatObjectT_SavePointer_CombatFormObject {
 
 class BGSLoadFormBuffer;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -2704,13 +2594,6 @@ namespace ns_CombatObjectT_SavePointer_CombatObject {
 
 class BGSLoadGameBuffer;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -2817,13 +2700,6 @@ namespace ns_CombatObjectT_SavePointer_CombatSharedObject {
 
 class BGSLoadGameBuffer;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -2924,22 +2800,6 @@ void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSav
 
 // @f4 0x14108c030
 namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2978,15 +2838,6 @@ bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTab
 
 // @f4 0x14108c180
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(HashMap* map);

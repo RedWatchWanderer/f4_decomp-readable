@@ -13,6 +13,12 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include <math.h>
+#include "shared/BSISoundCategory.h"
+#include "shared/Member10_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/SortList.h"
 
 // @f4 0x14082f0a0
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
@@ -1894,12 +1900,6 @@ public:
     const char* fullName;
 };
 
-// src: RTTI
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
-};
-
 // src: RTTI and sound category volume accesses
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {
 public:
@@ -2012,17 +2012,6 @@ void UpdateCategoryCompressionLevels()
 // @f4 0x1408309d0
 namespace ns_BGSAudio_lambda_2e64f91b_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
@@ -2845,12 +2834,6 @@ bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140831560
 namespace ns_QuickSort_lambda_4c9e77fa {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_4c9e77fa(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_4c9e77fa(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -2890,11 +2873,6 @@ Obj* BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x1408316a0
 namespace ns_KeywordStringSearchNode_ctor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -3095,10 +3073,6 @@ extern char BSTEventSink_BSResource_NameFoundEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

@@ -10,21 +10,24 @@
 #include "BSFixedString.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/DeletableObject.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnedObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x1409c54e0
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -44,13 +47,6 @@ bool PassengerInteraction_lambda_3917b636_operator_call(const RegistryKey* key, 
 
 // @f4 0x1409c5530
 namespace ns_PassengerInteraction_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1099,11 +1095,6 @@ struct Cls {
     uint8_t unk18;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool PassengerInteraction_DesyncImpl(Cls* self, void** arg, uint8_t flag)
 {
     void* result = nullptr;
@@ -1748,17 +1739,6 @@ unsigned int Lambda::PassengerInteraction_lambda_6e953b57_operator_call(const Sm
 namespace ns_PassengerInteraction_lambda_a6634f76_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -1778,17 +1758,6 @@ bool PassengerInteraction_lambda_a6634f76_operator_call(const RegistryKey* key, 
 // @f4 0x1409c6c00
 namespace ns_PassengerInteraction_lambda_22b12115_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -1832,13 +1801,6 @@ bool PassengerInteraction_lambda_15bce9c7_helper_func_cdecl(void* object) {
 
 // @f4 0x1409c6d00
 namespace ns_PassengerInteraction_lambda_d00479a0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1859,13 +1821,6 @@ bool PassengerInteraction_lambda_d00479a0_operator_call(void* context, ManagedOb
 
 // @f4 0x1409c6d50
 namespace ns_PassengerInteraction_lambda_d00479a0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1886,12 +1841,6 @@ bool PassengerInteraction_lambda_d00479a0_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x1409c6df0
 namespace ns_PassengerInteraction_lambda_8a8c63dd_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2019,12 +1968,6 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
 
 // @f4 0x1409c6fb0
 namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3235,10 +3178,6 @@ namespace ns_AutoRegisterCreator_ctor_PassengerInteraction {
 extern const void* const AutoRegisterFactory_vftable_PassengerInteraction[];
 extern const void* const AutoRegisterCreator_vftable_PassengerInteraction[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -3462,13 +3401,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RefrInteraction {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -3578,12 +3510,6 @@ Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 
 // @f4 0x1409c81e0
 namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* object) const;
@@ -3606,13 +3532,6 @@ void BSTScatterTableKernel_DestructEntry_RefrInteraction(void* rcx)
 // @f4 0x1409c8210
 namespace ns_BSTScatterTableKernel_GetNewEntry_RefrInteraction {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -3668,26 +3587,9 @@ namespace ns_BSTSingletonImplicit_QInstance_RefrInteraction {
 // src: PC_PDB_2019 0x1409c8300
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<RefrInteraction>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class RefrInteraction { public: enum INTERACT_METHOD : int; };
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_RefrInteraction;
@@ -4117,8 +4019,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* registerPassengerInteraction;
 
@@ -4189,17 +4089,6 @@ void init_bhkConvert_vHk2BSScaleSC_PassengerInteraction()
 
 // @f4 0x142bc6270
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

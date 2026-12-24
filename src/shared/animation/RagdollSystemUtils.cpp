@@ -5,6 +5,10 @@
 #include <atomic>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x140821070
 namespace ns_RagdollSystemUtils_HasRagdollFunctor_operator_call {
@@ -668,17 +672,6 @@ uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(VisitFunct
 namespace ns_RagdollSystemUtils_lambda_c8dd2d1f_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -703,11 +696,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -729,13 +717,6 @@ bool RagdollSystemUtils_lambda_17628846_operator_call(void* context, Entry** ite
 
 // @f4 0x140821560
 namespace ns_RagdollSystemUtils_lambda_17628846_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <intrin.h>
+#include "shared/BSTValueEventSink.h"
 
 // @f4 0x140ab1500
 namespace ns_HUDRollover_ctor {
@@ -225,12 +226,6 @@ public:
 class BSTValueEventSink_HUDRolloverIsCrime {
 public:
     BSTValueEventSink_HUDRolloverIsCrime();
-    uint8_t pad00[0x18];
-};
-template <class Event>
-class BSTValueEventSink {
-public:
-    BSTValueEventSink();
     uint8_t pad00[0x18];
 };
 class ControlsRemappedEvent;

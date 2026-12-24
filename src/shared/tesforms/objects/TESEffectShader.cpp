@@ -5,6 +5,9 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include <new>
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x14030fe40
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -410,14 +413,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
-
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
@@ -560,7 +555,6 @@ public:
 
     uint8_t pad08[0x10 - 0x08];
 };
-
 
 namespace BSStreamer
 {
@@ -1317,13 +1311,6 @@ bool TESEffectShader_lambda_e3f69281_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140312810
 namespace ns_TESEffectShader_lambda_da7e51ac_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1344,13 +1331,6 @@ bool TESEffectShader_lambda_da7e51ac_operator_call(void* context, ManagedObject*
 
 // @f4 0x140312860
 namespace ns_TESEffectShader_lambda_da7e51ac_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1396,26 +1376,7 @@ bool TESEffectShader_lambda_e833d366_helper_func_cdecl(void** handle)
 
 // @f4 0x140312d90
 namespace ns_ConcreteFormFactory_TESEffectShader_88_ctor {
-class TESForm;
 class TESEffectShader;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1440,26 +1401,7 @@ ConcreteFormFactory<TESEffectShader, 88>::ConcreteFormFactory(const char* name)
 
 // @f4 0x140312e10
 namespace ns_ConcreteFormFactory_TESEffectShader_88_dtor {
-class TESForm;
 class TESEffectShader;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

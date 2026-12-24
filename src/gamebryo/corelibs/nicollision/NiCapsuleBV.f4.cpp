@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141becc40
 namespace ns_NiCapsuleBV_ctor_float {
@@ -72,11 +73,6 @@ public:
         z = point.z;
         return *this;
     }
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiCapsuleBV : public NiBoundingVolume {

@@ -6,6 +6,22 @@
 #include <atomic>
 #include <string.h>
 #include <new>
+#include "shared/AnimationContext.h"
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/Condition.h"
+#include "shared/Counted.h"
+#include "shared/CountedHandle.h"
+#include "shared/CountedObject.h"
+#include "shared/CreatedObject.h"
+#include "shared/HandleTarget.h"
+#include "shared/Less.h"
+#include "shared/Member8_Object.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
+#include "shared/ScaleformVMState.h"
 
 // @f4 0x1423a2080
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
@@ -257,12 +273,6 @@ void ThunkFunc1<Instances::fl_text::TextField, 42, Value, long>::Func(ThunkInfo&
 
 // @f4 0x1423a21a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -482,11 +492,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -605,78 +610,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_20(void* apA, void* apB, char*
 
 // @f4 0x1423a27f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_45 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_45(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -988,78 +932,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Font_0(void* apA, void* apB, char* apC, v
 
 // @f4 0x1423a2d00
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_6 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_6(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -1109,11 +992,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -1232,12 +1110,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_24(void* apA, void* apB, char*
 
 // @f4 0x1423a3010
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_49 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1766,78 +1638,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_26(const ThunkInfo& info, VM& 
 
 // @f4 0x1423a3790
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_10 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_10(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -2100,11 +1911,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -2299,11 +2105,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -2699,12 +2500,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_32(void* apA, void* apB, char*
 
 // @f4 0x1423a4900
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_57 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2760,78 +2555,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423a4970
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -2850,12 +2584,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16(void* self, CallState* state
 
 // @f4 0x1423a49e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_58 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2939,12 +2667,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_17(void* unused, Source* source
 
 // @f4 0x1423a4bf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_59 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -3031,11 +2753,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -3220,11 +2937,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -3247,78 +2959,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_61_ASString(void* owner, SceneObject* obj
 
 // @f4 0x1423a5130
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -3337,78 +2988,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21(void* self, CallState* state
 
 // @f4 0x1423a51a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_63 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_63(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -3665,78 +3255,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_64(void* unused, Source* source
 
 // @f4 0x1423a54a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_23 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_23(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -4050,11 +3579,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -4136,11 +3660,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -4429,11 +3948,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -5353,78 +4867,17 @@ Pickable<ClassTraits::fl_text::AntiAliasType> ClassTraits::fl_text::AntiAliasTyp
 
 // @f4 0x1423a7630
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_34 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_34(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -5834,78 +5287,17 @@ Pickable<ClassTraits::fl_text::GridFitType> ClassTraits::fl_text::GridFitType::M
 
 // @f4 0x1423a7e80
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_36 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_36(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -6243,11 +5635,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -6608,78 +5995,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_41(const void* binding, MovieVM
 
 // @f4 0x1423a8e60
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_text_TextField {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -7590,9 +6916,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_CSMSettings {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_CSMSettings(void* a_first, void* a_last, Less a_pred)
@@ -7606,9 +6929,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Fo
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Font: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -7624,9 +6944,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_StaticText {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_StaticText(void* a_first, void* a_last, Less a_pred)
@@ -7640,9 +6957,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_StyleSheet {
 // Scaleform_GFx_AS3_Value_Pick_StyleSheet: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -7658,9 +6972,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_TextField {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_TextField(void* a_first, void* a_last, Less a_pred)
@@ -7675,9 +6986,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_TextFormat {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_TextFormat(void* a_first, void* a_last, Less a_pred)
@@ -7691,9 +6999,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_TextLineMetrics {
 // Scaleform_GFx_AS3_Value_Pick_TextLineMetrics: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -12338,12 +11643,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12405,12 +11704,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12466,12 +11759,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12500,12 +11787,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -12538,12 +11819,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12572,12 +11847,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -12649,12 +11918,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12720,12 +11983,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12754,12 +12011,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -12792,12 +12043,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12826,12 +12071,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -12864,12 +12103,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -12898,12 +12131,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -13041,12 +12268,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -13075,12 +12296,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -13113,12 +12328,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -13147,12 +12356,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -13318,20 +12521,6 @@ Ref* Ref::Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_operator_assign(Re
 
 // @f4 0x1423ad920
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13362,20 +12551,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(CountedHandle* 
 
 // @f4 0x1423ad9a0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_TextFormat {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -13460,11 +12635,6 @@ Object* Scaleform_HashNode_scalar_deleting_dtor_StyleKey(Object* apArg1, int apA
 
 // @f4 0x1423ade50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -13547,11 +12717,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_scalar_deleting_dtor(void*
 
 // @f4 0x1423adf00
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -13732,11 +12897,6 @@ namespace ns_Scaleform_GFx_TextField_CSSHolderBase_scalar_deleting_dtor {
 struct Object;
 class Type;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char* p0;
@@ -13780,11 +12940,6 @@ Object* Scaleform_GFx_TextField_CSSHolderBase_scalar_deleting_dtor(Object* apThi
 
 // @f4 0x1423ae0c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_Font_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -13997,11 +13152,6 @@ void* Font::Scaleform_GFx_AS3_Instances_fl_text_Font_scalar_deleting_dtor(uint32
 
 // @f4 0x1423ae230
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14084,11 +13234,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_scalar_deleting_dtor(void* apT
 
 // @f4 0x1423ae2e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14199,11 +13344,6 @@ void** Scaleform_GFx_StaticTextSnapshotData_GlyphVisitor_scalar_deleting_dtor(vo
 
 // @f4 0x1423ae3f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14286,11 +13426,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_GridFitType_scalar_deleting_dtor(void* a
 
 // @f4 0x1423ae4a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14440,11 +13575,6 @@ void** Scaleform_Render_Text_StyleManagerBase_scalar_deleting_dtor(void** apThis
 
 // @f4 0x1423ae650
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14583,11 +13713,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_scalar_deleting_dtor(Obje
 
 // @f4 0x1423ae750
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14670,11 +13795,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_scalar_deleting_dtor(void*
 
 // @f4 0x1423ae800
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14938,11 +14058,6 @@ void* Scaleform_GFx_AS3_Instances_fl_text_TextField_scalar_deleting_dtor(void* a
 
 // @f4 0x1423ae9a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15025,11 +14140,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_scalar_deleting_dtor(v
 
 // @f4 0x1423aea50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15112,11 +14222,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_scalar_deleting_dtor(void*
 
 // @f4 0x1423aeb00
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15225,11 +14330,6 @@ void * __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextFormat_scalar_deleting
 
 // @f4 0x1423aebf0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15312,11 +14412,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_scalar_deleting_dtor(voi
 
 // @f4 0x1423aeca0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15436,11 +14531,6 @@ void* Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_scalar_deleting_dtor(v
 
 // @f4 0x1423aed90
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -15523,11 +14613,6 @@ void* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_scalar_deleting_dtor(void* 
 
 // @f4 0x1423aee40
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -17178,11 +16263,6 @@ ResultHolder* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeInstance(ResultH
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 struct ObjectOutput
 {
     CreatedObject* object;
@@ -17344,11 +16424,6 @@ Pickable<Instances::fl_text::StyleSheet> StyleSheet::MakeInstance(StyleSheet& t)
 // @f4 0x1423b0ae0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_TextField_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 struct ObjectOutput
 {
@@ -17576,11 +16651,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, voi
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -17636,11 +16706,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* sel
 // @f4 0x1423b0e40
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_TextField_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_ctor(CreatedObject* object, void* source);
@@ -17769,21 +16834,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeObject(void*, uns
 
 // @f4 0x1423b1e40
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_StyleSheet {
-
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -17814,21 +16864,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_StyleSheet(CountedHandle* destination,
 
 // @f4 0x1423b1eb0
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_TextFormat {
-
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 

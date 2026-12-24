@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTSingletonImplicit.h"
 #include "NiRefObject.h"
+#include "shared/IOTask.h"
 
 // @f4 0x14035c4d0
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -529,18 +530,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_MID,
     IO_TASK_PRIORITY_LOW,
     IO_TASK_PRIORITY_VERY_LOW
-};
-
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint32_t uiState;
-    uint8_t pad0C[3];
-    uint8_t ePriority;
-    uint8_t pad10[0x20];
-    volatile long iRefCount;
-    uint8_t pad34[0xc];
 };
 
 class QueuedFile : public IOTask {

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "shared/Member10_Object.h"
 
 // @f4 0x141df7f90
 namespace ns_finishLoadedObjecthclBufferDefinition {
@@ -184,11 +185,6 @@ namespace ns_hclBufferDefinition_scalar_deleting_dtor {
 struct Object;
 struct Result1;
 class Type2_58;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

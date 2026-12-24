@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14077ba80
 namespace ns_PathingSpace_ctor {
@@ -247,12 +249,6 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 
 // @f4 0x14077bca0
 namespace ns_PathingSpace_lambda_215df5de_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -302,10 +298,6 @@ extern char BSPathingSpace_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingSpace_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -334,10 +326,6 @@ extern char BSPathingSpace_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* PathingSpace_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

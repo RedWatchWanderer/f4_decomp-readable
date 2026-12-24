@@ -10,6 +10,15 @@
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkFixedArray.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141f064b0
 namespace ns_hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection {
@@ -26,15 +35,6 @@ struct Object
 
 extern unsigned char hkcdPlanarEntity_vftable[];
 extern unsigned char hkcdPlanarGeometry_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -906,21 +906,11 @@ struct Object7
     int m8; // +0x8
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkcdPlanarGeometry_VertexStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkVector4d_append(void*, void*, void*, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1185,14 +1175,6 @@ namespace ns_hkAllocateStack_hkcdPlanarGeometryPrimitives {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkcdPlanarGeometryPrimitives(int n, const char*) {
@@ -1214,14 +1196,6 @@ namespace ns_hkAllocateStack_hkcdPlanarGeometryPredicates_Orientation {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -1686,13 +1660,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkcdPlanarGeometryPolygonCollection(ValueBuffer* buffer)
 {
@@ -2004,14 +1971,6 @@ public:
         else
             slowBlockFree(p, alignedSize);
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>
@@ -2403,27 +2362,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkcdPlanarGeometry_VertexStorage_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -2440,27 +2378,6 @@ namespace ns_hkcdPlanarGeometry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkcdPlanarGeometry_operator_delete(GameObject* object, uint64_t index)
 {
@@ -2718,12 +2635,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkcdPlanarGeometry_dtor(self);
     if (flags & 1) {
@@ -2871,12 +2782,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -3163,11 +3068,6 @@ void hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_pushBack(hkMemoryAllocat
 
 // @f4 0x141f17e60
 namespace ns_hkArrayBase_reserve_VertexIdDiscriminant {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

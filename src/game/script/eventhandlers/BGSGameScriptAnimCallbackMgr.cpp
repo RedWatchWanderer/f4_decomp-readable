@@ -12,6 +12,27 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/BlockPool.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/PoolBlock.h"
+#include "shared/PoolState.h"
+#include "shared/QueueNode.h"
+#include "shared/RefObj.h"
+#include "shared/RefObject.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1412c8d80
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -1232,13 +1253,6 @@ bool BGSGameScriptAnimCallbackMgr_lambda_16493802_operator_call(unsigned int* ap
 
 // @f4 0x1412cc9a0
 namespace ns_BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1259,13 +1273,6 @@ bool BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_operator_call(void* context, M
 
 // @f4 0x1412cc9f0
 namespace ns_BGSGameScriptAnimCallbackMgr_lambda_cdb2ef70_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1542,10 +1549,6 @@ namespace ns_std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGame
 // Copy constructor of a 24-byte record: a pointer, a fixed string and a second pointer.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct FixedString {
-    const char* data;
-};
-
 struct Record {
     void* unk00;
     FixedString name;
@@ -1628,8 +1631,6 @@ struct ScatterEntry {
     ScatterEntry* next;
     __forceinline ~ScatterEntry() { next = 0; }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -3707,19 +3708,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412ce330
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_GameScript_Internal_AnimationEventCallback_BGSGameScriptAnimCallbackMgr(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -4312,10 +4300,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x1412ceb20
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4429,10 +4413,6 @@ extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 struct FixedStr {
     void* pData;
     __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {
@@ -4562,14 +4542,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 
 // @f4 0x1412cef50
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AnimationEventCallback(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4588,14 +4560,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGame
 
 // @f4 0x1412cefe0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CallbackList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5508,16 +5472,6 @@ namespace ns_BSTSmartPointer_dtor_AnimationEventCallback {
 // BSTSmartPointer_dtor_AnimationEventCallback: releases a handle to a shared object holder. The last reference releases the
 // holder's contents and returns the holder to the pool.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -5915,12 +5869,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_GameScript_Internal_
 
 // @f4 0x1412d05f0
 namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_AnimationCallbacks_BGSGameScriptAnimCallbackMgr_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7128,7 +7076,6 @@ void ElementArray::ClearElements(bool dealloc) {
 namespace ns_BSTArray_Clear_LatentAnimationCallback {
 struct RefObj { virtual void Delete(unsigned int); long refs; };
 struct Node { long refs; char pad[0xc]; RefObj* obj; };
-struct PoolState { int state; };
 struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -7553,12 +7500,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 
 // @f4 0x1412d2560
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7589,12 +7530,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScrip
 
 // @f4 0x1412d25c0
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptAnimCallbackMgr_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7653,12 +7588,6 @@ void Table::BSTScatterTableBase_GetAtImpl_AnimationCallbacks(const uint32_t& a_k
 
 // @f4 0x1412d2670
 namespace ns_BSTScatterTableBase_GetAtImpl_AnimationEventCallback {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -7757,16 +7686,6 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSGameScriptAnim
 
 // @f4 0x1412d27f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -8809,12 +8728,6 @@ namespace ns_BSTScatterTableKernel_Remove_AnimationCallbacks {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationCallbacks(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -8830,12 +8743,6 @@ namespace ns_BSTScatterTableKernel_Remove_AnimationEventCallback {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -8850,12 +8757,6 @@ bool BSTScatterTableKernel_Remove_AnimationEventCallback(ScatterTable64* table, 
 namespace ns_BSTScatterTableKernel_Remove_CallbackList {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -9077,23 +8978,6 @@ Iterator Table::BSTScatterTableBase_RemoveAtImpl_CallbackList(const Iterator& aW
 
 // @f4 0x1412d37e0
 namespace ns_BSTObjectArena_RemoveHeadPage_GameScript {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -9152,15 +9036,6 @@ void* BSTScatterTableBase_RemoveImpl_AnimationCallbacks(UnkMap* map, const uint3
 
 // @f4 0x1412d38b0
 namespace ns_BSTScatterTableBase_RemoveImpl_AnimationEventCallback {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_AnimationEventCallback(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -9175,15 +9050,6 @@ bool BSTScatterTableBase_RemoveImpl_AnimationEventCallback(HashMap* a_map, void*
 
 // @f4 0x1412d3900
 namespace ns_BSTScatterTableBase_RemoveImpl_CallbackList {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CallbackList(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -9198,24 +9064,6 @@ bool BSTScatterTableBase_RemoveImpl_CallbackList(HashMap* a_map, void** a_key)
 
 // @f4 0x1412d3950
 namespace ns_BSTObjectArena_Reserve_GameScript {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_GameScript(BlockPool* pool)
@@ -9380,13 +9228,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412d3c80
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameScriptAnimCallbackMgr_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -9437,13 +9278,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSScript_Object_BGSGameSc
 
 // @f4 0x1412d3dd0
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -9494,16 +9328,6 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr_2(ScatterTable* ta
 
 // @f4 0x1412d3f20
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptAnimCallbackMgr_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_AnimationCallbacks(HashMap* map);
@@ -9562,15 +9386,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSScript_Object_BGSGame
 
 // @f4 0x1412d4040
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptAnimCallbackMgr_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptAnimCallbackMgr(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CallbackList(HashMap* map);

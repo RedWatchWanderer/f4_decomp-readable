@@ -18,6 +18,29 @@
 #include "BSTArray_inst.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "shared/ArenaPage.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/DispatchView.h"
+#include "shared/HashMapEntry.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/ObjectArena.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefStub.h"
+#include "shared/SharedObject.h"
+#include "shared/TableEntry.h"
+#include "shared/Vector3.h"
+#include "shared/hkObj.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x140235c90
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -932,11 +955,6 @@ namespace Workshop
 namespace ns_Workshop_RequestScrapCallback_ctor {
 struct Object;
 struct Arg2;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -2409,11 +2427,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -2544,7 +2557,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -3429,11 +3441,6 @@ void BSTEventSinkWorkshop_WorkshopModeEventPtrArray::BSTArray_dtor_WorkshopModeE
 
 // @f4 0x140238590
 namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3460,11 +3467,6 @@ void AllocatorArray::BSTArray_BGSLocation_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1402385c0
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3591,11 +3593,6 @@ void BSTTuple3TESObjectREFRFloatUintArray::BSTArray_dtor_BSTTuple3_uint()
 
 // @f4 0x1402386f0
 namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3647,11 +3644,6 @@ void BSTTupleTESBoundObjectUintArray::BSTArray_BSTTuple_TESBoundObject_unsigned_
 
 // @f4 0x140238760
 namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3678,11 +3670,6 @@ void AllocatorArray::BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocato
 
 // @f4 0x140238790
 namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3767,11 +3754,6 @@ void Workshop_MovingStackedItemArray::BSTArray_Workshop_MovingStackedItem_BSTArr
 
 // @f4 0x140238840
 namespace ns_BSTArray_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4603,25 +4585,6 @@ void Workshop_WorkshopModeEventSource::BSTEventSource_Workshop_WorkshopModeEvent
 
 // @f4 0x1402394e0
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -4670,25 +4633,6 @@ void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop(Obje
 
 // @f4 0x140239600
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -5151,15 +5095,6 @@ void std_Func_class_dtor_GridConnection(OwnerBlock239D* self)
 
 // @f4 0x140239e50
 namespace ns_std_function_dtor_GridAdjacencyMapNode {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -5717,11 +5652,6 @@ void PackedRefPointer::hkRefPtr_hknpTriangleShape_dtor()
 
 // @f4 0x14023a4a0
 namespace ns_SplineUtils_GatherDirectlyConnectedSplines_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7567,13 +7497,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct NamedData
 {
     long refCount;
@@ -7652,17 +7575,6 @@ void** BSTSmartPointer_operator_assign_Workshop_2(void** self, long* rhs) {
 
 // @f4 0x14023b540
 namespace ns_hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpPhysicsSystemData_operator_assign_Workshop(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -8927,10 +8839,6 @@ extern char BSTEventSink_Bleedout_Event_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_Bleedout_Event_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -8960,10 +8868,6 @@ extern char BSTEventSink_LocationLinked_Event_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_LocationLinked_Event_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -8992,10 +8896,6 @@ extern char BSTEventSink_TESHarvestEvent_ItemHarvested_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -9293,10 +9193,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode(PolymorphicObject* object, uint32_t flags)
 {
@@ -9357,10 +9253,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_054c0f92(PolymorphicObject* object, uint32_t flags)
 {
@@ -9389,10 +9281,6 @@ extern char std_Func_base_vftable_GridConnection;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20(PolymorphicObject* object, uint32_t flags)
@@ -9423,10 +9311,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_1e2e2f32(PolymorphicObject* object, uint32_t flags)
 {
@@ -9455,10 +9339,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b(PolymorphicObject* object, uint32_t flags)
@@ -9489,10 +9369,6 @@ extern char std_Func_base_vftable_GridConnection;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2(PolymorphicObject* object, uint32_t flags)
 {
@@ -9521,10 +9397,6 @@ extern char std_Func_base_vftable_GridConnection;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_9656ec23(PolymorphicObject* object, uint32_t flags)
@@ -9583,10 +9455,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_a3113fde(PolymorphicObject* object, uint32_t flags)
@@ -9667,10 +9535,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_c29ad068(PolymorphicObject* object, uint32_t flags)
 {
@@ -9700,10 +9564,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_e0e04721(PolymorphicObject* object, uint32_t flags)
 {
@@ -9732,10 +9592,6 @@ extern char std_Func_base_vftable_GridAdjacencyMapNode;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_f84b8c60(PolymorphicObject* object, uint32_t flags)
@@ -9873,10 +9729,6 @@ extern char ExamineConfirmMenu_ICallback_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExamineConfirmMenu_ICallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -9905,10 +9757,6 @@ extern char IMessageBoxCallback_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IMessageBoxCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -9996,10 +9844,6 @@ extern char IMessageBoxCallback_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Workshop_RequestRepairCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -10028,10 +9872,6 @@ extern char ExamineConfirmMenu_ICallback_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -10219,12 +10059,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -10443,18 +10277,8 @@ struct Object3
     virtual void vf2(Object*, int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -11197,12 +11021,6 @@ unsigned int BSTArray<
 
 // @f4 0x14023ef90
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -11217,12 +11035,6 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop(P
 
 // @f4 0x14023efc0
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2 {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -11958,24 +11770,6 @@ void* BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection(void*, uin
 
 // @f4 0x14023fe40
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Workshop {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -12007,24 +11801,6 @@ Cursor* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Begin_Workshop(
 
 // @f4 0x14023feb0
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -14470,12 +14246,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSet_
 
 // @f4 0x140243380
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -14507,14 +14277,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObje
 // @f4 0x140243450
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTSet {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -14772,10 +14534,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -14785,19 +14543,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -14948,10 +14693,6 @@ struct BSTSetTraits
     typedef Key value_type;
     typedef BSTSetEntry<Key> entry_type;
     typedef HashPolicy<Key> hash_policy;
-};
-
-struct BSTSetKeyValuePolicy
-{
 };
 
 // The scatter table sits at +8: MSVC gives the second empty base a byte, padded to the table's alignment.
@@ -15241,13 +14982,6 @@ extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_4
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_8_Workshop[4];
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_Workshop[4];
 
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 // src: every lane of the masked value is or'ed into all four lanes
 static inline __m128 HorizontalOr(__m128 value)
 {
@@ -15489,7 +15223,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_PowerUtils_GridConnection_Hash(Context
 
 // @f4 0x140244580
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -15502,7 +15235,6 @@ void BSTArray_TESObjectREFR_BSScrapArrayAllocator_InitialReserve(void* self, uin
 
 // @f4 0x1402445c0
 namespace ns_BSTArray_InitialReserve_TESBoundObject {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -15515,7 +15247,6 @@ void BSTArray_InitialReserve_TESBoundObject(void* self, uint32_t index)
 
 // @f4 0x140244600
 namespace ns_BSTArray_InitialReserve_BSTTuple_TESForm {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 

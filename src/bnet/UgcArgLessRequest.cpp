@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <memory>
 #include <new>
+#include "shared/Input.h"
 
 // @f4 0x1426249a0
 namespace ns_bnet_UgcArgLessRequest_ctor {
@@ -68,12 +69,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142624b50
 namespace ns_bnet_UgcArgLessRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

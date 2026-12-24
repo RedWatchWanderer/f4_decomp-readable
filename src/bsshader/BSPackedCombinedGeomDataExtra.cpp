@@ -18,6 +18,12 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <type_traits>
+#include "shared/HashMap.h"
+#include "shared/Member18_Object.h"
+#include "shared/Position.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x142843080
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -1748,11 +1754,6 @@ namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataEx
 struct Object;
 struct Localm18;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -3108,14 +3109,6 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(Ha
 
 // @f4 0x142848a20
 namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3134,14 +3127,6 @@ void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterT
 
 // @f4 0x142848ab0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TriShape(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3436,14 +3421,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -3490,12 +3467,6 @@ void BSTArray_Clear_BSPackedCombinedGeomDataExtra(void* array, bool releaseStora
 
 // @f4 0x1428496a0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3923,13 +3894,6 @@ uint64_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 
 // @f4 0x142849e10
 namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -3980,13 +3944,6 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHea
 
 // @f4 0x142849f60
 namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -4037,15 +3994,6 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocato
 
 // @f4 0x14284a0b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(HashMap* map);
@@ -4063,15 +4011,6 @@ void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterT
 
 // @f4 0x14284a140
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TriShape(HashMap* map);
@@ -4093,14 +4032,6 @@ struct Page
 {
     unsigned char data[0x2000];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

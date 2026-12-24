@@ -13,6 +13,19 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x1412be2b0
 namespace ns_UIUtils_PlayPipboySound {
@@ -299,13 +312,6 @@ bool UIUtils_lambda_3917b636_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x1412be5e0
 namespace ns_UIUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -979,7 +985,6 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const FixedString* action, LabelOutput* 
 
 // @f4 0x1412c05b0
 namespace ns_UIUtils_UpdateGamepadDependentButtonCodes {
-struct FixedString { const char* data; };
 struct DirectionEntry;
 struct ReplaceExisting {};
 struct DirectionMap {
@@ -2325,12 +2330,6 @@ void InitSpecialActorValuePointers_UIUtils()
 
 // @f4 0x1412c2b30
 namespace ns_UIUtils_lambda_6a784c46_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2440,11 +2439,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2466,13 +2460,6 @@ bool UIUtils_lambda_0726dc07_operator_call(void* context, Entry** item)
 
 // @f4 0x1412c2e80
 namespace ns_UIUtils_lambda_0726dc07_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2530,13 +2517,6 @@ bool UIUtils_lambda_c387a612_operator_call(void*, Object* const& entry)
 
 // @f4 0x1412c2f30
 namespace ns_UIUtils_lambda_c387a612_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2697,11 +2677,6 @@ int EntryArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d
 
 // @f4 0x1412c3390
 namespace ns_BGSInventoryList_ForEach_lambda_d5ef2ffd {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2764,11 +2739,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_94c0b251
 
 // @f4 0x1412c3450
 namespace ns_BGSInventoryList_ForEach_lambda_94c0b251 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2870,11 +2840,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e897b703
 
 // @f4 0x1412c3580
 namespace ns_BGSInventoryList_ForEach_lambda_e897b703 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3517,14 +3482,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key
 
 // @f4 0x1412c3e90
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4214,24 +4171,12 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_DestructItems(RefPointerArra
 
 // @f4 0x1412c4f10
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -4465,22 +4410,6 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table)
 
 // @f4 0x1412c52d0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4519,15 +4448,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocat
 
 // @f4 0x1412c5420
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedStringCS_char(HashMap* map);
@@ -5012,17 +4932,6 @@ void init_bhkConvert_vHk2BSScaleSC_UIUtils()
 
 // @f4 0x142bf69e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

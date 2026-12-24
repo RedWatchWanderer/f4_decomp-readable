@@ -3,10 +3,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141739870
 namespace ns_BSIDirectAtModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSIDirectAtModifierSingleton_vftable[];
 
 DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)

@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <math.h>
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,7 +26,6 @@ public:
     operator float() const { return fTimeStamp; }
     float fTimeStamp;
 };
-
 
 // src: PC_PDB_2019 0x14102d2e0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts and template
@@ -265,14 +265,6 @@ public:
     unsigned int uiNonFleeingMemberCount;
     char cCombatMusicState;
     mutable BSReadWriteLock Lock;
-};
-
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
 // src: PC_PDB_2019 0x141024b30

@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <type_traits>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141c39d70
 namespace ns_NiColorExtraDataController_CreateClone {
@@ -159,12 +160,6 @@ void* Create_NiColorExtraDataController()
 
 // @f4 0x141c39f50
 namespace ns_NiColorExtraDataController_ctor_BSFixedString {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
 

@@ -8,6 +8,11 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
+#include "shared/HashMap.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141dd4190
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
@@ -131,7 +136,6 @@ struct ControllerEntry {
   ControllerEntry(bhkCharProxyController *const &k, const unsigned &v, ControllerEntry *link)
       : key(k), value(v), next(link) {}
 };
-struct NoOpPreviousValueFunctor {};
 
 struct ControllerIndexTable {
   unsigned int hashPolicy;
@@ -1046,14 +1050,6 @@ bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyControll
 
 // @f4 0x141dd4ef0
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1271,12 +1267,6 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(bst_cdi::
 
 // @f4 0x141dd5310
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1645,13 +1635,6 @@ void BSTArray_bhkCharRigidBodyController_BSTArrayHeapAllocator_RemoveFast(void* 
 
 // @f4 0x141dd5830
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1754,15 +1737,6 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyCon
 
 // @f4 0x141dd5a30
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(HashMap* map);

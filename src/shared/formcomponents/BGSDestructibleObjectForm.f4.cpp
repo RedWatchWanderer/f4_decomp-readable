@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/DFALL.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140139650
 namespace ns_BGSDestructibleObjectForm_LoadChunk {
@@ -330,7 +332,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,
     IO_TASK_PRIORITY_VERY_HIGH,
@@ -338,18 +339,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_MID,
     IO_TASK_PRIORITY_LOW,
     IO_TASK_PRIORITY_VERY_LOW
-};
-
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint32_t uiState;
-    uint8_t pad0C[3];
-    uint8_t ePriority;
-    uint8_t pad10[0x20];
-    volatile long iRefCount;
-    uint8_t pad34[0xc];
 };
 
 class QueuedFile : public IOTask {
@@ -616,9 +605,6 @@ public:
 
 template <class T1, class T2>
 class NiTMapItem {};
-
-template <class T>
-class DFALL {};
 
 template <class Allocator, class Key, class Value>
 class NiTMapBase {

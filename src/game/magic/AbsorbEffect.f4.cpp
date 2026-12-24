@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c4ca20
 namespace ns_AbsorbEffect_ModifyOnUpdate {
@@ -45,7 +46,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 // src: RTTI (Actor)
 class Actor : public TESObjectREFR {
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -170,7 +170,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager> >
 template <class Interface>
 class BSPointerHandleSmartPointer;
@@ -191,12 +190,6 @@ public:
 };
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {

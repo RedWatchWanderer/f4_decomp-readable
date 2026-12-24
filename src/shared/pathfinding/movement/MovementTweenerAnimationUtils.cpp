@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140285a90
 namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_ctor {
@@ -286,13 +287,6 @@ bool MovementTweenerAnimationUtils_lambda_667fdee4_operator_call(const uint32_t&
 
 // @f4 0x140286350
 namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -313,13 +307,6 @@ bool MovementTweenerAnimationUtils_lambda_7706e9ac_operator_call(void* context, 
 
 // @f4 0x1402863a0
 namespace ns_MovementTweenerAnimationUtils_lambda_7706e9ac_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

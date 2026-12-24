@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417ca5d0
 namespace ns_hkDataWorldDict_ctor_hkDataObjectDict {
@@ -101,7 +103,6 @@ class hkDataObjectDict;
 class hkDataWorld;
 class hkDataWorldDict;
 class hkFreeList;
-struct hkStringMapOperations;
 class hkTypeManager;
 
 namespace
@@ -135,10 +136,6 @@ public:
     hkMemoryAllocator* m_blockAllocator;   // 0x58
     unsigned __int64 m_totalNumElements;   // 0x60
     unsigned __int64 m_numFreeElements;   // 0x68
-};
-
-struct hkStringMapOperations
-{
 };
 
 // src: Havok 2013.2 Common/Base/Container/StringMap/hkCachedHashMap.h:12-66
@@ -368,7 +365,6 @@ hkDataClassImpl* hkDataWorldDict::newClass(const hkDataClass::Cinfo& cinfo)
 
 // @f4 0x1417ca950
 namespace ns_hkDataWorldDict_newArray {
-
 class hkDataObjectImpl;
 class hkDataArrayImpl;
 class hkDataClassImpl;
@@ -417,12 +413,6 @@ struct hkDataClass_MemberInfo
 	const hkDataClassImpl* m_owner;
 	hkTypeManager::Type* m_type;
 	const void* m_valuePtr;
-};
-
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
 };
 
 // Havok 2014.1 hkDataObjectImpl.h
@@ -597,7 +587,6 @@ class hkDataWorld;
 class hkDataClass;
 class hkDataWorldDict;
 class hkFreeList;
-struct hkStringMapOperations;
 class hkTypeManager;
 
 template<class T0, class T1, class T2> class hkSerializeMultiMap
@@ -616,9 +605,6 @@ public:
     int m_numElems;   // 0x8
     int m_hashMod;   // 0xc
     T0 m_ops;   // 0x10
-};
-struct hkStringMapOperations
-{
 };
 template<class T0, class T1> class hkStringMap
 {
@@ -811,7 +797,6 @@ public:
 };
 extern "C" char const * hkTypeManager_Type_getTypeName(const hkTypeManager::Type* self);   // hkTypeManager::Type::getTypeName (its decorated name ?getTypeName@Type@hkTypeManager@@QEBAPEBDXZ is not in the checker's symbol map, so the call binds by address)
 
-
 hkDataClassImpl* hkDataWorldDict::copyClassFromWorld(const char* name, const hkDataWorld& worldFrom)
 {
     hkDataClassImpl* copied = findClass(name);
@@ -891,7 +876,6 @@ class hkDataRefCounted;
 class hkDataWorld;
 class hkDataWorldDict;
 class hkFreeList;
-struct hkStringMapOperations;
 class hkTypeManager;
 class hkDataWorld : public hkReferencedObject
 {
@@ -916,9 +900,6 @@ public:
     int m_numElems;   // 0x8
     int m_hashMod;   // 0xc
     T0 m_ops;   // 0x10
-};
-struct hkStringMapOperations
-{
 };
 template<class T0, class T1> class hkStringMap
 {
@@ -1164,7 +1145,6 @@ extern "C" char * hkString_strDup(char const * src);   // hkString::strDup (its 
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(const hkSerializeMultiMap<hkDataClassDict * ,hkDataObjectDict * ,hkPointerMap<hkDataClassDict * ,int,hkContainerHeapAllocator> >* self, hkDataClassDict * k);
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(const hkSerializeMultiMap<hkDataClassDict * ,hkDataClassDict * ,hkPointerMap<hkDataClassDict * ,int,hkContainerHeapAllocator> >* self, hkDataClassDict * k);
 
-
 void hkDataWorldDict::renameClassMember(hkDataClass& klass, const char* oldName, const char* newName)
 {
     hkArray<char> sibpad0; hkArray<char> sibpad1;
@@ -1231,7 +1211,6 @@ class hkDataRefCounted;
 class hkDataWorld;
 class hkDataWorldDict;
 class hkFreeList;
-struct hkStringMapOperations;
 class hkTypeManager;
 class hkDataWorld : public hkReferencedObject
 {
@@ -1256,9 +1235,6 @@ public:
     int m_numElems;   // 0x8
     int m_hashMod;   // 0xc
     T0 m_ops;   // 0x10
-};
-struct hkStringMapOperations
-{
 };
 template<class T0, class T1> class hkStringMap
 {
@@ -1465,7 +1441,6 @@ extern "C" char * hkString_strDup(char const * src);   // hkString::strDup (its 
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(const hkSerializeMultiMap<hkDataClassDict * ,hkDataObjectDict * ,hkPointerMap<hkDataClassDict * ,int,hkContainerHeapAllocator> >* self, hkDataClassDict * k);
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(const hkSerializeMultiMap<hkDataClassDict * ,hkDataClassDict * ,hkPointerMap<hkDataClassDict * ,int,hkContainerHeapAllocator> >* self, hkDataClassDict * k);
 
-
 void hkDataWorldDict::removeClassMember(hkDataClass& klass, const char* name)
 {
     hkDataClassDict* c = static_cast<hkDataClassDict*>(klass.getImplementation());
@@ -1562,10 +1537,6 @@ class hkDataArrayImpl;
 class hkDataClassImpl;
 class hkDataClassDict;
 class hkDataWorld;
-
-struct hkStringMapOperations
-{
-};
 
 // hkCachedHashMap.h (the shared map names the out-of-line members)
 template <typename MapOps, typename MapAlloc>

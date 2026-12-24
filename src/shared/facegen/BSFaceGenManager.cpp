@@ -13,15 +13,24 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "shared/Bucket.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/Group.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/QueuedFile.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1406784e0
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -44,15 +53,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1868,12 +1868,6 @@ int BSFaceGenManager_lambda_b137e7bb_helper_func_cdecl(void* self)
 
 // @f4 0x14067bba0
 namespace ns_BSFaceGenManager_lambda_55eaf776_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1888,12 +1882,6 @@ bool BSFaceGenManager_lambda_55eaf776_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14067bc20
 namespace ns_BSFaceGenManager_lambda_ed73199a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1908,12 +1896,6 @@ bool BSFaceGenManager_lambda_ed73199a_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14067bca0
 namespace ns_BSFaceGenManager_lambda_43311f41_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -1938,15 +1920,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1965,13 +1938,6 @@ bool BSFaceGenManager_lambda_57a542ab_operator_call(void* unused, Record** recor
 
 // @f4 0x14067bda0
 namespace ns_BSFaceGenManager_lambda_57a542ab_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2028,15 +1994,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
@@ -2055,13 +2012,6 @@ bool BSFaceGenManager_lambda_77ea9c85_operator_call(void* unused, Record** recor
 
 // @f4 0x14067bf20
 namespace ns_BSFaceGenManager_lambda_77ea9c85_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -2082,18 +2032,6 @@ bool BSFaceGenManager_lambda_77ea9c85_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x14067bfc0
 namespace ns_BSFaceGenManager_lambda_a9e2ff44_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2122,12 +2060,6 @@ int BSFaceGenManager_lambda_b6b08283_operator_call(void* apArg1)
 
 // @f4 0x14067c040
 namespace ns_BSFaceGenManager_lambda_69a7574c_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2309,16 +2241,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -2426,21 +2348,6 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_77ea9c85(SlotTable* tab
 
 // @f4 0x14067c6e0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b137e7bb {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSFaceGenManager_lambda_b137e7bb_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -2807,26 +2714,6 @@ void BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::BSAutoQueu
 
 // @f4 0x14067ce60
 namespace ns_BSQueuedResourceCollection_dtor_BSFaceGenDB {
-// The QueuedFile base (vtable ??_7QueuedFile@@6B@ installed by its teardown QueuedFile_dtor): a reference-counted
-// object at +0x48 and an owned allocation at +0x50 are the fields that teardown names.
-class QueuedFile
-{
-public:
-	virtual ~QueuedFile();
-
-	void* m_unk08;
-	void* m_unk10;
-	void* m_unk18;
-	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
-	void* m_unk38;
-	void* m_unk40;
-	void* m_object;   // 48
-	void* m_buffer;   // 50
-	void* m_unk58;
-};
-
 void QueuedFile_dtor(QueuedFile* a_file);
 
 // The member at +0x60 (0x28 bytes), torn down by BSResource_IEntryDB_PostFlushNotify_dtor.
@@ -3680,10 +3567,6 @@ extern char BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* object, uint32_t flags)
 {
@@ -4135,11 +4018,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSFaceGenManager();
@@ -5506,19 +5384,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenManager()
 
 // @f4 0x142bb6f70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

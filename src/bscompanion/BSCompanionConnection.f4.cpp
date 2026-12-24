@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x141b0b120
 namespace ns_BSCompanionConnection_QueueMessage {
@@ -77,8 +78,6 @@ void BSCompanionConnection::QueueMessage(const uint8_t* apMessage, uint64_t aSiz
 
 // @f4 0x141b0b750
 namespace ns_BSCompanionConnection_Send {
-class BSTListHeapAllocator {};
-
 template <class T>
 struct BSTListNode {
     BSTListNode* next;

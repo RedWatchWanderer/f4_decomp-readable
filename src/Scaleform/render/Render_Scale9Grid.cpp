@@ -9,6 +9,7 @@
 #include <immintrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/Matrix3x4.h"
 
 // @f4 0x14236b0d0
 namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_Scale9GridTess {
@@ -1464,11 +1465,6 @@ void init_Scaleform_Render_Image9GridVertex_Format()
 
 // @f4 0x142b31810
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_Scale9Grid {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

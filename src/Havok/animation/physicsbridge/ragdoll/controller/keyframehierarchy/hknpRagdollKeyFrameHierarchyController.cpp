@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "hkMultiMap.h"
+#include "shared/HashSlot.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141a767a0
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
@@ -522,12 +524,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hknpRagdollKeyFrameHierarchyController_dtor(self);
     if (flags & 1) {
@@ -583,11 +579,6 @@ void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryA
 
 // @f4 0x141a770d0
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

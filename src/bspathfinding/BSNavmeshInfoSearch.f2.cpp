@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1424fc480
 namespace ns_BSNavmeshInfoSearch_Pathfind {
@@ -84,7 +85,6 @@ public:
     void AddNode(AStarNode<N,E>*);
 };
 
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class A, unsigned Count> class BSTObjectArena : public A {
     struct Page;
     Page* pHead;

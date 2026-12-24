@@ -18,6 +18,7 @@
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141d66b40
 namespace ns_BSConnectPoint_Parent_ctor {
@@ -108,9 +109,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState (protected)
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-struct NiQuaternion {
-    float w, x, y, z;
-};
 struct NiPoint3 {
     float x, y, z;
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}

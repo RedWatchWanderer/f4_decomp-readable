@@ -4,6 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/NodeData.h"
 
 // @f4 0x1411846b0
 namespace ns_CheckShouldSearch {
@@ -1029,12 +1030,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -1222,12 +1217,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -1288,12 +1277,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -1352,12 +1335,6 @@ struct BSFixedString
     const char* data;
     BSFixedString(const char* text);
     ~BSFixedString();
-};
-
-struct NodeData
-{
-    void* first;
-    void* second;
 };
 
 struct NodeBase

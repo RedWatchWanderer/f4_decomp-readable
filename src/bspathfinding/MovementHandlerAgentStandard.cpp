@@ -10,6 +10,9 @@
 #include <stdint.h>
 #include <locale>
 #include <new>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x1425512a0
 namespace ns_MovementHandlerAgentStandard_ctor {
@@ -1120,16 +1123,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor 
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStandard;
 extern void* AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1369,10 +1362,6 @@ namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destro
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy(void*, MovementAgent* product)

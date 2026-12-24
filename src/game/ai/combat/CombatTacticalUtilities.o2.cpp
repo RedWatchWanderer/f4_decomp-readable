@@ -13,6 +13,22 @@
 #include <float.h>
 #include "TESForm.h"
 #include <type_traits>
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CombatMember.h"
+#include "shared/CountedList.h"
+#include "shared/DeletableObject.h"
+#include "shared/EntryManager.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
+#include "shared/Registrant.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1409b5490
 namespace ns_CombatSuppressiveFireBehavior_LoadGame {
@@ -856,17 +872,6 @@ int CombatTacticalUtilities_lambda_295c099c_operator_call(Holder* holder, const 
 namespace ns_CombatTacticalUtilities_lambda_2b722ae7_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -886,17 +891,6 @@ bool CombatTacticalUtilities_lambda_2b722ae7_operator_call(const RegistryKey* ke
 // @f4 0x1409b6d60
 namespace ns_CombatTacticalUtilities_lambda_19def373_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -946,11 +940,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -972,13 +961,6 @@ bool CombatTacticalUtilities_lambda_fb0aa32f_operator_call(void* context, Entry*
 
 // @f4 0x1409b6eb0
 namespace ns_CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1001,11 +983,6 @@ bool CombatTacticalUtilities_lambda_fb0aa32f_helper_func_cdecl(ManagedObject* co
 namespace ns_CombatTacticalUtilities_lambda_cb2e72ea_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" float CombatTacticalUtilities_CalculateAlternateTargetDPS(void* a, void* b, void* c, void* d);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     void* unk00;
@@ -1876,11 +1853,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1894,12 +1866,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2086,20 +2052,6 @@ struct BSAutoReadLock
             m_lock->UnlockRead();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -2326,11 +2278,6 @@ void CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTactica
 struct Actor;
 struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
-struct CombatMember {           // src: PDB 1.10.155
-    unsigned int handle;
-    char pad[20];
-};
-
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
     unsigned __int64 allocator;
@@ -2395,13 +2342,6 @@ template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const Com
 
 // @f4 0x1409b80e0
 namespace ns_QuickSort_CombatController {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_CombatController(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatController(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2429,11 +2369,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2447,12 +2382,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2625,20 +2554,6 @@ struct BSAutoWriteLock
             m_lock->UnlockWrite();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -2711,11 +2626,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2729,12 +2639,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2907,20 +2811,6 @@ struct BSAutoWriteLock
             m_lock->UnlockWrite();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -3029,10 +2919,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatSuppressiveFireBehavior;
@@ -3344,10 +3230,6 @@ CombatBlackboardKeyView_CombatSuppressiveFireBehaviorPtr* CombatBlackboardKey_Co
 namespace ns_CombatBlackboardMember_ctor_CombatSuppressiveFireBehavior {
 extern char CombatBlackboardMember_vftable_CombatSuppressiveFireBehavior;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBlackboardMemberBase_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -3442,11 +3324,6 @@ void BSTTupleBSPointerHandleActorBSUntypedPointerHandle215FloatArrayScrap::BSScr
 
 // @f4 0x1409b8a20
 namespace ns_BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3473,11 +3350,6 @@ void AllocatorArray::BSTArray_BSTTuple_BGSExplosion_float_BSScrapArrayAllocator_
 
 // @f4 0x1409b8a50
 namespace ns_BSTArray_dtor_BSTTuple_BSPointerHandle_Actor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3512,10 +3384,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
 {
@@ -3545,10 +3413,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
 {
@@ -3577,10 +3441,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3922,12 +3782,6 @@ void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, 
 
 // @f4 0x1409b9010
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -4409,10 +4263,6 @@ void init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatTacticalUtil
 
 // @f4 0x142a73300
 namespace ns_init_CombatSuppressiveFireBehaviorKey {
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatSuppressiveFireBehaviorKey;
 extern char CombatBlackboardKey_CombatSuppressiveFireBehavior_vftable;
 extern char str_SuppressiveFireBehavior;

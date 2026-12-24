@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141f437c0
 namespace ns_hkbClientCharacterState_ctor_uint64 {
@@ -526,12 +527,6 @@ public:
     hkStringPtr& operator=(const char* s);
 
     const char* m_stringAndFlag;
-};
-
-class hkbVariableValue
-{
-public:
-    int m_value;
 };
 
 struct hkbVariableInfo

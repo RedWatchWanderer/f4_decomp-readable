@@ -8,15 +8,12 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140a385e0
 namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -31,13 +28,6 @@ bool HUDMarkerData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x140a38630
 namespace ns_HUDMarkerData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2039,12 +2029,6 @@ void* nsHUDMarkerData_QCSLibertaliaMarker()
 
 // @f4 0x140a3af40
 namespace ns_nsHUDMarkerData_QCSLowRiseMarker {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S78_HUDMarkerData;
 extern FixedString LowRiseMarkerStr;
 
@@ -2327,12 +2311,6 @@ void* nsHUDMarkerData_QCSDogmeatMarker()
 
 // @f4 0x140a3b4e0
 namespace ns_nsHUDMarkerData_QCSTeammateMarker {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S93_HUDMarkerData;
 extern FixedString TeammateMarkerStr;
 
@@ -2545,12 +2523,6 @@ void* nsHUDMarkerData_QCSPOIMarker()
 
 // @f4 0x140a3b8a0
 namespace ns_nsHUDMarkerData_QCSDisciplesMarker {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S103;
 extern FixedString DisciplesMarkerStr;
 
@@ -2613,12 +2585,6 @@ void* nsHUDMarkerData_QCSOperatorsMarker()
 
 // @f4 0x140a3b9d0
 namespace ns_HUDMarkerData_lambda_89de7597_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2633,12 +2599,6 @@ bool HUDMarkerData_lambda_89de7597_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x140a3ba50
 namespace ns_HUDMarkerData_lambda_696d31bf_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2653,13 +2613,6 @@ bool HUDMarkerData_lambda_696d31bf_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x140a3bae0
 namespace ns_HUDMarkerData_lambda_a1da7e27_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2680,13 +2633,6 @@ bool HUDMarkerData_lambda_a1da7e27_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140a3bb30
 namespace ns_HUDMarkerData_lambda_a1da7e27_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -16,21 +16,21 @@
 #include <cstdint>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/RecordTable.h"
+#include "shared/RefCounted.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1409cb090
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -54,11 +54,6 @@ namespace ns_PowerArmor_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -4461,11 +4456,6 @@ struct Out {
     void* ptr;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int PowerArmor_lambda_6471e187_operator_call(void** self, void** param)
 {
     void* rsi = *param;
@@ -6287,17 +6277,6 @@ int PowerArmor_lambda_a24e71df_operator_call(const void** pmod, const void* pmod
 namespace ns_PowerArmor_lambda_4e3d5fb0_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -6318,17 +6297,6 @@ bool PowerArmor_lambda_4e3d5fb0_operator_call(const RegistryKey* key, RegistryIt
 namespace ns_PowerArmor_lambda_b3d464ed_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -6348,17 +6316,6 @@ bool PowerArmor_lambda_b3d464ed_operator_call(const RegistryKey* key, RegistryIt
 // @f4 0x1409d6180
 namespace ns_PowerArmor_lambda_74592bea_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -6403,13 +6360,6 @@ bool PowerArmor_lambda_2f6b4ae0_helper_func_cdecl(void* object) {
 
 // @f4 0x1409d62a0
 namespace ns_PowerArmor_lambda_564212a7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6430,13 +6380,6 @@ bool PowerArmor_lambda_564212a7_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x1409d62f0
 namespace ns_PowerArmor_lambda_564212a7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6463,11 +6406,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -6489,13 +6427,6 @@ bool PowerArmor_lambda_79fd7b9c_operator_call(void* context, Entry** item)
 
 // @f4 0x1409d63a0
 namespace ns_PowerArmor_lambda_79fd7b9c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6936,12 +6867,6 @@ unsigned int Lambda::PowerArmor_lambda_08bf08a3_operator_call(const Stack& arSta
 
 // @f4 0x1409d6f40
 namespace ns_PowerArmor_lambda_85c388a5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -7518,11 +7443,6 @@ int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* 
 
 // @f4 0x1409d7670
 namespace ns_Find_NiAVObject_BSScrapArrayAllocator_NiAVObject {
-// Lookup by object pointer among the handle slots of the owner.
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -8014,11 +7934,6 @@ public:
 struct BGSLocalizedString
 {
     BSFixedString cString;
-};
-
-struct BGSLocalizedStringDL
-{
-    uint32_t uiID;
 };
 
 class TESFullName : public BaseFormComponent
@@ -13292,12 +13207,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(ValueOwner* owner, Passed
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint32_t formId;
     uint16_t unk04;
@@ -14898,11 +14807,6 @@ void BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_dtor(BSScrapArray* array)
 
 // @f4 0x1409dc2c0
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -14929,11 +14833,6 @@ void AllocatorArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1409dc2f0
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -16173,13 +16072,6 @@ PairIterator PairArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArra
 
 // @f4 0x1409dd130
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

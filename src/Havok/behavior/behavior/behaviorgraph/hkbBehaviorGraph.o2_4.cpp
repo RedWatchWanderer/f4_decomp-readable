@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "havok_base.h"
+#include "shared/ChildInfo.h"
 
 // @f4 0x14173b170
 namespace ns_hkbBehaviorGraph_activate {
@@ -335,16 +336,6 @@ extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
 }
-
-struct ChildInfo {
-    void* m_node;
-    void* m_propertyBag;
-    uint16_t m_flags;
-    uint8_t m_syncToParent;
-    uint8_t m_ignoreEvents;
-    uint32_t pad14;
-    ChildInfo() : m_node(0), m_propertyBag(0), m_flags(0), m_syncToParent(0), m_ignoreEvents(0) {}
-};
 
 __forceinline void construct(ChildInfo* p, int n) {
     for (int i = 0; i < n; ++i) {

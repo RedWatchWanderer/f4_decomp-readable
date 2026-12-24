@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x1417225a0
 namespace ns_hknpMotionCinfo_ctor {
@@ -229,11 +230,6 @@ useDefault:
 
 // @f4 0x141723910
 namespace ns_hkArrayBase_hkMassElement_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

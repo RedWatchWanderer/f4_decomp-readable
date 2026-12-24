@@ -13,6 +13,16 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -434,10 +444,6 @@ struct DebrisGroupEntry
     DebrisGroupEntry* pNext;
 };
 
-struct AlwaysMatchFunctor
-{
-};
-
 class DebrisGroupMap;
 struct DebrisGroupEntry;
 
@@ -613,8 +619,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -811,10 +815,6 @@ class DebrisInstanceGroup : public NiRefObject {
 }
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
@@ -1009,14 +1009,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x140264790
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_DebrisInstanceGroup(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1354,13 +1346,6 @@ void BSTScatterTableBase_dtor_DebrisInstanceGroup(Table* apThis)
 
 // @f4 0x140264ef0
 namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2005,23 +1990,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_D
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
@@ -2154,22 +2126,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 
 // @f4 0x140265890
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisInstanceGroup(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2208,15 +2164,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisIn
 
 // @f4 0x1402659e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_DebrisInstanceGroup(HashMap* map);

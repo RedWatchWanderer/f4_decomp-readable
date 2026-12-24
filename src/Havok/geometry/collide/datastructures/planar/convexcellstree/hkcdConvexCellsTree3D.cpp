@@ -8,6 +8,12 @@
 #include <emmintrin.h>
 #include <cstdint>
 #include <algorithm>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141fd4f10
 namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D {
@@ -181,18 +187,8 @@ struct Object
     void* m20; // +0x20
 };
 
-
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -955,22 +951,12 @@ struct Object5
     unsigned int m1c; // +0x1c
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkcdPlanarEntity_vftable[];
 extern unsigned char hkcdConvexCellsCollection_vftable[];
 extern unsigned char hkcdConvexCellsTree_vftable_hkcdConvexCellsCollection[];
 void* hkcdPlanarGeometryPrimitives_Collection_28_clear(Object5*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1059,13 +1045,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_dtor_hkHandle(ValueBuffer* buffer)
@@ -1211,15 +1190,6 @@ struct Object
 };
 
 extern unsigned char hkBaseObject_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1435,27 +1405,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkcdConvexCellsTree3D_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1532,12 +1481,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection(self);
     if (flags & 1) {
@@ -1565,12 +1508,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataClass.h"
+#include "shared/hkDataObject.h"
 
 // @f4 0x1419384f0
 namespace ns_hkDataObject_Value_getType {
@@ -288,18 +290,6 @@ void Obj::hkDataWorld_setClassParent()
 
 // @f4 0x141938740
 namespace ns_hkDataWorld_addClassMember {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)
@@ -328,18 +318,6 @@ void hkDataWorld::renameClassMember(hkDataClass& klass, const char* oldName, con
 
 // @f4 0x141938750
 namespace ns_hkDataWorld_setClassMemberDefault {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)
@@ -368,18 +346,6 @@ void hkDataWorld::setClassMemberDefault(hkDataClass& klass, const char* name, co
 
 // @f4 0x141938760
 namespace ns_hkDataWorld_renameClassMember {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)
@@ -408,18 +374,6 @@ void hkDataWorld::findObjectsByBaseClass(const char* baseClassName, hkArray<hkDa
 
 // @f4 0x141938770
 namespace ns_hkDataWorld_removeClassMember {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)
@@ -448,18 +402,6 @@ void hkDataWorld::removeClassMember(hkDataClass& klass, const char* name)
 
 // @f4 0x141938780
 namespace ns_hkDataWorld_findObjectsByBaseClass {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)
@@ -488,18 +430,6 @@ void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 
 // @f4 0x141938790
 namespace ns_hkDataWorld_findObjectsByExactClass {
-// src: PC_PDB_2019 (hkDataClass), 8 bytes
-class hkDataClass {
-public:
-    uint8_t m_data[8];
-};
-
-// src: PC_PDB_2019 (hkDataObject), 8 bytes
-class hkDataObject {
-public:
-    uint8_t m_data[8];
-};
-
 class hkDataObjectImpl;
 
 // src: reasoned (the temp allocator tag)

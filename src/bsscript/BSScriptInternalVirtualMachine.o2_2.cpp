@@ -17,6 +17,23 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stddef.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BlockTree.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/FixedString.h"
+#include "shared/PointerEntry.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefObj.h"
+#include "shared/SavedContext.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SearchValue.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x142730650
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -4080,11 +4097,6 @@ struct ErrorLogger
     void PostCachedError(ErrorMessage* message, uint32_t severity);
 };
 
-struct SavedContext
-{
-    uint32_t value;
-};
-
 struct SpinLockScope
 {
     BSSpinLock* lock;
@@ -4179,11 +4191,6 @@ void BSScript_Internal_VirtualMachine_CleanUpScriptList(void* unused, TaggedArra
 
 // @f4 0x142746380
 namespace ns_BSScript_Internal_VirtualMachine_SaveStructTable {
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
 void BSScript_ICachedErrorMessage_dtor(void* self) throw();
@@ -6088,9 +6095,6 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_48fecc7c_operator_call(Cls
 
 // @f4 0x14274d090
 namespace ns_BSScriptInternalVirtualMachine_lambda_6c614d21_operator_call {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString assignment from a C string.
 void BSFixedString_operator_shl(FixedString* string, const char* text);
 // Format a script message into `buffer`.
@@ -7414,8 +7418,6 @@ struct ScatterEntry {
     }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -8179,11 +8181,6 @@ struct SearchArray
     void** entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_BSScript_StatsEvent(SearchArray* object, SearchValue* target, uint32_t startIndex)
@@ -10520,10 +10517,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -10533,19 +10526,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -10700,7 +10680,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -11170,10 +11149,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -11183,19 +11158,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -11952,19 +11914,6 @@ bool ScatterTable::GetImpl(ScatterEntry* entries, uint32_t hash, const uint64_t&
 
 // @f4 0x1427525b0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_BSScript_EventRelay(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -11992,19 +11941,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x142752620
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2 {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -12117,19 +12053,6 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(En
 
 // @f4 0x142752730
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_2 {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_ScriptNode(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -13030,21 +12953,6 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback c
 
 // @f4 0x142753680
 namespace ns_BSTScatterTableBase_KillTable_BSScriptInternalVirtualMachine {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -18385,10 +18293,6 @@ struct FixedStr {
     __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18495,10 +18399,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x142756a10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18688,10 +18588,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x142756d60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -18856,10 +18752,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x142757080
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_3 {
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18967,19 +18859,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x142757270
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_3 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -19197,14 +19076,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BS
 
 // @f4 0x142757690
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19223,14 +19094,6 @@ void BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine(ScatterTable* 
 
 // @f4 0x142757720
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ScriptNode(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19249,14 +19112,6 @@ void BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine_2(ScatterTable
 
 // @f4 0x1427577b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_VirtualMachine(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19275,14 +19130,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSScript_BSScrip
 
 // @f4 0x142757840
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AttachedScript(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19301,14 +19148,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedAr
 
 // @f4 0x1427578d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_Internal_EventRelay(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19327,14 +19166,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
 
 // @f4 0x142757960
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_uint64_Object(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19396,14 +19227,6 @@ void CacheTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTS
 
 // @f4 0x142757a80
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_uint64_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19422,14 +19245,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTScatterTableKernel(ScatterTable* ta
 
 // @f4 0x142757b10
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AttachedScript(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -19498,12 +19313,6 @@ void** BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_ctor(void** 
 
 // @f4 0x142757d70
 namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -19690,23 +19499,6 @@ void* BSTArray_ctor_PendingLatentReturn(void* array)
 
 // @f4 0x142758020
 namespace ns_BSTBTree_ctor_BSScript {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -19728,23 +19520,6 @@ BlockTree* BSTBTree_ctor_BSScript(BlockTree* tree)
 
 // @f4 0x142758070
 namespace ns_BSTBTreePolicy_ctor_BSScript {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -19879,23 +19654,6 @@ void* BSTHashMapBase_ctor_Stack(void* apArg1)
 
 // @f4 0x142758530
 namespace ns_BSTHashMapBase_ctor_Object {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 

@@ -5,15 +5,11 @@
 #include <assert.h>
 #include <atomic>
 #include <new>
+#include "shared/TwoPointers.h"
 
 // @f4 0x1425fb910
 namespace ns_CryptLibrary_ScopedBuffer_ctor {
 // Same code as 0x140185cb0 (matched). Original name unknown.
-
-struct TwoPointers {
-    void* first;
-    void* second;
-};
 
 TwoPointers* CryptLibrary_ScopedBuffer_ctor(TwoPointers* ptr)
 {

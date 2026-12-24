@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140286540
 namespace ns_NavMeshCoverGenerator_lambda_3917b636_operator_call {
@@ -22,13 +23,6 @@ bool NavMeshCoverGenerator_lambda_3917b636_operator_call(const uint32_t& key, vo
 
 // @f4 0x140286590
 namespace ns_NavMeshCoverGenerator_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -81,13 +75,6 @@ bool NavMeshCoverGenerator_lambda_1c05a36c_operator_call(const uint32_t& key, vo
 
 // @f4 0x140286720
 namespace ns_NavMeshCoverGenerator_lambda_6e341358_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -108,13 +95,6 @@ bool NavMeshCoverGenerator_lambda_6e341358_operator_call(void* context, ManagedO
 
 // @f4 0x140286770
 namespace ns_NavMeshCoverGenerator_lambda_6e341358_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

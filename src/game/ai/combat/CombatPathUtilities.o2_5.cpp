@@ -5,6 +5,17 @@
 #include "MemoryManager.h"
 #include <cstdint>
 #include <stdint.h>
+#include "shared/AStarNode.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
 
 // @f4 0x14122e790
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
@@ -1600,18 +1611,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -1734,7 +1733,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -1807,7 +1805,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -3738,18 +3735,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -3872,7 +3857,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: symbol map (CombatPathingGoalPolicyFollow)
 class CombatPathingGoalPolicyFollow
 {
@@ -3933,7 +3917,6 @@ public:
     Search SearchPolicy;            // 20
 };
 
-
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination
@@ -3980,10 +3963,6 @@ struct BGSLoadGameBuffer;
 struct BSPathingRequest {
     void** vtable;
     volatile long refCount; // +0x08
-};
-
-struct BSPathingSolution {
-    volatile long refCount; // +0x00
 };
 
 struct PathingStreamLoadGame {
@@ -8947,13 +8926,6 @@ struct FollowGoalEntry {
     NiPoint3 Location; // +0x08, sizeof == 20
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -8979,12 +8951,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -9073,14 +9039,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -9131,31 +9089,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -9252,13 +9185,6 @@ struct FollowGoalEntry {
     NiPoint3 Location; // +0x08, sizeof == 20
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -9284,12 +9210,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -9378,14 +9298,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -9436,37 +9348,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };

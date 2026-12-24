@@ -5,6 +5,15 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
 
 // @f4 0x141105e40
 namespace ns_CombatBehaviorEquip_lambda_3763db3e_ctor {
@@ -61,12 +70,6 @@ unsigned int* CombatBehaviorEquip_lambda_3917b636_ctor(unsigned int* self, const
 
 // @f4 0x141105eb0
 namespace ns_CombatBehaviorEquip_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -89,13 +92,6 @@ bool CombatBehaviorEquip_lambda_3917b636_operator_call(HandleOwner* owner, void*
 
 // @f4 0x141105f00
 namespace ns_CombatBehaviorEquip_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -748,13 +744,6 @@ bool CombatBehaviorEquip_lambda_f0e344a3_helper_func_cdecl(void* entry)
 
 // @f4 0x141106d20
 namespace ns_CombatBehaviorEquip_lambda_0e826e2d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -775,13 +764,6 @@ bool CombatBehaviorEquip_lambda_0e826e2d_operator_call(void* context, ManagedObj
 
 // @f4 0x141106d70
 namespace ns_CombatBehaviorEquip_lambda_0e826e2d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -808,11 +790,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -834,13 +811,6 @@ bool CombatBehaviorEquip_lambda_9c64fc20_operator_call(void* context, Entry** it
 
 // @f4 0x141106e40
 namespace ns_CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -861,7 +831,6 @@ bool CombatBehaviorEquip_lambda_9c64fc20_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x141106ec0
 namespace ns_CombatBehaviorEquip_lambda_dc8e353c_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatBehaviorEquip_lambda_dc8e353c_operator_call(const EntryFilter* self, const void* const* entry)
@@ -899,11 +868,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -929,20 +893,6 @@ uint32_t CombatBehaviorEquip_lambda_5c2196ff_operator_call(Functor* self, Form**
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5(PointerList* list, MatchContext* context) {
@@ -1348,19 +1298,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorEquip()
 
 // @f4 0x142bebf60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorEquip {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

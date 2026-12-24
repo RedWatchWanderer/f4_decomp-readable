@@ -7,6 +7,12 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x14031e180
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
@@ -26,13 +32,6 @@ bool TESLevSpell_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x14031e1d0
 namespace ns_TESLevSpell_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -732,13 +731,6 @@ bool TESLevSpell_lambda_c7053dbf_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x14031f1c0
 namespace ns_TESLevSpell_lambda_9af65224_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -759,13 +751,6 @@ bool TESLevSpell_lambda_9af65224_operator_call(void* context, ManagedObject* con
 
 // @f4 0x14031f210
 namespace ns_TESLevSpell_lambda_9af65224_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -811,13 +796,6 @@ bool TESLevSpell_lambda_30832dc7_helper_func_cdecl(void** handle)
 
 // @f4 0x14031f2e0
 namespace ns_TESLevSpell_lambda_480acfb0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -838,13 +816,6 @@ bool TESLevSpell_lambda_480acfb0_operator_call(void* context, ManagedObject* con
 
 // @f4 0x14031f330
 namespace ns_TESLevSpell_lambda_480acfb0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -865,26 +836,7 @@ bool TESLevSpell_lambda_480acfb0_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14031f3c0
 namespace ns_ConcreteFormFactory_TESLevSpell_85_ctor {
-class TESForm;
 class TESLevSpell;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -909,11 +861,6 @@ ConcreteFormFactory<TESLevSpell, 85>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14031f430
 namespace ns_BSSimpleList_SpellItem_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -940,26 +887,7 @@ void BSSimpleList_SpellItem_dtor(ListNode* list)
 
 // @f4 0x14031f4d0
 namespace ns_ConcreteFormFactory_TESLevSpell_85_dtor {
-class TESForm;
 class TESLevSpell;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1114,17 +1042,6 @@ extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
 
 // @f4 0x14031f710
 namespace ns_BSSimpleList_SpellItem_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -1483,17 +1400,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESLevSpell()
 
 // @f4 0x142b64250
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLevSpell {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

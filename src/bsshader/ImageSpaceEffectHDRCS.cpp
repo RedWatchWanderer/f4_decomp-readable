@@ -5,15 +5,11 @@
 #include <emmintrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/Member40_Object.h"
 
 // @f4 0x1428d3790
 namespace ns_ImageSpaceEffectHDRCS_ctor {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

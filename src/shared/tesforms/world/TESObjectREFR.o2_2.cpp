@@ -18,6 +18,21 @@
 #include <string.h>
 #include <stdio.h>
 #include <emmintrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/BGSMovableStatic.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/DispatchView.h"
+#include "shared/HashMap.h"
+#include "shared/InstancePool.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolState.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SourceStruct.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -71,11 +86,6 @@ void BSTEventSinkActivation_EventPtrArray::BSTArray_BSTEventSink_Activation_Even
 
 // @f4 0x140426490
 namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -102,11 +112,6 @@ void AllocatorArray::BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayA
 
 // @f4 0x1404264c0
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -233,11 +238,6 @@ void SmallArray::BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor()
 
 // @f4 0x140426530
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -289,11 +289,6 @@ void BSTTupleTESBoundObjectTESObjectREFR_HandleOutfitItemsFunctor_SecondDataArra
 
 // @f4 0x1404265a0
 namespace ns_BSTArray_dtor_BSTTuple_bhkNPCollisionObject {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -320,11 +315,6 @@ void AllocatorArray::BSTArray_dtor_BSTTuple_bhkNPCollisionObject()
 
 // @f4 0x1404265d0
 namespace ns_BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -351,11 +341,6 @@ void AllocatorArray::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140426600
 namespace ns_BSTArray_dtor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -796,12 +781,6 @@ namespace ns_BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_dtor
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void ExtraDataList_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
@@ -3076,10 +3055,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_512(PolymorphicObject* object, uint32_t flags)
 {
@@ -3108,10 +3083,6 @@ extern char BSTEventSink_BSActiveGraphIfInactiveEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSActiveGraphIfInactiveEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3142,10 +3113,6 @@ extern char BSTEventSink_BSAnimationGraphEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSAnimationGraphEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3174,10 +3141,6 @@ extern char BSTEventSink_BGSInventoryListEvent_Event_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BGSInventoryListEvent_Event_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3346,10 +3309,6 @@ extern char BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_9011be17(PolymorphicObject* object, uint32_t flags)
@@ -4120,12 +4079,6 @@ uint32_t BSTArray_Add_BipedAnim(BipedAnimScrapArray* array, const BipedAnimPtr* 
 
 // @f4 0x1404297d0
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -5735,9 +5688,6 @@ void BSStringT_char_256_FixedLengthMemoryManagementPol_CopyFrom(void* self, uint
 namespace ns_TESObjectREFRFactory_Create {
 struct MemoryManager;
 struct ObjectReference;
-struct ReferenceHandle {
-    uint32_t value;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -6603,12 +6553,6 @@ Node* BSTScatterTableKernel_GetAt_ushort_bool(Self* self, Node* buckets, uint32_
 
 // @f4 0x14042ae70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7580,13 +7524,6 @@ extern "C" float ActorValueOwner_GetPermanentActorValue(const ActorValueOwner*, 
 
 // @f4 0x14042b4e0
 namespace ns_TESForm_GetPersistentFlag {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
 uint8_t TESForm_GetPersistentFlag(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
@@ -8268,7 +8205,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSAnimationGraphEvent(uint32_t c
 
 // @f4 0x14042b8c0
 namespace ns_BSTArray_InitialReserve_BSTTuple_bhkNPCollisionObject {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -8310,7 +8246,6 @@ void Array::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_InitialReserve(uint32_
 
 // @f4 0x14042b940
 namespace ns_BSTArray_InitialReserve_BipedAnim {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -8729,23 +8664,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8887,23 +8805,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -9047,23 +8948,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9205,23 +9089,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -10192,23 +10059,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectREFR_2(unsigned char* table, vo
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_RefrAudioUtils(unsigned char* table)
@@ -10256,16 +10110,6 @@ void BSTScatterTableBase_Rehash_RefrAudioUtils(unsigned char* table)
 namespace ns_BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release_TESObjectREFR {
 // BSTSmartPointerIntrusiveRefCount_ExtraDataList_Release: drops one reference to a shared block; the last reference destroys its
 // contents and returns the block to the pool.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -11385,16 +11229,6 @@ void BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableHeapAllocator(Shor
 
 // @f4 0x14042ecd0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectREFR(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_RefrAudioUtils(HashMap* map);
@@ -11997,11 +11831,6 @@ void BSTScatterTableEntry_SetValue_RefrAudioUtils(Reference* reference, RefCount
 
 // @f4 0x14042f260
 namespace ns_NiTMapBase_SetValue_TESObjectREFR {
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct ReferenceHandleMapItem
 {
     ReferenceHandleMapItem* next;
@@ -12404,13 +12233,6 @@ BSTArray_end_ActorValueEvents_Array::Iterator BSTArray_end_ActorValueEvents_Arra
 
 // @f4 0x14042f9c0
 namespace ns_BSTArray_BSTEventSink_BSAnimationGraphEvent_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BSTEventSink_BSAnimationGraphEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12428,13 +12250,6 @@ extern "C" uint64_t* BSTArray_BSTEventSink_BSAnimationGraphEvent_BSTArrayHeapAll
 
 // @f4 0x14042f9f0
 namespace ns_BSTArray_end_CountChangedEvent {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_CountChangedEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12452,13 +12267,6 @@ extern "C" uint64_t* BSTArray_end_CountChangedEvent(SourceStruct* self, uint64_t
 
 // @f4 0x14042fa20
 namespace ns_BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12500,13 +12308,6 @@ uint64_t** Object::BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAll
 
 // @f4 0x14042fa80
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12571,13 +12372,6 @@ uint64_t BSTArray_TESBoundObject_BSScrapArrayAllocator_end(uint64_t arg1, uint64
 
 // @f4 0x14042fb20
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_TESBoundObject_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12595,13 +12389,6 @@ extern "C" uint64_t* BSTArray_TESBoundObject_BSTArrayHeapAllocator_end(SourceStr
 
 // @f4 0x14042fb50
 namespace ns_BSTArray_end_TESBoundObject {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_TESBoundObject(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

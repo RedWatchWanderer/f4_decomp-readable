@@ -17,6 +17,14 @@
 #include "BSHandleRefObject.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorContextChild.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x14113a6e0
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
@@ -571,13 +579,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-class CombatInventory
-{
-public:
-	uint8_t pad00[0x1b0];
-	float fMaxRange1b0;
-};
-
 class CombatController
 {
 public:
@@ -639,7 +640,6 @@ public:
 		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
 	};
 };
-
 
 extern const float fCombatFleeTargetGatherRadius_uValue_str;
 extern const float fCombatFleeTargetAvoidRadius_uValue_str;
@@ -923,14 +923,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -1199,10 +1191,6 @@ struct BSTScatterTableEntry
 	K key;
 	V value;
 	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class K>
@@ -1939,14 +1927,6 @@ struct ActorSmartPtr
 			pPointer = ar.pPointer;
 	}
 	operator T*() const { return pPointer; }
-};
-
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
 };
 
 struct CombatBehaviorStack
@@ -2774,10 +2754,6 @@ public:
 // The behavior thread that is updating on this thread (name is a guess).
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorAction
-{
-};
-
 class CombatBehaviorPanic : public CombatBehaviorAction
 {
 public:
@@ -3368,17 +3344,8 @@ public:
     float fDuration;   // +04 (name is a guess)
 };
 
-class CombatBehaviorAction
-{
-};
-
 template <class T> class CombatBehaviorContext {};
 class CombatBehaviorContextFlee : public CombatBehaviorContext<CombatBehaviorContextFlee> {};
-
-template <class Context, class Action>
-class CombatBehaviorContextChild
-{
-};
 
 template <class Context>
 class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, CombatBehaviorAction>
@@ -3605,14 +3572,6 @@ struct ActorSmartPtr
 			pPointer = ar.pPointer;
 	}
 	operator T*() const { return pPointer; }
-};
-
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
 };
 
 struct CombatBehaviorStack
@@ -5147,18 +5106,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
-
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

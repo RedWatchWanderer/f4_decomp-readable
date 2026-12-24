@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/TESRegionData.h"
 
 // @f4 0x14028e030
 namespace ns_TESRegionDataManager_ctor {
@@ -176,18 +178,6 @@ namespace ns_TESRegionDataManager_IsRegionDataObjects {
 // The region data as region objects data when its type is 2, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
-
 // src: RTTI (TESRegionDataObjects)
 class TESRegionDataObjects : public TESRegionData
 {
@@ -212,18 +202,6 @@ TESRegionDataObjects* TESRegionDataManager::IsRegionDataObjects(TESRegionData* d
 namespace ns_TESRegionDataManager_IsRegionDataWeather {
 // The region data as region weather data when its type is 3, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
 
 // src: RTTI (TESRegionDataWeather)
 class TESRegionDataWeather : public TESRegionData
@@ -250,18 +228,6 @@ namespace ns_TESRegionDataManager_IsRegionDataMap {
 // The region data as region map data when its type is 4, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
-
 // src: RTTI (TESRegionDataMap)
 class TESRegionDataMap : public TESRegionData
 {
@@ -286,18 +252,6 @@ TESRegionDataMap* TESRegionDataManager::IsRegionDataMap(TESRegionData* data) con
 namespace ns_TESRegionDataManager_IsRegionDataLandscape {
 // The region data as region landscape data when its type is 5, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
 
 // src: RTTI (TESRegionDataLandscape)
 class TESRegionDataLandscape : public TESRegionData
@@ -324,18 +278,6 @@ namespace ns_TESRegionDataManager_IsRegionDataGrass {
 // The region data as region grass data when its type is 6, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
-
 // src: RTTI (TESRegionDataGrass)
 class TESRegionDataGrass : public TESRegionData
 {
@@ -360,18 +302,6 @@ TESRegionDataGrass* TESRegionDataManager::IsRegionDataGrass(TESRegionData* data)
 namespace ns_TESRegionDataManager_IsRegionDataSound {
 // The region data as region sound data when its type is 7, else null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; virtual slots named by their offsets.
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual uint32_t unknown018() const;   // the kind of region data
-};
 
 // src: RTTI (TESRegionDataSound)
 class TESRegionDataSound : public TESRegionData
@@ -619,10 +549,6 @@ extern char TESRegionDataManager_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

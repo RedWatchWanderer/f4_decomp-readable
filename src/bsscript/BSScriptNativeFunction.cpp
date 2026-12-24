@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14270d330
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetName {
@@ -747,12 +748,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction()
 
 // @f4 0x142b47f90
 namespace ns_init_sNativeFilenameC {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString sNativeFilenameC;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);

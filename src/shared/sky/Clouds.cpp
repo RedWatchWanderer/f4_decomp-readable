@@ -3,6 +3,13 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/EntryBase.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140645920
 namespace ns_Clouds_lambda_b4f61d57_operator_call {
@@ -69,11 +76,6 @@ namespace ns_Clouds_ClearTransTextures {
 // Give back the transparency texture of every active cloud layer: drop the
 // texture database handle, release the layer's texture pointer and reset the
 // transparency slot of the shader property of the layer's geometry.
-
-struct EntryBase
-{
-    char unknown000[1];
-};
 
 // One recycle queue of the texture entry database.
 struct EntryQueue
@@ -205,12 +207,6 @@ void LocalClouds::Clouds_ClearTransTextures()
 
 // @f4 0x140646950
 namespace ns_Clouds_lambda_ffe0791a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -251,15 +247,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -278,13 +265,6 @@ bool Clouds_lambda_4fa8d12b_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x140646ab0
 namespace ns_Clouds_lambda_4fa8d12b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -489,17 +469,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Clouds()
 
 // @f4 0x142b70890
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

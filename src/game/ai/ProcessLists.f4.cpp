@@ -37,6 +37,12 @@
 #include "NiObject.h"
 #include "hkPlanarPrelude.h"
 #include <string.h>
+#include "shared/BSSemaphore.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -653,14 +659,6 @@ public:
     }
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;   // name is a guess
-};
-
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
 };
@@ -960,11 +958,6 @@ public:
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
@@ -1632,11 +1625,6 @@ template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocato
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
-class BSSemaphore
-{
-public:
-    void* hSemaphore;  // name is a guess
-};
 class PositionPlayerEvent;
 class Crime;
 class BSTempEffect;
@@ -1783,11 +1771,6 @@ public:
 	static bool GetSmartPointer(
 		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
 		NiPointer<T>& aspPointer);
-};
-
-class BSTArrayIteratorBase {
-public:
-	~BSTArrayIteratorBase() {}
 };
 
 template <class T>
@@ -1976,11 +1959,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 struct BSTArrayIterator : BSTArrayIteratorBase {
@@ -2472,11 +2450,6 @@ public:
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
@@ -3024,12 +2997,6 @@ struct ScrapArrayAllocatorFunctor
     BSScrapArrayAllocator* pAllocator;
 };
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase
 {
@@ -3124,7 +3091,6 @@ void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarg
 
 // @f4 0x140f06c10
 namespace ns_ProcessLists_IsActorTargetingREFinPackage {
-
 // src: PC_PDB_2019 0x140f06c10 (function name, parameters and the locals hactor and spactor; ProcessLists::AllProcessArrays at 0xa0)
 // src: PDB 1.10.155 (PTYPE; TESPackage's type byte at 0x24)
 
@@ -3183,13 +3149,6 @@ public:
 };
 
 typedef BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ActorHandleArray;
-
-// src: reasoned (array iterator lifetime).
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 class ActorHandleIterator : public BSTArrayIteratorBase
 {
@@ -3404,12 +3363,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSTArray iterators)
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 struct BSTArrayIterator : BSTArrayIteratorBase {
     T* pCurrent;
@@ -3576,11 +3529,6 @@ public:
 	static bool GetSmartPointer(
 		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
 		NiPointer<T>& aspPointer);
-};
-
-class BSTArrayIteratorBase {
-public:
-	~BSTArrayIteratorBase() {}
 };
 
 template <class T>
@@ -4386,7 +4334,6 @@ protected:
     TObject* m_pObject;
 };
 
-
 struct BSIntrusiveRefCounted
 {
     unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -4676,12 +4623,6 @@ public:
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundAnimObject : public TESBoundObject
 {
-};
-
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 // src: PDB 1.10.155 (class template, member, the comparison, the dereference and the increment)
@@ -5013,7 +4954,6 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // a .rdata float with no name in the shared map: the object-weight detection multiplier setting's value (fObjectWeightPickupDetectionMult, src: PDB 1.10.155)
 extern const float fObjectWeightPickupDetectionMult_uValue_str;
 
-
 // src: PDB 1.10.155 (class with its members at their offsets and the accessors; the size, 0x88)
 class Crime
 {
@@ -5130,7 +5070,6 @@ class PackageTarget;
 class ProcessLists;
 class TESObjectREFR;
 class TESPackage;
-
 
 class TESForm
 {
@@ -5592,13 +5531,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDialogueItemTarget;
 };
 
-// Q14: Empty base with a user-declared destructor keeps the range-for iterator materialized in memory.
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template<class T> class BSTArrayIterator : public BSTArrayIteratorBase
 {
 public:
@@ -5626,7 +5558,6 @@ public:
     BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> TempShouldMoveArray;
     void ReferDestructorNullOut(TESObjectREFR* apActor);
 };
-
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern Actor* pPlayer_2;
@@ -6807,10 +6738,6 @@ public:
   BSPointerHandle<TESObjectREFR> hLinkedDoor;
   const NiPoint3 &GetTeleportPosition();
 };
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *pCurrent;
@@ -7049,11 +6976,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
-
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *pCurrent;
@@ -7629,7 +7551,6 @@ public:
     iterator end() const { return iterator(size == 0 ? 0 : GetData() + size); }
 };
 
-
 class PositionPlayerEvent;
 template <class T> class BSTEventSink
 {
@@ -7641,11 +7562,6 @@ template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocato
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
-class BSSemaphore
-{
-public:
-    void* hSemaphore;  // name is a guess
-};
 
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
                      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
@@ -8454,12 +8370,6 @@ public:
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, *this);
     }
-};
-
-// src: PC_PDB_2019 (BSTArray iterators)
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 template <class T>
@@ -12096,10 +12006,6 @@ public:
                                                                        *this);
   }
 };
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *pCurrent;
@@ -12416,10 +12322,6 @@ public:
   BSPointerHandle() {}
   BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
 };
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
     explicit BSTArrayIterator(T* p) : current(p) {}
@@ -12605,12 +12507,6 @@ public:
 	static bool GetSmartPointer(
 		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
 		NiPointer<T>& aspPointer);
-};
-
-// L0393: empty base with user-declared destructor keeps the iterator in a home slot.
-class BSTArrayIteratorBase {
-public:
-	~BSTArrayIteratorBase() {}
 };
 
 template <class T>
@@ -14048,13 +13944,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -14145,12 +14034,6 @@ template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocato
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
-
-class BSSemaphore
-{
-public:
-    void* hSemaphore;  // name is a guess
-};
 
 class PositionPlayerEvent;
 class Crime;
@@ -15837,21 +15720,6 @@ public:
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -16248,13 +16116,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

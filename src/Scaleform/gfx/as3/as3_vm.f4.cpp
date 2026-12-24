@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include "MemoryManager.h"
+#include "shared/TableType.h"
 
 // @f4 0x142050400
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1360 {
@@ -1818,11 +1819,6 @@ struct Entry {
     __forceinline Entry(const Entry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
     __forceinline Entry(const NodeRef& k, intptr_t next) : NextInChain(next), Value(k) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {

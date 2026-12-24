@@ -1,5 +1,6 @@
 // Functions of bnet/IsAccountLinkableRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142656110
 namespace ns_bnet_IsAccountLinkableRequest_ctor {
@@ -130,11 +131,6 @@ struct BNetResponseData {
     uint8_t pad0[0x10];
     uint8_t hasData;
     uint8_t canLink;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

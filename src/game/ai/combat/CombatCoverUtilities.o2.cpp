@@ -7,6 +7,20 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/AStarNode.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "shared/KeyObject.h"
+#include "shared/Point3.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -746,7 +760,6 @@ public:
 class CombatCoverSearch : public CombatObject {
 };
 
-class CombatNavmeshSearch;
 class CombatPathingRequest;
 
 // The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
@@ -764,12 +777,6 @@ public:
     }
 
     NiPointer<CombatCoverSearch> spCoverSearch;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -913,14 +920,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -979,7 +978,6 @@ class BGSSaveGameBuffer;
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -1082,12 +1080,6 @@ public:
     }
 
     NiPointer<CombatCoverSearch> spCoverSearch;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -2544,14 +2536,6 @@ uint16_t ReadIndexedWord(const uint16_t* words, uint32_t index) {
 
 // @f4 0x141020bf0
 namespace ns_CombatCoverEdge_QVertex {
-// A 12-byte element: three floats (a point).
-struct Point3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-};
-
 // Returns the address of element a_index of a run of points that starts two elements in (after a 24-byte header).
 Point3* CombatCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
 {
@@ -2561,14 +2545,6 @@ Point3* CombatCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
 
 // @f4 0x141020c00
 namespace ns_CombatNavmeshCoverEdge_QVertex {
-// A 12-byte element: three floats (a point).
-struct Point3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-};
-
 // Returns the address of element a_index of a run of points.
 Point3* CombatNavmeshCoverEdge_QVertex(Point3* a_points, unsigned int a_index)
 {
@@ -3169,13 +3145,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -3201,12 +3170,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3295,14 +3258,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -3351,26 +3306,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
 public:
     uint8_t unk00[0x20];
 };
@@ -3470,13 +3405,6 @@ public:
     void FinishedSearch();
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -3502,12 +3430,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3596,14 +3518,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -3652,32 +3566,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -3943,11 +3831,6 @@ struct Cls {
     void* unk_178;
     void* unk_180;
     void* unk_188;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover(Cls* self, void* sink)
@@ -4521,10 +4404,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities()
 namespace ns_init_CombatCurrentCoverLocationKey {
 extern char str_CombatCurrentCoverLocation;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatCurrentCoverLocationKey;
 extern char CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -4922,13 +4801,6 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-};
-
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
 };
 
 // Objects that register combat path and creator types while the program starts.

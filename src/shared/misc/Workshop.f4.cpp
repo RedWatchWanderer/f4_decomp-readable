@@ -18,6 +18,11 @@
 #include "NiObject.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x1401ee170
 namespace ns_Workshop_ScrapAll {
@@ -6449,11 +6454,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
-
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
   struct iterator : BSTArrayIteratorBase {
@@ -7657,10 +7657,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -7670,19 +7666,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -7870,7 +7853,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -13442,12 +13424,6 @@ void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 
 // shared end-of-chain marker of the scatter tables
 extern char BSTScatterTableKernel_deadbeef_PowerUtils_GridConnection[];
-
-struct BSTScatterTableDefaultKVStorage {
-};
-
-struct BSTSetKeyValuePolicy {
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {

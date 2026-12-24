@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <math.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1407af600
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -133,11 +134,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
 struct BSTScatterTableTraits
@@ -191,7 +187,6 @@ public:
     unsigned int uiLastFree;
     entry_type* pTerminator;
 };
-
 
 template <class Traits>
 template <class PreviousValueFunctor>

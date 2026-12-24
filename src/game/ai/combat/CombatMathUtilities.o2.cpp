@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include <string.h>
+#include "shared/SmallFunctor.h"
+#include "shared/Vector3.h"
 
 // @f4 0x14093eda0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2 {
@@ -116,14 +118,6 @@ Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out
 
 // @f4 0x14093f000
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2 {
-// Generic: a point from one helper, offset by a second helper's result when a dot product is positive,
-// and the difference written to the output.
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Context_record {
     uint32_t field_00;
     Vector3 field_04;
@@ -296,12 +290,6 @@ Point CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* first
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 
@@ -321,12 +309,6 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* first, Ob
 // @f4 0x14093f430
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Cone {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
@@ -1266,10 +1248,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1384,10 +1362,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1502,10 +1476,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1620,10 +1590,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1738,10 +1704,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1856,10 +1818,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -1974,10 +1932,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2092,10 +2046,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2210,10 +2160,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2328,10 +2274,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2446,10 +2388,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2564,10 +2502,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2682,10 +2616,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2800,10 +2730,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -2918,10 +2844,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3036,10 +2958,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3154,10 +3072,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3272,10 +3186,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3390,10 +3300,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3508,10 +3414,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3626,10 +3528,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3744,10 +3642,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3862,10 +3756,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -3980,10 +3870,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4098,10 +3984,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4216,10 +4098,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4334,10 +4212,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4452,10 +4326,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4570,10 +4440,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4688,10 +4554,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4806,10 +4668,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -4924,10 +4782,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5042,10 +4896,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5160,10 +5010,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5278,10 +5124,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5396,10 +5238,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5514,10 +5352,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5632,10 +5466,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5750,10 +5580,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5868,10 +5694,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -5986,10 +5808,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6104,10 +5922,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6222,10 +6036,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6340,10 +6150,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6458,10 +6264,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6576,10 +6378,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6694,10 +6492,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6812,10 +6606,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -6930,10 +6720,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7048,10 +6834,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7166,10 +6948,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7284,10 +7062,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7402,10 +7176,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7520,10 +7290,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7638,10 +7404,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7756,10 +7518,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7874,10 +7632,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -7992,10 +7746,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8110,10 +7860,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8228,10 +7974,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8346,10 +8088,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8464,10 +8202,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8582,10 +8316,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8700,10 +8430,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8818,10 +8544,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -8936,10 +8658,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9054,10 +8772,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9172,10 +8886,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9290,10 +9000,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9408,10 +9114,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9526,10 +9228,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9644,10 +9342,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9762,10 +9456,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9880,10 +9570,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -9998,10 +9684,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10116,10 +9798,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10234,10 +9912,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10352,10 +10026,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10470,10 +10140,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10588,10 +10254,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10706,10 +10368,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10824,10 +10482,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -10942,10 +10596,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11060,10 +10710,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11178,10 +10824,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11296,10 +10938,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11414,10 +11052,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11532,10 +11166,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11650,10 +11280,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11768,10 +11394,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -11886,10 +11508,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12004,10 +11622,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12122,10 +11736,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12240,10 +11850,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12358,10 +11964,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12476,10 +12078,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12594,10 +12192,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12712,10 +12306,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12830,10 +12420,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -12948,10 +12534,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13066,10 +12648,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13184,10 +12762,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13302,10 +12876,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13420,10 +12990,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13538,10 +13104,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13656,10 +13218,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13774,10 +13332,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -13892,10 +13446,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14010,10 +13560,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14128,10 +13674,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14246,10 +13788,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14364,10 +13902,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14482,10 +14016,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14600,10 +14130,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14718,10 +14244,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14836,10 +14358,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -14954,10 +14472,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15072,10 +14586,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15190,10 +14700,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15308,10 +14814,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15426,10 +14928,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15544,10 +15042,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15662,10 +15156,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15780,10 +15270,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -15898,10 +15384,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16016,10 +15498,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16134,10 +15612,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16252,10 +15726,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16370,10 +15840,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16488,10 +15954,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16606,10 +16068,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16724,10 +16182,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16842,10 +16296,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -16960,10 +16410,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17078,10 +16524,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17196,10 +16638,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17314,10 +16752,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17722,10 +17156,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17840,10 +17270,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -17958,10 +17384,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18076,10 +17498,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18194,10 +17612,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18312,10 +17726,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18430,10 +17840,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18548,10 +17954,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18666,10 +18068,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18784,10 +18182,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -18902,10 +18296,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19020,10 +18410,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19138,10 +18524,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19256,10 +18638,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19374,10 +18752,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19492,10 +18866,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19610,10 +18980,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19728,10 +19094,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19846,10 +19208,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -19964,10 +19322,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20082,10 +19436,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20200,10 +19550,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20318,10 +19664,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20436,10 +19778,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20554,10 +19892,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20672,10 +20006,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20790,10 +20120,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -20908,10 +20234,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21026,10 +20348,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21144,10 +20462,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21262,10 +20576,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21380,10 +20690,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21498,10 +20804,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21616,10 +20918,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21734,10 +21032,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21852,10 +21146,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -21970,10 +21260,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22088,10 +21374,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22206,10 +21488,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22324,10 +21602,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22442,10 +21716,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22560,10 +21830,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22678,10 +21944,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22796,10 +22058,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -22914,10 +22172,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -23032,10 +22286,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -23150,10 +22400,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {
@@ -23268,10 +22514,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 // then the base destructor's IAllocatorFunctor vtable store).  src: containers lesson
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
-struct SmallFunctor {
-    void** vtable;
-    void* allocator;
-};
 
 // BSTSmallArrayHeapAllocator<0x30>: bit 31 of the capacity word marks the inline buffer.  src: modding community
 struct SmallAllocator {

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/NoOpFunctor.h"
 
 // @f4 0x14283b6a0
 namespace ns_BSMeshCombiner_DoCombine {
@@ -314,10 +315,6 @@ struct MeshOffsetsFunctor
     uint16_t* pPrevious;
     int32_t uiAdded;
 };
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
 extern "C" void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* map, MeshOffsetsNode** slot, NoOpFunctor* functor, bool release); // BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode (src: PC_PDB_2019)
 extern "C" bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect(void* map, MeshOffsetsNode* node, uint32_t* split, MeshOffsetsAccum* accum,
     const void* const* key, const uint16_t* value, MeshOffsetsFunctor* functor, bool unique); // BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry (src: PC_PDB_2019)
@@ -389,7 +386,6 @@ struct MeshOffsetsTree
     MeshOffsetsNode* root;
     MeshOffsetsNode* freeList;
 };
-
 
 namespace BSGraphics
 {

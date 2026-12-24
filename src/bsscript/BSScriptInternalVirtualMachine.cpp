@@ -11,6 +11,14 @@
 #include <string.h>
 #include <memory>
 #include "BSFixedString.h"
+#include "shared/ArrayCount.h"
+#include "shared/Bucket.h"
+#include "shared/HashEntry.h"
+#include "shared/MessageObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14275a040
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -326,11 +334,6 @@ ScriptNode::ScriptNode(BSFixedString& name) : state(0), name(name)
 
 // @f4 0x14275a9f0
 namespace ns_BSScrapArray_BSScript_Internal_CodeTasklet_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -394,11 +397,6 @@ void BSTEventSinkBSScript_StatsEventPtrArray::BSTArray_BSTEventSink_BSScript_Sta
 
 // @f4 0x14275aa80
 namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2568,11 +2566,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct RefCounted2 {
     volatile long refCount;
@@ -9686,11 +9679,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSScript {
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSScript();
 
@@ -9777,12 +9765,6 @@ namespace ns_BSScript_Stack_ClearNext {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 // An object holding a reference-counted block at +0xa0.
 struct BlockOwner
@@ -11491,12 +11473,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 
 // @f4 0x142764ba0
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11527,12 +11503,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachin
 
 // @f4 0x142764c00
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_6 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11563,12 +11533,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachin
 
 // @f4 0x142764c60
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11599,12 +11563,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachin
 
 // @f4 0x142764db0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11670,12 +11628,6 @@ ScatterTableEntry64* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BS
 
 // @f4 0x142764e70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11706,12 +11658,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 
 // @f4 0x142764ed0
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11819,12 +11765,6 @@ void Table::BSTScatterTableBase_GetAtImpl_ObjectTypeInfo(void* const& a_key, voi
 
 // @f4 0x142765050
 namespace ns_BSTScatterTableBase_GetAtImpl_ScriptNode {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -11989,12 +11929,6 @@ extern "C" bool BSTScatterTableBase_GetAtImpl_AttachedScript(Cls* self, void** k
 
 // @f4 0x1427652b0
 namespace ns_BSTScatterTableBase_GetAtImpl_Internal_EventRelay {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -12036,12 +11970,6 @@ bool BSTScatterTableBase_GetAtImpl_Internal_EventRelay(HashTable* table, uint64_
 
 // @f4 0x142765350
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_Object {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -12083,12 +12011,6 @@ bool BSTScatterTableBase_GetAtImpl_uint64_Object(HashTable* table, uint64_t* key
 
 // @f4 0x1427653f0
 namespace ns_BSTScatterTableBase_GetAtImpl_Struct {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -12278,16 +12200,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142765690
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_09405778_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12315,16 +12227,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_09405778_GetErrorMsg(Messa
 
 // @f4 0x142765710
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_19622272_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12409,16 +12311,6 @@ void CachedErrorMessageImpl::GetErrorMsg(LocalBSFixedString* arMessage) const {
 
 // @f4 0x142765860
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12565,16 +12457,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142765a40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12602,16 +12484,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_GetErrorMsg(Messa
 
 // @f4 0x142765ac0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12639,16 +12511,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_GetErrorMsg(Messa
 
 // @f4 0x142765b40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12676,16 +12538,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_GetErrorMsg(Messa
 
 // @f4 0x142765bc0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_42ad8da0_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12713,16 +12565,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_42ad8da0_GetErrorMsg(Messa
 
 // @f4 0x142765c40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fecc7c_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12750,16 +12592,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_48fecc7c_GetErrorMsg(Messa
 
 // @f4 0x142765cc0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_523ce1a6_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -12787,16 +12619,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_523ce1a6_GetErrorMsg(Messa
 
 // @f4 0x142765d40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13102,16 +12924,6 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 
 // @f4 0x142766190
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aa398cd_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13249,16 +13061,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_7d3df9f8_GetErrorMsg(Cache
 
 // @f4 0x1427663b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13410,16 +13212,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_897dc3f8_GetErrorMsg(Cache
 
 // @f4 0x1427665d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8e322d14_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13543,16 +13335,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x1427667b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9605dbb6_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13628,16 +13410,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x1427668e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be3baeb0_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13870,16 +13642,6 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142766c40
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f8b52b4d_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -13958,11 +13720,6 @@ namespace ns_BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo {
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" void BSScript_Variable_Assign(void* a, void* b);
 extern "C" void BSTArray_CopyTo_BSScriptInternalVirtualMachine(void* a, void* b);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     uint8_t unk00[0x10];

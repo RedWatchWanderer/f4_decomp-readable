@@ -14,6 +14,23 @@
 #include "havok_base.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/BSIRagdollDriver.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/ChainTarget.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HashNode.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/KeyReference.h"
+#include "shared/Member8_Object.h"
+#include "shared/Position.h"
+#include "shared/RefBase.h"
+#include "shared/SharedObject.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141636e10
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
@@ -903,13 +920,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -4023,17 +4033,6 @@ Array& Array::hkArray_short_hkContainerHeapAllocator_operator_assign(const Array
 
 // @f4 0x141639ab0
 namespace ns_hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -4061,17 +4060,6 @@ void hkRefPtr_hkaSkeleton_operator_assign_BShkbAnimationGraph(SharedObject** slo
 
 // @f4 0x141639b40
 namespace ns_hkRefPtr_hkbBehaviorGraph_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbBehaviorGraph_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -4099,17 +4087,6 @@ void hkRefPtr_hkbBehaviorGraph_operator_assign(SharedObject** slot, SharedObject
 
 // @f4 0x141639bd0
 namespace ns_hkRefPtr_hkbProjectData_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbProjectData_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -4174,15 +4151,6 @@ struct Object2
 {
     void* m0; // +0x0
     unsigned short m8; // +0x8
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
 };
 
 static inline void HkAddReference(void* p)
@@ -7070,12 +7038,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -7170,12 +7132,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkaSkeleton_dtor(self);
     if (flags & 1) {
@@ -7205,12 +7161,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbAnimationBindingSet_dtor(self);
     if (flags & 1) {
@@ -7238,12 +7188,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -7501,14 +7445,6 @@ uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14163c310
 namespace ns_BSTArray_Add_BSTSmartPointer_BShkbAnimationGraph {
-// The ragdoll-driver interface of the havok animation graph; its vtable is the graph's first member.
-// src: PDB 1.10.155 (BShkbAnimationGraph_vtbl)
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
-};
-
 // The engine's intrusive reference-count base; BShkbAnimationGraph keeps it right after the
 // interface vtable, so the count sits at 0x08.  src: PDB 1.10.155
 class BSIntrusiveRefCounted
@@ -8289,14 +8225,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -8694,24 +8622,6 @@ CursorPair CursorRange::BSTObjectArena_Begin_bool() {
 
 // @f4 0x14163d680
 namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9044,13 +8954,6 @@ void BShkbAnimationGraph_DeferredMoveArray::Clear(bool freeMemory)
 
 // @f4 0x14163d9e0
 namespace ns_BSTArray_Clear_PushedSpeedContourInfo {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct Elem
 {
     uint64_t pad00;
@@ -9354,19 +9257,6 @@ void BSTArray_hkRefPtr_hkbEventPayload_BSTSmallArrayHeapAllocator_8_Clear(BSTArr
 
 // @f4 0x14163dd70
 namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -10642,14 +10532,6 @@ void BSTObjectArena_ClearFront_ClipGeneratorSaveData(Pool* pool, bool flag) {
 
 // @f4 0x14163f5e0
 namespace ns_BSTObjectArena_ClearFront_SavedDirectAtModifierData {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
-
 struct Element
 {
     BSFixedString_dtor_ name;
@@ -11001,17 +10883,7 @@ struct Object3
     unsigned char m100; // +0x100
 };
 
-
 void* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object*, int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -11320,16 +11192,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapA
 
 // @f4 0x14163ff80
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -11380,16 +11242,6 @@ void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t arg
 
 // @f4 0x141640070
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -11425,11 +11277,6 @@ namespace BShkbUtils
 }
 
 void BSFixedString_ctor_2(BSFixedString* apDest, const BSFixedString& arSource);
-
-// src: PC_PDB_2019 0x1416400d0
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy
@@ -12141,24 +11988,12 @@ bool BSTHashMapBase_GetAt_SavedTweenerModifierData(TableOwner* owner, void* cons
 
 // @f4 0x141640f00
 namespace ns_BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_float_BSTScatterTableScrapAllocator(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -12318,24 +12153,12 @@ const WideScatterLookupEntry* FindWideScatterEntry(const WideScatterLookupTable*
 
 // @f4 0x1416411c0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -12951,13 +12774,6 @@ Entry* BSTScatterTableKernel_GetNewEntry_SavedDirectAtModifierData(Table* table,
 // @f4 0x141641950
 namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLayerGeneratorData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -13853,23 +13669,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -14012,23 +13811,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -14157,11 +13939,6 @@ void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* ev
 // @f4 0x1416432a0
 namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

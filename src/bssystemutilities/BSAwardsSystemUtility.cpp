@@ -7,6 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x14292d1e0
 namespace ns_BSAwardsSystemUtility_dtor {
@@ -24,7 +25,6 @@ void BSAwardsSystemUtility_dtor(void* self)
 
 // @f4 0x14292d200
 namespace ns_BSAwardsSystemUtility_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSAwardsSystemUtility_vftable[];
 
 DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)

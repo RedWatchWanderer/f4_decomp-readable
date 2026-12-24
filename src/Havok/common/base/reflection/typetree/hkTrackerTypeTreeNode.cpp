@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/hkSubString.h"
 
 // @f4 0x141ab9c30
 namespace ns_hkTrackerTypeTreeNode_isNamedType {
@@ -72,7 +73,6 @@ hkBool hkTrackerTypeTreeNode::isNamedType(char const* name) const
 
 // @f4 0x141ab9cd0
 namespace ns_hkTrackerTypeTreeNode_dumpType {
-struct hkSubString { const char* m_start; const char* m_end; };
 hkOstream& operator<<(hkOstream&, const hkSubString&);
 class hkTrackerTypeTreeNode {
 public:

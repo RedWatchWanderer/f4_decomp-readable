@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/BSIntToType.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140d14a80
 namespace ns_BGSCreatedObjectManager_IncrementRef {
@@ -199,7 +201,6 @@ struct MapEntry {
   CreatedMagicItemData value;
   MapEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct MapKernel {
   unsigned int flags, capacity, freeCount, freeIndex;
   MapEntry *sentinel;
@@ -405,7 +406,6 @@ struct CreatedMagicItemData {
     unsigned useCount;
 };
 struct MapEntry;
-struct NoOpPreviousValueFunctor {};
 struct MapKernel;
 extern bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(MapKernel*, MapEntry*, unsigned, unsigned const&, CreatedMagicItemData const&, NoOpPreviousValueFunctor&);
 extern void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(MapKernel*);
@@ -707,12 +707,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 // src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
 template <class TEntry>
 struct BSTScatterTableHeapAllocator
-{
-};
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
 {
 };
 

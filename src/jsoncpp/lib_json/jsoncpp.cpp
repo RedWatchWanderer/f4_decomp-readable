@@ -39,6 +39,10 @@
 #include <type_traits>
 #include <stdexcept>
 #include <cstdint>
+#include "shared/DispatchObject.h"
+#include "shared/Less.h"
+#include "shared/StringBuffer.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x141483090
 namespace ns_std_Tree_Buynode_if_nil_char {
@@ -1738,15 +1742,6 @@ void std_Wrap_alloc_construct_basic_string_char_traits(void* allocator, std::str
 
 // @f4 0x141486450
 namespace ns_std_Wrap_alloc_construct_Tree_node_basic_string {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -1776,15 +1771,6 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
 
 // @f4 0x1414864e0
 namespace ns_std_Wrap_alloc_construct_basic_string_char_char_traits_jsoncpp_3 {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -1814,15 +1800,6 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
 
 // @f4 0x141486570
 namespace ns_std_allocator_construct_Tree_node_basic_string {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -1852,15 +1829,6 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
 
 // @f4 0x141486600
 namespace ns_std_allocator_construct_basic_string_char_char_traits_jsoncpp_2 {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -1890,15 +1858,6 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
 
 // @f4 0x141486690
 namespace ns_std_allocator_traits_construct_Tree_node_basic_string {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -1928,15 +1887,6 @@ void StringAllocator::Construct(StringBuffer* dst, StringBuffer* src)
 
 // @f4 0x141486720
 namespace ns_std_allocator_traits_construct_basic_string_char_char_traits_jsoncpp_3 {
-struct StringBuffer {
-    union {
-        char buf[16];
-        char* ptr;
-    };
-    size_t size;
-    size_t capacity;
-};
-
 struct StringAllocator {
     void Construct(StringBuffer* dst, StringBuffer* src);
 };
@@ -2468,9 +2418,6 @@ namespace ns_std_equal {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void std_Equal(void* a_first, void* a_last, Less a_pred);
 
 void std_equal(void* a_first, void* a_last, Less a_pred)
@@ -2551,9 +2498,6 @@ namespace ns_std_lexicographical_compare {
 // std_lexicographical_compare: a sort entry point: passes the range and the (empty) comparison object on to std_Lexicographical_compare. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void std_Lexicographical_compare(void* a_first, void* a_last, Less a_pred);
 
@@ -5493,7 +5437,6 @@ Object* Json_ValueIteratorBase_ctor_jsoncpp(Object* apThis)
 
 // @f4 0x141489f60
 namespace ns_Json_Writer_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char Json_Writer_vftable[];
 
 DispatchObject* Json_Writer_ctor(DispatchObject* self)
@@ -5505,11 +5448,6 @@ DispatchObject* Json_Writer_ctor(DispatchObject* self)
 
 // @f4 0x141489f70
 namespace ns_std_Container_proxy_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* std_Container_proxy_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;

@@ -29,6 +29,13 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/BSEventFlag.h"
+#include "shared/Bucket.h"
+#include "shared/EntryNode.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member20_Object.h"
+#include "shared/Position.h"
+#include "shared/ResourceId.h"
 
 // @f4 0x141caeb30
 namespace ns_BSTextureStreamer_ChunkDesc_ctor {
@@ -4585,11 +4592,6 @@ void DestroyPagedQueue(PagedQueue* q) {
 namespace ns_BSTextureIndex_Index_dtor {
 struct Object;
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -4734,10 +4736,6 @@ void BSTextureIndex_Index_Reader_dtor(Object* object)
 
 // @f4 0x141cb35a0
 namespace ns_BSTextureStreamer_TextureEscalateRequest_dtor {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
 
@@ -6106,10 +6104,6 @@ namespace BSTextureStreamer
 
 // @f4 0x141cb4a90
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Cancel {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 struct RHandle {
     EntryNode* pEntry;
 };
@@ -6486,11 +6480,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest: clears the object's 0x200-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest();
 
@@ -6512,11 +6501,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_TextureEscalateRequest()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_TextureRequest();
@@ -7396,13 +7380,6 @@ template <> bool TextureIndex::CursorGetAt(CursorWithEntry& cursor) const {
 
 // @f4 0x141cb5540
 namespace ns_BSBTreeFile_BPTree_CursorGoto_BSTextureStreamer {
-struct ResourceId
-{
-    uint32_t name;
-    uint32_t extension;
-    uint32_t directory;
-};
-
 struct ResourceNode
 {
     ResourceNode* const& Child(uint32_t index) const
@@ -10404,11 +10381,6 @@ void BSTSingletonSDMBase_InitSDM_BSTextureStreamer()
 namespace ns_BSTextureStreamer_zlibStreamDetail_InitStream {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -12824,11 +12796,6 @@ void ParallelArrays::BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(uint32_
 
 // @f4 0x141cba3c0
 namespace ns_BSTextureStreamer_Manager_StartStreamingChunks {
-class BSEventFlag {
-public:
-    void* hEvent;
-};
-
 class BSReadWriteLock {
 public:
     void LockForRead() throw();
@@ -13878,14 +13845,6 @@ struct Page
 {
     unsigned char data[0x22000];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

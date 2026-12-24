@@ -25,6 +25,17 @@
 #include <DirectXMath.h>
 #include <dxgiformat.h>
 #include <immintrin.h>
+#include "shared/Bucket.h"
+#include "shared/DispatchObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefBase.h"
+#include "shared/SourceStruct.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140180530
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -44,13 +55,6 @@ bool BGSDecalManager_lambda_3917b636_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140180580
 namespace ns_BGSDecalManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2811,13 +2815,6 @@ bool BGSDecalManager_lambda_e90f5a9a_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140184040
 namespace ns_BGSDecalManager_lambda_87099b0d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2838,13 +2835,6 @@ bool BGSDecalManager_lambda_87099b0d_operator_call(void* context, ManagedObject*
 
 // @f4 0x140184090
 namespace ns_BGSDecalManager_lambda_87099b0d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3293,21 +3283,6 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
 
 // @f4 0x140184f50
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddDecal {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int DoAddDecal_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -3727,13 +3702,6 @@ Setting::Setting(void* a2, uint32_t a3)
 namespace ns_BSMultiBoundAABB_ctor_NiPoint3 {
 struct BoundsVTable;
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct __declspec(align(16)) AlignedPoint3
 {
     Point3 position;
@@ -4100,7 +4068,6 @@ uint64_t DoAddDecal_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t a
 
 // @f4 0x140185c40
 namespace ns_ITempEffectFactory_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char ITempEffectFactory_vftable[];
 
 DispatchObject* ITempEffectFactory_ctor(DispatchObject* self)
@@ -4177,11 +4144,6 @@ RefPair* RefPair::BGSDecalManager_PendingSkinnedDecal_ctor(const RefPair& a_sour
 
 // @f4 0x140185cb0
 namespace ns_BGSDecalManager_PendingSkinnedDecal_ctor_2 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BGSDecalManager_PendingSkinnedDecal_ctor_2(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -4246,19 +4208,6 @@ void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dto
 
 // @f4 0x140185d50
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -4297,19 +4246,6 @@ void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x140185dc0
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -4580,13 +4516,6 @@ RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self
 
 // @f4 0x140186290
 namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4680,13 +4609,6 @@ RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, Ref
 
 // @f4 0x140186350
 namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5149,10 +5071,6 @@ extern char BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -5458,10 +5376,6 @@ extern char ITempEffectFactory_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ITempEffectFactory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5783,19 +5697,6 @@ void BGSDecalEmitterPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1401871a0
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -5837,19 +5738,6 @@ void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool 
 
 // @f4 0x140187220
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -5894,11 +5782,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager();
@@ -9505,13 +9388,6 @@ unsigned long long* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end(RootObj* 
 
 // @f4 0x14018a500
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -9529,13 +9405,6 @@ extern "C" uint64_t* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end(S
 
 // @f4 0x14018a530
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -9553,13 +9422,6 @@ extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_B
 
 // @f4 0x14018a560
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2 {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

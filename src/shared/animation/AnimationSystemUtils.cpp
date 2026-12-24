@@ -12,15 +12,18 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <emmintrin.h>
+#include "shared/BlockTree.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Position.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -39,11 +42,6 @@ namespace ns_AnimationSystemUtils_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -888,11 +886,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     void** vtable;
-};
-
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 class BSAnimationGraphManager;
@@ -2333,17 +2326,6 @@ int AnimationSystemUtils_lambda_d21a29df_operator_call(Object* apArg1, void* apA
 namespace ns_AnimationSystemUtils_lambda_46833101_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -2364,17 +2346,6 @@ bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, 
 namespace ns_AnimationSystemUtils_lambda_d9f693eb_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -2393,13 +2364,6 @@ bool AnimationSystemUtils_lambda_d9f693eb_operator_call(const RegistryKey* key, 
 
 // @f4 0x1408043d0
 namespace ns_AnimationSystemUtils_lambda_f091e8c5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2420,13 +2384,6 @@ bool AnimationSystemUtils_lambda_f091e8c5_operator_call(void* context, ManagedOb
 
 // @f4 0x140804420
 namespace ns_AnimationSystemUtils_lambda_f091e8c5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3131,23 +3088,6 @@ void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
 
 // @f4 0x1408051f0
 namespace ns_BSTBTree_ctor_SubgraphIdentifier {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3169,23 +3109,6 @@ BlockTree* BSTBTree_ctor_SubgraphIdentifier(BlockTree* tree)
 
 // @f4 0x140805240
 namespace ns_BSTBTreePolicy_ctor_SubgraphIdentifier {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3207,23 +3130,6 @@ BlockTree* BSTBTreePolicy_ctor_SubgraphIdentifier(BlockTree* tree)
 
 // @f4 0x140805290
 namespace ns_BSTHashMapBase_ctor_SubgraphIdentifier {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3276,23 +3182,6 @@ void* BSTObjectArena_ctor_AnimationGraphData(void* apArg1)
 
 // @f4 0x140805320
 namespace ns_BSTScrapSet_SubgraphIdentifier_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -4347,14 +4236,6 @@ struct Page
 {
     unsigned char data[0x600];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

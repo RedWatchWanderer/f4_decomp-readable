@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <float.h>
+#include "shared/IPathBuilderTracker.h"
 
 // @f4 0x142525910
 namespace ns_BSPathBuilder_FindEntryPoint {
@@ -82,7 +83,6 @@ class BSNavmesh {
         return center;
     }
 };
-class IPathBuilderTracker {};
 class NullPathBuilderTracker : public IPathBuilderTracker {};
 struct BSPathingActorAttributes {
     float fRadius;

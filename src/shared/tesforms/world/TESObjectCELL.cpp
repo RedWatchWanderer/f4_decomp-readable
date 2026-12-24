@@ -35,6 +35,32 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "shared/AlwaysMatch.h"
+#include "shared/BGSMovableStatic.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Filter.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RefCounted.h"
+#include "shared/Shape.h"
+#include "shared/Walker.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -62,15 +88,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1239,13 +1256,6 @@ char* TESObjectCELL_GetFormEditorID(Ctx* ctx)
 
 // @f4 0x1403af4a0
 namespace ns_TESObjectCELL_GetPersistentCell {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
 uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
@@ -2960,8 +2970,6 @@ extern "C" void TESObjectCELL_GetDataFogHighNearColor(Cls* self, float* out)
 namespace ns_TESObjectCELL_GetDataFogHighFarColor {
 // src: PC_PDB_2019 0x1403b0800
 
-class NiColor;
-
 class BGSLightingTemplate
 {
 public:
@@ -2969,14 +2977,6 @@ public:
 };
 
 unsigned int BGSLightingTemplate_GetDataFogHighFar(BGSLightingTemplate* pTemplate);
-
-class NiColor
-{
-public:
-    float r;                            // 0x00
-    float g;                            // 0x04
-    float b;                            // 0x08
-};
 
 // The data block an interior cell points at.
 struct INTERIOR_DATA
@@ -4710,7 +4710,6 @@ struct NiBound {
         radius = size;
     }
 };
-struct FixedString;
 struct NiNode;
 struct BSMultiBoundAABB;
 struct NiRefObject;
@@ -4882,7 +4881,6 @@ struct SaveLoadManager {
     unsigned char saveLoadData[0x360];
     unsigned flags;
 };
-struct FixedString { const char* data; };
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9531,15 +9529,6 @@ void TESObjectCELL_SaveGameTest(ReferenceTracker* tracker)
 namespace ns_TESObjectCELL_AddLocationMarker {
 extern __declspec(thread) volatile int etMemContextS;
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 class NiAVObject;
 
 class TESObjectCELL
@@ -9747,11 +9736,6 @@ struct Cls {
     uint32_t unka4;
     uint8_t unka8[0x10];
     void* unkb8;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void TESObjectCELL_ClearWaterObjects(Cls* self)
@@ -16188,12 +16172,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -16204,11 +16182,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -16363,7 +16336,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -16547,34 +16519,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -16609,43 +16553,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -16959,10 +16866,8 @@ namespace ns_hknpCastShapeFuncs_castShapeConvex_TESObjectCELL {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -19948,7 +19853,6 @@ extern TESBoundObject* pPortalMarker;
 extern void BSCRC32_GenerateCRC_uint64(unsigned&, uint64_t, unsigned) throw();
 extern void BSCRC32_GenerateCRC_2(unsigned&, unsigned, unsigned) throw();
 struct NodeToRef;
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL(NodeToRef*, void*, unsigned, NiNode* const&, TESObjectREFR* const&, NoOpPreviousValueFunctor&) throw();
 extern void BSTScatterTableBase_Rehash_NiNode_TESObjectREFR(NodeToRef*) throw();
 struct NodeToRef {
@@ -20772,15 +20676,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
@@ -20799,13 +20694,6 @@ bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** recordSl
 
 // @f4 0x1403ccdc0
 namespace ns_TESObjectCELL_lambda_2d4f3138_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -20836,15 +20724,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -20863,13 +20742,6 @@ bool TESObjectCELL_lambda_1fc641a6_operator_call(void* unused, Record** recordSl
 
 // @f4 0x1403cceb0
 namespace ns_TESObjectCELL_lambda_1fc641a6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -20900,15 +20772,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -20927,13 +20790,6 @@ bool TESObjectCELL_lambda_c78ea2bf_operator_call(void* unused, Record** recordSl
 
 // @f4 0x1403ccf80
 namespace ns_TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -21931,8 +21787,6 @@ struct ScatterEntry {
     __forceinline ~ScatterEntry() { next = 0; }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -22137,7 +21991,6 @@ void BSTSetBase_ForEach_lambda_27a055d1(RefTable* table) {
 namespace ns_BSTSetBase_ForEach_lambda_2f03e60b {
 class TESObjectREFR;
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -22160,10 +22013,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -22175,28 +22024,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>

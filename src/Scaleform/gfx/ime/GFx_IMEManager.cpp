@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1422e1f00
 namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
@@ -322,11 +323,6 @@ CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(Cop
 // @f4 0x1422e2630
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
 {

@@ -4,6 +4,11 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140ba0380
 namespace ns_PipboyWorkshopMenu_lambda_3917b636_operator_call {
@@ -24,11 +29,6 @@ namespace ns_PipboyWorkshopMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -52,12 +52,6 @@ bool PipboyWorkshopMenu_lambda_4b841932_operator_call(void* context, Entry** ite
 
 // @f4 0x140ba0420
 namespace ns_PipboyWorkshopMenu_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void PipboySubMenu_ctor(ConstructedObject* object);
 
@@ -211,11 +205,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -237,13 +226,6 @@ bool PipboyWorkshopMenu_lambda_551ad6aa_operator_call(void* context, Entry** ite
 
 // @f4 0x140ba1010
 namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -667,17 +649,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyWorkshopMenu()
 
 // @f4 0x142bcf950
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyWorkshopMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

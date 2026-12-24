@@ -20,6 +20,11 @@
 #include "TESObjectREFR.h"
 #include <type_traits>
 #include <utility>
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
@@ -170,8 +175,6 @@ void KillSDM()
 
 // @f4 0x140c8c3b0
 namespace ns_TESAudio_UpdateVoiceCategories {
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 class PlayerCamera;
 class BGSScene {
 public:
@@ -390,11 +393,6 @@ public:
   }
   T *begin() { return static_cast<T *>(data); }
   T *end() { return static_cast<T *>(data) + size; }
-};
-
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T> class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -972,7 +970,6 @@ enum BSEventNotifyControl
 };
 
 class BGSSoundCategory;
-class BSISoundCategory;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
 template <class TLookup>
@@ -1118,13 +1115,6 @@ public:
     void Unpause(bool abPause, unsigned short ausFadeTime);
 
     BSISoundCategory* pCategory;
-};
-
-// src: PDB 1.10.155 (the sound category interface: the virtual destructor)
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
 };
 
 // src: PDB 1.10.155 (class BGSLocalizedString: its string member)
@@ -2282,10 +2272,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed) throw();
 }
-
-struct AlwaysMatchFunctor
-{
-};
 
 namespace
 {

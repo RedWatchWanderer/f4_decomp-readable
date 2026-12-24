@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141defc20
 namespace ns_finishLoadedObjecthknpScaledConvexShape {
@@ -187,17 +188,6 @@ void init_hknpScaledConvexShapeClass()
 
 // @f4 0x142b05770
 namespace ns_init_hknpScaledConvexShapeTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hknpScaledConvexShapeTypeInfo;
 const void* getVtablehknpScaledConvexShape();
 void finishLoadedObjecthknpScaledConvexShape(void* object, int finishing);

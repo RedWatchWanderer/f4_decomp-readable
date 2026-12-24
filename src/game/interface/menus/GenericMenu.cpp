@@ -3,15 +3,12 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140b331e0
 namespace ns_GenericMenu_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -30,11 +27,6 @@ namespace ns_GenericMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -304,12 +296,6 @@ extern "C" void PipboyOpeningSequenceMenu_dtor(PipboyOpeningSequenceMenu* self)
 
 // @f4 0x140b33d10
 namespace ns_GenericMenu_lambda_57425a1d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -324,12 +310,6 @@ bool GenericMenu_lambda_57425a1d_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b33d90
 namespace ns_GenericMenu_lambda_2dbc8b53_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -344,12 +324,6 @@ bool GenericMenu_lambda_2dbc8b53_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b33e10
 namespace ns_GenericMenu_lambda_30b4cc80_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -364,12 +338,6 @@ bool GenericMenu_lambda_30b4cc80_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b33e90
 namespace ns_GenericMenu_lambda_7485ae99_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -384,12 +352,6 @@ bool GenericMenu_lambda_7485ae99_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b33f10
 namespace ns_GenericMenu_lambda_0ed49d34_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -408,11 +370,6 @@ namespace ns_GenericMenu_lambda_656d89e1_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -436,13 +393,6 @@ bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** item)
 
 // @f4 0x140b33fd0
 namespace ns_GenericMenu_lambda_656d89e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

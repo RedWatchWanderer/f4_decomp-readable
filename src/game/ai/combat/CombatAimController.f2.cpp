@@ -9,6 +9,8 @@
 #include <math.h>
 #include "Actor.h"
 #include "Setting.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140fef740
 namespace ns_CombatAimController_HasTargetLOS_float {
@@ -754,14 +756,6 @@ public:
     float z;  // 0x08
 };
 
-class ActorStance
-{
-public:
-    unsigned char ucStance;          // 0x00
-    unsigned char ucStanceModifier;  // 0x01
-    bool bMirrored;                  // 0x02
-};
-
 class BGSEquipIndex
 {
 public:
@@ -1041,18 +1035,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
-
-class ActorStance {
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
 };
 
 class Actor {

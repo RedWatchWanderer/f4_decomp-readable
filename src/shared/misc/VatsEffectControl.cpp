@@ -13,6 +13,10 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/OwnedRef.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/SearchValue.h"
 
 // @f4 0x1401e7d70
 namespace ns_VatsEffectTarget_ctor {
@@ -2980,11 +2984,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 void BSTArray_Remove_VatsEffectTarget(SearchArray* array, uint32_t index, uint32_t count);
 
 bool RemoveFirstEqual_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(SearchArray* array, SearchValue* target)
@@ -4029,11 +4028,6 @@ struct OwnedObject;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 void VatsEffectTarget_dtor(OwnedObject*);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,void*,int);
@@ -4115,13 +4109,6 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t arg1)
 
 // @f4 0x1401ec5c0
 namespace ns_NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4148,10 +4135,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_32(PolymorphicObject* object, uint32_t flags)

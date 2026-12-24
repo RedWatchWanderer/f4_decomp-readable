@@ -4,6 +4,10 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x1419c0410
 namespace ns_hkbnpCharacterRigidBodyController_ctor {
@@ -37,21 +41,11 @@ struct Object4
     virtual void* vf1(int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkbnpCharacterRigidBodyController_vftable[];
 void hkbnpCharacterController_ctor(void*, void*, void*);
 void* hknpCharacterRigidBody_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -547,17 +541,7 @@ struct Object
     void* m50; // +0x50
 };
 
-
 void hkbnpCharacterController_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -624,27 +608,6 @@ namespace ns_hkbnpCharacterRigidBodyController_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbnpCharacterRigidBodyController_operator_delete(GameObject* object, uint64_t index)
 {

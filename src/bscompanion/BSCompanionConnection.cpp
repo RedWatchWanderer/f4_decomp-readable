@@ -17,6 +17,7 @@
 #include <atomic>
 #include <vector>
 #include <memory>
+#include "shared/CopyableBlock.h"
 
 // @f4 0x141b0ab70
 namespace ns_BSCompanionConnection_ctor {
@@ -1897,12 +1898,6 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(List* self)
 
 // @f4 0x141b0c810
 namespace ns_std_Func_impl_Copy_uchar {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_uchar;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2030,12 +2025,6 @@ void* std_Func_impl_Get_uchar(UnkObject* self) {
 
 // @f4 0x141b0c930
 namespace ns_std_Func_impl_Move_uchar {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_uchar;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de41a0
 namespace ns_hkbGetHandleOnBoneModifier_staticClass {
@@ -60,17 +61,6 @@ void init_hkbGetHandleOnBoneModifierClass()
 
 // @f4 0x142afca70
 namespace ns_init_hkbGetHandleOnBoneModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbGetHandleOnBoneModifierTypeInfo;
 const void* getVtablehkbGetHandleOnBoneModifier();
 void finishLoadedObjecthkbGetHandleOnBoneModifier(void* object, int finishing);

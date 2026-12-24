@@ -15,6 +15,10 @@
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatStaticBlackboard.h"
 
 // @f4 0x140886f80
 namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem {
@@ -223,10 +227,6 @@ public:
 class CombatBehaviorContextGrenade;
 class CombatBehaviorContextBase;
 template <class Context, class Base> class CombatBehaviorStaticBlackboardBase {};
-template <class B> class CombatStaticBlackboard {
-public:
-  CombatStaticBlackboard();
-};
 template <class Context>
 class CombatBehaviorContext
     : public CombatStaticBlackboard<
@@ -512,11 +512,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
 struct BSTScatterTableTraits
@@ -732,14 +727,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
-// src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 class TESObjectWEAP;
 template <class T>
 class BGSObjectInstanceT
@@ -785,11 +772,6 @@ public:
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;  // the combat dialogue manager
 // When a grenade was last thrown by the group.
 extern const CombatBlackboardKey<AITimeStamp> LastGrenadeThrowTimeStampKey;
-
-template <class T>
-class CombatBehaviorContext
-{
-};
 
 class CombatSuppressiveFireRequest;
 template <class T, class TEvent>

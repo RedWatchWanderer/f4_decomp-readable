@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141a5e480
 namespace ns_finishLoadedObjecthknpMaterial {
@@ -47,17 +48,7 @@ struct Object
     void* m8; // +0x8
 };
 
-
 void hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -157,17 +148,7 @@ struct Object
     void* m8; // +0x8
 };
 
-
 void hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -274,19 +255,9 @@ struct Object3
     virtual void vf2(Object*, int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(Object*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

@@ -18,6 +18,36 @@
 #include <windows.h>
 #include <emmintrin.h>
 #include <stddef.h>
+#include "shared/ActorHandle.h"
+#include "shared/ArrayCount.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/Collector.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/ConstructedObject.h"
+#include "shared/CountedList.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryFilter.h"
+#include "shared/HandleOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member38_Object.h"
+#include "shared/Member40_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PoolState.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/Registrant.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -34,13 +64,6 @@ bool CombatBehaviorAcquire_lambda_3917b636_operator_call(unsigned int* apValue, 
 
 // @f4 0x1410cc530
 namespace ns_CombatBehaviorAcquire_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -253,16 +276,6 @@ struct Member8_Object
 	char data[0x30];
 };
 
-struct Member38_Object
-{
-	char data[0x8];
-};
-
-struct Member40_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -416,11 +429,6 @@ void CombatBehaviorAcquireItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1410d0650
 namespace ns_CombatBehaviorAcquireFurniture_SaveGame {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -947,12 +955,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -1315,12 +1317,6 @@ extern "C" uint32_t CombatBehaviorAcquire_lambda_8f0b60fd_operator_call(void** s
 
 // @f4 0x1410d24e0
 namespace ns_CombatBehaviorAcquire_lambda_bfa4880d_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1394,13 +1390,6 @@ bool CombatBehaviorAcquire_lambda_4e82dc08_helper_func_cdecl(void* entry)
 
 // @f4 0x1410d26e0
 namespace ns_CombatBehaviorAcquire_lambda_b1b0eda0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1421,13 +1410,6 @@ bool CombatBehaviorAcquire_lambda_b1b0eda0_operator_call(void* context, ManagedO
 
 // @f4 0x1410d2730
 namespace ns_CombatBehaviorAcquire_lambda_b1b0eda0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1448,13 +1430,6 @@ bool CombatBehaviorAcquire_lambda_b1b0eda0_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x1410d27b0
 namespace ns_CombatBehaviorAcquire_lambda_bb0e0f4f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1475,13 +1450,6 @@ bool CombatBehaviorAcquire_lambda_bb0e0f4f_operator_call(void* context, ManagedO
 
 // @f4 0x1410d2800
 namespace ns_CombatBehaviorAcquire_lambda_bb0e0f4f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1502,7 +1470,6 @@ bool CombatBehaviorAcquire_lambda_bb0e0f4f_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x1410d2880
 namespace ns_CombatBehaviorAcquire_lambda_1a534f6c_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatBehaviorAcquire_lambda_1a534f6c_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1618,11 +1585,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1815,13 +1777,6 @@ unsigned int Expr::CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_
 
 // @f4 0x1410d2e80
 namespace ns_CombatBehaviorMemberFunc_operator_cast_CombatAcquireObject_CombatAcquireObject {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -2485,23 +2440,6 @@ FloatPairHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorUseTurret
 
 // @f4 0x1410d3a90
 namespace ns_OpEquals_Apply_CombatBehaviorContextAcquireObject {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -2603,11 +2541,6 @@ unsigned ArrayPartitionRecursive(BSTArray<ObjectData, BSTArrayHeapAllocator>& ar
 
 // @f4 0x1410d3c50
 namespace ns_ArrayQuickSortRecursive_CombatBehaviorFindObject {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_CombatBehaviorFindObject(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_CombatBehaviorFindObject(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -3065,16 +2998,6 @@ namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorRepeat_float {
 // CombatBehaviorTree_CreateObject_CombatBehaviorRepeat_float: creates a CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat, float> from the
 // small-block pool holding the given float argument.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -3454,11 +3377,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(Entr
 
 // @f4 0x1410d46f0
 namespace ns_BGSInventoryList_ForEach_lambda_8f0b60fd {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3580,11 +3498,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x1410d47d0
 namespace ns_BGSInventoryList_ForEach_ActorUtils_ArmorRatingVisitor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -3840,13 +3753,6 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 
 // @f4 0x1410d4dc0
 namespace ns_QuickSort_CombatBehaviorFindObject {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_CombatBehaviorFindObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatBehaviorFindObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -3917,10 +3823,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatAcquireSearchDebugData;
@@ -4274,12 +4176,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 
 // @f4 0x1410d5350
 namespace ns_CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextAcquireObject {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -4445,7 +4341,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410d5540
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4503,7 +4398,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410d55d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5039,13 +4933,7 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class CombatBehaviorContextBase {};
 template <class T, class B> class CombatBehaviorStaticBlackboardBase {};
-template <class B> class CombatStaticBlackboard
-{
-public:
-    CombatStaticBlackboard();
-};
 template <class T> class CombatBehaviorContext : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T, CombatBehaviorContextBase> >
 {
 };
@@ -5326,11 +5214,6 @@ CombatBehaviorFindObject::ObjectData::ObjectData()
 
 // @f4 0x1410d5db0
 namespace ns_BSScrapArray_dtor_BSTTuple {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5357,11 +5240,6 @@ void AllocatorArray::BSScrapArray_dtor_BSTTuple()
 
 // @f4 0x1410d5de0
 namespace ns_BSTArray_dtor_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5533,18 +5411,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextAcquireObject(void* object) {
@@ -5581,18 +5447,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextAcquireObject {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(void* object);
@@ -7502,10 +7356,6 @@ namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Des
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -8880,10 +8730,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_GetType()
 // @f4 0x1410d8770
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextAcquireObject {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -9410,13 +9256,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame 
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorFollowPath_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -9430,13 +9269,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame(Context*
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void AITimer_SaveGame(char* data, Arg* arg);
 
@@ -9641,12 +9473,6 @@ void BSTArrayInternal_SwapItems_CombatBehaviorFindObject_ObjectData_104_Swap(voi
 
 // @f4 0x1410d9450
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireFurniture_Update(void* object);
 
@@ -9665,12 +9491,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFur
 
 // @f4 0x1410d9460
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireItem_Update(void* object);
 
@@ -9689,12 +9509,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireIte
 
 // @f4 0x1410d9470
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorFindObject_Update(void* object);
 
@@ -9713,12 +9527,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject
 
 // @f4 0x1410d9480
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorFollowPath_Update(void* object);
 
@@ -9737,12 +9545,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath
 
 // @f4 0x1410d9490
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorUseTurret_Update(void* object);
 
@@ -9970,10 +9772,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorAcquire(
 namespace ns_init_AcquireObjectTimerKey {
 extern char str_AcquireObjectTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject AcquireObjectTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -10162,17 +9960,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire()
 
 // @f4 0x142beb790
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorAcquire {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
+#include "shared/Factory.h"
 
 // @f4 0x140f3b140
 namespace ns_MovementMessageActorCollision_ctor {
@@ -46,7 +48,6 @@ Object* MovementMessageActorCollision_ctor(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140f3b180
 namespace ns_MovementMessageActorCollision_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char MovementMessageActorCollision_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
 
@@ -348,10 +349,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMes
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActorCollision {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActorCollision;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActorCollision;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];

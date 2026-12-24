@@ -19,6 +19,8 @@
 #include "NiTransform.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x14280ddc0
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
@@ -991,13 +993,6 @@ private:
     uint8_t unknown0c0[0xd0];
 };
 
-// src: PDB 1.10.155 (a stand-in base carrying the iterator destructor)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 // src: PDB 1.10.155 (class template, member, the constructors, the comparison, the dereference and the increment)
 template <class TIteratorValue>
 class BSTArrayIterator : public BSTIteratorBase
@@ -1145,10 +1140,6 @@ public:
     operator T*() const { return m_pObject; }
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
     explicit BSTArrayIterator(T* p) : current(p) {}
@@ -1931,13 +1922,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -2079,13 +2063,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

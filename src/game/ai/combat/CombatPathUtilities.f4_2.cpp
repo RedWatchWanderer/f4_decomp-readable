@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <float.h>
+#include "shared/BSTTuple3.h"
 
 // @f4 0x1411f8180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -50,11 +51,6 @@ public:
       size = 0;
     }
   }
-};
-template <class A, class B, class C> struct BSTTuple3 {
-  A first;
-  B second;
-  C third;
 };
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);

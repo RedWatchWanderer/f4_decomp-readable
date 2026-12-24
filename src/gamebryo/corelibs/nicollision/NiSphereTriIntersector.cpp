@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphereTriIntersector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141c02740
 namespace ns_NiSphereTriIntersector_ctor {
@@ -38,12 +39,6 @@ public:
     NiPoint3 m_kEdge0;
     NiPoint3 m_kEdge1;
     NiTrigon() : m_kOrigin(NiPoint3_ZERO), m_kEdge0(NiPoint3_ZERO), m_kEdge1(NiPoint3_ZERO) {}
-};
-
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiSphereBV : public NiBoundingVolume

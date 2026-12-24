@@ -7,6 +7,11 @@
 #include "NiTransform.h"
 #include "IMovementInterface.h"
 #include <DirectXMath.h>
+#include "shared/BSStream.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/FactoryCreator.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14254b2c0
 namespace ns_MovementPathManagerAgentAvoidBox_dtor {
@@ -982,16 +987,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_c
 extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentAvoidBox;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1353,13 +1348,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingLockData_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingLockData(FactoryManager* manager, const BSFixedString& name);
 
@@ -1417,10 +1405,6 @@ namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_De
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy(void*, MovementAgent* product)
@@ -1584,13 +1568,6 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& key)
 
 // @f4 0x14254d320
 namespace ns_BSTPathingFactoryManager_Read_BSPathingLockData {
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
-
 struct PathingObj {
     void (**vtbl)(void);
     volatile long refCount;

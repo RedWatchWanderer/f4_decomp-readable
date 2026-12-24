@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <new>
 #include <cstdint>
+#include "shared/PapyrusVariable.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413a5640
 namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call {
@@ -193,18 +195,6 @@ void ProfileSource::GameScript_mem_Alias_StopObjectProfiling(unsigned int a_stac
 
 // @f4 0x1413a5840
 namespace ns_GameScript_BindBGSBaseAliasTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -776,23 +766,6 @@ void* BSScript_NativeFunction0_BGSBaseAlias_void_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1413a6150
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();

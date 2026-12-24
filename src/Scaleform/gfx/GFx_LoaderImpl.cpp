@@ -4,15 +4,11 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14212a1a0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -28,11 +24,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destina
 namespace ns_Scaleform_Ptr_Scaleform_File_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -45,11 +36,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacemen
 // @f4 0x14212a2f0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot* slot, void* replacement)
 {
@@ -64,11 +50,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -81,11 +62,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* 
 // @f4 0x14212a3b0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl {
 void Scaleform_GFx_Resource_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* replacement)
 {

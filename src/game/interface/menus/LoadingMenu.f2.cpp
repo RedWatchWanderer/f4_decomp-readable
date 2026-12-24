@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/XMMATRIX.h"
 
 // @f4 0x141297940
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
@@ -116,9 +117,6 @@ void XMScalarSinCos(float *pSin, float *pCos, float Value);
 
 extern const __m128 DirectX_g_XMNegateX;
 extern const __m128 DirectX_g_XMIdentityR2;
-struct XMMATRIX {
-  __m128 r[4];
-};
 static inline XMMATRIX XMMatrixRotationZ(float Angle) {
   float fSinAngle, fCosAngle;
   DirectX::XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);

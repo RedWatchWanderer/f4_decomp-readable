@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140164c40
 namespace ns_TESRaceForm_lambda_3917b636_operator_call {
@@ -26,13 +28,6 @@ bool TESRaceForm_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x140164c90
 namespace ns_TESRaceForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -239,13 +234,6 @@ bool TESRaceForm_lambda_c3fb9ffe_helper_func_cdecl(void** handle)
 
 // @f4 0x140165060
 namespace ns_TESRaceForm_lambda_e98fecad_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -266,13 +254,6 @@ bool TESRaceForm_lambda_e98fecad_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1401650b0
 namespace ns_TESRaceForm_lambda_e98fecad_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -300,10 +281,6 @@ extern char BaseFormComponent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

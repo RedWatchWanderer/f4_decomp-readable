@@ -5,6 +5,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSTOptional.h"
 
 // @f4 0x140a76600
 namespace ns_HUDPerkVaultBoy_dtor {
@@ -36,7 +38,6 @@ public:
 };
 template<class T>class BSTValueEventSource {unsigned char storage[16];public:virtual ~BSTValueEventSource();};
 struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject {unsigned char storage[72];public:virtual ~BSGFxDisplayObject();};
 class BSGFxShaderFXTarget:public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char storage[88];public:virtual ~BSGFxShaderFXTarget();};
 class HUDComponentBase:public BSGFxShaderFXTarget {unsigned char storage[72];public:virtual ~HUDComponentBase();};
 class HUDPerkVaultBoy:public HUDComponentBase {
@@ -1061,23 +1062,6 @@ public:
     ~BSFixedString();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

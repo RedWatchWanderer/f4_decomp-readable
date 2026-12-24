@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1401b3400
 namespace ns_BGSLocalizedStringDL_GetText {
@@ -150,8 +151,6 @@ public:
     char cData[0x38];
 };
 }
-
-struct NoOpPreviousValueFunctor {};
 
 struct StringFileEntry {
     BSFixedString kKey;

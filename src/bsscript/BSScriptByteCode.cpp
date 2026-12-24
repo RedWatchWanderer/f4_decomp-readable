@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <algorithm>
 #include <intrin.h>
+#include "shared/TwoPointers.h"
 
 // @f4 0x142788cb0
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
@@ -806,11 +807,6 @@ uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMember
 
 // @f4 0x14278a040
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode(TwoPointers* ptr)
 {
     ptr->first = nullptr;

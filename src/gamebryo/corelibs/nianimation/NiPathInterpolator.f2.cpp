@@ -6,6 +6,7 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "shared/Vector3.h"
 
 // @f4 0x141c216e0
 namespace ns_NiPathInterpolator_IsEqual {
@@ -530,13 +531,6 @@ void NiPathInterpolator::GetLoc(float fTime, unsigned int& uiI1, unsigned int& u
 
 // @f4 0x141c23300
 namespace ns_NiPathInterpolator_PathSpeed {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct SampleStorage
 {
     void* owner;

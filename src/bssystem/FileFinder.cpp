@@ -9,6 +9,7 @@
 #include <new>
 #include <stdlib.h>
 #include <io.h>
+#include "shared/ListNode.h"
 
 // @f4 0x141b4ec90
 namespace ns_FileFinder_ctor {
@@ -518,11 +519,6 @@ RecordArray* BSTArray_char_BSTArrayHeapAllocator_ctor_FileFinder(RecordArray* se
 
 // @f4 0x141b4fda0
 namespace ns_BSSimpleList_char_dtor_FileFinder {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);

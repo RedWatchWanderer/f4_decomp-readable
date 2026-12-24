@@ -12,6 +12,14 @@
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "shared/HashMap.h"
+#include "shared/MapEntry.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141c91bd0
 namespace ns_SettingHandlerMap_InstallSettingHandler {
@@ -654,21 +662,6 @@ bool Map::BSTScatterTableKernel_GetAt_Setting(Node* buckets, uint32_t hash, cons
 
 // @f4 0x141c925a0
 namespace ns_BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -709,19 +702,6 @@ void BSTScatterTableBase_KillTable_Setting_BSTScatterTableHeapAllocator(PoolOwne
 
 // @f4 0x141c92660
 namespace ns_BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_Setting_BSTScatterTableHeapAllocator(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -797,14 +777,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunct
 
 // @f4 0x141c927d0
 namespace ns_BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -823,7 +795,6 @@ void BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableKernel(ScatterTable* t
 
 // @f4 0x141c929c0
 namespace ns_BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator {
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -837,14 +808,6 @@ inline void GameHeapFree(void* memory)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
-
-// Hash map bucket: key, value, then the chain link (null when the bucket is free).
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;   // 0x08
-    MapEntry* next;   // 0x10
-};
 
 // Hash map with its bucket block on the game heap.
 struct HashMap
@@ -966,12 +929,6 @@ void BSTScatterTableHeapAllocator_Deallocate_Setting_BSTScatterTableDefaultKVSto
 
 // @f4 0x141c92c00
 namespace ns_BSTScatterTableKernel_GetAt_Setting_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1270,15 +1227,6 @@ uintptr_t BSTScatterTableKernel_Remove_Setting(void* self, void* a, void* b, voi
 
 // @f4 0x141c92fb0
 namespace ns_BSTScatterTableBase_RemoveImpl_Setting {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Setting_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1293,13 +1241,6 @@ bool BSTScatterTableBase_RemoveImpl_Setting(HashMap* a_map, void** a_key)
 
 // @f4 0x141c93010
 namespace ns_BSTScatterTableKernel_SetAt_Setting_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1350,15 +1291,6 @@ bool BSTScatterTableKernel_SetAt_Setting_BSTScatterTableHeapAllocator(ScatterTab
 
 // @f4 0x141c93160
 namespace ns_BSTScatterTableBase_SetAtImpl_Setting_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(HashMap* map);

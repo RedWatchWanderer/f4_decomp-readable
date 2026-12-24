@@ -15,6 +15,9 @@
 #include "BSTEventSink.h"
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x1416a6b70
 namespace ns_AnimationFileManagerSingleton_LoadSavedIdle {
@@ -2126,13 +2129,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -2184,10 +2180,6 @@ struct LoadingIdleAnimData
     char cData[0x28];
 };
 
-// src: PC_PDB_2019 (BSTScatterTable building blocks)
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2198,10 +2190,6 @@ struct BSTScatterTableEntry
     Key key;
     Value value;
     BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits

@@ -9,6 +9,20 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstring>
+#include "shared/Collector.h"
+#include "shared/CombatInventoryItemMagicT.h"
+#include "shared/ConstructedObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryManager.h"
+#include "shared/FactoryRegistry.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/ObjectRegistration.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/Registrant.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x141059010
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -1257,13 +1271,6 @@ bool CombatMagicCaster_lambda_4879b27b_operator_call(unsigned int* apValue, void
 
 // @f4 0x14105a310
 namespace ns_CombatMagicCaster_lambda_0af18164_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1284,13 +1291,6 @@ bool CombatMagicCaster_lambda_0af18164_operator_call(void* context, ManagedObjec
 
 // @f4 0x14105a360
 namespace ns_CombatMagicCaster_lambda_0af18164_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1342,11 +1342,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1368,13 +1363,6 @@ bool CombatMagicCaster_lambda_27fd5510_operator_call(void* context, Entry** item
 
 // @f4 0x14105a4a0
 namespace ns_CombatMagicCaster_lambda_27fd5510_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1445,11 +1433,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3240,21 +3223,6 @@ bool BSTScatterTableKernel_GetAt_CombatMagicCaster(HashTable* table, HashEntry* 
 
 // @f4 0x14105cf10
 namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3321,19 +3289,6 @@ void CombatObjectT_Load_CombatInventoryItemMagic(void* apThis, RefCounted** apOu
 
 // @f4 0x14105d010
 namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -3409,14 +3364,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_N
 
 // @f4 0x14105d180
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4045,20 +3992,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterArmor();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4094,20 +4027,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4145,20 +4064,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterChameleon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4195,20 +4100,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterCloak();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4244,20 +4135,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterDisarm();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4357,20 +4234,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterLight();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4406,20 +4269,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterOffensive();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4457,20 +4306,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterParalyze();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4506,20 +4341,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterReanimate();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4557,20 +4378,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterRestore();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4606,20 +4413,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterScript();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4657,20 +4450,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterStagger();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4706,20 +4485,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterSummon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4757,20 +4522,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4806,20 +4557,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterWard();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4857,20 +4594,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterArmor();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -4906,20 +4629,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -4957,20 +4666,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterChameleon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5001,27 +4696,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x14105ea50
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterCloak();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5053,27 +4733,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x14105eb10
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterDisarm();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5105,27 +4770,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x14105ebd0
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5157,27 +4807,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x14105ec90
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterLight();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5209,27 +4844,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14105ed50
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterOffensive();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5261,27 +4881,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14105ee10
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterParalyze();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5313,27 +4918,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14105eed0
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterReanimate();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5365,27 +4955,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14105ef90
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterRestore();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5417,27 +4992,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x14105f050
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterScript();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5475,20 +5035,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterStagger();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5524,20 +5070,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterSummon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5575,20 +5107,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5625,20 +5143,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterWard();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5674,20 +5178,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterArmor();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5775,20 +5265,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterChameleon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5824,20 +5300,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterCloak();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5875,20 +5337,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterDisarm();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -5924,20 +5372,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -5975,20 +5409,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterLight();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6024,20 +5444,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterOffensive();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6075,20 +5481,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterParalyze();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6124,20 +5516,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterReanimate();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6259,20 +5637,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterScript();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6393,20 +5757,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterSummon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6442,20 +5792,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6493,20 +5829,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagic
 extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterWard();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6537,27 +5859,12 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
     return object;
 }
 
-
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x141060010
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterArmor();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6594,20 +5901,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6704,20 +5997,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterCloak();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6753,20 +6032,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterDisarm();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6804,20 +6069,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -6853,20 +6104,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterLight();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -6965,20 +6202,6 @@ const void** AutoRegisterCombatObject_CombatInventoryItemStaffCasterOffensive(co
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -7100,20 +6323,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -7149,20 +6358,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -7200,20 +6395,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -7249,20 +6430,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -7343,20 +6510,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicC
 extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
 extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -7390,7 +6543,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 
 // @f4 0x141060c10
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterArmor_ctor {
-
 struct Manager {
     char field_0000[0x3018];
     void* table;
@@ -7399,10 +6551,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterArmor_CombatObjectBase;
@@ -7443,7 +6591,6 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterArmor_ctor(Registrant* obj
 
 // @f4 0x141060d00
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor {
-
 struct Manager {
     char field_0000[0x3018];
     void* table;
@@ -7452,10 +6599,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterBoundItem_CombatObjectBase;
@@ -7496,7 +6639,6 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor(Registrant*
 
 // @f4 0x141060df0
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor {
-
 struct Manager {
     char field_0000[0x3018];
     void* table;
@@ -7505,10 +6647,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterChameleon_CombatObjectBase;
@@ -7549,7 +6687,6 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor(Registrant*
 
 // @f4 0x141060ee0
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterCloak_ctor {
-
 struct Manager {
     char field_0000[0x3018];
     void* table;
@@ -7558,10 +6695,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterCloak_CombatObjectBase;
@@ -7602,7 +6735,6 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterCloak_ctor(Registrant* obj
 
 // @f4 0x141060fd0
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterDisarm_ctor {
-
 struct Manager {
     char field_0000[0x3018];
     void* table;
@@ -7611,10 +6743,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterDisarm_CombatObjectBase;
@@ -7665,10 +6793,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterInvisibility_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
 extern unsigned int CombatMagicCasterInvisibility_GetClassType_uiclassType;
@@ -7714,10 +6838,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase;
@@ -7767,10 +6887,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterOffensive_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterOffensive_vftable;
 extern unsigned int CombatMagicCasterOffensive_GetClassType_uiclassType;
@@ -7816,10 +6932,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterParalyze_CombatObjectBase;
@@ -7869,10 +6981,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterReanimate_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
 extern unsigned int CombatMagicCasterReanimate_GetClassType_uiclassType;
@@ -7918,10 +7026,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterRestore_CombatObjectBase;
@@ -7971,10 +7075,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterScript_vftable;
 extern unsigned int CombatMagicCasterScript_GetClassType_uiclassType;
@@ -8020,10 +7120,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterStagger_CombatObjectBase;
@@ -8073,10 +7169,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterSummon_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterSummon_vftable;
 extern unsigned int CombatMagicCasterSummon_GetClassType_uiclassType;
@@ -8124,10 +7216,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable;
 extern unsigned int CombatMagicCasterTargetEffect_GetClassType_uiclassType;
@@ -8173,10 +7261,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMagicCasterWard_CombatObjectBase;
@@ -8915,10 +7999,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCaster
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore[];
 extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterRestore[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -9537,10 +8617,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCaste
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak[];
 extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterCloak[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -9788,10 +8864,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCaste
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
 extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -10411,10 +9483,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCaste
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem[];
 extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemScroll[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -10815,11 +9883,6 @@ class CombatMagicCasterOffensive;
 
 template <class Product, class Base>
 struct BSTDerivedCreator
-{
-};
-
-template <class Item, class Caster>
-class CombatInventoryItemMagicT
 {
 };
 
@@ -12006,10 +11069,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCaster
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
 extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -12975,10 +12034,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterLight_CombatObjectBase {
 extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase[];
 extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterLight_CombatObjectBase[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -13293,10 +12348,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterScript_CombatObjectBase {
 extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase[];
 extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterScript[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -13332,11 +12383,6 @@ class CombatMagicCasterStagger;
 
 template <class Product, class Base>
 struct BSTDerivedCreator
-{
-};
-
-template <class Item, class Caster>
-class CombatInventoryItemMagicT
 {
 };
 
@@ -13382,7 +12428,6 @@ public:
 
     AutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterStagger(const uint32_t& key);
 };
-
 
 typedef AutoRegisterCreator<CombatMagicCasterStagger, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> >
     StaggerCasterCreator;
@@ -13471,10 +12516,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterTargetEffect_CombatObject
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase[];
 extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterTargetEffect[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -13666,12 +12707,6 @@ class CombatMagicCasterChameleon;
 
 template <class Derived, class Base>
 struct BSTDerivedCreator
-{
-};
-
-// Combat inventory item that uses a magic caster of the given kind.
-template <class Item, class Caster>
-class CombatInventoryItemMagicT
 {
 };
 
@@ -14005,12 +13040,6 @@ class CombatMagicCasterParalyze;
 
 template <class Derived, class Base>
 struct BSTDerivedCreator
-{
-};
-
-// Combat inventory item that uses a magic caster of the given kind.
-template <class Item, class Caster>
-class CombatInventoryItemMagicT
 {
 };
 
@@ -17867,12 +16896,6 @@ template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterAr
 
 // @f4 0x1410653c0
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_TESForm {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatInventoryItemMagic_ctor_TESForm(ConstructedObject* object);
 

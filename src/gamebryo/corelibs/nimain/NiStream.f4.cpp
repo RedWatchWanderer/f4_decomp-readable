@@ -11,6 +11,11 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "shared/BSStreamHeader.h"
+#include "shared/NiTLargeArray.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/NiTMapItem.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141bb92f0
 namespace ns_NiStream_InsertObject {
@@ -133,11 +138,6 @@ public:
     T* getPtr() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 // src: PDB 1.10.155 (the class template, its members and method parameter names; template parameter names ours)
@@ -556,38 +556,7 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 }
 
 template <class T>
-class NiTNewInterface
-{
-};
-
-template <class T>
 class NiTMallocInterface
-{
-};
-
-template <class T, class TAlloc>
-class NiTLargeArray
-{
-public:
-    virtual ~NiTLargeArray();
-
-    void SetSize(unsigned int uiSize);
-    void SetAt(unsigned int uiIndex, const T& element);
-
-    unsigned int GetSize() const { return m_uiSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T* GetBase() const { return m_pBase; }
-
-protected:
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
-
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
 {
 };
 
@@ -619,17 +588,6 @@ public:
 class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
-
-// Export information written after the NIF header (NiStream::SaveHeader writes the four strings).
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[64];
-    char acExtraInfo[196];  // not identified yet
-};
 
 class NiStream
 {
@@ -822,18 +780,12 @@ public:
 	T* m_pObject;
 };
 
-template <class T>
-class NiTNewInterface
-{
-};
-
 template <class T, class TAlloc>
 class NiTLargeArray
 {
 public:
 	virtual ~NiTLargeArray();
 	void SetAt(unsigned int uiIndex, const T& element);
-
 
 	T* m_pBase;
 	unsigned int m_uiMaxSize;
@@ -1160,12 +1112,6 @@ public:
     virtual void LoadBinary(NiStream& arStream);   // slot 27
 };
 
-// src: PC_PDB_2019 (NiTNewInterface<T>)
-template <class T>
-class NiTNewInterface
-{
-};
-
 // src: PC_PDB_2019 (gamebryo NiTLargeArray: vftable, m_pBase, m_uiMaxSize, m_uiSize, m_uiESize, m_uiGrowBy)
 template <class T, class TAlloc>
 class NiTLargeArray
@@ -1241,16 +1187,6 @@ public:
 };
 
 typedef NiObject* (*CreateFunction)();
-
-// src: PC_PDB_2019 (gamebryo NiTMapItem / NiTStringPointerMap: the hash and key compare are virtual)
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;   // 0x00
-    TKEY m_key;             // 0x08
-    TVAL m_val;             // 0x10
-};
 
 template <class TVAL>
 class NiTStringPointerMap
@@ -1445,16 +1381,6 @@ public:
     }
 
     uint64_t m_uiAbsoluteCurrentPos;
-};
-
-// src: Gamebryo 2.6 source (NiTMapBase.h, NiTMapBase.inl GetAt); hashing and key compare are virtual here (vtable slots 1, 2)
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
 };
 
 template <class TKEY, class TVAL>
@@ -1988,38 +1914,7 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
 }
 
 template <class T>
-class NiTNewInterface
-{
-};
-
-template <class T>
 class NiTMallocInterface
-{
-};
-
-template <class T, class TAlloc>
-class NiTLargeArray
-{
-public:
-    virtual ~NiTLargeArray();
-
-    void SetSize(unsigned int uiSize);
-    void SetAt(unsigned int uiIndex, const T& element);
-
-    unsigned int GetSize() const { return m_uiSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T* GetBase() const { return m_pBase; }
-
-protected:
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
-
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
 {
 };
 
@@ -2051,17 +1946,6 @@ public:
 class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
-
-// Export information written after the NIF header (NiStream::SaveHeader writes the four strings).
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[64];
-    char acExtraInfo[196];  // not identified yet
-};
 
 class NiStream
 {

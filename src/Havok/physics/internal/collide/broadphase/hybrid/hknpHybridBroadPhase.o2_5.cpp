@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x14178b7c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -69,7 +72,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDetector;
@@ -191,11 +193,6 @@ public:
 	{
 	public:
 	};
-};
-class hknpBroadPhase
-{
-public:
-	virtual ~hknpBroadPhase();
 };
 class hknpHybridBroadPhase : public hknpBroadPhase
 {
@@ -1460,10 +1457,8 @@ void hknpHybridBroadPhase::queryAabbNmp(hknpBroadPhase::AabbQuery const & query,
 namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {

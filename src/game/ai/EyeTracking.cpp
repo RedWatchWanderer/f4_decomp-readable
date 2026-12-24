@@ -15,6 +15,7 @@
 #include <emmintrin.h>
 #include <cstdint>
 #include "BSTArray.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1409be340
 namespace ns_GetEyeWorldSpaceTransforms {
@@ -629,11 +630,6 @@ extern "C" uint32_t HandleMap;
 extern "C" uint8_t EyesTracking;
 extern "C" volatile long EyeTrackingLock_2;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t id, void** value)
 {

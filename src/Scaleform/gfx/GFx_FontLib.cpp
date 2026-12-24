@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1422e7d30
 namespace ns_Scaleform_HashSetBase_Add_HashNode_AllocatorGH {
@@ -705,11 +706,6 @@ HashsetCachedNodeEntry<StringStringNoCaseNode, StringStringNoCaseNode::NodeHashF
 // @f4 0x1422e84c0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib {
 void Scaleform_GFx_Resource_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_FontLib(ObjectSlot* destination, ObjectSlot* source)
 {

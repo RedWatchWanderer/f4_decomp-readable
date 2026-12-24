@@ -8,6 +8,9 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include <cstddef>
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141f5f4e0
 namespace ns_hkMultipleVertexBuffer_ctor_hkVertexFormat {
@@ -531,19 +534,10 @@ void hkMultipleVertexBuffer::setElementIntArray(const hkMeshVertexBuffer::Locked
 namespace ns_hkMultipleVertexBuffer_unlock {
 typedef uint64_t code_t(...);
 
-
 void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t a1,int a2,int64_t *a3);
 void hkMultipleVertexBuffer_unlockVertexBuffers(int64_t a1);
 void hkMeshVertexBufferUtil_convert_LockedVertices(uint64_t *a1,uint64_t *a2,uint32_t a3);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 static inline void HkRemoveReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -572,7 +566,6 @@ void hkMultipleVertexBuffer_unlock(int64_t a1)
   int64_t l5;
   int64_t l6;
   uint8_t *pb7;
-
 
   uint8_t s28 [32];
 
@@ -2317,12 +2310,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkMultipleVertexBuffer_dtor(self);
     if (flags & 1) {
@@ -2697,11 +2684,6 @@ namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -2733,11 +2715,6 @@ HashSlot* hkArrayBase_hkMultipleVertexBuffer_LockedElement_reserve(HashTable* ta
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

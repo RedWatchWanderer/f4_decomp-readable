@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b31b20
 namespace ns_BSPCGamepadDeviceHandler_ctor {
@@ -409,7 +410,6 @@ CombatInventoryItem* CombatInventoryItem::BSPCGamepadDevice_ctor()
 
 // @f4 0x141b31fd0
 namespace ns_BSPCGamepadDeviceDelegate_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSPCGamepadDeviceDelegate_vftable[];
 void BSGamepadDevice_ctor(DispatchObject* self);
 

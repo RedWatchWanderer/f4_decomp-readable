@@ -7,6 +7,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x1425c3190
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
@@ -954,10 +955,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

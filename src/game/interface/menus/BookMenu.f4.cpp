@@ -13,6 +13,9 @@
 #include <float.h>
 #include <new>
 #include "Setting.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x141257720
 namespace ns_BookMenu_ctor {
@@ -136,18 +139,6 @@ void SendHUDMessage_PushHudMode(const HUDModeType& mode);
 // Whether the HUD's book prompt shows.  src: reasoned
 extern bool ImageSpaceEffectFullScreenBlur_bDisable;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -1666,10 +1657,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class BookMenu : public IMenu {

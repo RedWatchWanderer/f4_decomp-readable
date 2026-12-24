@@ -8,6 +8,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <atomic>
 #include <stdint.h>
+#include "shared/MessageObject.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x1412e8940
 namespace ns_GameScript_Internal_BroadcastEventManager_ctor {
@@ -1536,16 +1538,6 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 
 // @f4 0x1412ea180
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;

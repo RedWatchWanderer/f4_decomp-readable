@@ -25,6 +25,12 @@
 #include "NiRefObject.h"
 #include <new>
 #include <functional>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140c23490
 namespace ns_PipboyMapData_ctor {
@@ -385,24 +391,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-// One slot of a scatter table: the key, the value and the next slot of its chain
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -422,7 +410,6 @@ public:
 
     template <class V>
     bool GetValue(const key_type& kKey, V& rValue) const { return GetValueImpl(kKey, rValue); }
-
 
 protected:
     const entry_type* FindImpl(const key_type& kKey, unsigned int uiHash) const
@@ -2275,10 +2262,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // One slot of a scatter table: the key, the value and the next slot of its chain
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -2297,21 +2280,11 @@ struct BSTScatterTableEntry
     }
 };
 
-// A set keeps the key only
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key, class Storage>
 struct BSTScatterTableEntry<Key, Key, Storage> : BSTSetKeyValuePolicy
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2982,10 +2955,6 @@ protected:
     static void UpdateInitState(char* apManager, unsigned int* apFence) throw();
 };
 
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class Pol>
 class BSStringT
 {
@@ -3163,7 +3132,6 @@ inline PipboyPrimitiveValue<bool>* PipboyObject::GetMember<PipboyPrimitiveValue<
     MemberMap.GetAt(aName, pValue);
     return static_cast<PipboyPrimitiveValue<bool>*>(pValue);
 }
-
 
 extern BSFixedString PipboyMapData_QuestMarkerSharedFlagSC;     // "isShared" member key
 extern BSFixedString PipboyMapData_MarkerNameKeySC;     // "text" member key
@@ -3363,12 +3331,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -3854,12 +3816,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdlib.h>
+#include "shared/BSIMusicTrack.h"
+#include "shared/IFormFactory.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x1404bb220
 namespace ns_BGSMusicType_DoUpdate {
@@ -756,11 +760,6 @@ private:
 
 void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
 
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-};
-
 class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack {};
 
 enum FormType { kMusicTrackForm = 0x78 };
@@ -971,26 +970,7 @@ bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(SearchArray* arra
 
 // @f4 0x1404bbff0
 namespace ns_ConcreteFormFactory_BGSMusicType_113_ctor {
-class TESForm;
 class BGSMusicType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1071,26 +1051,7 @@ BSIMusicType::BSIMusicType()
 
 // @f4 0x1404bc0d0
 namespace ns_ConcreteFormFactory_BGSMusicType_113_dtor {
-class TESForm;
 class BGSMusicType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1166,16 +1127,6 @@ namespace ns_ConcreteFormFactory_BGSMusicType_113_scalar_deleting_dtor {
 // ConcreteFormFactory_BGSMusicType_113_scalar_deleting_dtor: ConcreteFormFactory<BGSMusicType, 0x71>, virtual function slot 0 (the deleting
 // destructor). Unregisters the factory for form type 0x71, runs the factory base teardown, then
 // returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

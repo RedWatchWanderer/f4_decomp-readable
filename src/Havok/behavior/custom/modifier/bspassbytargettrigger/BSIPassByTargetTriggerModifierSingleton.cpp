@@ -3,10 +3,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x1417398d0
 namespace ns_BSIPassByTargetTriggerModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSIPassByTargetTriggerModifierSingleton_vftable[];
 
 DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* self)

@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "Setting.h"
+#include "shared/BSShader.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1428185f0
 namespace ns_BSImagespaceShaderLensFlare_ctor {
@@ -133,12 +136,6 @@ public:
     char effectState[0xa8];
 };
 
-class BSShader {
-public:
-    virtual ~BSShader();
-    char shaderState[0x110];
-};
-
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     char imagespaceState[0x78];
@@ -173,10 +170,6 @@ public:
     operator T*() const { return pObject; }
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 template <class T>
 struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
@@ -292,14 +285,6 @@ class NiPoint2 {
 public:
     float x;
     float y;
-};
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // src: RTTI (NiRefObject)

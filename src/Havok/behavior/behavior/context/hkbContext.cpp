@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x141720420
 namespace ns_hkbContext_ctor {
@@ -782,17 +783,6 @@ extern "C" TargetStruct* hkbSharedEventQueue_QueueEntry_ctor_hkbContext_2(Target
 
 // @f4 0x141720a60
 namespace ns_hkRefPtr_hkbPhysicsInterface_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbPhysicsInterface_dtor(SharedObject** slot)
@@ -869,17 +859,6 @@ void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext(RefPtr* self, RefPt
 
 // @f4 0x141720b60
 namespace ns_hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2 {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbPhysicsInterface_operator_assign_hkbContext_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {

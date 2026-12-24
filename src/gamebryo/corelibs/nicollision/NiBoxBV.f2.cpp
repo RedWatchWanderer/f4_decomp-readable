@@ -6,15 +6,10 @@
 #include <math.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "shared/Vector3.h"
 
 // @f4 0x141be2b10
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 // A box with a center, three unit axes and the half extent along each axis.
 struct OrientedBox {
     Vector3 center;   // 00

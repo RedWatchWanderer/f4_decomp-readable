@@ -6,6 +6,18 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140714c10
 namespace ns_BGSProcedureWander_lambda_3763db3e_ctor {
@@ -62,12 +74,6 @@ unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const 
 
 // @f4 0x140714c80
 namespace ns_BGSProcedureWander_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -86,11 +92,6 @@ namespace ns_BGSProcedureWander_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -423,9 +424,6 @@ public:
     void Assign( const char* text );
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
-
 struct ProcedureFactoryTable; // src: reasoned
 
 extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
@@ -519,17 +517,6 @@ namespace ns_BGSProcedureWanderExecState_ctor {
 class IAIWorldLocation;
 class PathingRequest;
 struct BSTSmartPointerIntrusiveRefCount {};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
 
 struct AITimeStamp
 {
@@ -898,13 +885,6 @@ public:
     // src: reasoned name (slot 23, the type name saved before the location)
     virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
@@ -1506,12 +1486,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x140716250
 namespace ns_BGSProcedureWander_lambda_b374c971_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1526,12 +1500,6 @@ bool BGSProcedureWander_lambda_b374c971_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x1407162d0
 namespace ns_BGSProcedureWander_lambda_661e83b7_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1546,13 +1514,6 @@ bool BGSProcedureWander_lambda_661e83b7_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x140716380
 namespace ns_BGSProcedureWander_lambda_22ff365c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1573,13 +1534,6 @@ bool BGSProcedureWander_lambda_22ff365c_operator_call(void* context, ManagedObje
 
 // @f4 0x1407163d0
 namespace ns_BGSProcedureWander_lambda_22ff365c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1677,11 +1631,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1985,10 +1934,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObject* object, uint32_t flags)
 {
@@ -2017,10 +1962,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObject* object, uint32_t flags)
@@ -2073,10 +2014,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWanderExecState(PolymorphicObject* object, uint32_t flags)
@@ -2223,10 +2160,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureWander_IProcedure_Destroy(void*, IProcedure* product)
@@ -3090,19 +3023,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureWander()
 
 // @f4 0x142bbc530
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWander {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

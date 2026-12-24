@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140e8fe80
 namespace ns_BGSPlayerMusicChanger_lambda_3917b636_operator_call {
@@ -23,13 +25,6 @@ bool BGSPlayerMusicChanger_lambda_3917b636_operator_call(unsigned int* apValue, 
 
 // @f4 0x140e8fed0
 namespace ns_BGSPlayerMusicChanger_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -249,12 +244,6 @@ extern "C" void BGSPlayerMusicChanger_LoadGame(Cls* self, void* arg)
 
 // @f4 0x140e90270
 namespace ns_BGSPlayerMusicChanger_lambda_60cd2542_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -314,13 +303,6 @@ bool BGSPlayerMusicChanger_lambda_03c74f57_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e903f0
 namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -341,13 +323,6 @@ bool BGSPlayerMusicChanger_lambda_ae169a77_operator_call(void* context, ManagedO
 
 // @f4 0x140e90440
 namespace ns_BGSPlayerMusicChanger_lambda_ae169a77_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

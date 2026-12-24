@@ -3,6 +3,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417e8790
 namespace ns_Writer_MemberWriteFlags_ctor {
@@ -205,13 +207,6 @@ public:
     static void operator delete(void* p, size_t nbytes) { hkMemoryRouter::getInstance().heap().blockFree(p, (int)nbytes); }
 
     hkDataObjectImpl* m_impl;   // 00
-};
-
-// src: Havok (hkDataObject_Handle)
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 // src: Havok (hkArray<T>, reduced)
@@ -442,14 +437,6 @@ class hkDataClassImpl : public hkDataRefCounted
 		virtual void getMemberInfo(int i, hkDataClass_MemberInfo& info) const = 0;
 		virtual int getMemberIndexByName(const char* name) const = 0;
 		virtual void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>& infos) const = 0;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h (the members used)
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
 };
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (getHandle, its first virtual function)
@@ -1290,13 +1277,6 @@ class hkDataWorld : public hkReferencedObject
 		virtual hkDataClassImpl* findClass(const char* name) const = 0;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
-
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
@@ -1560,11 +1540,6 @@ class hkOArchive : public hkReferencedObject
 
 		void* m_writer;
 		hkBool m_byteSwap;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h and hkStringMap.h (the members used)
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>
@@ -1914,13 +1889,6 @@ class hkDataClassImpl : public hkDataRefCounted
 		virtual void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>& infos) const = 0;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
-
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
@@ -2239,11 +2207,6 @@ class hkOArchive : public hkReferencedObject
 
 		void* m_writer;
 		hkBool m_byteSwap;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h and hkStringMap.h (the members used)
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>
@@ -2723,13 +2686,6 @@ class hkDataWorld : public hkReferencedObject
 		virtual hkDataClassImpl* findClass(const char* name) const = 0;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
-
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
@@ -2992,11 +2948,6 @@ class hkOArchive : public hkReferencedObject
 
 		void* m_writer;
 		hkBool m_byteSwap;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h and hkStringMap.h (the members used)
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>
@@ -3536,11 +3487,6 @@ class hkOArchive : public hkReferencedObject
 		hkBool m_byteSwap;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h and hkStringMap.h (the members used)
-struct hkStringMapOperations
-{
-};
-
 // src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h (the members used)
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap
@@ -3691,14 +3637,6 @@ namespace ns_Writer_writeObjectReference {
 
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
-
-// Private stand-ins until include/ has the classes (layouts from the PDB; the SDK's headers, trimmed to the members used).
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (the members used)
 class hkDataRefCounted

@@ -12,6 +12,21 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DispatchView.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member38_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14015b170
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -31,13 +46,6 @@ bool TESLeveledList_lambda_3917b636_operator_call(const uint32_t& key, void* con
 
 // @f4 0x14015b1c0
 namespace ns_TESLeveledList_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -129,11 +137,6 @@ struct Arg1
 	unsigned char u6;
 	char pad07[0x1];
 	Member8_Arg1 k8;
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -362,11 +365,6 @@ struct Arg1
 struct Member18_Object
 {
 	char data[0x18];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -815,12 +813,6 @@ namespace BSCRC32
 
 class TESGlobal;
 
-
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -834,12 +826,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1501,13 +1487,6 @@ bool TESLeveledList_lambda_f93723b7_operator_call(const uint32_t& key, void* con
 
 // @f4 0x14015dd70
 namespace ns_TESLeveledList_lambda_17daca21_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1528,13 +1507,6 @@ bool TESLeveledList_lambda_17daca21_operator_call(void* context, ManagedObject* 
 
 // @f4 0x14015ddc0
 namespace ns_TESLeveledList_lambda_17daca21_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1666,11 +1638,6 @@ public:
     const T& operator[](unsigned index) const {
         return static_cast<const T*>(this->data)[index];
     }
-};
-
-template<class L, class R>
-struct ArrayEqualFunctor {
-    bool operator()(const L& left, const R& right) const { return left == right; }
 };
 
 template<class T, class F, class A, class B>
@@ -2104,11 +2071,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2144,19 +2106,6 @@ void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*d
 
 // @f4 0x14015e780
 namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESLeveledList(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -2232,14 +2181,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpP
 
 // @f4 0x14015e8f0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESLeveledList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2537,11 +2478,6 @@ struct Arg1
 	Member8_Arg1 k8;
 };
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned int u0;
@@ -2591,11 +2527,6 @@ void UcharArrayScrap::BSScrapArray_unsigned_char_dtor()
 
 // @f4 0x14015edf0
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2995,12 +2926,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESLeveledList(void*, void* block)
 
 // @f4 0x14015f3e0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGlobal_TESLeveledList_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3032,13 +2957,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeve
 // @f4 0x14015f440
 namespace ns_BSTScatterTableBase_GetAtImpl_TESLeveledList {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -3147,7 +3065,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLeveledList_Hash(void* unused, cons
 
 // @f4 0x14015f5e0
 namespace ns_BSTArray_InitialReserve_TESLeveledList {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -3571,22 +3488,6 @@ void Array::BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator(uint
 
 // @f4 0x14015f990
 namespace ns_BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLeveledList(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3625,15 +3526,6 @@ bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_BSTScatterTableHeapAll
 
 // @f4 0x14015fae0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESLeveledList_TESGlobal_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESLeveledList_TESGlobal_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESLeveledList(HashMap* map);

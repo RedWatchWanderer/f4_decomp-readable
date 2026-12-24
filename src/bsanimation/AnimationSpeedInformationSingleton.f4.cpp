@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdlib.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x14164bd40
 namespace ns_AnimationSpeedInformationHelperSingleton_AddSpeedInformationForSubgraph {
@@ -15,12 +19,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct, member)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 
 // src: PC_PDB_2019 0x141b10930, 0x141b10bf0, 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). A private
 // stand-in: the kit's BSReadWriteLock header is flag-only and does not declare these members.
@@ -62,11 +60,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&aKey), 0);
         return uiHash;
     }
-};
-
-// src: PDB 1.10.155 (struct BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry: its members)
@@ -377,11 +370,6 @@ namespace ns_AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForS
 
 class AnimationSpeedInformation;
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -420,23 +408,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64&)kKey, 0);
         return uiHash;
     }
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>

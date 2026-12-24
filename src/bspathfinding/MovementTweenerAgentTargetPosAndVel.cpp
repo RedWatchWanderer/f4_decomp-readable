@@ -9,6 +9,12 @@
 #include <locale>
 #include <new>
 #include <intrin.h>
+#include "shared/FactoryBase.h"
+#include "shared/FixedString.h"
+#include "shared/IMovementQueryTweenerState.h"
+#include "shared/IMovementSetCorrectionData.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14254f480
 namespace ns_MovementTweenerAgentTargetPosAndVel_ctor {
@@ -29,21 +35,6 @@ class MovementAgent {
 public:
     virtual ~MovementAgent();
     char unk08[0x10];
-};
-
-class IMovementTweenerAgent {
-public:
-    virtual ~IMovementTweenerAgent();
-};
-
-class IMovementSetCorrectionData {
-public:
-    virtual ~IMovementSetCorrectionData();
-};
-
-class IMovementQueryTweenerState {
-public:
-    virtual ~IMovementQueryTweenerState();
 };
 
 class MovementTweenerAgent : public MovementAgent, public IMovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState {
@@ -470,18 +461,6 @@ protected:
     void* pMovementAgentData;
 };
 
-class IMovementSetCorrectionData
-{
-public:
-    virtual ~IMovementSetCorrectionData();
-};
-
-class IMovementQueryTweenerState
-{
-public:
-    virtual ~IMovementQueryTweenerState();
-};
-
 class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent,
                                             public IMovementSetCorrectionData,
                                             public IMovementQueryTweenerState
@@ -841,10 +820,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentTargetPosAndVel {
 extern const void* const AutoRegisterFactory_vftable_MovementTweenerAgentTargetPosAndVel[];
 extern const void* const AutoRegisterCreator_vftable_MovementTweenerAgentTargetPosAndVel[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -931,11 +906,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementTweenerAgentTargetPos
 // BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> and AutoRegisterMovementAgentCreator<MovementTweenerAgentTargetPosAndVel>
 extern void* AutoRegisterFactory_vftable_MovementTweenerAgentTargetPosAndVel;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementTweenerAgentTargetPosAndVel;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
 
 // Auto-registering movement-agent creator: only the vtable pointer is touched here.
 struct AutoRegisterMovementAgentCreator {
@@ -1155,10 +1125,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel(void*, MovementAgent* product)

@@ -8,6 +8,9 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x1409c4330
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
@@ -518,17 +521,6 @@ namespace
 namespace ns_NonMorphFaceManagement_lambda_74b4fbc4_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -547,13 +539,6 @@ bool NonMorphFaceManagement_lambda_74b4fbc4_operator_call(const RegistryKey* key
 
 // @f4 0x1409c4f60
 namespace ns_NonMorphFaceManagement_lambda_9d90c14a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -574,13 +559,6 @@ bool NonMorphFaceManagement_lambda_9d90c14a_operator_call(void* context, Managed
 
 // @f4 0x1409c4fb0
 namespace ns_NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

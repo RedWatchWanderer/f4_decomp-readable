@@ -8,6 +8,10 @@
 #include "BSScrapArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x14030a220
 namespace ns_DoorLock_lambda_3763db3e_ctor {
@@ -80,13 +84,6 @@ bool DoorLock_lambda_3917b636_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x14030a2e0
 namespace ns_DoorLock_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -596,13 +593,6 @@ bool DoorLock_lambda_54bd2da8_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x14030b2d0
 namespace ns_DoorLock_lambda_05e82cbb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -623,13 +613,6 @@ bool DoorLock_lambda_05e82cbb_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x14030b320
 namespace ns_DoorLock_lambda_05e82cbb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1103,11 +1086,6 @@ void TESKeyPtrArrayScrap::BSScrapArray_TESKey_dtor()
 
 // @f4 0x14030b8d0
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1134,11 +1112,6 @@ void AllocatorArray::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14030b900
 namespace ns_GatherKeysFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1424,17 +1397,6 @@ void init_bhkConvert_vHk2BSScaleSC_DoorLock()
 
 // @f4 0x142b63a00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DoorLock {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x1428d65d0
 namespace ns_ImageSpaceEffectHUDGlass_KillSDM {
@@ -1034,12 +1035,6 @@ void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, void* apGeometry, void*
 
 // @f4 0x1428d77c0
 namespace ns_ImageSpaceEffectHUDGlass_lambda_25963de8_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

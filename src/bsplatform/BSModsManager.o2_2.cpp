@@ -12,6 +12,7 @@
 #include <new>
 #include <type_traits>
 #include <xutility>
+#include "shared/CallbackBase.h"
 
 // @f4 0x14257e010
 #pragma push_macro("_VARIADIC_MAX")
@@ -3441,14 +3442,6 @@ extern "C" {
     void MemoryManager_UpdateInitState(void* mgr, int* state);
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
-
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {

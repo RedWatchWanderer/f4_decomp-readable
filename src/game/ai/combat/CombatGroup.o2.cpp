@@ -9,6 +9,12 @@
 #include <atomic>
 #include "NiRefObject.h"
 #include <string.h>
+#include "shared/HashMap.h"
+#include "shared/KeyObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
 
 // @f4 0x14103b530
 namespace ns_CombatBlackboardMember_DestroyObject_Actor {
@@ -1071,21 +1077,6 @@ void Array::BSTArray_CombatTarget_BSTArrayHeapAllocator_SetAllocSize(uint32_t co
 
 // @f4 0x14103c6f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -1140,16 +1131,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_Com
 
 // @f4 0x14103c880
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSPointerHandle_Actor(HashMap* map);
@@ -1848,10 +1829,6 @@ extern "C" uint32_t init_CombatEventT_CombatGroupMergedEvent_uiEventID()
 namespace ns_init_CombatGroupMemberKilledSetKey {
 extern char str_CombatGroupMemberKilledSet;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatGroupMemberKilledSetKey;
 extern char CombatBlackboardKey_vftable_Actor;
 extern __declspec(thread) int etMemContextS;
@@ -2049,17 +2026,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatGroup()
 
 // @f4 0x142bea450
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatGroup {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

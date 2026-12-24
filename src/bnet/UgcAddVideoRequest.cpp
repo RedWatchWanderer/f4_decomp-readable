@@ -3,6 +3,7 @@
 #include <vector>
 #include <new>
 #include <memory>
+#include "shared/Input.h"
 
 // @f4 0x142628ef0
 namespace ns_bnet_UgcAddVideoRequest_ctor {
@@ -77,12 +78,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x1426290c0
 namespace ns_bnet_UgcAddVideoRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

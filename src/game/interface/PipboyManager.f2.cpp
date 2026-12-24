@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <float.h>
 #include "Setting.h"
+#include "shared/BSTPointDefaultOps.h"
 
 // @f4 0x140c20210
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -451,7 +452,6 @@ void PipboyManager_SetInputGraphVariables(StickInput *input) {
 
 // @f4 0x140c21580
 namespace ns_PipboyManager_SmoothInput {
-template <class T> class BSTPointDefaultOps {};
 template <class T, class Ops = BSTPointDefaultOps<T> >
 struct BSTPoint2 {
     T x, y;

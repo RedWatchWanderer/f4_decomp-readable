@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "shared/CheckResult.h"
+#include "shared/MemberFnPtr.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x14220b8e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10 {
@@ -2032,16 +2035,6 @@ struct LocalVM {
     bool ExceptionThrown;
 };
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
-};
-
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12;
 
 struct UnboxResult {
@@ -2790,7 +2783,6 @@ void ThunkFunc0<Instances::fl_events::AppLifecycleEvent, 1, SPtr<Instances::fl_e
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_events {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 struct ASString;
@@ -3444,16 +3436,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3;
@@ -5974,7 +5956,6 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 16, SPtr<Instances::fl_even
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_events {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 struct ASString;
@@ -7065,16 +7046,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28;
@@ -12235,11 +12206,6 @@ AS3Value::~AS3Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -12701,16 +12667,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4;
@@ -13917,16 +13873,6 @@ struct LocalVM {
     bool ExceptionThrown;
 };
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
-};
-
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long;
 
 struct UnboxResult {
@@ -14800,16 +14746,6 @@ struct LocalVM {
     bool ExceptionThrown;
 };
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
-};
-
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong;
 
 struct UnboxResult {
@@ -15402,16 +15338,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11;
@@ -17299,16 +17225,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong;

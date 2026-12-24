@@ -10,6 +10,16 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <windows.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141898ab0
 namespace ns_hkbStateMachine_collectBindables {
@@ -141,14 +151,6 @@ void hkbStateMachine::activate(const hkbContext &context) {
 namespace ns_hkbStateMachine_handleEvent {
 class hkbNode;
 class hkbContext;
-class hkbEventPayload;
-
-// src: PC_PDB_2019 (hkbEventBase: event id and payload)
-class hkbEventBase {
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-};
 
 // src: PC_PDB_2019 (hkbEvent, 0x18 bytes)
 class hkbEvent : public hkbEventBase {
@@ -1569,16 +1571,13 @@ void hkbStateMachine_StateInfo_onUpdate(Container* container, void* arg2, float 
 namespace ns_hkbStateMachine_StateInfo_onEnter {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 
-
 template<class T0> class hkQueue;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkClass;
 class hkCriticalSection;
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkaBoneAttachment;
-class hkaRaycastInterface;
 class hkbAnimationBindingSet;
 struct hkbAttachmentInstance;
 class hkbAttachmentManager;
@@ -1622,7 +1621,6 @@ class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbReferencedGeneratorSyncInfo;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
@@ -2160,17 +2158,6 @@ struct hkbSyncVariableSetup
     bool m_hasEnableChanged;   // 0x44
     unsigned char pad_0045[0xb];
 };
-// Havok/animation/animation/ik/footplacement/hkafootplacementiksolver.h:20  (size 0x8)
-class hkaRaycastInterface
-{
-public:
-    virtual ~hkaRaycastInterface();   // the vptr at 0 (declared only)
-};
-// havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h:29  (size 0x8)
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
-};
 // havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h:24  (size 0x18)
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
 {
@@ -2183,13 +2170,6 @@ public:
     hkArray<hkbAttachmentInstance *,hkContainerHeapAllocator> m_attachments;   // 0x0
     hkRefPtr<hkbPhysicsInterface> m_physicsInterface;   // 0x10
     hkCriticalSection* m_criticalSection;   // 0x18
-};
-// Havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h:15  (size 0x8)
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;   // 0x0
-    unsigned int m_current;   // 0x4
 };
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h:25  (size 0x70)
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -2395,16 +2375,13 @@ void hkbStateMachine::StateInfo::onEnter(const hkbContext& context, hkbStateMach
 namespace ns_hkbStateMachine_StateInfo_onExit {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 
-
 template<class T0> class hkQueue;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 class hkClass;
 class hkCriticalSection;
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkaBoneAttachment;
-class hkaRaycastInterface;
 class hkbAnimationBindingSet;
 struct hkbAttachmentInstance;
 class hkbAttachmentManager;
@@ -2448,7 +2425,6 @@ class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbReferencedGeneratorSyncInfo;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
@@ -2986,17 +2962,6 @@ struct hkbSyncVariableSetup
     bool m_hasEnableChanged;   // 0x44
     unsigned char pad_0045[0xb];
 };
-// Havok/animation/animation/ik/footplacement/hkafootplacementiksolver.h:20  (size 0x8)
-class hkaRaycastInterface
-{
-public:
-    virtual ~hkaRaycastInterface();   // the vptr at 0 (declared only)
-};
-// havok/source/behavior/utilities/physics/interface/hkbspatialqueryinterface.h:29  (size 0x8)
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
-};
 // havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h:24  (size 0x18)
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
 {
@@ -3009,13 +2974,6 @@ public:
     hkArray<hkbAttachmentInstance *,hkContainerHeapAllocator> m_attachments;   // 0x0
     hkRefPtr<hkbPhysicsInterface> m_physicsInterface;   // 0x10
     hkCriticalSection* m_criticalSection;   // 0x18
-};
-// Havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h:15  (size 0x8)
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;   // 0x0
-    unsigned int m_current;   // 0x4
 };
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h:25  (size 0x70)
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -5361,12 +5319,6 @@ class hkbGenerator : public hkbNode
     hkInt8 m_pad[4];
 };
 
-class hkbVariableValue
-{
-public:
-    int m_value;
-};
-
 class hkbVariableValueSet : public hkReferencedObject
 {
 public:
@@ -7221,27 +7173,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -7259,27 +7190,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -7296,27 +7206,6 @@ namespace ns_hkbStateMachine_TransitionInfoArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uint64_t index)
 {
@@ -7448,27 +7337,6 @@ namespace ns_hkbStateMachine_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbStateMachine_operator_delete(GameObject* object, uint64_t index)
 {
@@ -7805,12 +7673,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbStateMachine_StateInfo_dtor(self);
     if (flags & 1) {
@@ -7840,12 +7702,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbStateMachine_TransitionInfoArray_dtor(self);
     if (flags & 1) {
@@ -7873,12 +7729,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -8618,15 +8468,6 @@ struct Object3
 };
 
 extern "C" void hkArrayUtil_reserveMore(void*, Object*, int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkAddReference(void* p)
 {

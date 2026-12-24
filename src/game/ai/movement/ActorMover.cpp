@@ -15,6 +15,15 @@
 #include <stdlib.h>
 #include <atomic>
 #include <windows.h>
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/Factory.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140f1ebd0
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -41,13 +50,6 @@ bool ActorMover_lambda_3917b636_operator_call(const uint32_t* id, ActorMover_lam
 
 // @f4 0x140f1ec20
 namespace ns_ActorMover_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1828,12 +1830,6 @@ int ActorMover_lambda_406d4f93_operator_call(Target** slot)
 
 // @f4 0x140f22cd0
 namespace ns_ActorMover_lambda_d42345d7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1946,13 +1942,6 @@ bool ActorMover_lambda_d7ad0377_operator_call(void *aHandle, AnimationDBEntry **
 
 // @f4 0x140f22ea0
 namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1973,7 +1962,6 @@ bool ActorMover_lambda_d7ad0377_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140f22f40
 namespace ns_ActorMover_lambda_a9ee9c3b_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* entry)
@@ -2009,11 +1997,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2439,10 +2422,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters {
 extern const uint8_t AutoRegisterFactory_vftable_MovementParameters;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParameters;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -2484,10 +2463,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(Factory*
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed {
 extern const uint8_t AutoRegisterFactory_vftable_MovementParametersFixed;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParametersFixed;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -3390,23 +3365,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 class IMovementParameters;
 
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IMovementParameters;
 
@@ -3867,17 +3825,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorMover()
 
 // @f4 0x142be4d60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

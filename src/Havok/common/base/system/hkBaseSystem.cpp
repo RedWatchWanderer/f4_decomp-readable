@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141893950
 namespace ns_hkBaseSystem_init {
@@ -463,12 +465,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -493,12 +489,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkSingletonInitNode_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

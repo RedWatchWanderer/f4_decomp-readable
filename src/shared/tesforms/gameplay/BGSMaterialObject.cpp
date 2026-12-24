@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/RefBase.h"
 
 // @f4 0x1404b16a0
 namespace ns_BGSMaterialObject_ctor {
@@ -584,19 +585,6 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(BufferArray
 
 // @f4 0x1404b25a0
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x142111000
 namespace ns_BSScaleformManager_ProcessEvent {
@@ -138,10 +140,6 @@ namespace ns_BSScaleformManager_ParseFontConfig {
 
 // Reads the font configuration: font libraries to load, font name mappings
 // with their style, and the characters allowed in names.
-
-class DynamicMemoryManagementPol
-{
-};
 
 template <class T, int N, class Pol>
 class BSStringT
@@ -682,10 +680,6 @@ public:
     ~BSFixedStringWCS();
 
     const char* data;
-};
-
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
 };
 
 // src: PC_PDB_2019

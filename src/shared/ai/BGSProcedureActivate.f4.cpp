@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406c3e30
 namespace ns_BGSProcedureActivateExecState_RecycleChildren {
@@ -729,11 +731,6 @@ class TESBoundObject;
 extern float fAIActivateReach_uValue_str;
 extern float fAIActivateHeight_uValue_str;
 
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
-};
-
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {
 public:
   char pad8[0x28];
@@ -854,12 +851,6 @@ public:
     BGSPackageDataList& rPackageData;
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 class BGSProcessContext
 {
 public:
@@ -878,12 +869,6 @@ class AITargetContext
 public:
     Actor& rActor;
     TESQuest* pQuest;
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 class IAIWorldLocationHandle
@@ -1310,13 +1295,6 @@ namespace AttachReference
 {
     struct Event;
 }
-
-// src: PC_PDB_2019 (IProcedureTreeExecState; its virtual functions are not needed here)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 // src: PC_PDB_2019 0x140435e80 (TESObjectREFR_Events::UnregisterForFurniture, a name not bound to its address yet)
 void TESObjectREFR_Events_UnregisterForFurniture(BSTEventSink<TESFurnitureEvent>* apSink);

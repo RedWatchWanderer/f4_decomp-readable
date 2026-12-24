@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "shared/HandlePolicy.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413a9630
 namespace ns_BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call {
@@ -144,18 +148,6 @@ BGSLocation* GetLocation(BSScript::IVirtualMachine*, unsigned int, BGSLocAlias* 
 
 // @f4 0x1413a97a0
 namespace ns_GameScript_BindBGSLocAliasTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -726,23 +718,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocAlias(void* apArg1, in
 
 // @f4 0x1413aa140
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocAlias_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -784,23 +759,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413aa220
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocAlias {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -853,26 +811,6 @@ void* BSScript_TypeTraits_BGSLocation_CreateVarFromValue_BGSBGSLocAliasBindings(
 
 // @f4 0x1413aa320
 namespace ns_BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);

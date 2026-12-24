@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141bc9af0
 namespace ns_NiTriBasedGeom_CopyMembers {
@@ -73,7 +74,6 @@ void NiTriBasedGeom_IsEqual(void)
 
 // @f4 0x141bc9b50
 namespace ns_NiTriBasedGeom_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiTriBasedGeom_vftable[];
 void NiGeometry_dtor(DispatchObject* self);
 

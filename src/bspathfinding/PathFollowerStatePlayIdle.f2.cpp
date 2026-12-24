@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/IPathFollowerState.h"
 
 // @f4 0x142567c00
 namespace ns_PathFollowerStatePlayIdle_Init_NiPoint3 {
@@ -104,11 +105,6 @@ struct PathFollowerStateUpdateData {
   void *pPath;
   IMovementState *pState;
   IMovementInterfaceProvider *pContext;
-};
-
-class IPathFollowerState {
-public:
-  virtual ~IPathFollowerState();
 };
 
 class PathFollowerStatePlayIdle : public IPathFollowerState {

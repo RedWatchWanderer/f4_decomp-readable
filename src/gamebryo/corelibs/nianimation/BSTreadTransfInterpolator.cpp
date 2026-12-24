@@ -6,6 +6,7 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "shared/Pointer.h"
 
 // @f4 0x141c49c10
 namespace ns_BSTreadTransfInterpolator_LinkObject {
@@ -668,10 +669,6 @@ void CreateNS_BSTreadTransfInterpolator_Create(void)
 
 // @f4 0x141c4a480
 namespace ns_NiPointer_NiFloatData_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* NiPointer_NiFloatData_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/Geometry.h"
 
 // @f4 0x141de9720
 namespace ns_hkcdPlanarGeometry_staticClass {
@@ -51,15 +52,6 @@ namespace ns_getVtablehkcdPlanarGeometry {
 struct hkFinishLoadedObjectFlag
 {
     int m_finishing;
-};
-
-struct Geometry
-{
-    void* vtable;
-    long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
 };
 
 extern "C" {

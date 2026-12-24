@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include <new>
 #include "BSFixedString.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c558f0
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -865,13 +866,6 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
 
 // @f4 0x141c55ff0
 namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

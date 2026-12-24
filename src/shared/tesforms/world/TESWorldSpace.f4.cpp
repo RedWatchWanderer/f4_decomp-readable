@@ -17,6 +17,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include <float.h>
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x140490b10
 namespace ns_TESWorldSpace_CreateDuplicateForm {
@@ -3610,15 +3611,6 @@ namespace ns_atexit_sWorldSpaceFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESWorldSpace;  // src: RTTI
 

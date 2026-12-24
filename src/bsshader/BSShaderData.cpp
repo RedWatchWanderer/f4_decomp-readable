@@ -9,6 +9,9 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "shared/ConstructedObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -2735,15 +2738,6 @@ float ParseColorHelper(const uint8_t* text)
 
 // @f4 0x1427c4e00
 namespace ns_ParseColor {
-// src: RTTI
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
-
 extern NiColor NiColor_WHITE; // white
 extern NiColor NiColor_BLACK; // black
 
@@ -4363,12 +4357,6 @@ int BSShaderData_lambda_7c49c534_helper_func_cdecl()
 
 // @f4 0x1427c9820
 namespace ns_BSShaderData_lambda_dd84045e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4756,12 +4744,6 @@ void* BSTArray_ctor_BSLightingShaderPropertyUShortController(void* array)
 
 // @f4 0x1427c9d80
 namespace ns_BSLightingShaderMaterial_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSLightingShaderMaterialBase_ctor(ConstructedObject* object);
 

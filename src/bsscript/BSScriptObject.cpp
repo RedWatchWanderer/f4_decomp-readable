@@ -11,6 +11,11 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "shared/RefCounted.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/RefStub.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x1426ebfa0
 namespace ns_BSScript_Object_dtor {
@@ -574,11 +579,6 @@ struct Cls {
     void* unk18;
     void* unk20;
     uint32_t unk28;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" Cls* BSScript_Object_ctor(Cls* self, void** src, void* r8, uint32_t r9)
@@ -1374,10 +1374,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -1392,12 +1388,6 @@ struct ScriptArrayCallbackImpl_c4dfd8b8 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_c4dfd8b813eb5a6fb55e5f83560882ce>, BSTThreadScrapSTLAllocator<void>,
@@ -1436,10 +1426,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -1454,12 +1440,6 @@ struct ScriptArrayCallbackImpl_c4dfd8b8 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_c4dfd8b813eb5a6fb55e5f83560882ce>, BSTThreadScrapSTLAllocator<void>,
@@ -1478,12 +1458,6 @@ namespace ns_BSTSmartPointer_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_dto
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BSScript_Stack_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
@@ -1572,15 +1546,6 @@ void std_Func_class_dtor_bool_Object(OwnerBlock239D* self)
 
 // @f4 0x1426ee540
 namespace ns_std_function_bool_cdecl_BSScript_Object_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;

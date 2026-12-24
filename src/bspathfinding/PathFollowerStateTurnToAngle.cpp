@@ -14,6 +14,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x142569f40
 namespace ns_PathFollowerStateTurnToAngle_ctor {
@@ -70,7 +71,6 @@ PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle() throw()
 
 // @f4 0x142569fb0
 namespace ns_PathFollowerStateTurnToAngle_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char PathFollowerStateTurnToAngle_vftable[];
 void IPathFollowerState_dtor(DispatchObject* self);
 

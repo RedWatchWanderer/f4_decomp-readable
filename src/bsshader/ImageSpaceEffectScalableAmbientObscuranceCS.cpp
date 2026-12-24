@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14286b020
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ctor {
@@ -391,11 +392,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiCollisionObject;
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 
 class NiCamera : public NiAVObject {
 public:

@@ -13,6 +13,13 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include <xmmintrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Sorter.h"
 
 // @f4 0x140f24c70
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -29,13 +36,6 @@ bool MovementAvoidanceManager_lambda_3917b636_operator_call(unsigned int* apValu
 
 // @f4 0x140f24cc0
 namespace ns_MovementAvoidanceManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -823,11 +823,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -849,13 +844,6 @@ bool MovementAvoidanceManager_lambda_17be0609_operator_call(void* context, Entry
 
 // @f4 0x140f258c0
 namespace ns_MovementAvoidanceManager_lambda_17be0609_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -944,11 +932,6 @@ uint32_t BSTArray_Add_IMovementAvoidanceManager(AvoidanceStorage* self, const Av
 
 // @f4 0x140f25b90
 namespace ns_ArrayQuickSortRecursive_IMovementAvoidanceManager {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_IMovementAvoidanceManager(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1263,7 +1246,6 @@ void QuickSort_IMovementAvoidanceManager(SortableArray* array, SortContext* cont
 
 // @f4 0x140f26360
 namespace ns_BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_float_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_float_ctor(InitializedOwner* self)
@@ -1373,11 +1355,6 @@ Obj* BSTArray_ctor_IMovementAvoidanceManager(Obj* self)
 
 // @f4 0x140f266c0
 namespace ns_BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceData_float_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1404,11 +1381,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_IMovementAvoidanceManager_AvoidanceDa
 
 // @f4 0x140f266f0
 namespace ns_BSScrapArray_IMovementAvoidanceManager_AvoidanceData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1435,11 +1407,6 @@ void AllocatorArray::BSScrapArray_IMovementAvoidanceManager_AvoidanceData_dtor()
 
 // @f4 0x140f26720
 namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_float {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1466,11 +1433,6 @@ void AllocatorArray::BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_float
 
 // @f4 0x140f26750
 namespace ns_BSTArray_dtor_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2401,17 +2363,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager()
 
 // @f4 0x142be4fc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

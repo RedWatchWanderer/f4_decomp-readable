@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include <ctype.h>
+#include "shared/Member8_Object.h"
 
 // @f4 0x141b6cfb0
 namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB {
@@ -306,11 +307,6 @@ bool Object::BSResource_IEntryDB_ExistsIn(void* key)
 // @f4 0x141b6d340
 namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo {
 class Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 class Object
 {

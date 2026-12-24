@@ -36,6 +36,10 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140e34e60
 namespace ns_AIProcess_MoveToMiddleHigh {
@@ -1222,7 +1226,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 class AIProcess;
 class Actor;
@@ -1480,12 +1483,6 @@ public:
   TESActionData(ACTIONPRIORITY priority, Actor *source, BGSAction *action,
                 TESObjectREFR *target, Data data) throw()
       : BGSActionData(priority, source, action, target, data) {}
-};
-
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
 };
 
 extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
@@ -6224,7 +6221,6 @@ struct ReferenceHandleVisitor {
 struct RemoveInvalidKnowledge {
   RemoveInvalidKnowledge() {}
 };
-struct NoOpPreviousValueFunctor {};
 class BGSStoryEventManager;
 struct AttractionDelayMap {
   char kernel[0x20];
@@ -9782,13 +9778,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.m_pObject != 0;
 }
 
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-struct TESDataHandler {
-  char state[0x100d];
-  bool bClearingData;
-};
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class BGSSaveLoadGame {
@@ -10073,13 +10064,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template

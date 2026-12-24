@@ -17,6 +17,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140e28af0
 namespace ns_AIProcess_VisitProcedureTree {
@@ -1532,13 +1533,6 @@ public:
 
     TESForm* pObject;
     uint8_t unknown008[0x8];
-};
-
-// src: PDB 1.10.155 (member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)

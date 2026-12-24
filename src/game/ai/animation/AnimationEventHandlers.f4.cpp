@@ -18,6 +18,7 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/SyncQueueObj.h"
 
 // @f4 0x140f6b1d0
 namespace ns_WeaponSwingHandler_executeHandler {
@@ -3016,14 +3017,6 @@ public:
 };
 
 class TESObjectREFR;
-
-class SyncQueueObj
-{
-public:
-    virtual ~SyncQueueObj();
-
-    volatile long uiRefCount;   // +08
-};
 
 class RefrInteraction : public SyncQueueObj
 {

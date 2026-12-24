@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include <cmath>
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c5f270
 namespace ns_NiPSysGravityModifier_IsEqual {
@@ -242,10 +243,6 @@ public:
 class NiColorA {
 public:
     float r, g, b, a;
-};
-template <class T, class Owner> class NiTFlags {
-public:
-    T Flags;
 };
 class NiTimeController;
 class NiExtraDataContainer;

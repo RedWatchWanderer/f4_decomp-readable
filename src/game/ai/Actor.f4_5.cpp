@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/NiTFlags.h"
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -424,7 +425,6 @@ public:
     T* pPtr;
 };
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -732,13 +732,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;   // name is a guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,

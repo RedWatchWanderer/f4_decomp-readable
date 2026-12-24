@@ -5,6 +5,8 @@
 #include <new>
 #include <atomic>
 #include <locale>
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x1425540c0
 namespace ns_MovementMessage_dtor {
@@ -893,10 +895,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessageNewPath {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageNewPath;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageNewPath;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -939,10 +937,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessagePathComplete {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathComplete;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathComplete;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -984,10 +978,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, 
 namespace ns_AutoRegisterPathing_ctor_MovementMessagePathFailed {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePathFailed;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePathFailed;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -1746,10 +1736,6 @@ namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy {
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Destroy(void*, MovementMessage* product)
@@ -1766,10 +1752,6 @@ namespace ns_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destr
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_Destroy(void*, MovementMessage* product)
@@ -1786,10 +1768,6 @@ namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Destroy(void*, MovementMessage* product)

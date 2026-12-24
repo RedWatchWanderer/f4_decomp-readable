@@ -8,6 +8,9 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/MovementPlannerUpdateDataSmallDelta.h"
 
 // @f4 0x142502960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -146,12 +149,6 @@ struct BSPathingFaceTarget
     float fAngle;
     float fAngleToleranceCCW;
     float fAngleToleranceCW;
-};
-
-// src: PC_PDB_2019 MovementPlannerUpdateDataSmallDelta
-struct MovementPlannerUpdateDataSmallDelta
-{
-    float fTimeDelta;
 };
 
 // src: PC_PDB_2019 WeightedModifier<T> (a weight and a value)
@@ -371,16 +368,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

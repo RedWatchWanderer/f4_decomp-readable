@@ -7,6 +7,13 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <cstdint>
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
@@ -1043,12 +1050,6 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
 
 // @f4 0x140778a40
 namespace ns_PathingDoor_lambda_2fe95135_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1063,12 +1064,6 @@ bool PathingDoor_lambda_2fe95135_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140778ac0
 namespace ns_PathingDoor_lambda_e5f6539b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1083,13 +1078,6 @@ bool PathingDoor_lambda_e5f6539b_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140778b70
 namespace ns_PathingDoor_lambda_37b7f8fb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1110,13 +1098,6 @@ bool PathingDoor_lambda_37b7f8fb_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140778bc0
 namespace ns_PathingDoor_lambda_37b7f8fb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1339,10 +1320,6 @@ namespace ns_AutoRegisterCreator_ctor_PathingDoor {
 extern const void* const AutoRegisterFactory_vftable_PathingDoor[];
 extern const void* const AutoRegisterCreator_vftable_PathingDoor[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1467,10 +1444,6 @@ extern char IBSTCreator_BSPathingDoor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1499,10 +1472,6 @@ extern char IBSTCreator_BSPathingDoor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* object, uint32_t flags)
@@ -1554,13 +1523,6 @@ BSTDerivedCreator_PathingDoor *BSTDerivedCreator_PathingDoor_BSPathingDoor_scala
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -1620,10 +1582,6 @@ extern char BSPathingDoor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1772,26 +1730,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingDoor {
 // src: PC_PDB_2019 0x140779780
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSPathingDoor;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingDoor;

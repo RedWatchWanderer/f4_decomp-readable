@@ -12,6 +12,12 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <string.h>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x14037eb30
 namespace ns_BGSLocation_InitItemImpl {
@@ -1371,11 +1377,6 @@ template <class T> struct BSTHashMap {
   }
 };
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1483,7 +1484,6 @@ struct SpecialRefMetaData
     unsigned int uiLastSeenTime;
 };
 
-struct NoOpPreviousValueFunctor {};
 struct SpecialRefMetaEntry;
 
 bool BSTScatterTableKernel_SetAt_SpecialRefMetaData_NoOpPreviousValueFunctor(void* pTable, SpecialRefMetaEntry* pEntries, unsigned int uiHash, const unsigned int& arKey, const SpecialRefMetaData& arValue, NoOpPreviousValueFunctor& arFunctor);
@@ -1836,9 +1836,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 
 extern char BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 
-struct BSTSetKeyValuePolicy {
-};
-
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
     bool IsEmpty() const { return !next; }
@@ -2023,9 +2020,6 @@ public:
 
     uint64_t unk00;
     Table table;
-};
-
-struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class K, class V>
@@ -2323,13 +2317,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -2945,15 +2932,6 @@ namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class BGSLocation;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -3358,15 +3336,6 @@ namespace ns_atexit_sLocationFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSLocation;  // src: RTTI
 

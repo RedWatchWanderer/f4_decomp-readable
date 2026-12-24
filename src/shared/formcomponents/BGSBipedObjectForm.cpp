@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140138930
 namespace ns_BGSBipedObjectForm_lambda_3917b636_operator_call {
@@ -24,13 +25,6 @@ bool BGSBipedObjectForm_lambda_3917b636_operator_call(const uint32_t& key, void*
 
 // @f4 0x140138980
 namespace ns_BGSBipedObjectForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -282,13 +276,6 @@ bool BGSBipedObjectForm_lambda_b064ba2f_operator_call(const uint32_t& key, void*
 
 // @f4 0x140138c70
 namespace ns_BGSBipedObjectForm_lambda_a73f1771_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -309,13 +296,6 @@ bool BGSBipedObjectForm_lambda_a73f1771_operator_call(void* context, ManagedObje
 
 // @f4 0x140138cc0
 namespace ns_BGSBipedObjectForm_lambda_a73f1771_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/serialize/hkRelocationInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141934950
 namespace ns_hkRelocationInfo_dtor {
@@ -86,9 +87,6 @@ hkRelocationInfo::~hkRelocationInfo() {
 namespace ns_hkRelocationInfo_addImport {
 // hkRelocationInfo::addImport
 // src: PC_PDB_2019 0x141934a90
-
-struct hkStringMapOperations {
-};
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap {

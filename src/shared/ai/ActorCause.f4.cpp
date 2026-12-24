@@ -5,6 +5,7 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140699d50
 namespace ns_ActorCause_GetActorCauseByID {
@@ -44,13 +45,6 @@ public:
     }
 
     volatile long iLock;
-};
-
-// src: reasoned (empty iterator base with a user-declared destructor)
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)

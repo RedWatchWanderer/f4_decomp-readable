@@ -7,6 +7,13 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NiTMapItem.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x1404902c0
 namespace ns_TESWorldSpace_ctor {
@@ -43,14 +50,6 @@ class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
 };
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -65,9 +64,6 @@ public:
     virtual ~BGSModelMaterialSwap();
     uint8_t pad08[0x38];
 };
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -75,11 +71,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
 };
 // The keyword lookups of a form.  src: PC_PDB_2019 (class name)
 class IKeywordFormBase {
@@ -116,13 +107,6 @@ public:
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
     void* terminal;
-};
-
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
-public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
 };
 
 // A form's texture.  src: PC_PDB_2019 (class name)
@@ -217,14 +201,6 @@ extern uint32_t BSTScatterTableKernel_deadbeef_uint_BGSLocation;
 template <class T>
 class DFALL {
 };
-// One entry of a Gamebryo map.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-template <class TKEY, class TVAL>
-class NiTMapItem {
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
 // Gamebryo's chained hash map.  src: PC_PDB_2019 (class name); layout and constructor src: modding community
 // (CommonLibF4, Gamebryo's NiTMapBase)
 template <class TheAllocator, class TKEY, class TVAL>
@@ -274,9 +250,6 @@ public:
 struct NiPoint2 {
     float x;
     float y;
-};
-// The heap policy of a string.  src: PC_PDB_2019 (class name)
-class DynamicMemoryManagementPol {
 };
 // A string with its own buffer.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 template <class CharT, int MaxLength, class Policy>
@@ -521,10 +494,6 @@ BSTArray<T, Allocator>::~BSTArray()
     BSTArrayBase_dtor(&base);
     BSTArrayHeapAllocator_dtor(&allocator);
 }
-
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>

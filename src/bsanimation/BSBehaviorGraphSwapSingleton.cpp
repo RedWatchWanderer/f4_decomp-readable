@@ -18,6 +18,28 @@
 #include <atomic>
 #include <xmmintrin.h>
 #include <locale.h>
+#include "shared/ArenaPage.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BlockPool.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashNode.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/ObjectArena.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1416f3220
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -1346,10 +1368,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1359,19 +1377,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1527,7 +1532,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-
 // The lambda passed to ForEach (captures the id map by reference): copy every entry into the Havok map.
 struct AddToIdMapFunctor
 {
@@ -1572,12 +1576,6 @@ unsigned int BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call(Object* 
 
 // @f4 0x1416f6d40
 namespace ns_BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1600,13 +1598,6 @@ bool BSBehaviorGraphSwapSingleton_lambda_cfda2a66_operator_call(HandleOwner* own
 
 // @f4 0x1416f6dd0
 namespace ns_BSBehaviorGraphSwapSingleton_lambda_f72d7ad5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1723,13 +1714,6 @@ struct Unknown_Functor {
 
 // BSTArrayBase::BSTArrayBase.  src: f4decomp_symbols.json
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTSmallArray with 32 bytes of local storage.
 struct Unknown_SmallArray {
@@ -1995,10 +1979,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2008,19 +1988,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2176,7 +2143,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-
 // The lambda passed to ForEach (captures the id map by reference): copy every entry into the Havok map.
 struct AddToIdMapFunctor
 {
@@ -2201,19 +2167,6 @@ void BSTScatterTableBase_ForEachImpl_hkbStateMachine(const TargetTable* apTable,
 
 // @f4 0x1416f74b0
 namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -2671,15 +2624,6 @@ struct Object2
     void* m10; // +0x10
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -2946,25 +2890,6 @@ void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* a
 
 // @f4 0x1416f8640
 namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -3777,17 +3702,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x1416f8d30
 namespace ns_hkRefPtr_SubGraphVariableSymbolMap_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_SubGraphVariableSymbolMap_dtor(SharedObject** slot)
@@ -3809,17 +3723,6 @@ void hkRefPtr_SubGraphVariableSymbolMap_dtor(SharedObject** slot)
 
 // @f4 0x1416f8d90
 namespace ns_hkRefPtr_hkbStateMachine_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbStateMachine_dtor(SharedObject** slot)
@@ -4514,15 +4417,6 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -4653,17 +4547,6 @@ void LocalHkRefPtr::hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_operator_assi
 
 // @f4 0x1416f9350
 namespace ns_hkRefPtr_hkbStateMachine_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbStateMachine_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -5615,18 +5498,8 @@ struct Object3
     void* m0; // +0x0
 };
 
-
 void* BSTLocklessQueue_PtrMultiProdCons_Add_hkRefPtr(void*, Object3*);
 Object3* BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -5732,24 +5605,6 @@ ChunkedQueueCursor ChunkedQueue::Begin()
 
 // @f4 0x1416fa120
 namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -6508,17 +6363,7 @@ struct Object3
     unsigned char m800; // +0x800
 };
 
-
 void* BSTObjectArena_RemoveHeadPage_hkRefPtr(Object*, int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -6679,24 +6524,12 @@ void BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>::DestructItems(
 
 // @f4 0x1416fadf0
 namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -6726,12 +6559,6 @@ HashNode* BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2(HashTable* 
 
 // @f4 0x1416fae50
 namespace ns_BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -7235,23 +7062,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7678,23 +7488,6 @@ void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Obje
 
 // @f4 0x1416fbe60
 namespace ns_BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_32 {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -7828,24 +7621,6 @@ uint32_t* ChunkedQueue::AddEntry()
 
 // @f4 0x1416fbff0
 namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -7937,17 +7712,6 @@ void* PoolAlloc(Pool* pool)
 
 // @f4 0x1416fc110
 namespace ns_QueueInternals_ClearItem_Run_hkRefPtr {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void QueueInternals_ClearItem_Run_hkRefPtr(SharedObject** slot)
@@ -8172,24 +7936,6 @@ uint64_t hkArrayBase_int_reserveExactly(uint64_t arg1, uint64_t arg2, uint64_t a
 
 // @f4 0x1416fc440
 namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

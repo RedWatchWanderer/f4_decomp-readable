@@ -12,6 +12,12 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <float.h>
+#include "shared/ArrayCount.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryActorAvoidance.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142543b50
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -464,13 +470,11 @@ public:
   void *pAgentName;
   IMovementState *pMovementState;
 };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent {
 public:
   virtual void PathManagerUpdate(const MovementPathManagerUpdateData &arUpdateData,
                                  MovementPathManagerAgentReturnData &arReturnData) = 0;
 };
-class IMovementQueryActorAvoidance { public: virtual ~IMovementQueryActorAvoidance(); };
 
 class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent,
                                   public IMovementPathManagerAgent, public IMovementQueryActorAvoidance {
@@ -1122,16 +1126,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_ctor {
 extern void* AutoRegisterFactory_vftable_MovementAgentActorAvoider;
 extern void* AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1232,11 +1226,6 @@ RecordArray* BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ctor(RecordArray* sel
 
 // @f4 0x142546120
 namespace ns_BSScrapArray_AvoidActorInfo_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1263,11 +1252,6 @@ void AllocatorArray::BSScrapArray_AvoidActorInfo_dtor()
 
 // @f4 0x142546150
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1854,10 +1838,6 @@ namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, MovementAgent* product)

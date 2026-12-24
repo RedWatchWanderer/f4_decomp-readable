@@ -26,15 +26,19 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
+#include "shared/ActorHandle.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/CallFrame.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Local.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/StringData.h"
 
 // @f4 0x1404ee9c0
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -57,15 +61,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -6255,12 +6250,6 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: BSISoundDescriptor
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
-
 // stand-in: BGSSoundDescriptorForm
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
@@ -6321,12 +6310,6 @@ public:
     uint8_t pad08[0x1a - 0x08];
     uint8_t m_formType;                 // 1a
     uint8_t pad1b[0x20 - 0x1b];
-};
-
-// stand-in: BSISoundDescriptor
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
 };
 
 // stand-in: BGSSoundDescriptorForm
@@ -6671,11 +6654,6 @@ public:
     T& operator[](uint32_t index) { return ((T*)data)[index]; }
 };
 
-// stand-in: ActorHandle
-struct ActorHandle {
-    uint32_t m_handle;                  // 00
-};
-
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject {
 public:
@@ -6880,11 +6858,6 @@ struct ObjectReference
     uint16_t loadState;
     uint32_t changeFlags;
     ReferenceCounter lifetime;
-};
-
-struct ReferenceHandle
-{
-    uint32_t value;
 };
 
 extern ObjectReference* pPlayer_2;
@@ -8192,11 +8165,6 @@ void Script_GetCanFlyHereFunction(void* owner, void* parent, void* source, void*
 
 // @f4 0x1404f8590
 namespace ns_Script_SetResistingArrestFunction {
-struct StringData {
-    uint8_t unk00[26];
-    uint8_t terminator;
-};
-
 void* Actor_GetCrimeTrackingFaction(StringData* string);
 void Actor_SetPlayerResistingArrest(StringData* string, uint8_t flag, void* value);
 
@@ -12789,24 +12757,6 @@ unsigned char Script_GetHeadingAngleFunction(unsigned __int64 auiArg0, unsigned 
 
 // @f4 0x1404fcb30
 namespace ns_Script_IsWeaponMagicOutFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsWeaponMagicOutConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -12950,24 +12900,6 @@ bool Script_IsTorchOutFunction(void* a1, void* a2, Source* source, void* a4, voi
 
 // @f4 0x1404fce20
 namespace ns_Script_IsShieldOutFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsShieldOutConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13018,24 +12950,6 @@ bool Script_IsFacingUpFunction(const ConditionParameters*, const uint8_t*, Objec
 
 // @f4 0x1404fcec0
 namespace ns_Script_IsLeftUpFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsLeftUpConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13053,24 +12967,6 @@ bool Script_IsLeftUpFunction(void* vm, unsigned int stackID, void* object, void*
 
 // @f4 0x1404fcf10
 namespace ns_Script_GetKnockedStateFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetKnockedStateConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13088,24 +12984,6 @@ bool Script_GetKnockedStateFunction(void* vm, unsigned int stackID, void* object
 
 // @f4 0x1404fcf60
 namespace ns_Script_GetKnockStateEnumFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetKnockStateEnumConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13123,24 +13001,6 @@ bool Script_GetKnockStateEnumFunction(void* vm, unsigned int stackID, void* obje
 
 // @f4 0x1404fcfb0
 namespace ns_Script_GetAttackStateFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetAttackStateConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13158,24 +13018,6 @@ bool Script_GetAttackStateFunction(void* vm, unsigned int stackID, void* object,
 
 // @f4 0x1404fd000
 namespace ns_Script_GetWeaponAnimTypeFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetWeaponAnimTypeConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13281,24 +13123,6 @@ char __fastcall Script_GetCurrentAIPackageFunction(const void* apParameters, con
 
 // @f4 0x1404fd140
 namespace ns_Script_IsWaitingFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsWaitingConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13316,24 +13140,6 @@ bool Script_IsWaitingFunction(void* vm, unsigned int stackID, void* object, void
 
 // @f4 0x1404fd190
 namespace ns_Script_IsIdlePlayingFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsIdlePlayingConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13729,24 +13535,6 @@ void Script_GetHealthPercentageFunction(void* owner, void* parent, void* source,
 
 // @f4 0x1404fd840
 namespace ns_Script_GetCurrentAIProcedureFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetCurrentAIProcedureConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13764,24 +13552,6 @@ bool Script_GetCurrentAIProcedureFunction(void* vm, unsigned int stackID, void* 
 
 // @f4 0x1404fd890
 namespace ns_Script_GetTrespassWarningLevelFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetTrespassWarningLevelConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13799,24 +13569,6 @@ bool Script_GetTrespassWarningLevelFunction(void* vm, unsigned int stackID, void
 
 // @f4 0x1404fd8e0
 namespace ns_Script_IsTrespassingFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsTrespassingConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13834,24 +13586,6 @@ bool Script_IsTrespassingFunction(void* vm, unsigned int stackID, void* object, 
 
 // @f4 0x1404fd930
 namespace ns_Script_IsInMyOwnedCellFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_IsInMyOwnedCellConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13888,24 +13622,6 @@ bool Script_IsContinuingPackagePCNearFunction(void* p1, void* p2, void* source, 
 
 // @f4 0x1404fd9d0
 namespace ns_Script_CanHaveFlamesFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_CanHaveFlamesConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -13923,24 +13639,6 @@ bool Script_CanHaveFlamesFunction(void* vm, unsigned int stackID, void* object, 
 
 // @f4 0x1404fda20
 namespace ns_Script_HasFlamesFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_HasFlamesConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -14146,24 +13844,6 @@ bool Cmd_RemoveFlames_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x1404fdc20
 namespace ns_Script_GetOpenStateFunction {
-struct Local
-{
-    void* field_00;
-    void* field_08;
-    void* field_10;
-    void* field_18;
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
-    void* field_40;
-    void* field_48;
-    void* field_50;
-    void* field_58;
-    void* field_60;
-    void* field_68;
-};
-
 void ConditionCheckParams_ctor_TESObjectREFR(Local* self, void* source);
 bool Script_GetOpenStateConditionFunction(Local* self, void* arg1, void* arg2, void* arg3);
 
@@ -15361,11 +15041,6 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: ActorHandle
-struct ActorHandle {
-    uint32_t m_handle;                  // 00
-};
-
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject {
 public:
@@ -16113,30 +15788,9 @@ bool Script_GetTargetHeightFunction(const void* paramInfo,
 
 // @f4 0x1405000f0
 namespace ns_Script_GetDefaultOpenFunction {
-class TESObjectREFR;
 class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
-
-// What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
-struct ConditionCheckParams {
-    TESObjectREFR* subject;  // 00
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    uint32_t unk60;
-    bool unk64;
-
-    ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
-};
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -16502,7 +16156,6 @@ bool Script_GetPersuasionNumberFunction(void* a1, void* a2, void* a3, void* a4, 
 
 // @f4 0x1405006c0
 namespace ns_Script_GetTotalPersuasionNumberFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetTotalPersuasionNumberConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -16516,7 +16169,6 @@ uintptr_t Script_GetTotalPersuasionNumberFunction(void*, void*, const void* inpu
 
 // @f4 0x140500700
 namespace ns_Script_GetVampireFeedFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetVampireFeedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -16530,7 +16182,6 @@ uintptr_t Script_GetVampireFeedFunction(void*, void*, const void* input, void*, 
 
 // @f4 0x140500740
 namespace ns_Script_GetCannibalFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetCannibalConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -16609,7 +16260,6 @@ bool Script_SetGhostFunction(const ScriptParameter* parameters, const char* byte
 
 // @f4 0x140500880
 namespace ns_Script_GetGhostFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetGhostConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -17136,7 +16786,6 @@ bool Cmd_SetUnconscious_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x140501150
 namespace ns_Script_GetUnconsciousFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetUnconsciousConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -17198,7 +16847,6 @@ bool Cmd_SetRestrained_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x140501250
 namespace ns_Script_GetRestrainedFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetRestrainedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -17572,7 +17220,6 @@ bool Script_ForceFleeFunction(void* paramInfo,void* scriptData,TESObjectREFR* ob
 
 // @f4 0x1405013a0
 namespace ns_Script_GetOffersServiceNowFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetOffersServiceConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -17641,7 +17288,6 @@ bool Script_ReleaseWeatherOverride()
 
 // @f4 0x1405014c0
 namespace ns_Script_IsTimePassingFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimePassingConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18576,7 +18222,6 @@ bool EvaluateReferencedObjectCondition(void *, void *, const void *reference,
 
 // @f4 0x140501bf0
 namespace ns_Script_IsTimeSpanSunriseFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanSunriseConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18590,7 +18235,6 @@ uintptr_t Script_IsTimeSpanSunriseFunction(void*, void*, const void* input, void
 
 // @f4 0x140501c30
 namespace ns_Script_IsTimeSpanMorningFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanMorningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18604,7 +18248,6 @@ uintptr_t Script_IsTimeSpanMorningFunction(void*, void*, const void* input, void
 
 // @f4 0x140501c70
 namespace ns_Script_IsTimeSpanAfternoonFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanAfternoonConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18618,7 +18261,6 @@ uintptr_t Script_IsTimeSpanAfternoonFunction(void*, void*, const void* input, vo
 
 // @f4 0x140501cb0
 namespace ns_Script_IsTimeSpanEveningFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanEveningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18632,7 +18274,6 @@ uintptr_t Script_IsTimeSpanEveningFunction(void*, void*, const void* input, void
 
 // @f4 0x140501cf0
 namespace ns_Script_IsTimeSpanSunsetFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanSunsetConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18646,7 +18287,6 @@ uintptr_t Script_IsTimeSpanSunsetFunction(void*, void*, const void* input, void*
 
 // @f4 0x140501d30
 namespace ns_Script_IsTimeSpanNightFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanNightConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18660,7 +18300,6 @@ uintptr_t Script_IsTimeSpanNightFunction(void*, void*, const void* input, void*,
 
 // @f4 0x140501d70
 namespace ns_Script_IsTimeSpanMidnightFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanMidnightConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18674,7 +18313,6 @@ uintptr_t Script_IsTimeSpanMidnightFunction(void*, void*, const void* input, voi
 
 // @f4 0x140501db0
 namespace ns_Script_IsTimeSpanDayAnyFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanDayAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
@@ -18688,7 +18326,6 @@ uintptr_t Script_IsTimeSpanDayAnyFunction(void*, void*, const void* input, void*
 
 // @f4 0x140501df0
 namespace ns_Script_IsTimeSpanNightAnyFunction {
-struct CallFrame { uintptr_t storage[14]; };
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsTimeSpanNightAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 

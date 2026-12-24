@@ -6,15 +6,21 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "shared/BGSNamedPackageData.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Collector.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140713f50
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -29,13 +35,6 @@ bool BGSProcedureWait_lambda_3917b636_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140713fa0
 namespace ns_BGSProcedureWait_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -108,11 +107,6 @@ public:
     float deltaTime;
 };
 
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 class BGSProcedureWaitExecState : public IProcedureTreeExecState {
 public:
     float remainingTime;
@@ -124,16 +118,6 @@ public:
 
     const BGSProcessParams& params;
     IProcedureTreeExecState* execState;
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
-template <class Base> class BGSNamedPackageData : public Base {
-protected:
-    uint64_t nameAndFlags;
 };
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
@@ -150,11 +134,6 @@ private:
 };
 
 void* PackageDataArray_GetAt(void* parameters, unsigned int index, void* packageData);
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 
 class BGSProcedureBase : public IProcedure {
 protected:
@@ -221,9 +200,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -383,11 +359,6 @@ void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer)
 namespace ns_BGSProcedureWaitExecState_LoadGame {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -526,12 +497,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x140714430
 namespace ns_BGSProcedureWait_lambda_13f3f90c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -546,12 +511,6 @@ bool BGSProcedureWait_lambda_13f3f90c_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x1407144b0
 namespace ns_BGSProcedureWait_lambda_b426eaae_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -593,13 +552,6 @@ bool BGSProcedureWait_lambda_0689f71b_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407145d0
 namespace ns_BGSProcedureWait_lambda_c60015e1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -620,13 +572,6 @@ bool BGSProcedureWait_lambda_c60015e1_operator_call(void* context, ManagedObject
 
 // @f4 0x140714620
 namespace ns_BGSProcedureWait_lambda_c60015e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -697,11 +642,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -964,10 +904,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWait(PolymorphicObject* object, uint32_t flags)
 {
@@ -996,10 +932,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWait(PolymorphicObject* object, uint32_t flags)
@@ -1052,10 +984,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_BGSProcedureWait_IProcedure_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1116,10 +1044,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureWait_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureWait_IProcedure_Destroy(void*, IProcedure* product)
@@ -1685,17 +1609,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureWait()
 
 // @f4 0x142bbc3b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureWait {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

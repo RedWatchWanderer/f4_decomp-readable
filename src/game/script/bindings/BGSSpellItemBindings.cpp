@@ -7,14 +7,15 @@
 #include <utility>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefObject.h"
+#include "shared/Sink.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1413e70b0
 namespace ns_BGSSpellItemBindings_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -68,13 +69,6 @@ bool BGSSpellItemBindings_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x1413e7170
 namespace ns_BGSSpellItemBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -438,18 +432,6 @@ bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* ar
 
 // @f4 0x1413e7a70
 namespace ns_GameScript_BindSpellItemTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -648,13 +630,6 @@ bool BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl(void* entry)
 
 // @f4 0x1413e7f00
 namespace ns_BGSSpellItemBindings_lambda_3a917b5a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -675,13 +650,6 @@ bool BGSSpellItemBindings_lambda_3a917b5a_operator_call(void* context, ManagedOb
 
 // @f4 0x1413e7f50
 namespace ns_BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -702,13 +670,6 @@ bool BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x1413e7fd0
 namespace ns_BGSSpellItemBindings_lambda_5170801e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -729,13 +690,6 @@ bool BGSSpellItemBindings_lambda_5170801e_operator_call(void* context, ManagedOb
 
 // @f4 0x1413e8020
 namespace ns_BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -962,12 +916,6 @@ void CastFunctorFactory_Destruct(CastFunctorFactory* factory)
 
 // @f4 0x1413e8640
 namespace ns_GameScript_CastFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x28.  src: reasoned name
 struct Holder {
     char unknown000[0x28];
@@ -2044,17 +1992,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSpellItemBindings()
 
 // @f4 0x142bf9bb0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSpellItemBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1421ffd80
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource {
@@ -3760,16 +3761,6 @@ void Scaleform_GFx_LoadProcess_Execute(Object* apArg1)
 
 // @f4 0x1422038b0
 namespace ns_Scaleform_Render_WrapperImageSource_GetAsImage {
-// Scaleform_Render_WrapperImageSource_GetAsImage: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_Render_WrapperImageSource_GetAsImage(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

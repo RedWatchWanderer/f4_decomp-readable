@@ -6,6 +6,18 @@
 #include "BSTArray.h"
 #include <new>
 #include <stddef.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1406ae3c0
 namespace ns_BGSPackageDataObjectList_lambda_3763db3e_ctor {
@@ -62,12 +74,6 @@ unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, 
 
 // @f4 0x1406ae430
 namespace ns_BGSPackageDataObjectList_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -90,15 +96,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -484,11 +481,6 @@ class TESObjectREFR;
 class TESFile;
 class BGSPackageDataValidationContext;
 
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
 class IPackageData {
 public:
     virtual ~IPackageData();
@@ -604,18 +596,6 @@ struct ObjectRefHandle {
 
 // The default search radius.  src: reasoned (.data)
 extern float fAIDistanceRadiusMinLocation_uValue_str;
-
-// A place an AI package can go to.  src: modding community (Buffout 4 PDB, name)
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-// The data of an AI package.  src: modding community (Buffout 4 PDB, name)
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 
 // One object an actor package can pick from a list.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class ObjectListItem : public IAIWorldLocationHandle, public IPackageData {
@@ -1670,12 +1650,6 @@ void UnitTestBGSPackageDataObjectListFactory(TESObjectREFR& arRef)
 
 // @f4 0x1406af8d0
 namespace ns_BGSPackageDataObjectList_lambda_09a08ddd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1690,12 +1664,6 @@ bool BGSPackageDataObjectList_lambda_09a08ddd_operator_call(uint32_t* key, uint6
 
 // @f4 0x1406af950
 namespace ns_BGSPackageDataObjectList_lambda_426b0707_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1720,15 +1688,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1747,13 +1706,6 @@ bool BGSPackageDataObjectList_lambda_69890d89_operator_call(void* unused, Record
 
 // @f4 0x1406afa50
 namespace ns_BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1801,18 +1753,6 @@ bool BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl(void* const& ite
 
 // @f4 0x1406afb40
 namespace ns_BGSPackageDataObjectList_lambda_50f0fde8_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1841,12 +1781,6 @@ int BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call(void* apArg1)
 
 // @f4 0x1406afbc0
 namespace ns_BGSPackageDataObjectList_lambda_83c66faa_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1957,16 +1891,6 @@ class TESBoundObject;
 
 struct RefHandle {
     unsigned int iBits;
-};
-
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
 };
 
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {
@@ -2195,16 +2119,6 @@ extern "C" int32_t SortedInsert_ObjectListItem(void* self, void* param_rdx, void
 
 // @f4 0x1406b02a0
 namespace ns_SortedInsert_ObjectListItem_BSTArrayHeapAllocator {
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
 class TESBoundObject;
@@ -2633,18 +2547,6 @@ public:
     Handle hHandle;
 };
 
-// The AI world-location interface.  src: RTTI (vtable ??_7IAIWorldLocationHandle@@6B@)
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-// The package-data interface.  src: RTTI (vtable ??_7IAITarget@@6BIPackageData@@@)
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 // A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {
 };
@@ -2774,16 +2676,6 @@ bool ObjectListItem_Compare()
 
 // @f4 0x1406b0b10
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
 class TESForm;
@@ -2862,10 +2754,6 @@ namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy {
 
 #ifndef IPackageData_DESTRUCTOR_DECLARED
 #define IPackageData_DESTRUCTOR_DECLARED
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 #endif
 
 void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPackageData* product)
@@ -3290,8 +3178,6 @@ struct LocalBSTFactoryManager {
     BSTScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor {};
-
 extern "C" {
     extern void* autoRegBGSPackageDataObjectList;
     extern uint64_t kPackageDataObjectListTypeName;
@@ -3358,17 +3244,6 @@ void init_kPackageDataObjectListTypeName()
 
 // @f4 0x142bb85f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageDataObjectList {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

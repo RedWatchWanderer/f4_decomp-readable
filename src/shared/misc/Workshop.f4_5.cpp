@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <functional>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140242160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -329,10 +331,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value>
 class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage, public BSTScatterTable<Key, Value>
 {
@@ -363,14 +361,6 @@ class TESForm
 public:
     TESFile* GetFile(int aiIndex);
     static void AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);
-};
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -668,10 +658,6 @@ public:
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-struct BSTScatterTableDefaultKVStorage
 {
 };
 

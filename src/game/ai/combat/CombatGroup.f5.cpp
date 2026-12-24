@@ -32,6 +32,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141025c00
 namespace ns_CombatGroup_Update {
@@ -1911,13 +1912,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BGSWorldLocation
 {

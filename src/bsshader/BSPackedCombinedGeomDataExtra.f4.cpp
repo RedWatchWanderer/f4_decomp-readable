@@ -17,6 +17,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "NiObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x142843460
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -57,15 +58,6 @@ public:
         float radius;
         int radiusAsInt;
     };
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 extern NiColorA NiColorA_WHITE;

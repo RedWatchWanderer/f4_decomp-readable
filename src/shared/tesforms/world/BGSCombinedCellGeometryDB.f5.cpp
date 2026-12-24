@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x14036cc50
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape {
@@ -238,7 +239,6 @@ struct CloneTable {
     void *allocator;
     CloneEntry *entries;
 };
-struct NoOpPreviousValueFunctor {};
 // GetNewEntry takes the kernel and its current entry array.
 extern CloneEntry *BSTScatterTableKernel_GetNewEntry_BSFadeNode(CloneTable *, CloneEntry *);
 static inline unsigned Hash(BSGeometry *geom) {

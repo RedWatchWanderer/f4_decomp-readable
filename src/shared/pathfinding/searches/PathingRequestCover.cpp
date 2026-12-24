@@ -7,16 +7,15 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "shared/Factory.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140790d60
 namespace ns_PathingRequestCover_ctor {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern Point3 NiPoint3_ZERO;
 
 struct RequestFlags
@@ -555,11 +554,6 @@ struct Cls {
     uint8_t unk61;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
 {
     uint32_t result = 0;
@@ -586,12 +580,6 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
 
 // @f4 0x1407917b0
 namespace ns_PathingRequestCover_lambda_044198ba_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -606,12 +594,6 @@ bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* 
 
 // @f4 0x140791830
 namespace ns_PathingRequestCover_lambda_e8e31d15_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -626,13 +608,6 @@ bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, uint64_t* 
 
 // @f4 0x1407918c0
 namespace ns_PathingRequestCover_lambda_3a803e76_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -653,13 +628,6 @@ bool PathingRequestCover_lambda_3a803e76_operator_call(void* context, ManagedObj
 
 // @f4 0x140791910
 namespace ns_PathingRequestCover_lambda_3a803e76_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -784,10 +752,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestCover;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -835,10 +799,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestCover(PolymorphicObject* object, uint32_t flags)
 {
@@ -868,10 +828,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestCover(PolymorphicObject* object, uint32_t flags)
 {
@@ -900,10 +856,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestCover(PolymorphicObject* object, uint32_t flags)

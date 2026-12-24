@@ -7,6 +7,10 @@
 #include <atomic>
 #include <stddef.h>
 #include <float.h>
+#include "shared/NiBinaryStream.h"
+#include "shared/NiQuaternion.h"
+#include "shared/Point3.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c21070
 namespace ns_NiPathInterpolator_CreateClone {
@@ -196,7 +200,6 @@ private:
     T* ptr;
 };
 
-
 class NiPosData : public NiObject
 {
 public:
@@ -204,7 +207,6 @@ public:
 };
 class NiFloatData : public NiObject {};
 
-struct NiQuaternion { float w, x, y, z; };
 class NiInterpolator : public NiObject
 {
 protected:
@@ -1736,36 +1738,6 @@ void NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir(Stream* apThis, void* apV
 
 // @f4 0x141c23520
 namespace ns_NiBinaryStreamSave_short {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -1823,36 +1795,6 @@ void NiBinaryStreamSave<short>(NiBinaryStream& stream, short* values, uint32_t c
 
 // @f4 0x141c23540
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -2012,18 +1954,6 @@ void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* apThis, void* apValue)
 
 // @f4 0x141c23610
 namespace ns_NiStreamSaveBinary_short_NiPathInterpolator {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -2040,18 +1970,6 @@ void NiStreamSaveBinary_short(Object* object, void* context)
 
 // @f4 0x141c23640
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -2068,18 +1986,6 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(Object* objec
 
 // @f4 0x141c23670
 namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -2266,13 +2172,6 @@ namespace ns_NiQuatTransform_MakeInvalid {
 struct Quaternion
 {
     float w;
-    float x;
-    float y;
-    float z;
-};
-
-struct Point3
-{
     float x;
     float y;
     float z;

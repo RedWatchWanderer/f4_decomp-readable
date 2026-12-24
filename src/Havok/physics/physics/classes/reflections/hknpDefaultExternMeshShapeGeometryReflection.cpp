@@ -8,6 +8,8 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <stddef.h>
+#include "shared/DispatchObject.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141e05ad0
 namespace ns_finishLoadedObjecthknpDefaultExternMeshShapeGeometry {
@@ -63,7 +65,6 @@ void* hkRefPtr_hkGeometry_ctor(void* value)
 
 // @f4 0x141e05b20
 namespace ns_hknpDefaultExternMeshShapeGeometry_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hknpDefaultExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -75,7 +76,6 @@ DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
 
 // @f4 0x141e05b30
 namespace ns_hknpExternMeshShapeGeometry_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hknpExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -152,17 +152,7 @@ struct Object
     void* m10; // +0x10
 };
 
-
 extern unsigned char hkBaseObject_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1401e2830
 namespace ns_PowerArmor_Shared_lambda_3917b636_operator_call {
@@ -21,13 +22,6 @@ bool PowerArmor_Shared_lambda_3917b636_operator_call(const uint32_t& key, void* 
 
 // @f4 0x1401e2880
 namespace ns_PowerArmor_Shared_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -706,13 +700,6 @@ bool PowerArmor_Shared_lambda_3d655005_operator_call(const uint32_t& key, void* 
 
 // @f4 0x1401e2e70
 namespace ns_PowerArmor_Shared_lambda_3c715dfc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -733,13 +720,6 @@ bool PowerArmor_Shared_lambda_3c715dfc_operator_call(void* context, ManagedObjec
 
 // @f4 0x1401e2ec0
 namespace ns_PowerArmor_Shared_lambda_3c715dfc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

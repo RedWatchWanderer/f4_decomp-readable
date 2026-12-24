@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x141b96520
 namespace ns_NiExtraData_CreateObject {
@@ -531,21 +532,6 @@ public:
 };
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

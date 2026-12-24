@@ -18,15 +18,26 @@
 #include <emmintrin.h>
 #include "MemoryManager.h"
 #include <cstdint>
+#include "shared/ArrayCount.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTValueState.h"
+#include "shared/BlockPipboyOpeningEvent.h"
+#include "shared/EntryManager.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/OptionalSourceValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
+#include "shared/RolloverSuppressedEvent.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,13 +52,6 @@ bool HUDQuickContainerDataModel_lambda_3917b636_operator_call(uint32_t* key, uin
 
 // @f4 0x140a8f880
 namespace ns_HUDQuickContainerDataModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4652,12 +4656,6 @@ int LocalCollector::operator()(void* source, uint32_t value) const
 
 // @f4 0x140a95b10
 namespace ns_HUDQuickContainerDataModel_lambda_af38984a_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4672,12 +4670,6 @@ bool HUDQuickContainerDataModel_lambda_af38984a_operator_call(uint32_t* key, uin
 
 // @f4 0x140a95b90
 namespace ns_HUDQuickContainerDataModel_lambda_aa231539_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -4692,12 +4684,6 @@ bool HUDQuickContainerDataModel_lambda_aa231539_operator_call(uint32_t* key, uin
 
 // @f4 0x140a95c10
 namespace ns_HUDQuickContainerDataModel_lambda_a15344ec_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -4712,12 +4698,6 @@ bool HUDQuickContainerDataModel_lambda_a15344ec_operator_call(uint32_t* key, uin
 
 // @f4 0x140a95c90
 namespace ns_HUDQuickContainerDataModel_lambda_75442c76_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -4732,12 +4712,6 @@ bool HUDQuickContainerDataModel_lambda_75442c76_operator_call(uint32_t* key, uin
 
 // @f4 0x140a95d10
 namespace ns_HUDQuickContainerDataModel_lambda_f73edb67_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -4756,11 +4730,6 @@ namespace ns_HUDQuickContainerDataModel_lambda_e7be69d2_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -4784,13 +4753,6 @@ bool HUDQuickContainerDataModel_lambda_e7be69d2_operator_call(void* context, Ent
 
 // @f4 0x140a95df0
 namespace ns_HUDQuickContainerDataModel_lambda_e7be69d2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4842,11 +4804,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -4868,13 +4825,6 @@ bool HUDQuickContainerDataModel_lambda_77a6e7ef_operator_call(void* context, Ent
 
 // @f4 0x140a95f10
 namespace ns_HUDQuickContainerDataModel_lambda_77a6e7ef_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7958,10 +7908,6 @@ namespace ns_BSTGlobalEvent_Notify_QuickContainerStateRequiresUpdate {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -8377,13 +8323,6 @@ Cls* Cls::BSScrapArray_ctor_BGSInventoryItem()
 
 // @f4 0x140a9a000
 namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel {
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -9339,16 +9278,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -9358,13 +9287,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
@@ -9408,19 +9330,6 @@ extern const void* const BSTValueEventSink_ViewCasterUpdateEvent_vftable[];
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_ViewCasterUpdateEvent_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<ViewCasterUpdateEvent>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -9544,12 +9453,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Qu
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_RegisterSink_QuickContainerStateEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_QuickContainerStateEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0xb8];
@@ -10101,11 +10004,6 @@ void BSTEventSinkRolloverSuppressedEventPtrArray::BSTArray_BSTEventSink_Rollover
 
 // @f4 0x140a9c4f0
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_dtor_HUDQuickContainerDataModel {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11215,37 +11113,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -11257,12 +11124,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (BlockPipboyOpeningEvent): the event; its value is one byte.
-class BlockPipboyOpeningEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<BlockPipboyOpeningEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent;  // where requests come from
@@ -11403,37 +11264,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -11445,12 +11275,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (RolloverSuppressedEvent): the event; its value is one byte.
-class RolloverSuppressedEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<RolloverSuppressedEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent;  // where requests come from
@@ -11481,7 +11305,6 @@ void BSTValueEventSource_RolloverSuppressedEvent_dtor(BSTValueEventSource<Rollov
 
 // @f4 0x140a9d880
 namespace ns_BSTGlobalEvent_EventSource_OpenContainerMenuEventData_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_OpenContainerMenuEventData_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;
@@ -11496,7 +11319,6 @@ void BSTGlobalEvent_EventSource_OpenContainerMenuEventData_dtor(RegisteredObject
 
 // @f4 0x140a9d8b0
 namespace ns_BSTGlobalEvent_EventSource_dtor_BlockPipboyOpeningEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_BlockPipboyOpeningEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent;
@@ -11511,7 +11333,6 @@ void BSTGlobalEvent_EventSource_dtor_BlockPipboyOpeningEvent(RegisteredObject* s
 
 // @f4 0x140a9d8e0
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;
@@ -11577,7 +11398,6 @@ void DestroyBehaviorGraphSpecificDataLookupSingleton(BehaviorGraphSpecificDataLo
 
 // @f4 0x140a9d940
 namespace ns_BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BlockPipboyOpeningEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;
@@ -11592,7 +11412,6 @@ void BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_dtor(RegisteredObject* s
 
 // @f4 0x140a9d970
 namespace ns_BSTGlobalEvent_EventSource_IsPipboyActiveEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_IsPipboyActiveEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
@@ -11607,7 +11426,6 @@ void BSTGlobalEvent_EventSource_IsPipboyActiveEvent_dtor(RegisteredObject* self)
 
 // @f4 0x140a9d9a0
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_QuickContainerStateRequiresUpdate_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
@@ -11716,14 +11534,8 @@ void InventoryUserUIInterface_dtor(InventoryUserUIInterface* apThis)
 // @f4 0x140a9db10
 namespace ns_InventoryUserUIInterfaceEntry_dtor {
 struct SmallArray;
-struct ArrayCount;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
-
-// src: BSTArray.h note
-struct ArrayCount {
-    uint32_t size;
-};
 
 // A small array: capacity with an inline-storage flag, data, count.  src: reasoned name
 struct SmallArray {
@@ -14957,14 +14769,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
 };
 
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and

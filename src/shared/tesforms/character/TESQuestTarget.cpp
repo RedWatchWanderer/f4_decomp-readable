@@ -12,15 +12,17 @@
 #include <atomic>
 #include <stdlib.h>
 #include <emmintrin.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
+#include "shared/RefObject.h"
 
 // @f4 0x1405fabe0
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -43,15 +45,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -907,12 +900,6 @@ int TESQuestTarget_lambda_4145e4e0_operator_call(Self* self, Other* a2)
 
 // @f4 0x1405fc010
 namespace ns_TESQuestTarget_lambda_9b048329_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -953,15 +940,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -980,13 +958,6 @@ bool TESQuestTarget_lambda_f0c59f94_operator_call(void* unused, Record** recordS
 
 // @f4 0x1405fc170
 namespace ns_TESQuestTarget_lambda_f0c59f94_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1434,12 +1405,6 @@ uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t arg1)
 
 // @f4 0x1405fc9d0
 namespace ns_BSTSmartPointer_operator_assign_QuestPathingRequest {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1954,13 +1919,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESQuestTarget()
 
 // @f4 0x1429d7920
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESQuestTarget {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern float fHk2BSScaleSC_TESQuestTarget;
 extern Point3 vHk2BSScaleSC_TESQuestTarget;
 
@@ -1975,17 +1933,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESQuestTarget()
 
 // @f4 0x142b6f370
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestTarget {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -5,6 +5,8 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/NavmeshSearchEdgeLengthFilter.h"
+#include "shared/NavmeshSearchLedgeFilter.h"
 
 // @f4 0x1425266f0
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
@@ -328,9 +330,6 @@ struct NavmeshSearchHighLevelSolutionFilter {
     ~NavmeshArray() { BSTArray_dtor_BSNavmesh_256(this); }
   } LockMeshes;
 };
-struct NavmeshSearchLedgeFilter {
-  char pad;
-};
 struct NavmeshSearchDistFromCenterFilter {
   const NiPoint3 *rCenter;
   float fSqrRadius;
@@ -368,9 +367,6 @@ struct NavmeshSearchAvoidNodeFilter {
     if (spAvoidNodes)
       BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(spAvoidNodes);
   }
-};
-struct NavmeshSearchEdgeLengthFilter {
-  float fMaxEdgeLength;
 };
 class BSPathingRequest;
 struct INavmeshSearchFilterSet {

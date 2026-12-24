@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141a6a590
 namespace ns_hknpBody_staticClass {
@@ -55,17 +56,7 @@ struct Object
     void* m58; // +0x58
 };
 
-
 void hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

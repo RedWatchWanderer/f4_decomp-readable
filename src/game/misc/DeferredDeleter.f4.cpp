@@ -13,6 +13,8 @@
 #include <stdint.h>
 #include "Setting.h"
 #include "TESForm.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/IGCQueue.h"
 
 // @f4 0x140d24b50
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -537,8 +539,6 @@ namespace ns_CleanupQueue_dtor_BaseObjectQueuePolicy {
 // CleanupQueue<BaseObjectQueuePolicy, FormPointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-class IGCQueue;
-
 class TESForm
 {
 public:
@@ -649,15 +649,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-class IGCQueue
-{
-public:
-    IGCQueue() {}
-    virtual ~IGCQueue() {}
-
-    virtual void ProcessQueue() = 0;
-};
-
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
 {
@@ -741,7 +732,6 @@ namespace ns_CleanupQueue_dtor_MovieResourceQueuePolicy {
 // CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProcessPolicy,
 // QueuePostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-class IGCQueue;
 struct BINKTEXTURESET;
 
 class Movie
@@ -854,15 +844,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-class IGCQueue
-{
-public:
-    IGCQueue() {}
-    virtual ~IGCQueue() {}
-
-    virtual void ProcessQueue() = 0;
-};
-
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
 {
@@ -950,11 +931,8 @@ CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProc
 
 // @f4 0x140d2a170
 namespace ns_CleanupQueue_dtor_MuzzleFlashQueuePolicy {
-
 // CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
-
-class IGCQueue;
 
 extern char MemoryManager_Instance_cbuffer[];                      // MemoryManager singleton buffer (cbuffer)
 extern uint32_t MemoryManager_Instance_uiinitFence;                    // MemoryManager singleton init fence
@@ -1066,15 +1044,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-class IGCQueue
-{
-public:
-    IGCQueue() {}
-    virtual ~IGCQueue() {}
-
-    virtual void ProcessQueue() = 0;
-};
-
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
 {
@@ -1159,8 +1128,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef volatile long VolatileLong;
-
-struct BSTObjectArenaHeapAlloc {};
 
 template <class T, class Alloc = BSTObjectArenaHeapAlloc, uint32_t PageSize = 256>
 class BSTObjectArena

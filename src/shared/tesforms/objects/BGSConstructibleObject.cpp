@@ -9,6 +9,23 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BGSTypedKeywordValue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TESCondition.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402e74c0
 namespace ns_BGSConstructibleObject_lambda_3763db3e_ctor {
@@ -81,13 +98,6 @@ bool BGSConstructibleObject_lambda_3917b636_operator_call(const uint32_t& key, v
 
 // @f4 0x1402e7580
 namespace ns_BGSConstructibleObject_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -976,12 +986,6 @@ namespace BSCRC32
 
 class BGSArtObject;
 
-
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -995,12 +999,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1552,17 +1550,6 @@ public:
     BGSLocalizedStringDL DescriptionText;
 };
 
-class TESCondition {
-public:
-    void* pHead;
-};
-
-template <int Type>
-class BGSTypedKeywordValue {
-public:
-    unsigned short usKeywordIndex;
-};
-
 template <int Type>
 class BGSTypedKeywordValueArray {
 public:
@@ -1971,13 +1958,6 @@ bool BGSConstructibleObject_lambda_5f6ad810_operator_call(const uint32_t& key, v
 
 // @f4 0x1402e8d20
 namespace ns_BGSConstructibleObject_lambda_47fe83b6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1998,13 +1978,6 @@ bool BGSConstructibleObject_lambda_47fe83b6_operator_call(void* context, Managed
 
 // @f4 0x1402e8d70
 namespace ns_BGSConstructibleObject_lambda_47fe83b6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2050,13 +2023,6 @@ bool BGSConstructibleObject_lambda_db1d7b13_helper_func_cdecl(void** handle)
 
 // @f4 0x1402e8e80
 namespace ns_BGSConstructibleObject_lambda_c1c634d1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2077,13 +2043,6 @@ bool BGSConstructibleObject_lambda_c1c634d1_operator_call(void* context, Managed
 
 // @f4 0x1402e8ed0
 namespace ns_BGSConstructibleObject_lambda_c1c634d1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2241,11 +2200,6 @@ VisitResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFin
 
 // @f4 0x1402e91d0
 namespace ns_BGSInventoryList_ForEach_ComponentFinder {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2474,11 +2428,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSArtObject(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2514,19 +2463,6 @@ void BSTScatterTableBase_KillTable_BGSArtObject(unsigned char* table, void (*des
 
 // @f4 0x1402e9610
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSArtObject(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -2602,14 +2538,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtO
 
 // @f4 0x1402e9780
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BGSArtObject_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSArtObject(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2680,26 +2608,7 @@ Cls* Cls::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObje
 
 // @f4 0x1402e99d0
 namespace ns_ConcreteFormFactory_BGSConstructibleObject_143_ctor {
-class TESForm;
 class BGSConstructibleObject;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2802,26 +2711,7 @@ void BSTScatterTableBase_dtor_BGSArtObject(Collection* object)
 
 // @f4 0x1402e9c40
 namespace ns_ConcreteFormFactory_BGSConstructibleObject_143_dtor {
-class TESForm;
 class BGSConstructibleObject;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3287,12 +3177,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSArtObject(void*, void* block)
 
 // @f4 0x1402ea220
 namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3324,13 +3208,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(Tabl
 // @f4 0x1402ea280
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSArtObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -3637,23 +3514,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTS
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSArtObject(unsigned char* table)
@@ -3769,22 +3633,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSArtObject(MapLike* self, const uint64_t* 
 
 // @f4 0x1402ea920
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSArtObject(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3823,15 +3671,6 @@ bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_BSTScatterT
 
 // @f4 0x1402eaa70
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BGSArtObject_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSConstructibleObject_BGSArtObject_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSArtObject(HashMap* map);
@@ -4094,19 +3933,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConstructibleObject()
 
 // @f4 0x142b629a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSConstructibleObject {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

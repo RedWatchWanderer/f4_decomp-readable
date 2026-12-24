@@ -7,6 +7,11 @@
 #include <stdint.h>
 #include <windows.h>
 #include <stdio.h>
+#include "shared/FixedStr.h"
+#include "shared/HashMap.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141b2f9b0
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -808,10 +813,6 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunc
 
 // @f4 0x141b30690
 namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice {
-struct FixedStr {
-    void* pData;
-};
-
 extern "C" {
 void BSFixedStringCS_ctor_2(FixedStr* dst, const FixedStr* src);
 }
@@ -917,14 +918,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTabl
 
 // @f4 0x141b30890
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSInputDevice(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1151,12 +1144,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInput
 
 // @f4 0x141b30c70
 namespace ns_BSTScatterTableKernel_GetAt_BSInputDevice_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1561,13 +1548,6 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAl
 
 // @f4 0x141b31330
 namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1618,16 +1598,6 @@ bool BSTScatterTableKernel_SetAt_BSInputDevice_2(ScatterTable* table, ScatterEnt
 
 // @f4 0x141b31480
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSInputDevice(HashMap* map);
@@ -1652,15 +1622,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSInputDevice_InputButton_BSTScatterTabl
 
 // @f4 0x141b31510
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSInputDevice(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(HashMap* map);

@@ -10,6 +10,23 @@
 #include <cstdint>
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/AStarNode.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BehaviorThread.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
 
 // @f4 0x14112aff0
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel {
@@ -1642,10 +1659,6 @@ CombatFlankingSearchData* BSTDerivedCreator_CombatFlankingSearchData_CombatObjec
 
 // @f4 0x14112c480
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyDistract {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -1693,10 +1706,6 @@ extern "C" uint8_t CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPo
 
 // @f4 0x14112c4a0
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyFlankDistant {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -2313,10 +2322,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement(void*, CombatObjectBase* product)
@@ -2333,10 +2338,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement_2(void*, CombatObjectBase* product)
@@ -2353,10 +2354,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorFlankingMovement_3(void*, CombatObjectBase* product)
@@ -2373,10 +2370,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlankingMovement(void*, CombatObjectBase* product)
@@ -2393,10 +2386,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void*, CombatObjectBase* product)
@@ -2413,10 +2402,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlankingMovement_2(void*, CombatObjectBase* product)
@@ -2433,10 +2418,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathR
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void*, CombatObjectBase* product)
@@ -2468,10 +2449,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathR
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void*, CombatObjectBase* product)
@@ -2488,10 +2465,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestG
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void*, CombatObjectBase* product)
@@ -2508,10 +2481,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestG
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void*, CombatObjectBase* product)
@@ -2528,10 +2497,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestG
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void*, CombatObjectBase* product)
@@ -2608,10 +2573,6 @@ namespace ns_BSTDerivedCreator_CombatFlankingSearchData_CombatObjectBase_Destroy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatFlankingSearchData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -7563,7 +7524,6 @@ class CombatFlankingSearchData : public CombatObject {
 class CombatTargetLocationSearch : public CombatObject {
 };
 
-class CombatNavmeshSearch;
 class CombatPathingRequest;
 class BSNavmesh;
 
@@ -7612,12 +7572,6 @@ public:
     }
 
     NiPointer<CombatFlankingSearchData> spSearchData;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -7867,18 +7821,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -8001,7 +7943,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
@@ -8031,13 +7972,6 @@ public:
     uint8_t padShared[0x40];
     int32_t m_sharedState;          // +40
     uint8_t padShared44[0x58 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
@@ -8104,7 +8038,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -8307,18 +8240,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -8441,7 +8362,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
@@ -8458,13 +8378,6 @@ public:
     uint8_t padShared[0x40];
     int32_t m_sharedState;          // +40
     uint8_t padShared44[0x58 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
@@ -8531,7 +8444,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -8730,18 +8642,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -8864,7 +8764,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
@@ -8879,13 +8778,6 @@ public:
 
     int32_t m_coveredState;         // 40
     uint8_t pad44[0x78 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
@@ -8952,7 +8844,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -9144,18 +9035,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -9278,16 +9157,8 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
 class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy
@@ -9353,7 +9224,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -9479,14 +9349,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -9545,7 +9407,6 @@ class BGSSaveGameBuffer;
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -9667,12 +9528,6 @@ public:
     }
 
     NiPointer<CombatFlankingSearchData> spSearchData;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -9893,14 +9748,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -9957,7 +9804,6 @@ public:
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -10032,12 +9878,6 @@ public:
     }
 
     NiPointer<CombatFlankingSearchData> spSearchData;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -10702,10 +10542,6 @@ void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextFlankingM
 
 // @f4 0x141136fe0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_SaveGame {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
@@ -11878,13 +11714,6 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -11910,12 +11739,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -12004,14 +11827,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -12061,31 +11876,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -12196,13 +11986,6 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -12228,12 +12011,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -12322,14 +12099,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -12379,37 +12148,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -12499,13 +12237,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -12531,12 +12262,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -12625,14 +12350,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -12681,31 +12398,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
 public:
     uint8_t unk00[0x20];
 };
@@ -12798,13 +12490,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -12830,12 +12515,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -12924,14 +12603,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -12980,37 +12651,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -13941,12 +13581,6 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFlankDistant(Obj* s
 
 // @f4 0x14113a0d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorChase_Update(void* object);
 
@@ -13965,12 +13599,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Upda
 
 // @f4 0x14113a0e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorDistract_Update(void* object);
 
@@ -13989,12 +13617,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_U
 
 // @f4 0x14113a0f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorFlank_Update(void* object);
 
@@ -14013,12 +13635,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Upda
 
 // @f4 0x14113a100
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorFlankDistant_Update(void* object);
 
@@ -14037,12 +13653,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDista
 
 // @f4 0x14113a110
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorStalk_Update(void* object);
 
@@ -14061,12 +13671,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Upda
 
 // @f4 0x14113a120
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorIdle_Update(void* object);
 

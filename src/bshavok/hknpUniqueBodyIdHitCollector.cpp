@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141db49e0
 namespace ns_hknpUniqueBodyIdHitCollector_addHit {
@@ -79,19 +80,9 @@ struct Object3
     unsigned char m4e8; // +0x4e8
 };
 
-
 void hkSignal_unsubscribeAll(void*, void*);
 void hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal();
 void hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(void*, void*, void (*)(), int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {

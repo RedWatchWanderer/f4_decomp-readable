@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x1404ac860
 namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
@@ -163,11 +167,6 @@ struct AllocationTagScope
     uint32_t previous;
 };
 
-// Scatter-table vocabulary for the impact data map (PDB 1.10.155).
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -179,11 +178,6 @@ struct BSTScatterTableEntry
     Key key;       // 0x00
     T value;       // 0x08
     void* state;   // 0x10
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class T, class Storage, class HashPolicy, class Allocator, int N>
@@ -321,14 +315,6 @@ public:
 };
 
 class BGSMaterialType;
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;  // 00
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -594,15 +580,6 @@ namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class BGSImpactDataSet;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -707,15 +684,6 @@ namespace ns_atexit_sImpactDataSetFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSImpactDataSet;  // src: RTTI
 

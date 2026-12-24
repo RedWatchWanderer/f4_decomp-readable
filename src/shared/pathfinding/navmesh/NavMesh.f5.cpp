@@ -21,6 +21,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <utility>
+#include "shared/TESChildCell.h"
 
 // @f4 0x14073f830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -226,11 +227,6 @@ public:
     BSTSmartPointer<BSPathingCell> spParentCell;
     BSNavmeshInfo* pNavmeshInfo;
     BSTArray<BSNavmeshWaypoint> WaypointsA;
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class TESFullName : public BaseFormComponent {

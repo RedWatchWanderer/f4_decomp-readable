@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/CombatPtr.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140846430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -338,7 +340,6 @@ public:
     unsigned char cFormType;
 };
 
-
 class TESBoundObject;
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -401,7 +402,6 @@ public:
     unsigned int uiUnknown08;  // meaning unknown
     unsigned int uiUnknown0C;  // meaning unknown
 };
-
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -611,7 +611,6 @@ public:
     T* pPointer;             // +08
 };
 
-
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
 template <unsigned int N>
@@ -623,7 +622,6 @@ public:
         char cLocalBuffer[N];  // inline element storage used before the array grows
     } kData;
 };
-
 
 template<class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T)*N> > {};
@@ -807,15 +805,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-
-class CombatPtr
-{
-public:
-    const void* pPointer;
-    unsigned int uiOffset;
-};
-
 
 extern unsigned int CombatEventT_CombatMeleeAttackEvent_uiEventID;
 extern unsigned int CombatEventT_CombatActorHitEvent_uiEventID;
@@ -1678,13 +1667,6 @@ class MovementControllerNPC;
 class TESPackage;
 class CombatController;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -2184,12 +2166,6 @@ extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 
-class CombatPtr {
-public:
-    const void* pPointer;
-    unsigned int uiOffset;
-};
-
 class CombatDelegateBase {
 public:
     void* pad00[3];
@@ -2232,7 +2208,6 @@ template <class T, unsigned int COUNT>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * COUNT> > {
 public:
 };
-
 
 __forceinline MemoryManager& GetMemoryManager() {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

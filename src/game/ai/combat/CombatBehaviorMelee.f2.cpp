@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <math.h>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -93,10 +94,6 @@ public:
 };
 class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 class TESObjectREFR {
 public:

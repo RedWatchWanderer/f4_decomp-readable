@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <cstddef>
 #include "BSTArray.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141896eb0
 namespace ns_hkWin32StreamWriter_open {
@@ -297,12 +298,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -16,6 +16,14 @@
 #include "IMovementState.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementSetPathFollowing.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/IPathFollowerState.h"
 
 // @f4 0x142503e40
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
@@ -624,8 +632,6 @@ public:
     virtual ~MovementAgent();
     uint64_t unk08, unk10;
 };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 class IMovementQueryPathFollowing {
 public:
     virtual BSPathingNode const* GetNextNode() const;
@@ -693,8 +699,6 @@ public:
     virtual ~MovementAgent();
     uint64_t unk08, unk10;
 };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 class IMovementQueryPathFollowing {
 public:
     virtual BSPathingNode const* GetLastNode() const;
@@ -764,14 +768,6 @@ public:
   virtual ~MovementAgent();
   void *controller;
   IMovementState *pMovementState;
-};
-class IMovementPlannerAgent {
-public:
-  virtual ~IMovementPlannerAgent();
-};
-class IMovementPathManagerAgent {
-public:
-  virtual ~IMovementPathManagerAgent();
 };
 class IMovementQueryPathFollowing {
 public:
@@ -1207,11 +1203,6 @@ struct BSPathingFaceTarget {
     float distanceTolerance;
 };
 
-class IPathFollowerState {
-public:
-    virtual ~IPathFollowerState();
-};
-
 class PathFollowerStateTurnToAngle : public IPathFollowerState {
 public:
     void Init(const BSPathingFaceTarget& faceTarget);
@@ -1387,10 +1378,6 @@ uint32_t MovementAgentPathFollowerStandard_StartRotateDuringPathState(MovementAg
 namespace ns_MovementAgentPathFollowerStandard_PickPathStartIdle {
 struct BSPathingLocation;
 class IMovementSelectIdle;
-class IMovementQueryPathFollowing {
-public:
-  virtual ~IMovementQueryPathFollowing();
-};
 struct IMovementState {
   virtual ~IMovementState();
   virtual unsigned DoGetNumericID() const;
@@ -1511,30 +1498,6 @@ public:
   void *pMovementController;
   IMovementState *pMovementState;
   const IMovementState &GetMovementState() const { return *pMovementState; }
-};
-class IMovementPlannerAgent {
-public:
-  virtual ~IMovementPlannerAgent();
-};
-class IMovementPathManagerAgent {
-public:
-  virtual ~IMovementPathManagerAgent();
-};
-class IMovementSetPathFollowing {
-public:
-  virtual ~IMovementSetPathFollowing();
-};
-class IMovementPlayIdleResult {
-public:
-  virtual ~IMovementPlayIdleResult();
-};
-class IMovementHandlerAgent {
-public:
-  virtual ~IMovementHandlerAgent();
-};
-class IMovementTweenerAgent {
-public:
-  virtual ~IMovementTweenerAgent();
 };
 class MovementAgentPathFollowerStandard : public MovementAgent,
                                           public IMovementPlannerAgent,
@@ -1695,10 +1658,6 @@ class MovementAgent {
 public:
     virtual ~MovementAgent();
     char pad08[0x20];
-};
-class IMovementQueryPathFollowing {
-public:
-    virtual ~IMovementQueryPathFollowing();
 };
 
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementQueryPathFollowing {

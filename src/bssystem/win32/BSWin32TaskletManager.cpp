@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "shared/BGSProcedureRange.h"
 
 // @f4 0x141b6aca0
 #pragma push_macro("Assert")
@@ -14635,12 +14636,6 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* tasklet)
 
 // @f4 0x141b6c0e0
 namespace ns_BSWin32TaskletManager_DestroyTaskGroupData {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
 class BGSProcedureRangeCreator
 {
 public:

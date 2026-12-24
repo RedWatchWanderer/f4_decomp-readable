@@ -13,6 +13,14 @@
 #include <Windows.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ItemList.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x141811850
 namespace ns_hkgpConvexHull_BuildConfig_ctor {
@@ -764,16 +772,6 @@ hkBool hkgpConvexHull::clipLine(const hkVector4f& a, const hkVector4f& b, float&
 
 // @f4 0x141818f50
 namespace ns_hkgpConvexHull_getConfiguration {
-// hkgpConvexHull_getConfiguration: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkgpConvexHull_getConfiguration(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -7109,13 +7107,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -7371,14 +7362,6 @@ public:
         else
             slowBlockFree(p, alignedSize);
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>
@@ -7738,27 +7721,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkgpAbstractMesh_operator_delete_hkgpConvexHullImpl(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -7775,27 +7737,6 @@ namespace ns_hkgpConvexHull_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkgpConvexHull_operator_delete(GameObject* object, uint64_t index)
 {
@@ -8264,12 +8205,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -8296,12 +8231,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -9025,11 +8954,6 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_Triangle_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -9062,11 +8986,6 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -9098,11 +9017,6 @@ HashSlot* hkArrayBase_hkgpConvexHullImpl_Vertex_reserve(HashTable* table, HashSl
 namespace ns_hkArrayBase_EdgeData_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -9329,11 +9243,6 @@ LocalHashSlot* hkArrayBase_hkgpConvexHullImpl_SortedEdge_reserveExactly(LocalHas
 namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_reserveExactly {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -10749,13 +10658,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {
@@ -12675,11 +12577,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

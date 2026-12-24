@@ -5,6 +5,12 @@
 #include <stdint.h>
 #include <utility>
 #include <intrin.h>
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413b4c40
 namespace ns_GameScript_BindBGSReferenceEffectTypeToScript {
@@ -46,13 +52,6 @@ bool BGSBGSReferenceEffectBindings_lambda_b1fc739e_operator_call(unsigned int* a
 
 // @f4 0x1413b4ec0
 namespace ns_BGSBGSReferenceEffectBindings_lambda_93ac342b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -73,13 +72,6 @@ bool BGSBGSReferenceEffectBindings_lambda_93ac342b_operator_call(void* context, 
 
 // @f4 0x1413b4f10
 namespace ns_BGSBGSReferenceEffectBindings_lambda_93ac342b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -234,23 +226,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Scri
 
 // @f4 0x1413b5450
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSReferenceEffect {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -292,26 +267,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, float
 
 // @f4 0x1413b5560
 namespace ns_BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -769,17 +724,6 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSReferenceEffectBindings()
 
 // @f4 0x142bf8f20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSReferenceEffectBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

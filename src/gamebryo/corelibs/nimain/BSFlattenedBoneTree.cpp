@@ -19,6 +19,9 @@
 #include <type_traits>
 #include <windows.h>
 #include <new>
+#include "shared/ArrayCount.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -1761,21 +1764,6 @@ void BSTScatterTableBase_ForEachImpl_int_BSTDefaultScatterTable(HashTable* table
 
 // @f4 0x141ba2cc0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1806,21 +1794,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* node, Tra
 
 // @f4 0x141ba2d90
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_697500f7 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1927,11 +1900,6 @@ void* BSFlattenedBoneTree_FlattenedBone_ctor(void* apArg1)
 
 // @f4 0x141ba2fc0
 namespace ns_BSScrapArray_ChildBoneAccum_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1958,11 +1926,6 @@ void AllocatorArray::BSScrapArray_ChildBoneAccum_dtor()
 
 // @f4 0x141ba2ff0
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

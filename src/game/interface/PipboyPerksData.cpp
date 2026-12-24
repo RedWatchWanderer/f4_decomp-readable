@@ -9,6 +9,12 @@
 #include <windows.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BlockTree.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x140c332f0
 namespace ns_PipboyPerksData_lambda_3917b636_operator_call {
@@ -25,13 +31,6 @@ bool PipboyPerksData_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140c33340
 namespace ns_PipboyPerksData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -570,12 +569,6 @@ char* Outer::PipboyPerksData_GetPerkChainName()
 
 // @f4 0x140c33d90
 namespace ns_PipboyPerksData_lambda_d3590da7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -640,13 +633,6 @@ bool PipboyPerksData_lambda_7ba65c74_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c33f10
 namespace ns_PipboyPerksData_lambda_5a2a39a1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -667,13 +653,6 @@ bool PipboyPerksData_lambda_5a2a39a1_operator_call(void* context, ManagedObject*
 
 // @f4 0x140c33f60
 namespace ns_PipboyPerksData_lambda_5a2a39a1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1085,23 +1064,6 @@ void BSTBTreePolicy_SetAtImpl_BGSPerk_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg* d
 
 // @f4 0x140c34670
 namespace ns_BSTBTree_ctor_BGSPerk {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1123,23 +1085,6 @@ BlockTree* BSTBTree_ctor_BGSPerk(BlockTree* tree)
 
 // @f4 0x140c346c0
 namespace ns_BSTBTreePolicy_ctor_BGSPerk {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1161,23 +1106,6 @@ BlockTree* BSTBTreePolicy_ctor_BGSPerk(BlockTree* tree)
 
 // @f4 0x140c34710
 namespace ns_BSTHashMapBase_ctor_BGSPerk {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1199,23 +1127,6 @@ BlockTree* BSTHashMapBase_ctor_BGSPerk(BlockTree* tree)
 
 // @f4 0x140c34760
 namespace ns_BSTScrapSet_BGSPerk_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1996,19 +1907,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyPerksData()
 
 // @f4 0x142bd3b20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

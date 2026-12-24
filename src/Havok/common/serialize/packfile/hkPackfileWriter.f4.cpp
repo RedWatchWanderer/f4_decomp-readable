@@ -5,6 +5,9 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x1417c6360
 #pragma push_macro("HK_FORCE_INLINE")
@@ -228,11 +231,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -392,7 +390,6 @@ public:
 
 };
 
-
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
 public:
@@ -456,9 +453,6 @@ class hkPointerMap {
 public:
     HK_FORCE_INLINE void insert(KEY key, VAL val) { m_map.insert((unsigned __int64)key, (unsigned __int64)val); }
     hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, Allocator> m_map;
-};
-// The key operations of a string map.  src: modding community (Havok headers)
-struct hkStringMapOperations {
 };
 // A hash map that caches the key hashes.  src: modding community (Buffout 4 PDB)
 template <typename OPS, typename Allocator>
@@ -776,7 +770,6 @@ public:
     T* m_pntr;
 };
 
-
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -841,9 +834,6 @@ template <typename KEY, typename VAL, typename Allocator = hkContainerHeapAlloca
 class hkPointerMap {
 public:
     hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, Allocator> m_map;
-};
-// The key operations of a string map.  src: modding community (Havok headers)
-struct hkStringMapOperations {
 };
 // A hash map that caches the key hashes.  src: modding community (Buffout 4 PDB)
 template <typename OPS, typename Allocator>

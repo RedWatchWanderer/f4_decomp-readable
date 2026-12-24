@@ -6,15 +6,24 @@
 #include <new>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "shared/AutoRegisterFactory.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/Form.h"
+#include "shared/IProcedure.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolState.h"
 
 // @f4 0x1406fdc50
 namespace ns_BGSProcedureSay_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -126,9 +135,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -280,11 +286,6 @@ void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* buf
 namespace ns_BGSProcedureSayExecState_LoadGame {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -427,12 +428,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x1406fe400
 namespace ns_BGSProcedureSay_lambda_c23edfac_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -447,12 +442,6 @@ bool BGSProcedureSay_lambda_c23edfac_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x1406fe480
 namespace ns_BGSProcedureSay_lambda_30a9e1b9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -502,11 +491,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -528,13 +512,6 @@ bool BGSProcedureSay_lambda_d2412b12_operator_call(void* context, Entry** item)
 
 // @f4 0x1406fe5f0
 namespace ns_BGSProcedureSay_lambda_d2412b12_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -555,12 +532,6 @@ bool BGSProcedureSay_lambda_d2412b12_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x1406fe670
 namespace ns_BGSProcedureSay_lambda_b03f5823_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -594,12 +565,6 @@ int BGSProcedureSay_lambda_5894083a_operator_call(void* apArg1)
 
 // @f4 0x1406fe6f0
 namespace ns_BGSProcedureSay_lambda_f4a57777_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -697,15 +662,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureSay {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureSay;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -863,10 +819,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSay(PolymorphicObject* object, uint32_t flags)
 {
@@ -896,10 +848,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSay(PolymorphicObject* object, uint32_t flags)
 {
@@ -923,16 +871,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSay(PolymorphicObject
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureSayParamTypes {
 // BGSProcedureTyped_scalar_deleting_dtor_kProcedureSayParamTypes: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -1035,10 +973,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy(void*, IProcedure* product)
@@ -1060,13 +994,6 @@ bool BGSProcedureSay_GetMentalOnly(const BGSProcedureSay*)
 
 // @f4 0x1406feb40
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureSayParamTypes_2[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes(const void*, uint32_t index)
@@ -1131,13 +1058,6 @@ void Object::TESObjectREFR_GetSayToTopic()
 
 // @f4 0x1406feb70
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes {
-// src: RTTI identifies the procedure parameter table element type.
-struct BGSProcedureParamInfo {
-    const char* name;
-    const void* metadata;
-    uint8_t type;
-};
-
 extern const BGSProcedureParamInfo kProcedureSayParamTypes_2[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSayParamTypes(const void*, uint32_t index)
@@ -1682,17 +1602,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureSay()
 
 // @f4 0x142bbb890
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSay {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

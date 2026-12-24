@@ -6,6 +6,9 @@
 #include <new>
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/BSIMusicType.h"
+#include "shared/BSTOptional.h"
+#include "shared/XPChangeData.h"
 
 // @f4 0x140a65800
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
@@ -34,14 +37,6 @@ public:
 class TESQuest;
 class BGSQuestObjective;
 class MapMarkerData;
-
-// A change of the player's experience.  src: PC_PDB_2019 (XPChangeData)
-struct XPChangeData {
-    uint32_t PlayerLevel;
-    float InitialExperiencePoints;
-    float ExperiencePointsAdded;
-    bool SyncedXP;
-};
 
 // An optional experience change.  src: PC_PDB_2019 (BSTOptional<XPChangeData> layout)
 struct Unknown_OptionalXP {
@@ -240,12 +235,6 @@ public:
     BSSpinLock kLock_;                  // +20
 };
 
-class BSIMusicType
-{
-public:
-    virtual ~BSIMusicType();
-};
-
 class BGSMusicTypeBase
 {
 public:
@@ -305,7 +294,6 @@ struct ManualCountdownTimer
     float fDuration;    // +04
     bool bRunning;      // +08
 };
-
 
 class HUDNotificationsModel
 {
@@ -372,13 +360,6 @@ struct ExperienceMeterDisplayData {
     float ProgressPercent;   // +0x04
     bool ShowLevelUp;        // +0x08
     bool SyncedXP;           // +0x09
-};
-
-struct XPChangeData {
-    uint32_t PlayerLevel;            // +0x00
-    float InitialExperiencePoints;   // +0x04
-    float ExperiencePointsAdded;     // +0x08
-    bool SyncedXP;                   // +0x0c
 };
 
 struct ManualCountdownTimer {
@@ -471,14 +452,6 @@ public:
 class TESQuest;
 class BGSQuestObjective;
 class MapMarkerData;
-
-// An experience change shown by the HUD.  src: PC_PDB_2019 XPChangeData
-struct XPChangeData {
-    uint32_t PlayerLevel;
-    float InitialExperiencePoints;
-    float ExperiencePointsAdded;
-    bool SyncedXP;
-};
 
 // An optional value.  src: PC_PDB_2019 BSTOptional<XPChangeData>
 template <class T>
@@ -603,14 +576,6 @@ class TESQuest;
 class BGSQuestObjective;
 class MapMarkerData;
 
-// An experience change shown by the HUD.  src: PC_PDB_2019 XPChangeData
-struct XPChangeData {
-    uint32_t PlayerLevel;
-    float InitialExperiencePoints;
-    float ExperiencePointsAdded;
-    bool SyncedXP;
-};
-
 // An optional value.  src: PC_PDB_2019 BSTOptional<XPChangeData>
 template <class T>
 class BSTOptional {
@@ -640,7 +605,6 @@ struct HUDNotificationEvent {
     BSTOptional<XPChangeData> XPChange;
     bool SuppressNotification;
 };
-
 
 namespace nsHUDTypes {
 
@@ -2098,23 +2062,6 @@ public:
     const char* pString;
 };
 
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2272,23 +2219,6 @@ public:
     const char* pString;
 };
 
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2434,23 +2364,6 @@ public:
     ~BSFixedString();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

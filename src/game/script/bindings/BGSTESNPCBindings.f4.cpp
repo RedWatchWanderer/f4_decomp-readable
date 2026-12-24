@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
+#include "shared/VMRefHandle.h"
+#include "shared/VarType.h"
 
 // @f4 0x1413f4210
 namespace ns_GameScript_BindTESNPCToScript {
@@ -248,13 +250,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -392,13 +387,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -852,7 +840,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -861,12 +848,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1232,7 +1213,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -1268,7 +1248,6 @@ public:
 };
 
 template bool NativeFunction0<TESNPC, int>::StubHandler<int, false, NativeFunction0<TESNPC, int>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, TESNPC*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_int
@@ -1319,7 +1298,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -1328,12 +1306,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1699,7 +1671,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -1735,7 +1706,6 @@ public:
 };
 
 template bool NativeFunction0<TESNPC, unsigned int>::StubHandler<unsigned int, false, NativeFunction0<TESNPC, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESNPC*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_0

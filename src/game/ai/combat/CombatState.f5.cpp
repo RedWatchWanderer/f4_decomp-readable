@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "AITimeStamp.h"
+#include "shared/CombatEvent.h"
 
 // @f4 0x14108e230
 namespace ns_CombatState_UpdateThreatRatio {
@@ -703,11 +704,6 @@ public:
     BGSWorldLocation TargetLocation;
     float fDistance;
     AITimeStamp fTimeStamp;
-};
-
-// src: PDB 1.10.155 (class, CombatEvent and its base with the size)
-class CombatEvent
-{
 };
 
 template <class T>

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141a6a750
 namespace ns_hkMath_quadReciprocal_hkbDockingDriver {
@@ -19,11 +20,6 @@ __m128 hkMath_quadReciprocal_hkbDockingDriver(const __m128* values)
 
 // @f4 0x141a6a770
 namespace ns_hkMath_quadReciprocalSquareRoot_hkbDockingDriver {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbDockingDriver(const Vector4* vector)
 {

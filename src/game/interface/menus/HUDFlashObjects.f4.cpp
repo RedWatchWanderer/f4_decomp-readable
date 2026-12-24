@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <memory>
 #include <intrin.h>
+#include "shared/BSTValueEventSink.h"
 
 // @f4 0x140b34630
 #pragma push_macro("SF_INLINE")
@@ -812,17 +813,6 @@ namespace nsHUDModes {
 const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 // nsHUDModes::QQuestUpdateModesA  src: PC_PDB_2019 0x140a4fa40
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
-
-// A sink that keeps the last value of an event.  src: PC_PDB_2019 (class name); size src: reasoned (0x18 between
-// the sinks)
-template <class Event>
-class BSTValueEventSink {
-public:
-    // BSTValueEventSink::BSTValueEventSink  src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-
-    uint8_t pad00[0x18];
-};
 
 // The HUD's explosive indicators.  src: PC_PDB_2019 (class name)
 class FlashExplosiveIndicators {

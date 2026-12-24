@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
 #include <stdint.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141b20890
 namespace ns_BSInputEnableManager_RegisterForUserEventEnabled {
@@ -987,13 +988,6 @@ struct LocalLambda   // src: reasoned (stands for <lambda_0f518b3e0ef6b254e04ff3
             rspLayer = arspLayer;
         return rspLayer.get() == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
-};
-
-// src: reasoned (iterator base with a destructor: the game keeps the range-for begin iterator on the stack, PDB local $S12)
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}   // Q14: the destructor keeps the begin iterator in memory, as in the game
 };
 
 template <class T>

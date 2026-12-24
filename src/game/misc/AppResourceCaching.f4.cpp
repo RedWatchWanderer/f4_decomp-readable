@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140d0d310
 namespace ns_BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor {
@@ -713,11 +714,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiCRC, &aKey, sizeof(Key), 0);
         return uiCRC;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,

@@ -6,6 +6,11 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ContainerAllocator.h"
+#include "shared/HeapAllocator.h"
+#include "shared/hknpDynamicCompoundShapeInternals.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x1415227b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -84,7 +89,6 @@ public:
 };
 
 struct hknpCollisionResult;
-struct hknpDynamicCompoundShapeInternals {};
 
 template <typename T>
 struct hknpCompoundShapeInternals {
@@ -475,11 +479,6 @@ public:
 
     hknpCompoundShapeBody m_compound;
     hknpStaticCompoundShapeData* m_boundingVolumeData;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -950,11 +949,6 @@ public:
 
     hknpCompoundShapeBody m_compound;
     hknpStaticCompoundShapeData* m_boundingVolumeData;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -1583,9 +1577,7 @@ namespace hkcdTreeQueriesStacks {
     };
 }
 
-
 struct hknpDynamicCompoundShapeTree { typedef uint16_t NodeHandle; };
-struct hknpDynamicCompoundShapeInternals {};
 template <class I> struct hknpCompoundShapeInternals { template <int F, class C> struct AabbOverlaps {}; };
 
 template <template <int, typename> class STACK, int STACK_SIZE, int FLAGS>
@@ -1805,7 +1797,6 @@ namespace hkcdTreeQueriesStacks {
 
 class hknpCollisionQueryCollector;
 struct hknpDynamicCompoundShapeTree { typedef uint16_t NodeHandle; };
-struct hknpDynamicCompoundShapeInternals {};
 template <class I> struct hknpCompoundShapeInternals { template <int F, class C> struct AabbOverlaps {}; };
 
 template <template <int, typename> class STACK, int STACK_SIZE, int FLAGS>
@@ -2222,7 +2213,6 @@ class hknpStaticCompoundShapeInternals;
 struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
 
-
 struct hkMonitorStreamLite {
     struct Entry {
         const char* m_name;
@@ -2254,7 +2244,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -3089,11 +3078,6 @@ public:
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
-};
-
 struct hknpShapeQueryInfo {
     hkPadSpu<const hknpBody*> m_body;
     hkPadSpu<const hknpShape*> m_rootShape;
@@ -3566,11 +3550,6 @@ public:
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
-};
-
 struct hknpShapeQueryInfo {
     hkPadSpu<const hknpBody*> m_body;
     hkPadSpu<const hknpShape*> m_rootShape;
@@ -3749,18 +3728,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
-
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
 inline HeapAllocator& containerAllocator()
@@ -3862,18 +3829,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
-
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
 inline HeapAllocator& containerAllocator()
@@ -3971,22 +3926,9 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShape(void* object, void* argument
 
 // @f4 0x141536000
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShape_2 {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -4085,22 +4027,9 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShape_2(void* object, void* argume
 
 // @f4 0x141536130
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_hknpDynamicCompoundShapeInternals_hkArray {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -4199,22 +4128,9 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_hknpDynamicCompoundShape
 
 // @f4 0x141536260
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbOverlapsNoEarlyExitWrapper {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -4313,22 +4229,9 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbOverlapsNoEarlyExitW
 
 // @f4 0x141536390
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -5285,22 +5188,9 @@ template void QueriesT::unary<hknpDynamicCompoundShapeTree, StackT, QueryT>(cons
 
 // @f4 0x14153a460
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_RayCastWrapperExternal_RayCast {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -5399,22 +5289,9 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_RayCastWrapperExternal_R
 
 // @f4 0x14153a590
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_VisibilityWrapper_RayCast {
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Heap allocator interface used to release array storage.
-struct HeapAllocator {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void Free(void* memory, int bytes);
-};
-
-struct ContainerAllocator : HeapAllocator {
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 

@@ -19,6 +19,15 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HashMap.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ScatterTable.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x141da6040
 namespace ns_BSClothExtraData_LinkObject {
@@ -1560,10 +1569,6 @@ class hkaSkeleton : public hkReferencedObject
 {
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry;
 
@@ -1586,11 +1591,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.val()), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1694,14 +1694,6 @@ template bool SkeletonSetKernel_t::SetAt<SkeletonSetKernel_t::NoOpPreviousValueF
 
 // @f4 0x141da8b00
 namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_hkRefPtr(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1835,17 +1827,7 @@ struct Object2
     void* m10; // +0x10
 };
 
-
 void hkStringPtr_ctor_2(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1877,11 +1859,6 @@ void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(Object2* apArg1, O
 
 // @f4 0x141da90d0
 namespace ns_BSScrapArray_BSDynamicTriShape_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1908,11 +1885,6 @@ void AllocatorArray::BSScrapArray_BSDynamicTriShape_dtor()
 
 // @f4 0x141da9100
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2159,17 +2131,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x141da9460
 namespace ns_hkRefPtr_hclClothData_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothData_dtor(SharedObject** slot)
@@ -2191,17 +2152,6 @@ void hkRefPtr_hclClothData_dtor(SharedObject** slot)
 
 // @f4 0x141da94c0
 namespace ns_hkRefPtr_hclClothInstance_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclClothInstance_dtor(SharedObject** slot)
@@ -2272,17 +2222,6 @@ void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
 
 // @f4 0x141da95e0
 namespace ns_hkRefPtr_hclBSWorld_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hclBSWorld_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2730,24 +2669,6 @@ void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t c
 
 // @f4 0x141da9c40
 namespace ns_BSTObjectArena_hkRefPtr_hclClothData_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3684,15 +3605,6 @@ bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTSc
 
 // @f4 0x141daa820
 namespace ns_BSTScatterTableBase_SetAtImpl_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_hkRefPtr_hkaSkeleton_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_hkRefPtr(HashMap* map);

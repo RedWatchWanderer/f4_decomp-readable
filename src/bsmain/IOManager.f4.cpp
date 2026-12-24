@@ -10,6 +10,8 @@
 #include "BSTEventSink.h"
 #include "BSNonReentrantSpinLock.h"
 #include "Setting.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTaskManagerTaskCycleComleteEvent.h"
 
 // @f4 0x141ca2820
 namespace ns_IOManager_ProcessQueue_RemoveAll {
@@ -634,11 +636,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
-
 class IOManagerThread;
 class IOSystemTask;
 typedef CRITICAL_SECTION BSCriticalSection;
@@ -853,10 +850,6 @@ public:
         if (ptr) ptr->DecRefCount();
     }
 };
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
@@ -875,7 +868,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
     Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
 };
-
 
 typedef NiPointer<IOTask> TaskPtr;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -1366,10 +1358,6 @@ template <class T> class NiPointer {
         if (ptr)
             ptr->DecRefCount();
     }
-};
-class BSTArrayIteratorBase {
-  public:
-    ~BSTArrayIteratorBase() {}
 };
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {

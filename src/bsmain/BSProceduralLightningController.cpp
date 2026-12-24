@@ -11,6 +11,9 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/HandleOwner.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141cf5110
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -1695,12 +1698,6 @@ void CreateNS_BSProceduralLightningController_Create(void)
 
 // @f4 0x141cf6680
 namespace ns_BSProceduralLightningController_lambda_97a38d9a_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2088,13 +2085,6 @@ void ArrayOwner::BSProceduralGeometry_Lightning_Instance_dtor()
 
 // @f4 0x141cf6d20
 namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2151,13 +2141,6 @@ RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningCon
 
 // @f4 0x141cf6da0
 namespace ns_NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2517,23 +2500,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

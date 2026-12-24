@@ -9,6 +9,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140198e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -485,7 +487,6 @@ class BGSModelMaterialSwap : public TESModel {
     float fColorRemappingIndex;
 };
 class BGSDestructibleObjectForm : public BaseFormComponent { class DestructibleObjectData* pData; };
-class BGSOpenCloseForm { public: virtual ~BGSOpenCloseForm(); };
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};
 class TESFurniture : public TESObjectACTI {};
@@ -791,12 +792,6 @@ struct BSTTuple
 
     T1 first;
     T2 second;
-};
-
-// src: PC_PDB_2019 (SubgraphIdentifier)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 // src: PC_PDB_2019 (BGSBehaviorRootData)

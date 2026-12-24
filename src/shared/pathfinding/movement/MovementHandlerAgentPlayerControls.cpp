@@ -9,6 +9,9 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1402835a0
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
@@ -953,16 +956,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentPlayerControls;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1143,10 +1136,6 @@ extern char IBSTCreator_MovementAgent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls(PolymorphicObject* object, uint32_t flags)

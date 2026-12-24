@@ -4,15 +4,10 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141b31990
 namespace ns_BSPCVirtualKeyboardDevice_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSVirtualKeyboardDevice_ctor(ConstructedObject* object);
 

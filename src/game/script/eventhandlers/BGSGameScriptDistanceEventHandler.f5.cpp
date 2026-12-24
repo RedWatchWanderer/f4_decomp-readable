@@ -1,6 +1,7 @@
 // Functions of game/script/eventhandlers/BGSGameScriptDistanceEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x14147bd80
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_47fb9cba_operator_call {
@@ -14,8 +15,6 @@ public:
 
     void* pData;
 };
-
-class FixedLengthMemoryManagementPol {};
 
 // A string in a fixed buffer of N characters.  src: PC_PDB_2019 (BSStringT<char,1024,FixedLengthMemoryManagementPol>)
 template <class T, int N, class MemoryPolicy>

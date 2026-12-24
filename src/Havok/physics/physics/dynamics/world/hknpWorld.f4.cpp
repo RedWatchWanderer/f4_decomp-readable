@@ -9,6 +9,10 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "shared/hkSignal2.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1414ba770
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -3024,11 +3028,6 @@ struct hkRefPtr {
     }
 };
 
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
-
 struct hknpReadLock {
     hknpThreadSafetyCheck* m_check;
     __forceinline hknpReadLock(const hknpThreadSafetyCheck& c) : m_check(const_cast<hknpThreadSafetyCheck*>(&c)) {
@@ -5264,12 +5263,6 @@ public:
     void markMotionForDeletion(hknpMotionId motionId);
 };
 
-template <typename A, typename B>
-struct hkSignal2
-{
-    void fire(A a, B b);
-};
-
 class hknpWorld
 {
 public:
@@ -5489,10 +5482,6 @@ struct hknpBodyId
     int m_value;
 };
 
-struct hknpConstraintIdDiscriminant
-{
-};
-
 template <typename T, T INVALID_VALUE, typename DISCRIMINANT>
 struct hkHandle
 {
@@ -5557,12 +5546,6 @@ struct hknpReadAccessGuard
 };
 
 class hknpWorld;
-
-template <typename A, typename B>
-struct hkSignal2
-{
-    void fire(A a, B b);
-};
 
 class hknpConstraintManager
 {
@@ -7614,7 +7597,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -7690,7 +7672,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -7767,7 +7748,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -8390,9 +8370,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -8441,13 +8418,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer
@@ -9016,11 +8986,6 @@ struct hknpMotionCinfo;
 
 struct hknpMotionManager {
     void getMotionCinfo(hknpMotionId motionId, hknpMotionCinfo& motionCinfoOut) const;
-};
-
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct hknpWorldReadLock {

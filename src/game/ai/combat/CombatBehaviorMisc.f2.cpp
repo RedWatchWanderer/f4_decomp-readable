@@ -6,6 +6,10 @@
 #include <cstdint>
 #include <cmath>
 #include "BSTArray.h"
+#include "shared/NavMeshInfo.h"
+#include "shared/PathPoint.h"
+#include "shared/SearchLimits.h"
+#include "shared/SearchSettings.h"
 
 // @f4 0x141178730
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {
@@ -91,13 +95,6 @@ struct SearchNode {
   SearchNode(const PathNodeLocation &value)
       : cost(0), heuristic(0), location(value), key(0), parent(0), previous(0),
         next(0) {}
-};
-struct CoverSet;
-struct SearchSettings {
-  char parameters[0xc0];
-  float radius;
-  char filters[0x94];
-  CoverSet *cover;
 };
 struct StandardTunnelCostPolicy {
   char state[0x18];
@@ -430,13 +427,6 @@ struct SearchNode {
       : cost(0), heuristic(0), location(value), key(0), parent(0), previous(0),
         next(0) {}
 };
-struct CoverSet;
-struct SearchSettings {
-  char parameters[0xc0];
-  float radius;
-  char filters[0x94];
-  CoverSet *cover;
-};
 struct ChargeTunnelCostPolicy {
   char state[0x18];
   float fallback;
@@ -599,13 +589,6 @@ struct SearchNode {
   SearchNode(const PathNodeLocation &value)
       : cost(0), heuristic(0), location(value), key(0), parent(0), previous(0),
         next(0) {}
-};
-struct CoverSet;
-struct SearchSettings {
-  char parameters[0xc0];
-  float radius;
-  char filters[0x94];
-  CoverSet *cover;
 };
 struct StandardCostPolicy {};
 struct ReturnToCombatAreaStandardSearch {
@@ -1229,23 +1212,6 @@ void CombatNavmeshSearchT::InitStartNode(Src* src, float arg3)
 
 // @f4 0x14117acc0
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -1323,12 +1289,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy;
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
@@ -1432,23 +1392,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindValidLoca
 
 // @f4 0x14117b040
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -1526,12 +1469,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy;
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
@@ -1630,23 +1567,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindValidLoca
 
 // @f4 0x14117b390
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -1724,12 +1644,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy;
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
@@ -1837,23 +1751,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToComba
 
 // @f4 0x14117b750
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -1930,12 +1827,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy {
   void *context[3];

@@ -38,6 +38,10 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BaseFormComponent.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/NiQuaternion.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x14080bf60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -961,13 +965,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -1751,11 +1748,6 @@ struct CharacterData {
     unsigned CharacterStateType;
     bool bMarkComputed, bLead, bAddedToScene, bRemovedEarly, bFlaggedForEarlyRemoval, bForcedTo3rdPerson;
     CharacterData(const CharacterData&);
-};
-
-class BGSSaveLoadBuffer {
-  public:
-    char* pBuffer;
 };
 
 class BGSSaveGameBuffer {
@@ -5077,10 +5069,6 @@ public:
 // The third parameter receives the scrap arena by address.
 extern unsigned BGSSynchronizedAnimationManager_AddSyncAnimData(BGSSynchronizedAnimationManager *, const SubgraphIdentifier &, const ScrapArena &, unsigned);
 
-struct NiQuaternion {
-  float w, x, y, z;
-};
-
 static inline NiQuaternion ParseQuaternion(char *buf) {
   NiQuaternion quat;
   quat.w = (float)atof(buf);
@@ -5349,11 +5337,6 @@ public:
     TESRace* pRace;
 };
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
-
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifier);
 
 namespace AnimationSystemUtils
@@ -5405,13 +5388,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

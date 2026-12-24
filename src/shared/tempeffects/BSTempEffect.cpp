@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <string.h>
+#include "shared/Member28_Object.h"
+#include "shared/Writer.h"
 
 // @f4 0x14072e410
 namespace ns_ITempEffectFactory_GetFactory {
@@ -203,15 +205,6 @@ struct Object
     uint32_t unk28;
 };
 
-struct Writer
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
-};
-
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
 
 static inline void WriterFloat(Writer* writer, float value)
@@ -270,11 +263,6 @@ struct Member20_Object
 struct Member24_Object
 {
 	char data[0x4];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object

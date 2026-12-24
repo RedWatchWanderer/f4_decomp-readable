@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1414449c0
 namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocationRefType_QTypeInfo {
@@ -3359,17 +3361,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings()
 
 // @f4 0x142bfa6f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESObjectREFRBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

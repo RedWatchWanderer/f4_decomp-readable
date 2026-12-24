@@ -4,19 +4,13 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x142556ee0
 namespace ns_BSTArray_Add_BSPathingNode_576 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576> >, its vtable set by hand.
 struct Unknown_Functor {

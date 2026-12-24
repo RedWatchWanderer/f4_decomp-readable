@@ -11,6 +11,14 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x141083fd0
 namespace ns_CombatManager_lambda_3763db3e_ctor {
@@ -67,12 +75,6 @@ unsigned int* CombatManager_lambda_3917b636_ctor(unsigned int* self, const unsig
 
 // @f4 0x141084040
 namespace ns_CombatManager_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1779,11 +1781,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1805,13 +1802,6 @@ bool CombatManager_lambda_339f74dd_operator_call(void* context, Entry** item)
 
 // @f4 0x141087810
 namespace ns_CombatManager_lambda_339f74dd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1910,11 +1900,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2825,11 +2810,6 @@ void BSTScatterTableBase_dtor_int64(EntryTable* table)
 namespace ns_CombatMagicEffectDataManager_dtor {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -3535,11 +3515,6 @@ void BSTScatterTableHeapAllocator_Deallocate_int64(void*, void* block)
 // @f4 0x141089490
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -4704,16 +4679,6 @@ uint32_t NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_SetAtGrow(Object* o
 
 // @f4 0x14108a320
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_int64(HashMap* map);
@@ -5001,19 +4966,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatManager()
 
 // @f4 0x142beaaf0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

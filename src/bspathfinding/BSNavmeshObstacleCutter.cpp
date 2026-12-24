@@ -13,6 +13,8 @@
 #include <string.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x14255b100
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -1086,10 +1088,6 @@ struct BSNavmeshEdgeHandle : public BSNavmeshTriHandle
     {
         return pNavMeshInfo == arOther.pNavMeshInfo && usTriIndex == arOther.usTriIndex && iEdgeIndex == arOther.iEdgeIndex;
     }
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -2988,11 +2986,6 @@ BSNavmeshObstacleUndoData::BSNavmeshObstacleUndoData()
 
 // @f4 0x1425610b0
 namespace ns_BSScrapArray_ObstacleCoverEdgeSegment_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3019,11 +3012,6 @@ void AllocatorArray::BSScrapArray_ObstacleCoverEdgeSegment_dtor()
 
 // @f4 0x1425610e0
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

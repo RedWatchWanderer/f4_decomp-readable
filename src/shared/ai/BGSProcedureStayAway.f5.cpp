@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140027bb0
 namespace ns_BGSProcedureStayAwayExecState_ProcessHigh {
@@ -139,13 +140,6 @@ class BGSProcessParams
 {
 public:
     Actor* rProcessingActor;        // 00
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState; its virtual functions are not needed here)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // src: PC_PDB_2019 (BGSProcessContext; 0x18 bytes)

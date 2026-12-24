@@ -5,6 +5,7 @@
 #include <utility>
 #include <new>
 #include <vector>
+#include "shared/Quad.h"
 
 // @f4 0x1426707e0
 namespace ns_bnet_Entitlements_Item_ctor {
@@ -146,11 +147,6 @@ struct RangeBuf {
 struct Small {
     uint64_t v; uint8_t f;
     void Init() { v = 0; f = 0; }
-};
-// src: reasoned
-struct Quad {
-    uint64_t a, b, c, d;
-    void Init() { a = 0; b = 0; c = 0; d = 0; }
 };
 struct Holder {
     char pad0[0x18];

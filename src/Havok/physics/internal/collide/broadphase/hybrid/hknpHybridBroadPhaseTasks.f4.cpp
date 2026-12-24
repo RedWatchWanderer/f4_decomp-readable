@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "shared/hknpBroadPhase.h"
 
 // @f4 0x14191acb0
 namespace ns_hknpHybridBroadPhaseTaskContext_buildTaskGraph {
@@ -62,10 +63,6 @@ public:
   int m_numLeaves, m_numObjects;
 };
 
-class hknpBroadPhase {
-public:
-  virtual ~hknpBroadPhase();
-};
 class hknpHybridBroadPhase : public hknpBroadPhase {
 public:
   hkRefPtr<const hknpBroadPhaseConfig> m_broadPhaseConfig;

@@ -8,6 +8,9 @@
 #include <type_traits>
 #include "NiObject.h"
 #include <float.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c7b960
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
@@ -1135,13 +1138,6 @@ bool ReferenceEffect_lambda_e572e500_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140c7ca70
 namespace ns_ReferenceEffect_lambda_96173b6d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1162,13 +1158,6 @@ bool ReferenceEffect_lambda_96173b6d_operator_call(void* context, ManagedObject*
 
 // @f4 0x140c7cac0
 namespace ns_ReferenceEffect_lambda_96173b6d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1719,17 +1708,6 @@ void init_bhkConvert_vHk2BSScaleSC_ReferenceEffect()
 
 // @f4 0x142bd5ce0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

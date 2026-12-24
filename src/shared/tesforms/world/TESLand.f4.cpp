@@ -19,6 +19,10 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/FormFactoryBase.h"
+#include "shared/TESChildCell.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x14039ef40
 namespace ns_TESObjectLAND_OutputToFile {
@@ -753,12 +757,6 @@ bool TESObjectLAND_CreateLandscape(TESObjectLAND*);
 bool TESObjectLAND_LoadVerticesIntoArrays(TESObjectLAND*);
 void TESObjectLAND_Attach3D(TESObjectLAND*, bool);
 
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
 struct OBJ_LAND
 {
     unsigned int iFlags;
@@ -1136,11 +1134,6 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     NiNode* Get3D() const;
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 struct OBJ_LAND {
@@ -1951,11 +1944,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
 // A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
@@ -2028,7 +2016,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -2344,15 +2331,6 @@ namespace ns_atexit_sLandFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectLAND;  // src: RTTI
 

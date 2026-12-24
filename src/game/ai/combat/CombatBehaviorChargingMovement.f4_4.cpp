@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x1408499f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -766,7 +767,6 @@ public:
 };
 
 class CombatDisableActionController;
-class CombatBehaviorAction { };
 class CombatNonSupportContactEvent;
 
 template <class Context, class Action>

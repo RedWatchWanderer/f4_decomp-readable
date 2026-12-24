@@ -10,6 +10,12 @@
 #include <cstdarg>
 #include <math.h>
 #include <stddef.h>
+#include "shared/AllocatorStub.h"
+#include "shared/ConstructedObject.h"
+#include "shared/GMemoryHeap.h"
+#include "shared/Member28_Object.h"
+#include "shared/ObjectSlot.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1420f4800
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_ctor_GFx_PlayerImpl {
@@ -554,12 +560,6 @@ uint64_t Scaleform_HashSetBase_findIndexCore_StateBagImpl(Container* container, 
 
 // @f4 0x1420f6800
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeContainer_ContextData_ImplMixin {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(ConstructedObject* object);
 
@@ -1405,12 +1405,6 @@ void Scaleform_Array_dtor_InteractiveObject(PointerArray* array)
 
 // @f4 0x1420f8380
 namespace ns_Scaleform_ArrayBase_dtor_ASIntervalTimerIntf {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -1481,12 +1475,6 @@ void Scaleform_ArrayBase_dtor_InteractiveObject_AllocatorGH(PointerArray* array)
 
 // @f4 0x1420f8450
 namespace ns_Scaleform_ArrayBase_dtor_Ptr_InteractiveObject_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -1511,12 +1499,6 @@ void Scaleform_ArrayBase_dtor_Ptr_InteractiveObject_327(GArray* self) {
 
 // @f4 0x1420f84f0
 namespace ns_Scaleform_ArrayBase_dtor_InteractiveObject_AllocatorDH_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -1541,12 +1523,6 @@ void Scaleform_ArrayBase_dtor_InteractiveObject_AllocatorDH_327(GArray* self) {
 
 // @f4 0x1420f8580
 namespace ns_Scaleform_ArrayDH_dtor_InteractiveObject {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -1571,12 +1547,6 @@ void Scaleform_ArrayDH_dtor_InteractiveObject(GArray* self) {
 
 // @f4 0x1420f8620
 namespace ns_Scaleform_ArrayData_dtor_ASIntervalTimerIntf {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -1646,12 +1616,6 @@ void Scaleform_ArrayData_dtor_Ptr_InteractiveObject(PointerList* list)
 
 // @f4 0x1420f86f0
 namespace ns_Scaleform_ArrayData_dtor_InteractiveObject_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -1891,12 +1855,6 @@ EntryArrayData::~EntryArrayData()
 
 // @f4 0x1420f8980
 namespace ns_Scaleform_ArrayDataBase_dtor_ASIntervalTimerIntf {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
@@ -1921,12 +1879,6 @@ void Scaleform_ArrayDataBase_dtor_ASIntervalTimerIntf(GArray* self) {
 
 // @f4 0x1420f89e0
 namespace ns_Scaleform_ArrayDataBase_dtor_InteractiveObject_AllocatorDH_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -1997,12 +1949,6 @@ void Scaleform_ArrayDataBase_dtor_InteractiveObject_AllocatorGH(PointerArray* ar
 
 // @f4 0x1420f8ab0
 namespace ns_Scaleform_ArrayDataBase_dtor_Ptr_InteractiveObject_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -2258,12 +2204,6 @@ void ReleaseRefPointerArray(RefPointerArray* array)
 
 // @f4 0x1420f8d60
 namespace ns_Scaleform_ArrayLH_dtor_InteractiveObject_327 {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
 
@@ -2899,11 +2839,6 @@ void Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor(Self* self)
 namespace ns_Scaleform_GFx_StateBagImpl_dtor {
 struct Object;
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Member30_Object
 {
 	char data[0x8];
@@ -3024,11 +2959,6 @@ namespace ns_Scaleform_Ptr_operator_assign_GFx_PlayerImpl {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_operator_assign_ContextImpl(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -3070,11 +3000,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_ASIntervalTimerIntf_operator_a
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASMovieRootBase_operator_assign_GFx_PlayerImpl {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASMovieRootBase_operator_assign_GFx_PlayerImpl(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3270,11 +3195,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_FSCommandHandler_operator_assi
 namespace ns_Scaleform_Ptr_Scaleform_Render_Font_operator_assign_GFx_PlayerImpl {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Font_operator_assign_GFx_PlayerImpl(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3511,11 +3431,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_GFx_P
 namespace ns_Scaleform_Ptr_Scaleform_GFx_State_operator_assign {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_State_operator_assign(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3989,11 +3904,6 @@ namespace ns_Scaleform_GFx_StateBagImpl_StatePtr_operator_assign {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_GFx_StateBagImpl_StatePtr_operator_assign(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -4221,23 +4131,6 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Font_scalar_deleting_dtor(Cls* se
 namespace ns_Scaleform_RefCountBase_Scaleform_GFx_Movie_327_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -4260,23 +4153,6 @@ void *ObjectStub::Scaleform_RefCountBase_Scaleform_GFx_Movie_327_scalar_deleting
 // @f4 0x1420fb3b0
 namespace ns_Scaleform_RefCountBase_Scaleform_GFx_StateBagImpl_2_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -4301,23 +4177,6 @@ void *ObjectStub::Scaleform_RefCountBase_Scaleform_GFx_StateBagImpl_2_scalar_del
 namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontManagerStates {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -4340,23 +4199,6 @@ void *ObjectStub::Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontManagerStat
 // @f4 0x1420fb430
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_327 {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -4406,23 +4248,6 @@ extern "C" RefCounted* Scaleform_WeakPtr_Scaleform_GFx_InteractiveObject_scalar_
 // @f4 0x1420fb4c0
 namespace ns_Scaleform_GFx_CharacterHandle_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_CharacterHandle_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -4683,23 +4508,6 @@ Object* Scaleform_GFx_Movie_scalar_deleting_dtor(Object* apThis, unsigned int au
 namespace ns_Scaleform_GFx_MovieImpl_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_MovieImpl_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -4874,23 +4682,6 @@ void** DestroyHeapBlockOwner(void** owner, unsigned int flags)
 // @f4 0x1420fb860
 namespace ns_Scaleform_GFx_StateBagImpl_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_StateBagImpl_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -7573,13 +7364,6 @@ void Scaleform_GFx_MovieImpl_ClearStickyVariables(Owner* owner)
 // @f4 0x1420fec20
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_FontDesc_Construct {
 extern "C" void Scaleform_GFx_Resource_AddRef(void* pointer);
-
-// A payload with two reference-counted pointers.
-// src: reasoned name
-struct TwoPointers {
-    void* first;   // +0x00
-    void* second;  // +0x08
-};
 
 // Copies both pointers, taking a reference on each non-null source pointer.
 // src: reasoned name

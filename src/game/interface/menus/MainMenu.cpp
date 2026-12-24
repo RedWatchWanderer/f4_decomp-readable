@@ -14,6 +14,15 @@
 #include <memory>
 #include <xutility>
 #include "BSFixedString.h"
+#include "shared/AllocatorStub.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/CopyableBlock.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefStub.h"
+#include "shared/Thunk.h"
 
 // @f4 0x14129fe90
 namespace ns_MainMenu_lambda_3917b636_operator_call {
@@ -30,13 +39,6 @@ bool MainMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObj
 
 // @f4 0x14129fee0
 namespace ns_MainMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -211,11 +213,6 @@ public:
     bool unknownE4;                 // +E4
 };
 
-// A sound category.  src: PC_PDB_2019 (class name)
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
-};
 // A form.  src: PC_PDB_2019 (class name); layout src: reasoned (0x20 bytes)
 class TESForm {
 public:
@@ -2427,12 +2424,6 @@ void MainMenu_lambda_2018f1bf_helper_func_cdecl(uint8_t value)
 
 // @f4 0x1412a4f60
 namespace ns_MainMenu_lambda_f8de4c7a_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -3325,15 +3316,6 @@ void std_Func_class_dtor_MainMenu(OwnerBlock239D* self)
 
 // @f4 0x1412a6710
 namespace ns_std_function_dtor_BSExternalServerStatusInfo {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3694,23 +3676,6 @@ void* IMessageBoxCallback::nsMainMenu_DeviceSelectCallback_scalar_deleting_dtor(
 namespace ns_MainMenu_scalar_deleting_dtor {
 extern "C" void MainMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -3828,12 +3793,6 @@ void nsMainMenu_TriggerMainMenuMusic() {
 
 // @f4 0x1412a6da0
 namespace ns_std_Func_impl_Copy_Callable_fun_BSExternalServerStatusInfo {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4268,12 +4227,6 @@ void Lambdac917cf2aFuncImpl::_Delete_this(bool deallocate)
 
 // @f4 0x1412a71d0
 namespace ns_std_Func_impl_Do_call_Callable_fun_BSExternalServerStatusInfo {
-struct Thunk
-{
-	void* pA;
-	void (*pFunc)(int, void*, void*);
-};
-
 void std_Func_impl_Do_call_Callable_fun_BSExternalServerStatusInfo(Thunk* apThis, int* apA, void** apB, void* apC)
 {
 	apThis->pFunc(*apA, *apB, apC);
@@ -4412,12 +4365,6 @@ bool std_Func_class_Local_BSExternalServerStatusInfo(ObjectWithPointer18 *object
 
 // @f4 0x1412a7340
 namespace ns_std_Func_impl_Move_Callable_fun_BSExternalServerStatusInfo {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5421,17 +5368,6 @@ void init_bhkConvert_vHk2BSScaleSC_MainMenu()
 
 // @f4 0x142bf47c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MainMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

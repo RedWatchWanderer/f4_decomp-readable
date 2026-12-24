@@ -4,15 +4,12 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/Member40_Object.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142301c10
 namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -33,11 +30,6 @@ Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned 
 namespace ns_Scaleform_Render_ImageScanlineBuffer_768_ctor {
 struct Object;
 
-struct Member40_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x40];
@@ -56,11 +48,6 @@ Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned _
 // @f4 0x142301c70
 namespace ns_Scaleform_Render_ImageScanlineBuffer_1024_ctor {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -81,11 +68,6 @@ Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned 
 namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor {
 struct Object;
 
-struct Member40_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x40];
@@ -104,11 +86,6 @@ Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned 
 // @f4 0x142301cd0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(ObjectSlot* slot, void* replacement)
 {

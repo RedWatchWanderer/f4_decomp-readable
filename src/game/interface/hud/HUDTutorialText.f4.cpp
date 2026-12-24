@@ -4,6 +4,7 @@
 #include <new>
 #include <type_traits>
 #include "BSTArray.h"
+#include "shared/BSTOptional.h"
 
 // @f4 0x140ae0100
 namespace ns_HUDTutorialText_UpdateDisplayObject {
@@ -177,23 +178,6 @@ public:
     ~BSFixedString();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

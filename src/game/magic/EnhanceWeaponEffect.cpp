@@ -9,6 +9,13 @@
 #include "Actor.h"
 #include <type_traits>
 #include "TESForm.h"
+#include "shared/Collector.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerPair.h"
 
 // @f4 0x140d22510
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
@@ -25,13 +32,6 @@ bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x140d22560
 namespace ns_EnhanceWeaponEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -357,13 +357,6 @@ bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, vo
 
 // @f4 0x140d22a40
 namespace ns_EnhanceWeaponEffect_lambda_82fab050_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -443,13 +436,6 @@ bool EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d22b80
 namespace ns_EnhanceWeaponEffect_lambda_863d5447_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -470,13 +456,6 @@ bool EnhanceWeaponEffect_lambda_863d5447_operator_call(void* context, ManagedObj
 
 // @f4 0x140d22bd0
 namespace ns_EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -497,12 +476,6 @@ bool EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140d22c50
 namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -633,11 +606,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1113,17 +1081,6 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95
 
 // @f4 0x140d233f0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_24ea6ca6 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1159,17 +1116,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue f
 
 // @f4 0x140d234a0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b872efcb {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1205,17 +1151,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue f
 
 // @f4 0x140d23550
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b87a6658 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2489,17 +2424,6 @@ void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
 
 // @f4 0x142bd9510
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

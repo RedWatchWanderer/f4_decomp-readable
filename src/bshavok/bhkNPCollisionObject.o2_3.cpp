@@ -9,6 +9,7 @@
 #include <string.h>
 #include <atomic>
 #include <xmmintrin.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141d810a0
 namespace ns_bhkNPCollisionObject_HasInstance {
@@ -244,11 +245,6 @@ struct BSTScatterTableEntry : KeyValuePolicy::template Storage<Key, Value>
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

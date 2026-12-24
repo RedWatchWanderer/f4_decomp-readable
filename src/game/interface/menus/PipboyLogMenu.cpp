@@ -6,6 +6,10 @@
 #include <new>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140b84c90
 namespace ns_PipboyLogMenu_lambda_3917b636_operator_call {
@@ -22,13 +26,6 @@ bool PipboyLogMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x140b84ce0
 namespace ns_PipboyLogMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -50,10 +47,6 @@ bool PipboyLogMenu_lambda_4b841932_operator_call(void* context, ManagedObject* c
 // @f4 0x140b84d30
 namespace ns_PipboyLogMenu_ctor {
 extern char PipboyLogMenu_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void PipboySubMenu_ctor(VtableObject* object);
 
@@ -123,13 +116,6 @@ bool PipboyLogMenu_lambda_cc9d5988_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b85540
 namespace ns_PipboyLogMenu_lambda_fb4a753c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -150,13 +136,6 @@ bool PipboyLogMenu_lambda_fb4a753c_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140b85590
 namespace ns_PipboyLogMenu_lambda_fb4a753c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -599,17 +578,6 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyLogMenu()
 
 // @f4 0x142bce610
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyLogMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

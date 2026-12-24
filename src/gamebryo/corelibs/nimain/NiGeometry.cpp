@@ -12,6 +12,8 @@
 #include <string.h>
 #include <cstdint>
 #include <new>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/HashMap.h"
 
 // @f4 0x141bc69c0
 namespace ns_NiGeometry_CopyMembers {
@@ -2143,13 +2145,6 @@ bool BSTScatterTableBase_GetAtImpl_NiGeometry(Table* table, const uint32_t* key,
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -2591,16 +2586,6 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAlloca
 
 // @f4 0x141bc9930
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiGeometry(HashMap* map);

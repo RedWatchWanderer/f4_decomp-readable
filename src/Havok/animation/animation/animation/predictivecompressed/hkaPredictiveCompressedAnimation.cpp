@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <Windows.h>
 #include <windows.h>
+#include "shared/hkFixedArray.h"
 
 // @f4 0x142016290
 namespace ns_hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor {
@@ -851,14 +852,6 @@ public:
         m_cur = end;
         return p;
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>

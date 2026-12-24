@@ -15,6 +15,13 @@
 #include "MemoryManager.h"
 #include <cstdlib>
 #include <cstring>
+#include "shared/BlockTree.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/SharedObject.h"
+#include "shared/TreeBlock.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x140f9bc80
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -1824,11 +1831,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1850,13 +1852,6 @@ bool BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_operator_call(void
 
 // @f4 0x140f9d150
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_ac5c38d7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3026,23 +3021,6 @@ Holder* Holder::BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_cto
 
 // @f4 0x140f9e540
 namespace ns_BSTBTree_ctor_bhkPhysicsSystem {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3064,23 +3042,6 @@ BlockTree* BSTBTree_ctor_bhkPhysicsSystem(BlockTree* tree)
 
 // @f4 0x140f9e590
 namespace ns_BSTBTreePolicy_ctor_bhkPhysicsSystem {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3102,23 +3063,6 @@ BlockTree* BSTBTreePolicy_ctor_bhkPhysicsSystem(BlockTree* tree)
 
 // @f4 0x140f9e5e0
 namespace ns_BSTHashMapBase_ctor_bhkPhysicsSystem_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3140,23 +3084,6 @@ BlockTree* BSTHashMapBase_ctor_bhkPhysicsSystem_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x140f9e6d0
 namespace ns_BSTScrapSet_bhkPhysicsSystem_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -3442,13 +3369,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkBitFieldBase_dtor(ValueBuffer* buffer)
 {
@@ -3613,13 +3533,6 @@ void hkBitField_dtor(PhysicsArrayStorage* array) {
 
 // @f4 0x140f9f0c0
 namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3639,17 +3552,6 @@ OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerMo
 
 // @f4 0x140f9f110
 namespace ns_hkRefPtr_BSRagdollContactListenerModifier_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -3677,17 +3579,6 @@ void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** sl
 
 // @f4 0x140f9f1a0
 namespace ns_hkRefPtr_hknpRagdoll_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpRagdoll_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402f0920
 namespace ns_BGSMod_Property_CompareLT_float {
@@ -244,13 +245,6 @@ bool BGSMod_Bridge_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1402f0a80
 namespace ns_BGSMod_Bridge_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

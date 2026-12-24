@@ -6,6 +6,11 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorAttacker.h"
+#include "shared/NodeData.h"
+#include "shared/OpLessThan.h"
+#include "shared/OpNot.h"
 
 // @f4 0x14115bcc0
 namespace ns_CombatBehaviorAttackLow_Update {
@@ -217,10 +222,6 @@ float Float0To1();
 
 extern float fCombatLowFleeingTargetHitPercent_uValue_str;
 extern float fCombatLowTargetHitPercent_uValue_str;
-
-class CombatBehaviorAction
-{
-};
 
 class CombatBehaviorAttackLow : public CombatBehaviorAction
 {
@@ -508,8 +509,6 @@ class CombatBehaviorAttackLow;
 class CombatBehaviorRepeat;
 class ConditionalChildSelector;
 template <class S> class CombatBehaviorDynamicSelector;
-struct OpLessThan {};
-struct OpNot {};
 struct OpAnd {};
 template <class C, class F>
 class CombatBehaviorMemberFunc {
@@ -705,11 +704,6 @@ class CombatState
 
 class TESObjectREFR;
 
-// The two empty argument tags of a two-argument behaviour function: the attacker and the target.
-struct CombatBehaviorAttacker
-{
-};
-
 struct CombatBehaviorTarget
 {
 };
@@ -804,12 +798,6 @@ struct BSFixedString
     const char* data;
     BSFixedString(const char* text);
     ~BSFixedString();
-};
-
-struct NodeData
-{
-    void* first;
-    void* second;
 };
 
 struct NodeBase

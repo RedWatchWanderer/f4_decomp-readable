@@ -7,6 +7,14 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "shared/ChainTarget.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x14016adf0
 namespace ns_BGSAnimationSequencer_dtor {
@@ -365,13 +373,6 @@ bool BGSAnimationSequencer_lambda_b665ccfd_operator_call(const uint32_t& key, vo
 
 // @f4 0x14016b3e0
 namespace ns_BGSAnimationSequencer_lambda_d9fed013_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -392,13 +393,6 @@ bool BGSAnimationSequencer_lambda_d9fed013_operator_call(void* context, ManagedO
 
 // @f4 0x14016b430
 namespace ns_BGSAnimationSequencer_lambda_d9fed013_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -689,14 +683,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpP
 
 // @f4 0x14016b870
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSActionData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -828,16 +814,6 @@ void ActionOutput_ClearAnimEvent(Object* apArg1)
 
 // @f4 0x14016bab0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSActionData {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -903,23 +879,10 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTa
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSActionData(unsigned char* table)
@@ -1044,22 +1007,6 @@ void* BSTScatterTableBase_RemoveAtImpl_BGSActionData(BSTScatterTableBase_RemoveA
 
 // @f4 0x14016be00
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSActionData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1098,15 +1045,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_BSTScatterTableHeap
 
 // @f4 0x14016bf50
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSActionData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSActionData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSActionData(HashMap* map);

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSReadWriteLock.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x141ce6100
 namespace ns_BSTextureArray_StaticTexture_ctor {
@@ -512,21 +513,6 @@ struct ID {
     uint32_t uiDir;
 };
 }
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

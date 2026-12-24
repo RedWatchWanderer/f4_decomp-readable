@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141c49290
 namespace ns_BSRotAccumTransfInterpolator_LoadBinary {
@@ -407,16 +409,6 @@ namespace ns_BSRotAccumTransfInterpolator_scalar_deleting_dtor {
 // BSRotAccumTransfInterpolator_scalar_deleting_dtor: BSRotAccumTransfInterpolator, virtual function slot 0 (deleting destructor):
 // drops the held reference, runs the base interpolator teardown and returns the object to the
 // small-block pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

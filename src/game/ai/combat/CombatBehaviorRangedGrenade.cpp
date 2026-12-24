@@ -14,6 +14,30 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorFunc1.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/EventObjectHandle.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
+#include "shared/ThreadStateOwner.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140886e20
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -79,17 +103,6 @@ Handle32& Handle32::CombatBehaviorRangedGrenade_lambda_3917b636_ctor(const Handl
 namespace ns_CombatBehaviorRangedGrenade_lambda_3917b636_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -108,13 +121,6 @@ bool CombatBehaviorRangedGrenade_lambda_3917b636_operator_call(const RegistryKey
 
 // @f4 0x140886ee0
 namespace ns_CombatBehaviorRangedGrenade_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1226,17 +1232,6 @@ int CombatBehaviorRangedGrenade_lambda_08b76d7e_operator_call(RangedGrenadePickS
 namespace ns_CombatBehaviorRangedGrenade_lambda_67109e62_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -1256,17 +1251,6 @@ bool CombatBehaviorRangedGrenade_lambda_67109e62_operator_call(const RegistryKey
 // @f4 0x140889090
 namespace ns_CombatBehaviorRangedGrenade_lambda_c2f96fe0_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -1312,13 +1296,6 @@ bool CombatBehaviorRangedGrenade_lambda_b9a736aa_helper_func_cdecl(void* const& 
 
 // @f4 0x140889190
 namespace ns_CombatBehaviorRangedGrenade_lambda_55fe303d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1339,13 +1316,6 @@ bool CombatBehaviorRangedGrenade_lambda_55fe303d_operator_call(void* context, Ma
 
 // @f4 0x1408891e0
 namespace ns_CombatBehaviorRangedGrenade_lambda_55fe303d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2765,11 +2735,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2783,12 +2748,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2977,20 +2936,6 @@ struct BSAutoReadLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
-};
-
 // src: PC_PDB_2019
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
@@ -3075,21 +3020,6 @@ AITimeStamp CombatBlackboard::GetValue<AITimeStamp>(const CombatBlackboardKey<AI
 
 // @f4 0x14088a460
 namespace ns_BSTScatterTableBase_KillTable_CombatBlackboardFlag {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3187,21 +3117,6 @@ void BSTScatterTableBase_KillTable_BSFixedString_CombatBlackboardMemberBase(Cont
 
 // @f4 0x14088a5e0
 namespace ns_CombatObjectT_Load_CombatProjectileAimController_NiPointer {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -3229,11 +3144,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -3247,12 +3157,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -3425,20 +3329,6 @@ struct BSAutoWriteLock
             m_lock->UnlockWrite();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -3619,14 +3509,6 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFun
 
 // @f4 0x14088a9f0
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3810,21 +3692,6 @@ namespace CombatBehaviorTree
     };
 }
 
-template <class Function, class Argument>
-class CombatBehaviorFunc1
-{
-public:
-    Function function;
-    Argument argument;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
-};
-
 template <class Expression>
 class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
 {
@@ -3864,10 +3731,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextGrenade(vo
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_ctor {
 extern char CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -3882,10 +3745,6 @@ VtableObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_c
 // @f4 0x14088b070
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeFlushTarget_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeFlushTarget_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -3902,10 +3761,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeFlushTarget_ctor
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrow_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrow_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -3920,10 +3775,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrow_ctor(Vtabl
 // @f4 0x14088b0d0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrowAtGroup_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrowAtGroup_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -3940,10 +3791,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGrenadeThrowAtGroup_cto
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorGrenadeFlushTarget;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -3958,10 +3805,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_
 // @f4 0x14088b130
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -4028,10 +3871,6 @@ CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_AITimeStamp_ctor(Combat
 // @f4 0x14088b200
 namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_ctor {
 extern char CombatBlackboardMember_CombatBlackboardMemberBase_AITimeStamp_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBlackboardMemberBase_ctor(VtableObject* object);
 
@@ -4367,18 +4206,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextGrenade_dtor(void* object) {
@@ -4399,14 +4226,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -4425,12 +4244,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -4456,18 +4269,6 @@ namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGrenade {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextGrenade(void* object);
@@ -6618,12 +6419,6 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextGrenade
 
 // @f4 0x14088cd80
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorRangedGrenade_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7744,13 +7539,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -7819,13 +7607,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorContextGrenade_SaveGame(char* data, Arg* arg);
 
@@ -8004,15 +7785,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_BST
 
 // @f4 0x14088e060
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatBlackboardMemberBase_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint(HashMap* map);
@@ -8077,12 +7849,6 @@ void CombatBehaviorContext_CombatBehaviorContextGrenade_Update()
 
 // @f4 0x14088e1d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlushTarget_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
@@ -8101,12 +7867,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeFlu
 
 // @f4 0x14088e1e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
@@ -8125,12 +7885,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThr
 
 // @f4 0x14088e1f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGrenadeThrowAtGroup {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGrenadeThrow_Update(void* object);
 
@@ -8556,17 +8310,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade()
 
 // @f4 0x142bc5240
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

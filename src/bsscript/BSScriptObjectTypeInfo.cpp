@@ -13,6 +13,18 @@
 #include <stddef.h>
 #include "BSScrapArray.h"
 #include <stdlib.h>
+#include "shared/BucketNode.h"
+#include "shared/CountedList.h"
+#include "shared/FixedStr.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/Member38_Object.h"
+#include "shared/RefObj.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/SortedRange.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1426f3140
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -30,11 +42,6 @@ public:
 struct Member28_Object
 {
 	char data[0x10];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -2292,11 +2299,6 @@ unsigned int ArrayPartitionRecursive<BSFixedString, decltype(CompareNames), BSTA
 
 // @f4 0x1426f8090
 namespace ns_ArrayQuickSortRecursive_lambda_6288de46 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_6288de46(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_6288de46(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -3482,20 +3484,6 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo(Table* table, TableEntry
 
 // @f4 0x1426f90a0
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2 {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -3576,13 +3564,6 @@ void BSScript_ErrorLogger_PostError_char_1024(void* logger, void* lambda, uint32
 
 // @f4 0x1426f9210
 namespace ns_QuickSort_BSFixedString_lambda_6288de46_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_6288de46(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_6288de46(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -3729,10 +3710,6 @@ void BSScript_ObjectTypeInfo_QuickSortRecursive(ScriptFunctionSorter *sorter, Fu
 
 // @f4 0x1426f9a50
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo {
-struct FixedStr {
-    void* pData;
-};
-
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 }
@@ -3812,14 +3789,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1426f9bc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4110,12 +4079,6 @@ void BSScript_MemberArrayBuilderFunctor_dtor(void* self)
 
 // @f4 0x1426fa2c0
 namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -4140,12 +4103,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjec
 
 // @f4 0x1426fa300
 namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -4855,12 +4812,6 @@ void BSTHashMapBase_GetAt_TypeInfo(void* object, HandleData* handle, void* sourc
 
 // @f4 0x1426fb760
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_3 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -4891,12 +4842,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_3(Tabl
 
 // @f4 0x1426fb7c0
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectTypeInfo_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5262,13 +5207,6 @@ void Array::BSTArray_SetAllocSize_BSScriptObjectTypeInfo(uint32_t count)
 
 // @f4 0x1426fc530
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5319,15 +5257,6 @@ bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo_2(ScatterTable* table, S
 
 // @f4 0x1426fc680
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(HashMap* map);
@@ -5355,10 +5284,6 @@ bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 void __fastcall BSTArray_DestructItems_PropertyGroupInfo(void*, uint32_t, uint32_t);
 }
-
-struct RefObj {
-    volatile long refCount;
-};
 
 struct SmartPtr {
     RefObj* ptr;

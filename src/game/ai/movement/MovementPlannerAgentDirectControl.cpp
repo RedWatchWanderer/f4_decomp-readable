@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
 
 // @f4 0x140f3be10
 namespace ns_MovementPlannerAgentDirectControl_dtor {
@@ -646,16 +648,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectControl_
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);

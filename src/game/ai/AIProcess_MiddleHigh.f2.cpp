@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/FixedString.h"
 
 // @f4 0x140e725c0
 namespace ns_AIProcess_GenerateStanceData {
@@ -317,10 +318,6 @@ struct AnimationGraph;
 struct AnimationData;
 struct ActionQueue;
 struct ActionSource;
-struct FixedString
-{
-    const char* data;
-};
 
 struct Point
 {
@@ -583,7 +580,6 @@ void AIProcess::UpdateKnockState(Actor& arActor)
         arActor.operations->resetAnimation(&arActor, 0);
         pMiddleHigh->knockTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
         arActor.SetKnockState(knockState == 4 ? 3 : 1);
-
 
         FaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
         if (event && !event->active)

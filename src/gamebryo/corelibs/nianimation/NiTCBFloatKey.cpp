@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c52200
 namespace ns_NiTCBFloatKey_RegisterLoader {
@@ -328,11 +329,6 @@ void NiTCBFloatKey_Interpolate(float value, const BlendInputA* a, const BlendInp
 
 // @f4 0x141c52a30
 namespace ns_NiTCBFloatKey_FillDerivedVals {
-class NiAnimationKey {
-protected:
-    float time;
-};
-
 class NiFloatKey : public NiAnimationKey {
 protected:
     float value;

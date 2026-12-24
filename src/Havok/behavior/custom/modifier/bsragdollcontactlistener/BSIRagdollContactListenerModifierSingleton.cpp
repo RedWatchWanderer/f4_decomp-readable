@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141739930
 namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment {
@@ -45,7 +46,6 @@ bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t fir
 
 // @f4 0x1417399a0
 namespace ns_BSIRagdollContactListenerModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSIRagdollContactListenerModifierSingleton_vftable[];
 
 DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* self)

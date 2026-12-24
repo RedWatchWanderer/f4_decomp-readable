@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141bcf860
 namespace ns_NiAlphaAccumulator_CopyMembers {
@@ -184,7 +185,6 @@ Self* NiAlphaAccumulator_ctor(Self* self)
 
 // @f4 0x141bcfa00
 namespace ns_NiAlphaAccumulator_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiAlphaAccumulator_vftable[];
 void NiBackToFrontAccumulator_dtor(DispatchObject* self);
 

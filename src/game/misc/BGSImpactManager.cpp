@@ -11,6 +11,11 @@
 #include <new>
 #include <xmmintrin.h>
 #include <math.h>
+#include "shared/ArrayCount.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140d19080
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -27,13 +32,6 @@ bool BGSImpactManager_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140d190d0
 namespace ns_BGSImpactManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -988,13 +986,6 @@ bool BGSImpactManager_lambda_48435483_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140d1bf70
 namespace ns_BGSImpactManager_lambda_013217ad_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1015,13 +1006,6 @@ bool BGSImpactManager_lambda_013217ad_operator_call(void* context, ManagedObject
 
 // @f4 0x140d1bfc0
 namespace ns_BGSImpactManager_lambda_013217ad_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1137,10 +1121,6 @@ unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned 
 
 // @f4 0x140d1c200
 namespace ns_Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -1542,11 +1522,6 @@ void* FindImpactEffectFunctor_ctor(void* apArg1)
 
 // @f4 0x140d1c720
 namespace ns_BSScrapArray_BGSFootstepSet_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1573,11 +1548,6 @@ void AllocatorArray::BSScrapArray_BGSFootstepSet_dtor()
 
 // @f4 0x140d1c750
 namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2764,17 +2734,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSImpactManager()
 
 // @f4 0x142bd8e40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSImpactManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -12,6 +12,25 @@
 #include <new>
 #include <cstdint>
 #include <cstring>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/Part.h"
+#include "shared/PointerPair.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14016c090
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -31,13 +50,6 @@ bool BGSAnimAudioStateManager_lambda_3917b636_operator_call(const uint32_t& key,
 
 // @f4 0x14016c0e0
 namespace ns_BGSAnimAudioStateManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -301,11 +313,6 @@ namespace ns_BGSAnimAudioStateManager_lambda_788da6c5_operator_call {
 struct Context;
 struct Arg;
 
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
-
 // An item with a part at +0x04.  src: reasoned name
 struct Item {
     uint32_t unknown000;
@@ -325,11 +332,6 @@ int BGSAnimAudioStateManager_lambda_788da6c5_operator_call(Context* context, Arg
 // @f4 0x14016cc50
 namespace ns_BGSAnimAudioStateManager_lambda_788da6c5_helper_func_cdecl {
 struct Context;
-
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
 
 // An item with a part at +0x04.  src: reasoned name
 struct Item {
@@ -598,13 +600,6 @@ bool BGSAnimAudioStateManager_lambda_89bfad0e_helper_func_cdecl(void** handle)
 
 // @f4 0x14016d7d0
 namespace ns_BGSAnimAudioStateManager_lambda_c112a383_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -625,13 +620,6 @@ bool BGSAnimAudioStateManager_lambda_c112a383_operator_call(void* context, Manag
 
 // @f4 0x14016d820
 namespace ns_BGSAnimAudioStateManager_lambda_c112a383_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -652,18 +640,6 @@ bool BGSAnimAudioStateManager_lambda_c112a383_helper_func_cdecl(ManagedObject* c
 
 // @f4 0x14016d8c0
 namespace ns_BGSAnimAudioStateManager_lambda_886cb0b6_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -726,12 +702,6 @@ bool Link_Resolve(LinkTarget** self, Provider** source)
 
 // @f4 0x14016d990
 namespace ns_BGSAnimAudioStateManager_lambda_41f87138_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1198,17 +1168,6 @@ int Array::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(Q
 
 // @f4 0x14016e160
 namespace ns_AIProcess_ForEachEquippedItem_lambda_28440554 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1431,19 +1390,6 @@ void AnimSoundTable::BSTScatterTableBase_ForEachImpl_AnimSoundEntry<ReleaseSound
 
 // @f4 0x14016e350
 namespace ns_BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -2053,14 +1999,6 @@ void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager(Object* object, uint
 
 // @f4 0x14016eb80
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AnimSoundEntry(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2917,12 +2855,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_3(Ta
 
 // @f4 0x140170100
 namespace ns_BSTScatterTableKernel_GetAt_BGSAnimAudioStateManager_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3024,12 +2956,6 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_RefAnimSounds(const uint32_t& k
 
 // @f4 0x140170200
 namespace ns_BSTScatterTableBase_GetAtImpl_AnimSoundEntry {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -3177,23 +3103,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(unsigned char
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
@@ -3251,23 +3164,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(unsigned char
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
@@ -3819,22 +3719,6 @@ bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(ScatterTable* table,
 
 // @f4 0x140170df0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3873,16 +3757,6 @@ bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(HashTable* table, Ha
 
 // @f4 0x140170f40
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_RefAnimSounds(HashMap* map);
@@ -3907,15 +3781,6 @@ void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3(HashMap* map, cons
 
 // @f4 0x140170fd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_4 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_AnimSoundEntry(HashMap* map);
@@ -3955,10 +3820,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3968,19 +3829,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>

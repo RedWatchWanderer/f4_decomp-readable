@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <cstdint>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141798010
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor {
@@ -755,13 +756,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_int_hkContainerTempAllocator_dtor(ValueBuffer* buffer)

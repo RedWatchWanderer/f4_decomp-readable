@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x1414d7350
 namespace ns_hkRefCountedProperties_ctor {
@@ -204,21 +205,12 @@ void hkRefCountedProperties::removeProperty(PropertyKey key)
 namespace ns_hkRefCountedProperties_replaceProperty {
 typedef uint64_t code_t(...);
 
-
 void hkError_messageWarning(uint32_t a1,uint64_t a2,uint64_t a3,uint32_t a4);
 uint64_t * hkErrStream_ctor(uint64_t *a1,int64_t a2,int a3);
 void hkErrStream_dtor(uint64_t *a1);
 int64_t hkOstream_operator_shl_char_2(int64_t, uint64_t);
 int64_t hkOstream_operator_shl_ushort(int64_t a1,uint16_t a2);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -261,7 +253,6 @@ void hkRefCountedProperties_replaceProperty(int64_t *a1,short a2,int64_t a3)
   uint64_t u5;
   int64_t l6;
   int64_t l7;
-
 
   uint8_t s238 [32];
   uint8_t s218 [512];

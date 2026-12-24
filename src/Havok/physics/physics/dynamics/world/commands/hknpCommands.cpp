@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "shared/hknpApiCommand.h"
 
 // @f4 0x14176fd80
 namespace ns_hknpApiCommandProcessor_print {
@@ -743,11 +744,6 @@ public:
     hkOstream& operator<<(const hkVector4f& vec);
 };
 
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
-};
-
 struct hknpApplyPointImpulseCommand : public hknpApiCommand
 {
     uint32_t m_bodyId;
@@ -1179,11 +1175,6 @@ public:
     hkOstream& operator<<(const hkVector4f& vec);
 };
 
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
-};
-
 struct hknpSetBodyCollisionLookAheadDistanceCommand : public hknpApiCommand
 {
     uint32_t m_bodyId;
@@ -1236,11 +1227,6 @@ public:
     hkOstream& operator<<(const char* str);
     hkOstream& operator<<(unsigned int val);
     hkOstream& operator<<(float val);
-};
-
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
 };
 
 struct hknpSetBodyMassCommand : public hknpApiCommand
@@ -1366,11 +1352,6 @@ public:
     hkOstream& operator<<(const hkQuaternionf& q);
 };
 
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
-};
-
 struct hknpSetBodyOrientationCommand : public hknpApiCommand
 {
     uint32_t m_bodyId;
@@ -1406,11 +1387,6 @@ public:
     hkOstream& operator<<(unsigned int val);
     hkOstream& operator<<(int val);
     hkOstream& operator<<(const hkVector4f& vec);
-};
-
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
 };
 
 struct hknpSetBodyPositionCommand : public hknpApiCommand
@@ -1573,11 +1549,6 @@ public:
     hkOstream& operator<<(const char* str);
     hkOstream& operator<<(unsigned int val);
     hkOstream& operator<<(const hkVector4f& vec);
-};
-
-struct hknpApiCommand
-{
-    uint32_t m_pad[2];
 };
 
 struct hknpSetBodyVelocityCommand : public hknpApiCommand

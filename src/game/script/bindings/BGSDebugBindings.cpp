@@ -9,6 +9,16 @@
 #include <intrin.h>
 #include <windows.h>
 #include <cstdlib>
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/SavedContext.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413b8f60
 namespace ns_BGSDebugBindings_lambda_3763db3e_ctor {
@@ -76,11 +86,6 @@ namespace ns_BGSDebugBindings_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1787,12 +1792,6 @@ public:
 extern BSLog* pAliasDumpLog;
 extern BSSpinLock kAliasDumpLogLock;
 
-// The memory context id of the calling thread, saved and restored around the cleanup.
-struct SavedContext
-{
-    uint32_t value;
-};
-
 namespace GameScript
 {
     // Deletes the alias dump log under its lock.
@@ -1862,13 +1861,6 @@ bool BGSDebugBindings_lambda_06c0e42b_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413bbd80
 namespace ns_BGSDebugBindings_lambda_1db732e0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1889,13 +1881,6 @@ bool BGSDebugBindings_lambda_1db732e0_operator_call(void* context, ManagedObject
 
 // @f4 0x1413bbdd0
 namespace ns_BGSDebugBindings_lambda_1db732e0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1990,11 +1975,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2501,12 +2481,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_dtor()
 
 // @f4 0x1413bcd00
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_dtor {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 // Entry with a name after a 16-byte base part.
 struct NamedEntry
 {
@@ -2972,23 +2946,6 @@ bool Owner::BSScript_NativeFunction0_StubHandler_CallStub_BSFixedString(Getter g
 
 // @f4 0x1413bd580
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSDebugBindings {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -3348,23 +3305,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESQuest(It
 
 // @f4 0x1413bd8f0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSDebugBindings {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -3456,26 +3396,6 @@ void* BSScript_TypeTraits_BSScript_Object_ExtractFromVariable() { return *(void*
 
 // @f4 0x1413bdb10
 namespace ns_BSScript_TypeTraits_TESQuest_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -4938,17 +4858,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSDebugBindings() {
 
 // @f4 0x142bf9380
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDebugBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

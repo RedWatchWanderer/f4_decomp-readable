@@ -14,6 +14,24 @@
 #include <string.h>
 #include <atomic>
 #include <windows.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatTarget.h"
+#include "shared/EntryManager.h"
+#include "shared/EventObjectHandle.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ThreadStateOwner.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x14088e2e0
 namespace ns_CombatBehaviorRangedGun_lambda_3763db3e_ctor {
@@ -79,17 +97,6 @@ Handle32& Handle32::CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32&
 namespace ns_CombatBehaviorRangedGun_lambda_3917b636_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -108,13 +115,6 @@ bool CombatBehaviorRangedGun_lambda_3917b636_operator_call(const RegistryKey* ke
 
 // @f4 0x14088e3a0
 namespace ns_CombatBehaviorRangedGun_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -343,11 +343,6 @@ struct BGSObjectInstanceT
 	{
 		return instanceData ? instanceData->IsFlag11() : object->IsFlag11();
 	}
-};
-
-template <class T>
-class CombatBehaviorContext
-{
 };
 
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>
@@ -676,13 +671,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
-};
-
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
@@ -1668,13 +1656,6 @@ void CombatBehaviorGunBurstFire_LoadGame(ThreeSameParts* parts, void* argument)
 
 // @f4 0x140890aa0
 namespace ns_CombatBehaviorGunSuppressiveBurstFire_Enter {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -1714,12 +1695,6 @@ public:
 
 // The combat behavior thread running on this OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-struct CombatTarget
-{
-    uint8_t pad00[0x6c];
-    uint32_t uiId;
-};
 
 struct CombatAim
 {
@@ -1776,13 +1751,6 @@ void CombatBehaviorGunSuppressiveBurstFire::Enter()
 
 // @f4 0x140890b60
 namespace ns_CombatBehaviorGunSuppressiveBurstFire_Exit {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -2091,13 +2059,6 @@ void CombatBehaviorGunFire::Enter()
 
 // @f4 0x140891030
 namespace ns_CombatBehaviorGunSuppressiveFire_Enter {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -2137,12 +2098,6 @@ public:
 
 // The combat behavior thread running on this OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-struct CombatTarget
-{
-    uint8_t pad00[0x6c];
-    uint32_t uiId;
-};
 
 struct CombatAim
 {
@@ -2647,13 +2602,6 @@ void CombatBehaviorGunFireCharge_LoadGame(NiObject* object, void* arg)
 
 // @f4 0x140891510
 namespace ns_CombatBehaviorGunSuppressiveFireCharge_Enter {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -2693,12 +2641,6 @@ public:
 
 // The combat behavior thread running on this OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-struct CombatTarget
-{
-    uint8_t pad00[0x6c];
-    uint32_t uiId;
-};
 
 struct CombatAim
 {
@@ -3702,17 +3644,6 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
 namespace ns_CombatBehaviorRangedGun_lambda_39337aff_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -3733,17 +3664,6 @@ bool CombatBehaviorRangedGun_lambda_39337aff_operator_call(const RegistryKey* ke
 namespace ns_CombatBehaviorRangedGun_lambda_5a53ff34_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -3763,17 +3683,6 @@ bool CombatBehaviorRangedGun_lambda_5a53ff34_operator_call(const RegistryKey* ke
 // @f4 0x1408939b0
 namespace ns_CombatBehaviorRangedGun_lambda_ce27b37c_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -3825,11 +3734,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -3851,13 +3755,6 @@ bool CombatBehaviorRangedGun_lambda_e2768f58_operator_call(void* context, Entry*
 
 // @f4 0x140893b00
 namespace ns_CombatBehaviorRangedGun_lambda_e2768f58_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3909,13 +3806,6 @@ char CombatBehaviorRangedGun_lambda_c0dd3cba_operator_call(void* aHandle, ModelD
 
 // @f4 0x140893bb0
 namespace ns_CombatBehaviorRangedGun_lambda_c0dd3cba_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3991,10 +3881,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun(void* apThis)
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -5424,10 +5310,6 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextGun(void**
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_ctor {
 extern char CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5442,10 +5324,6 @@ VtableObject* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_ctor(
 // @f4 0x140895350
 namespace ns_CombatBehaviorTreeNodeObject_ctor_IndexChildSelector {
 extern char CombatBehaviorTreeNodeObject_vftable_IndexChildSelector;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5462,10 +5340,6 @@ VtableObject* CombatBehaviorTreeNodeObject_ctor_IndexChildSelector(VtableObject*
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorLoopFallbackSelector {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorLoopFallbackSelector;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5481,10 +5355,6 @@ VtableObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorLoopFallbackSelect
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5499,10 +5369,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_ctor(Vtabl
 // @f4 0x1408953e0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5538,10 +5404,6 @@ CombatBehaviorNode* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_cto
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReload_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGunReload_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5556,10 +5418,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunReload_ctor(VtableOb
 // @f4 0x140895470
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5576,10 +5434,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_ct
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFire_ctor {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorGunSuppressiveBurstFire;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5594,10 +5448,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFire
 // @f4 0x1408954d0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5614,10 +5464,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_ctor
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFireCharge_ctor {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorGunSuppressiveFireCharge;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5632,10 +5478,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFireCharg
 // @f4 0x140895530
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_IndexChildSelector {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_IndexChildSelector;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5652,10 +5494,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_IndexChildSelector(VtableObj
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorLoopFallbackSelector {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorLoopFallbackSelector;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5670,10 +5508,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorLoopFallbackSe
 // @f4 0x140895590
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5690,10 +5524,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_ctor(V
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5708,10 +5538,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_ctor(Vtable
 // @f4 0x1408955f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5728,10 +5554,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_ctor(
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5746,10 +5568,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_ctor(Vtab
 // @f4 0x140895650
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReloadBehindCover_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorGunReloadBehindCover;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -5766,10 +5584,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReloadBehindCove
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorGunSuppressiveBurstFire {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorGunSuppressiveBurstFire;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5785,10 +5599,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorGunSuppressive
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorGunSuppressiveFire;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -5803,10 +5613,6 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_
 // @f4 0x1408956e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorGunSuppressiveFireCharge {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorGunSuppressiveFireCharge;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -6009,18 +5815,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextGun_dtor(void* object) {
@@ -6067,18 +5861,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGun(void* object) {
@@ -6098,18 +5880,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextGun {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun(void* object);
@@ -6233,14 +6003,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -6264,12 +6026,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -9484,10 +9240,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFireC
 // @f4 0x140898660
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextGun {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -10157,13 +9909,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame {
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void AITimer_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -10206,13 +9951,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBe
 struct Context;
 struct Arg;
 
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
-
 void CombatBehaviorGunReloadBehindCover_SaveGame(char* data, Arg* arg);
 
 // Passes the data at the blob's stored offset on.
@@ -10251,13 +9989,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveBurst
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void AITimer_SaveGame(char* data, Arg* arg);
 
@@ -10429,12 +10160,6 @@ void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorLoopFa
 
 // @f4 0x1408994e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunBurstFire_Update(void* object);
 
@@ -10453,12 +10178,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFi
 
 // @f4 0x1408994f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFire_Update(void* object);
 
@@ -10477,12 +10196,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Up
 
 // @f4 0x140899500
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFireCharge_Update(void* object);
 
@@ -10501,12 +10214,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCha
 
 // @f4 0x140899510
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunReload_Update(void* object);
 
@@ -10525,12 +10232,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_
 
 // @f4 0x140899520
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunReloadBehindCover {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunReloadBehindCover_Update(void* object);
 
@@ -10573,12 +10274,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Update(in
 
 // @f4 0x140899550
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveFireCharge {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFireCharge_Update(void* object);
 
@@ -11047,17 +10742,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun()
 
 // @f4 0x142bc53c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -15,6 +15,16 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/Bucket.h"
+#include "shared/Ctrl.h"
+#include "shared/EntryNode.h"
+#include "shared/FixedString.h"
+#include "shared/Group.h"
+#include "shared/HandleOwner.h"
+#include "shared/ResourceId.h"
+#include "shared/Token.h"
+#include "shared/VolInt.h"
 
 // @f4 0x141c95c20
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -1943,12 +1953,6 @@ uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c98680
 namespace ns_BSTextureDB_lambda_29a6501f_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2028,18 +2032,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -2657,16 +2649,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -2964,12 +2946,6 @@ EntryDBBase::EntryDBBase()
 
 // @f4 0x141c99550
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor_BSTextureDB {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 // One 0x18-byte slot.
 struct Slot
 {
@@ -3626,25 +3602,16 @@ QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* pQu
 
 // @f4 0x141c9a440
 namespace ns_BSResource_REntryCache_AcquireIfAvail_NiTexture {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3673,7 +3640,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3716,25 +3682,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x141c9a570
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3763,7 +3720,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3821,16 +3777,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -4033,10 +3979,6 @@ uint8_t BSResource_EntryDBBase_CallWaitForEntry_BSTextureDB(uint64_t value, uint
 
 // @f4 0x141c9aa50
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSTextureDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
 
@@ -4097,11 +4039,6 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_CancelLoads(Object* apArg1)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture();
@@ -4238,13 +4175,6 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID(unsigned __int64 auiArg0,
 
 // @f4 0x141c9ac80
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_char {
-struct ResourceId
-{
-    uint32_t name;
-    uint32_t extension;
-    uint32_t directory;
-};
-
 struct ResourceHandle;
 struct ResourceLoadContext;
 struct ResourceDatabase
@@ -4735,25 +4665,16 @@ extern "C" uint32_t BSResource_EntryDBBase_PollState(void* self, void* ptr)
 
 // @f4 0x141c9b3c0
 namespace ns_BSResource_REntryCache_PollState {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_PollStateImpl(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -4782,7 +4703,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -5405,11 +5325,6 @@ LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* m
 
 // @f4 0x141c9be90
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_char {
-struct Token {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 struct Owner {
     uint8_t unk00[0x100];
     uint8_t inner[8];

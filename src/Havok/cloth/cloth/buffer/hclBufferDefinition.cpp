@@ -6,20 +6,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/Member10_Object.h"
+#include "shared/Member28_Object.h"
 
 // @f4 0x141f80440
 namespace ns_hclBufferDefinition_ctor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

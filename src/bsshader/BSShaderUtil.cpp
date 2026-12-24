@@ -16,6 +16,11 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x14281a880
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -3410,12 +3415,6 @@ void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group
 
 // @f4 0x142822fe0
 namespace ns_BSShaderUtil_lambda_eb0abfbb_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -3477,13 +3476,6 @@ bool BSShaderUtil_lambda_96d4c346_helper_func_cdecl(void* apArg)
 
 // @f4 0x142823160
 namespace ns_BSShaderUtil_lambda_99804d48_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3504,13 +3496,6 @@ bool BSShaderUtil_lambda_99804d48_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1428231b0
 namespace ns_BSShaderUtil_lambda_99804d48_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3965,21 +3950,6 @@ void BSResource_EntryBucketQueue_Process_lambda_8c53fafb(BucketPool* pool, PoolO
 
 // @f4 0x1428235d0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int DoEnableWeaponBlood_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -4433,17 +4403,6 @@ public:
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
     unsigned char ucPreviousMeshLODLevel;
-};
-
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
 };
 
 class NiNode : public NiAVObject {

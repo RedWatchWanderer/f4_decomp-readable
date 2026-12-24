@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <stddef.h>
+#include "shared/Alloc.h"
 
 // @f4 0x141e050d0
 namespace ns_cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData {
@@ -99,14 +100,6 @@ hclVolumeConstraintMx::hclVolumeConstraintMx()
 
 // @f4 0x141e05290
 namespace ns_hkArray_dtor_ApplyBatchData {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -157,14 +150,6 @@ void hkArray_dtor_ApplySingleData(PhysicsArrayStorage* array) {
 
 // @f4 0x141e05360
 namespace ns_hkArray_dtor_FrameBatchData {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -498,14 +483,6 @@ void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 
 // @f4 0x141e05800
 namespace ns_hkArray_clearAndDeallocate_ApplyBatchData {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -556,14 +533,6 @@ void hkArray_clearAndDeallocate_ApplySingleData(PhysicsArrayStorage* array) {
 
 // @f4 0x141e058d0
 namespace ns_hkArray_clearAndDeallocate_FrameBatchData {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {

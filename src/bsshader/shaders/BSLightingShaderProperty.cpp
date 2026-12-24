@@ -12,6 +12,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <float.h>
+#include "shared/NiColor.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x1427cc240
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -976,11 +978,6 @@ public:
 	T* m_pObject;
 };
 
-template <class T>
-class NiTNewInterface
-{
-};
-
 template <class T, class U>
 class NiTArray
 {
@@ -1385,14 +1382,6 @@ uint32_t BSLightingShaderProperty_DetermineUtilityShaderDecl(FlagOwner* self)
 // @f4 0x1427cf7c0
 namespace ns_BSLightingShaderProperty_AddToDebugTintTable {
 // src: PC_PDB_2019 0x1427cf7c0
-
-class NiColor
-{
-public:
-    float r;    // 0x00
-    float g;    // 0x04
-    float b;    // 0x08
-};
 
 template <class T, class U>
 struct ArrayEqualFunctor

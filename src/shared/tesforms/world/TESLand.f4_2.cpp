@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/TESChildCell.h"
 
 // @f4 0x1403a2be0
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -363,12 +364,6 @@ struct CHAR_NORM {
     int8_t x;
     int8_t y;
     int8_t z;
-};
-
-// src: PC_PDB_2019 TESChildCell
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 // src: PC_PDB_2019 TESObjectLAND (layout)

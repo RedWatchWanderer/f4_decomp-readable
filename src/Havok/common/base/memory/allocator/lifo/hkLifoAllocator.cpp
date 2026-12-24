@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/HashSlot.h"
 
 // @f4 0x141506b70
 namespace ns_hkLifoAllocator_ctor {
@@ -816,11 +817,6 @@ template void hkArrayBase<void*>::_pushBack(hkMemoryAllocator& alloc, void* cons
 
 // @f4 0x141507750
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

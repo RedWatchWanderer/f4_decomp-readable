@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "shared/Member8_Object.h"
 
 // @f4 0x142453750
 namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet {
@@ -523,11 +524,6 @@ struct Arg1
 	Member8_Arg1 k8;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Object

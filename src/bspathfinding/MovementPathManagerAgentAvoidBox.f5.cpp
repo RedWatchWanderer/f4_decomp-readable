@@ -8,6 +8,7 @@
 #include <algorithm>
 #include "Setting.h"
 #include "BSReadWriteLock.h"
+#include "shared/IMovementPathManagerAgent.h"
 
 // @f4 0x14254b9a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -140,7 +141,6 @@ public:
     unsigned char uiFlags;
     unsigned char uiClientData;
 };
-
 
 class BSPathingDoor : public BSIntrusiveRefCounted
 {
@@ -373,12 +373,6 @@ public:
 
     void* pUnknown08;
     const IMovementState* pMovementState;
-};
-
-class IMovementPathManagerAgent
-{
-public:
-    virtual ~IMovementPathManagerAgent();
 };
 
 class MovementPathManagerAgent : public MovementAgent, public IMovementPathManagerAgent

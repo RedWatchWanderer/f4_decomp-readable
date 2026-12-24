@@ -4,15 +4,14 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x14072bac0
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -27,13 +26,6 @@ bool TESConditionItem_lambda_3917b636_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14072bb10
 namespace ns_TESConditionItem_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1071,12 +1063,6 @@ int TESConditionItem_lambda_c4c1d934_operator_call(Target** slot)
 
 // @f4 0x14072ced0
 namespace ns_TESConditionItem_lambda_1b9564d4_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1091,12 +1077,6 @@ bool TESConditionItem_lambda_1b9564d4_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14072cf50
 namespace ns_TESConditionItem_lambda_65324b1f_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1111,13 +1091,6 @@ bool TESConditionItem_lambda_65324b1f_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x14072d020
 namespace ns_TESConditionItem_lambda_8b188edb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1138,13 +1111,6 @@ bool TESConditionItem_lambda_8b188edb_operator_call(void* context, ManagedObject
 
 // @f4 0x14072d070
 namespace ns_TESConditionItem_lambda_8b188edb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1192,12 +1158,6 @@ bool TESConditionItem_lambda_52c90465_helper_func_cdecl(void* const& item)
 
 // @f4 0x14072d180
 namespace ns_TESConditionItem_lambda_7332c77c_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1231,12 +1191,6 @@ int TESConditionItem_lambda_299c1fb6_operator_call(void* apArg1)
 
 // @f4 0x14072d200
 namespace ns_TESConditionItem_lambda_f445f7cf_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1483,17 +1437,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESConditionItem()
 
 // @f4 0x142bbcff0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionItem {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

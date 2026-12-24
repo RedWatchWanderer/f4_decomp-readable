@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <windows.h>
 #include <stdint.h>
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x141a5e840
 namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage {
@@ -693,13 +694,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_operator_delete(void* object)
 {
     if (object != 0)
@@ -719,13 +713,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_operator_delete(void* object)
@@ -749,13 +736,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16_operator_delete(void* object)
 {
     if (object != 0)
@@ -775,13 +755,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkcdDynamicTree_DefaultTree32Storage_operator_delete(void* object)
@@ -805,13 +778,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkcdDynamicTree_DefaultTree48Storage_operator_delete(void* object)
 {
     if (object != 0)
@@ -833,13 +799,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkcdDynamicTree_DefaultTreeInt16Storage_operator_delete(void* object)
 {
     if (object != 0)
@@ -859,13 +818,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkcdDynamicTree_DefaultTreePtrStorage_operator_delete(void* object)

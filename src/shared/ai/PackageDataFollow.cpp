@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x140723500
 namespace ns_TESFollowPackageData_ctor_PackageDataFollow {
@@ -69,11 +71,6 @@ public:
     void PackageLocation_Copy(PackageTarget* source, bool flag);
 };
 
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
-};
-
 class TESFollowPackageData : public TESPackageData {
 public:
     void Copy(TESPackageData* other);
@@ -119,13 +116,6 @@ void TESFollowPackageData::InitItem()
 namespace ns_TESFollowPackageData_SaveGame {
 // src: PC_PDB_2019 0x1407236f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other

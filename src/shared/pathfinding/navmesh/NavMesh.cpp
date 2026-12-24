@@ -13,6 +13,19 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include <stddef.h>
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HashMap.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RefBase.h"
+#include "shared/TESChildCell.h"
+#include "shared/Visitor.h"
 
 // @f4 0x14073d9d0
 namespace ns_NavMesh_ctor {
@@ -1042,7 +1055,6 @@ extern void BSTSetBase_CopyTo_uint(const void* self, void* arRhs);        // BST
 extern void BSTHashMapBase_CopyTo_uint_BSTDefaultScatterTable(const void* self, void* arRhs);        // BSTHashMap<uint32_t, uint32_t>::CopyTo
 extern bool BSTArray_CopyTo_BSNavmesh(const void* self, void* arDestArray);  // BSTArray<BSNavmesh::DisabledLink>::CopyTo
 
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -1155,11 +1167,6 @@ class TESForm {
 public:
     virtual ~TESForm();
     uint8_t pad08[0x18];
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class BSNavmesh {
@@ -1565,11 +1572,6 @@ void NavMesh::MakeCopyForObstacle(BSTSmartPointer<NavMesh, BSTSmartPointerIntrus
 // @f4 0x14073f800
 namespace ns_NavMesh_Transform {
 struct Item;
-
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
 
 struct Object {
     char unknown000[0x28];
@@ -2141,12 +2143,6 @@ int NavMesh_lambda_8ece5a94_operator_call(Object* apArg1, unsigned short apArg2,
 
 // @f4 0x1407423c0
 namespace ns_NavMesh_lambda_3236ddfd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2161,12 +2157,6 @@ bool NavMesh_lambda_3236ddfd_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140742440
 namespace ns_NavMesh_lambda_aa029c54_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2181,13 +2171,6 @@ bool NavMesh_lambda_aa029c54_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140742510
 namespace ns_NavMesh_lambda_92b51da4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2208,13 +2191,6 @@ bool NavMesh_lambda_92b51da4_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x140742560
 namespace ns_NavMesh_lambda_92b51da4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4060,10 +4036,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int NavMesh_lambda_fcdff03b_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -4570,26 +4542,7 @@ Obj* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1407450b0
 namespace ns_ConcreteFormFactory_NavMesh_76_ctor {
-class TESForm;
 class NavMesh;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -4639,26 +4592,7 @@ void BSNavmeshInfoPtrArray::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1407454c0
 namespace ns_ConcreteFormFactory_NavMesh_76_dtor {
-class TESForm;
 class NavMesh;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -4786,13 +4720,6 @@ RefPtr* RefPtr::BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operato
 
 // @f4 0x140745670
 namespace ns_NiPointer_BSNavmeshObstacleData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4812,13 +4739,6 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
 
 // @f4 0x1407456b0
 namespace ns_NiPointer_BSNavmeshObstacleUndoData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5930,24 +5850,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort(ArrayAllocator*, uin
 
 // @f4 0x1407469d0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -6226,19 +6128,6 @@ void BSNavmesh_DisabledLinkArray::Clear(bool freeMemory)
 
 // @f4 0x140746d20
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -8335,16 +8224,6 @@ void HashTable::BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacle
 
 // @f4 0x140748a60
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSTArray_ushort(HashMap* map);
@@ -8912,24 +8791,6 @@ bool BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(PointerArray* arr
 
 // @f4 0x140749500
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9188,17 +9049,6 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh()
 
 // @f4 0x142bbd7d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

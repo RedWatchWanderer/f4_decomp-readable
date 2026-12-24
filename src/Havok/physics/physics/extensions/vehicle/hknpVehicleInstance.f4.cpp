@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <windows.h>
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hkpVehicleFrictionStatus.h"
 
 // @f4 0x141f97170
 namespace ns_hknpVehicleInstance_dtor {
@@ -210,7 +213,6 @@ struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct hkAabb16;
 class hkBitField;
-class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
 }
@@ -273,7 +275,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -333,7 +334,6 @@ class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
@@ -361,7 +361,6 @@ struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hkpVehicleFrictionDescription;
-struct hkpVehicleFrictionStatus;
 class hknpAction : public hkReferencedObject
 {
 public:
@@ -389,23 +388,6 @@ public:
 	unsigned int m_wheelCollisionFilterInfo;
 	virtual void init(const hknpVehicleInstance* instance);
 	virtual void collideWheels(const float deltaTime, const hknpVehicleInstance* instance, hknpVehicleWheelCollide::CollisionDetectionWheelOutput* cdInfo, hknpWorld* world);
-};
-struct hkpVehicleFrictionStatus
-{
-	struct AxisStatus;
-	struct AxisStatus
-	{
-		float m_forward_slip_velocity;
-		float m_side_slip_velocity;
-		float m_skid_energy_density;
-		float m_side_force;
-		float m_delayed_forward_impulse;
-		float m_sideRhs;
-		float m_forwardRhs;
-		float m_relativeSideForce;
-		float m_relativeForwardForce;
-	};
-	hkpVehicleFrictionStatus::AxisStatus m_axis[2];
 };
 class hknpVehicleInstance : public hknpUnaryAction
 {
@@ -1019,9 +1001,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -1086,13 +1065,6 @@ public:
 	hknpBodyId m_bodyA;
 	hknpBodyId m_bodyB;
 	hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpStepInput
-{
-	float m_deltaTime;
-	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
-	int m_numCpuThreads;
-	int m_numSpuThreads;
 };
 namespace hkBlockStreamBase {
 	class Writer

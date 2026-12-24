@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/PapyrusVariable.h"
 
 // @f4 0x1413b11e0
 namespace ns_GameScript_mem_MusicType_Add {
@@ -116,23 +117,6 @@ void* BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1413b14c0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSMusicType {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();

@@ -9,6 +9,14 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include <emmintrin.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -2498,12 +2506,6 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* self)
 
 // @f4 0x140661f60
 namespace ns_CombatFormulas_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -2526,15 +2528,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2898,12 +2891,6 @@ uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t arg1, uint64_t ar
 
 // @f4 0x140662890
 namespace ns_CombatFormulas_lambda_d02714e6_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2918,12 +2905,6 @@ bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x140662910
 namespace ns_CombatFormulas_lambda_055bd46b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2974,15 +2955,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -3001,13 +2973,6 @@ bool CombatFormulas_lambda_9505c0fb_operator_call(void* unused, Record** recordS
 
 // @f4 0x140662a80
 namespace ns_CombatFormulas_lambda_9505c0fb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3028,18 +2993,6 @@ bool CombatFormulas_lambda_9505c0fb_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140662b00
 namespace ns_CombatFormulas_lambda_82c4be2d_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -3133,12 +3086,6 @@ uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *argument1,int64_t
 
 // @f4 0x140662cd0
 namespace ns_CombatFormulas_lambda_1f64d414_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5587,14 +5534,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas()
 
 // @f4 0x142a29780
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatFormulas {
-// A point or scale vector.
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern float fBS2HkScaleSC_CombatFormulas;
 extern Point3 vBS2HkScaleSC_CombatFormulas;
 

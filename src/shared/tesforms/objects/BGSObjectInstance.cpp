@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1402f7b50
 namespace ns_BGSObjectInstance_ctor_TESForm {
@@ -418,13 +421,6 @@ bool BGSObjectInstance_lambda_55462cb7_operator_call(const uint32_t& key, void* 
 
 // @f4 0x1402f8260
 namespace ns_BGSObjectInstance_lambda_296779eb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -445,13 +441,6 @@ bool BGSObjectInstance_lambda_296779eb_operator_call(void* context, ManagedObjec
 
 // @f4 0x1402f82b0
 namespace ns_BGSObjectInstance_lambda_296779eb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -508,17 +497,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance()
 
 // @f4 0x142b632e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSObjectInstance {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

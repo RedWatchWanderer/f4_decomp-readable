@@ -10,6 +10,9 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/ArrayCount.h"
+#include "shared/IPathBuilder.h"
+#include "shared/InitializedOwner.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -434,10 +437,6 @@ namespace BSPathing {
 enum UPDATE_DETAILED_PATH_RESULT { UDPR_FAILED = -1, UDPR_NO_CHANGE = 0, UDPR_CLEARED = 1, UDPR_BUILT = 2 };
 }
 
-class IPathBuilder {
-public:
-    virtual ~IPathBuilder();
-};
 class BSPathBuilder : public IPathBuilder {
     BSPathingLocation StartLocation;
     BSPathingRequest* spRequest;
@@ -962,10 +961,6 @@ bool BSPathBuilder_FindEntryPoint(BSPathBuilder*, BSVirtualPathingNode*, BSVirtu
 bool BSPathBuilder_FindClosestOpenEdge(BSPathBuilder*, BSVirtualPathingNode*, BSVirtualPathingNode*, BSPathingLocation*, bool);
 extern const char str_VirtualNode_u_has_no_location_Attempting[], str_VirtualNode_u_has_no_location_Attempting_2[], str_VirtualNode_u_has_actual_location_data_F[];
 
-class IPathBuilder {
-public:
-    virtual ~IPathBuilder();
-};
 class BSPathBuilder : public IPathBuilder {
     BSPathingLocation StartLocation;
     BSPathingRequest* spRequest;
@@ -2155,7 +2150,6 @@ void* BSScrapArray_int_ctor_BSPathBuilder(void* apThis)
 
 // @f4 0x1425284a0
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_ctor(InitializedOwner* self)
@@ -2204,7 +2198,6 @@ void* BSScrapArray_BSPathBuilder_VirtualNodeSegment_ctor(void* apThis)
 
 // @f4 0x142528520
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_ctor(InitializedOwner* self)
@@ -2273,7 +2266,6 @@ Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
 
 // @f4 0x142528600
 namespace ns_BSTArray_ctor_NodeData {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_NodeData(InitializedOwner* self)
@@ -2288,7 +2280,6 @@ InitializedOwner* BSTArray_ctor_NodeData(InitializedOwner* self)
 
 // @f4 0x142528630
 namespace ns_BSTArray_ctor_NodeLocationData {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_NodeLocationData(InitializedOwner* self)
@@ -2346,7 +2337,6 @@ Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
 
 // @f4 0x1425286f0
 namespace ns_BSTArray_ctor_WaveSettings {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_WaveSettings(InitializedOwner* self)
@@ -2557,11 +2547,6 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_ctor(void* apThis)
 
 // @f4 0x142528a20
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_NodeData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2615,11 +2600,6 @@ void BSScrapArray_BSPathBuilder_ApplyMeanderSettings_41_NodeLocationData_dtor(vo
 
 // @f4 0x142528ab0
 namespace ns_BSScrapArray_BSPathBuilder_VirtualNodeSegment_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2646,11 +2626,6 @@ void AllocatorArray::BSScrapArray_BSPathBuilder_VirtualNodeSegment_dtor()
 
 // @f4 0x142528ae0
 namespace ns_BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSettings_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2677,11 +2652,6 @@ void AllocatorArray::BSScrapArray_BSPathBuilder_ApplyMeanderSettings_5_WaveSetti
 
 // @f4 0x142528b10
 namespace ns_BSTArray_dtor_NodeData {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2735,11 +2705,6 @@ void BSTArray_dtor_NodeLocationData(void* self)
 
 // @f4 0x142528ba0
 namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2766,11 +2731,6 @@ void AllocatorArray::BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAlloc
 
 // @f4 0x142528bd0
 namespace ns_BSTArray_dtor_WaveSettings {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

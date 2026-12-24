@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/HkReferencedObject.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14175b610
 namespace ns_hkSingletonInitNode_populate {
@@ -39,15 +41,6 @@ struct hkCachedHashMap
     {
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(this);
     }
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
 };
 
 static inline void HkAddReference(void* p)
@@ -100,10 +93,6 @@ namespace ns_hkSingletonInitNode_depopulate {
 typedef uint64_t hkUlong;
 
 struct hkContainerHeapAllocator
-{
-};
-
-struct hkStringMapOperations
 {
 };
 

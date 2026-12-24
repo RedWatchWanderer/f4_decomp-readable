@@ -20,6 +20,8 @@
 #include <float.h>
 #include <new>
 #include "Setting.h"
+#include "shared/OwnedRef.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c588d0
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -861,18 +863,6 @@ void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* apThis, void* apV
 
 // @f4 0x141c5afa0
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -889,18 +879,6 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(Object* object, void
 
 // @f4 0x141c5afd0
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -1224,13 +1202,6 @@ void NiPSysMeshEmitter_operator_delete(void* block)
 
 // @f4 0x141c5b410
 namespace ns_NiPointer_NiGeometry_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/Geometry.h"
 
 // @f4 0x141de5d70
 namespace ns_cleanupLoadedObjecthkGeometryTriangle {
@@ -46,15 +47,6 @@ namespace ns_getVtablehkGeometry {
 struct hkFinishLoadedObjectFlag
 {
     int m_finishing;
-};
-
-struct Geometry
-{
-    void* vtable;
-    long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
 };
 
 extern "C" {

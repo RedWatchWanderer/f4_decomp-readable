@@ -9,6 +9,11 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/AllocatorStub.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140b7e5c0
 namespace ns_PauseMenu_lambda_3763db3e_ctor {
@@ -78,13 +83,6 @@ bool PauseMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appOb
 
 // @f4 0x140b7e680
 namespace ns_PauseMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1142,12 +1140,6 @@ void SetToSurvivalConfirm(uint8_t mode)
 
 // @f4 0x140b805a0
 namespace ns_PauseMenu_lambda_e13a1ee2_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1251,13 +1243,6 @@ bool PauseMenu_lambda_2bb5805a_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b808a0
 namespace ns_PauseMenu_lambda_34ce40a1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1317,13 +1302,6 @@ bool PauseMenu_lambda_34ce40a1_helper_func_cdecl(ResourceEntry** entryPointer)
 
 // @f4 0x140b80950
 namespace ns_PauseMenu_lambda_c2b34ffc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1344,13 +1322,6 @@ bool PauseMenu_lambda_c2b34ffc_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140b809a0
 namespace ns_PauseMenu_lambda_c2b34ffc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2519,23 +2490,6 @@ void* ScalarDeletingDestructor(NoExitSaveQuitToDesktopConfirmCallBack* object, u
 namespace ns_PauseMenu_scalar_deleting_dtor {
 extern "C" void PauseMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -2908,19 +2862,6 @@ void init_bhkConvert_vHk2BSScaleSC_PauseMenu()
 
 // @f4 0x142bce3e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PauseMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

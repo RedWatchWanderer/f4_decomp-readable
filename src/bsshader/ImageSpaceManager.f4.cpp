@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/BSShader.h"
+#include "shared/ImageSpaceEffect.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x1427d9ab0
 namespace ns_ImageSpaceManager_Initialize {
@@ -126,11 +130,6 @@ class ImageSpaceEffect {
     virtual void ReturnTextures();
     virtual void UpdateComputeShaderParam(unsigned);
     virtual bool IsActive();
-};
-class BSShader {
-  public:
-    virtual ~BSShader();
-    char shaderState[0x110];
 };
 class BSImagespaceShaderCopy : public BSShader, public ImageSpaceEffect {};
 extern void BSImagespaceShaderCopy_CopyRenderTarget(BSImagespaceShaderCopy *, int dest, int src);
@@ -478,18 +477,6 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
 
 // @f4 0x1427e7bf0
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -504,17 +491,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -589,18 +565,6 @@ BSImagespaceShaderBokehDepthOfFieldPass1::BSImagespaceShaderBokehDepthOfFieldPas
 
 // @f4 0x1427e8370
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -615,17 +579,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -700,18 +653,6 @@ BSImagespaceShaderBokehDepthOfFieldPass4::BSImagespaceShaderBokehDepthOfFieldPas
 
 // @f4 0x1427e8690
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -726,17 +667,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -813,18 +743,6 @@ BSImagespaceShaderBokehDepthOfFieldPass4Fogged::BSImagespaceShaderBokehDepthOfFi
 
 // @f4 0x1427ecbf0
 namespace ns_BSImagespaceShaderCopyScaleBias_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -839,17 +757,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1069,18 +976,6 @@ BSImagespaceShaderCopyVisAlpha::BSImagespaceShaderCopyVisAlpha() : BSImagespaceS
 
 // @f4 0x1427ed190
 namespace ns_BSImagespaceShaderDepthOfField_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1095,17 +990,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1176,18 +1060,6 @@ BSImagespaceShaderDepthOfField::BSImagespaceShaderDepthOfField()
 
 // @f4 0x1427ee030
 namespace ns_BSImagespaceShaderDoubleVision_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1202,17 +1074,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1279,18 +1140,6 @@ BSImagespaceShaderDoubleVision::BSImagespaceShaderDoubleVision()
 
 // @f4 0x1427ee5a0
 namespace ns_BSImagespaceShaderFullScreenColor_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1305,17 +1154,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1381,18 +1219,6 @@ BSImagespaceShaderFullScreenColor::BSImagespaceShaderFullScreenColor()
 
 // @f4 0x1427ee710
 namespace ns_BSImagespaceShaderGammaCorrect_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1407,17 +1233,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1485,16 +1300,6 @@ BSImagespaceShaderGammaCorrect::BSImagespaceShaderGammaCorrect()
 // @f4 0x1427ee840
 namespace ns_BSImagespaceShaderGammaCorrectLUT_ctor {
 class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
 
 class NiRefObject {
 public:
@@ -1597,18 +1402,6 @@ BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
 
 // @f4 0x1427eea30
 namespace ns_BSImagespaceShaderGammaCorrectResize_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1623,17 +1416,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1702,18 +1484,6 @@ BSImagespaceShaderGammaCorrectResize::BSImagespaceShaderGammaCorrectResize()
 
 // @f4 0x1427eebb0
 namespace ns_BSImagespaceShaderGammaLinearize_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1728,17 +1498,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1805,18 +1564,6 @@ BSImagespaceShaderGammaLinearize::BSImagespaceShaderGammaLinearize()
 
 // @f4 0x1427eece0
 namespace ns_BSImagespaceShaderGreyScale_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1831,17 +1578,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -1904,18 +1640,6 @@ BSImagespaceShaderGreyScale::BSImagespaceShaderGreyScale()
 
 // @f4 0x1427f1ee0
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -1930,17 +1654,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2011,18 +1724,6 @@ BSImagespaceShaderHDRTonemapBlendCinematic::BSImagespaceShaderHDRTonemapBlendCin
 
 // @f4 0x1427f2180
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2037,17 +1738,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2119,18 +1809,6 @@ BSImagespaceShaderHDRTonemapBlendCinematicFade::BSImagespaceShaderHDRTonemapBlen
 
 // @f4 0x1427f2460
 namespace ns_BSImagespaceShaderHUDGlass_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2145,17 +1823,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2223,18 +1890,6 @@ BSImagespaceShaderHUDGlass::BSImagespaceShaderHUDGlass()
 
 // @f4 0x1427f2640
 namespace ns_BSImagespaceShaderHUDGlassBlurX_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2249,17 +1904,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2324,18 +1968,6 @@ BSImagespaceShaderHUDGlassBlurX::BSImagespaceShaderHUDGlassBlurX()
 
 // @f4 0x1427f27a0
 namespace ns_BSImagespaceShaderHUDGlassBlurY_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2350,17 +1982,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2692,18 +2313,6 @@ BSImagespaceShaderHUDGlassDropShadow::BSImagespaceShaderHUDGlassDropShadow() : B
 
 // @f4 0x1427f2d20
 namespace ns_BSImagespaceShaderLocalMap_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2718,17 +2327,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2796,18 +2394,6 @@ BSImagespaceShaderLocalMap::BSImagespaceShaderLocalMap()
 
 // @f4 0x1427f2f10
 namespace ns_BSImagespaceShaderLocalMapCompanion_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2822,17 +2408,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -2900,18 +2475,6 @@ BSImagespaceShaderLocalMapCompanion::BSImagespaceShaderLocalMapCompanion()
 
 // @f4 0x1427f3100
 namespace ns_BSImagespaceShaderMap_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2926,17 +2489,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3001,18 +2553,6 @@ BSImagespaceShaderMap::BSImagespaceShaderMap()
 
 // @f4 0x1427f3260
 namespace ns_BSImagespaceShaderModMenuEffect_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3027,17 +2567,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3110,18 +2639,6 @@ BSImagespaceShaderModMenuEffect::BSImagespaceShaderModMenuEffect()
 
 // @f4 0x1427f3540
 namespace ns_BSImagespaceShaderModMenuGlowComposite_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3136,17 +2653,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3220,18 +2726,6 @@ BSImagespaceShaderModMenuGlowComposite::BSImagespaceShaderModMenuGlowComposite()
 
 // @f4 0x1427f3860
 namespace ns_BSImagespaceShaderMotionBlur_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3246,17 +2740,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3325,18 +2808,6 @@ BSImagespaceShaderMotionBlur::BSImagespaceShaderMotionBlur()
 
 // @f4 0x1427f3a50
 namespace ns_BSImagespaceShaderNoiseNormalmap_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3351,17 +2822,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3432,18 +2892,6 @@ BSImagespaceShaderNoiseNormalmap::BSImagespaceShaderNoiseNormalmap()
 
 // @f4 0x1427f3cf0
 namespace ns_BSImagespaceShaderNoiseScrollAndBlend_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3458,17 +2906,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3539,18 +2976,6 @@ BSImagespaceShaderNoiseScrollAndBlend::BSImagespaceShaderNoiseScrollAndBlend()
 
 // @f4 0x1427f5b50
 namespace ns_BSImagespaceShaderRadialBlur_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3565,17 +2990,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3641,18 +3055,6 @@ BSImagespaceShaderRadialBlur::BSImagespaceShaderRadialBlur()
 
 // @f4 0x1427f6050
 namespace ns_BSImagespaceShaderRainSplash_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3667,17 +3069,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3750,18 +3141,6 @@ BSImagespaceShaderRainSplash::BSImagespaceShaderRainSplash()
 
 // @f4 0x1427f65e0
 namespace ns_BSImagespaceShaderRainSplashUpdate_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3776,17 +3155,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3852,18 +3220,6 @@ BSImagespaceShaderRainSplashUpdate::BSImagespaceShaderRainSplashUpdate()
 
 // @f4 0x1427f6750
 namespace ns_BSImagespaceShaderRefraction_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3878,17 +3234,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -3956,18 +3301,6 @@ BSImagespaceShaderRefraction::BSImagespaceShaderRefraction()
 
 // @f4 0x1427f6a80
 namespace ns_BSImagespaceShaderSAOBlurHCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -3982,17 +3315,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4064,18 +3386,6 @@ BSImagespaceShaderSAOBlurHCS::BSImagespaceShaderSAOBlurHCS()
 
 // @f4 0x1427f6c00
 namespace ns_BSImagespaceShaderSAOBlurV_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4090,17 +3400,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4167,18 +3466,6 @@ BSImagespaceShaderSAOBlurV::BSImagespaceShaderSAOBlurV()
 
 // @f4 0x1427f6d80
 namespace ns_BSImagespaceShaderSAOBlurVCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4193,17 +3480,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4275,18 +3551,6 @@ BSImagespaceShaderSAOBlurVCS::BSImagespaceShaderSAOBlurVCS()
 
 // @f4 0x1427f6f00
 namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4301,17 +3565,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4382,18 +3635,6 @@ BSImagespaceShaderSAOCameraAndMipsZCS::BSImagespaceShaderSAOCameraAndMipsZCS()
 
 // @f4 0x1427f7070
 namespace ns_BSImagespaceShaderSAOCameraZ_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4408,17 +3649,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4485,18 +3715,6 @@ BSImagespaceShaderSAOCameraZ::BSImagespaceShaderSAOCameraZ()
 
 // @f4 0x1427f7220
 namespace ns_BSImagespaceShaderSAOCameraZCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4511,17 +3729,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4592,18 +3799,6 @@ BSImagespaceShaderSAOCameraZCS::BSImagespaceShaderSAOCameraZCS()
 
 // @f4 0x1427f7390
 namespace ns_BSImagespaceShaderSAOMinify_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4618,17 +3813,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4694,18 +3878,6 @@ BSImagespaceShaderSAOMinify::BSImagespaceShaderSAOMinify()
 
 // @f4 0x1427f7500
 namespace ns_BSImagespaceShaderSAOMinifyCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4720,17 +3892,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4800,18 +3961,6 @@ BSImagespaceShaderSAOMinifyCS::BSImagespaceShaderSAOMinifyCS()
 
 // @f4 0x1427f7620
 namespace ns_BSImagespaceShaderSAOMipsZCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4826,17 +3975,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -4906,18 +4044,6 @@ BSImagespaceShaderSAOMipsZCS::BSImagespaceShaderSAOMipsZCS()
 
 // @f4 0x1427f7740
 namespace ns_BSImagespaceShaderSAORawAO_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -4932,17 +4058,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5014,18 +4129,6 @@ BSImagespaceShaderSAORawAO::BSImagespaceShaderSAORawAO()
 
 // @f4 0x1427f7a20
 namespace ns_BSImagespaceShaderSAORawAOCS_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5040,17 +4143,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5126,18 +4218,6 @@ BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSAORawAOCS()
 
 // @f4 0x1427f7f30
 namespace ns_BSImagespaceShaderSSLRBlurH_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5152,17 +4232,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5229,18 +4298,6 @@ BSImagespaceShaderSSLRBlurH::BSImagespaceShaderSSLRBlurH()
 
 // @f4 0x1427f80e0
 namespace ns_BSImagespaceShaderSSLRBlurV_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5255,17 +4312,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5328,18 +4374,6 @@ BSImagespaceShaderSSLRBlurV::BSImagespaceShaderSSLRBlurV()
 
 // @f4 0x1427f8d20
 namespace ns_BSImagespaceShaderTemporalAAPipboy_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5354,17 +4388,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5440,18 +4463,6 @@ BSImagespaceShaderTemporalAAPipboy::BSImagespaceShaderTemporalAAPipboy()
 
 // @f4 0x1427f9460
 namespace ns_BSImagespaceShaderTextureMask_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5466,17 +4477,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5539,18 +4539,6 @@ BSImagespaceShaderTextureMask::BSImagespaceShaderTextureMask()
 
 // @f4 0x1427f9590
 namespace ns_BSImagespaceShaderUpsampleDynamicResolution_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5565,17 +4553,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5645,18 +4622,6 @@ BSImagespaceShaderUpsampleDynamicResolution::BSImagespaceShaderUpsampleDynamicRe
 
 // @f4 0x1427f99c0
 namespace ns_BSImagespaceShaderVLSComposite_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5671,17 +4636,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5748,18 +4702,6 @@ BSImagespaceShaderVLSComposite::BSImagespaceShaderVLSComposite()
 
 // @f4 0x1427fa360
 namespace ns_BSImagespaceShaderVLSSliceInterp_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5774,17 +4716,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5854,18 +4785,6 @@ BSImagespaceShaderVLSSliceInterp::BSImagespaceShaderVLSSliceInterp()
 
 // @f4 0x1427fa560
 namespace ns_BSImagespaceShaderVLSSliceScatterInterp_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5880,17 +4799,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -5956,18 +4864,6 @@ BSImagespaceShaderVLSSliceScatterInterp::BSImagespaceShaderVLSSliceScatterInterp
 
 // @f4 0x1427facc0
 namespace ns_BSImagespaceShaderVLSSliceStencil_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -5982,17 +4878,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -6061,18 +4946,6 @@ BSImagespaceShaderVLSSliceStencil::BSImagespaceShaderVLSSliceStencil()
 
 // @f4 0x1427fb400
 namespace ns_BSImagespaceShaderVatsTarget_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -6087,17 +4960,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -6169,18 +5031,6 @@ BSImagespaceShaderVatsTarget::BSImagespaceShaderVatsTarget()
 
 // @f4 0x1427fb6a0
 namespace ns_BSImagespaceShaderVatsTargetDebug_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -6195,17 +5045,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -6278,18 +5117,6 @@ BSImagespaceShaderVatsTargetDebug::BSImagespaceShaderVatsTargetDebug()
 
 // @f4 0x1427fb980
 namespace ns_BSImagespaceShaderWaterBlendHeightmaps_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -6304,17 +5131,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {
@@ -6385,18 +5201,6 @@ BSImagespaceShaderWaterBlendHeightmaps::BSImagespaceShaderWaterBlendHeightmaps()
 
 // @f4 0x1427fc290
 namespace ns_BSImagespaceShaderWaterDisplacementWadingRipple_ctor {
-class ImageSpaceTexture;
-
-template <typename T>
-class NiTMallocInterface {};
-
-template <typename T, typename Alloc>
-class NiTArray {
-public:
-    uint8_t unk00[0x18];
-    void SetSize(uint32_t newSize);
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -6411,17 +5215,6 @@ public:
 class BSShader : public NiRefObject, public BSReloadShaderI {
 public:
     uint8_t unk18[0x100];
-};
-
-class ImageSpaceEffect {
-public:
-    virtual ~ImageSpaceEffect();
-    uint8_t unk120;
-    uint8_t unk121[0x37];
-    NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
-    uint8_t unk170[0x50];
-    uint8_t unk1c0;
-    uint8_t unk1c1[0x07];
 };
 
 extern "C" {

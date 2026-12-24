@@ -16,6 +16,27 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include <cstdint>
+#include "shared/BSStringT.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/MessageObject.h"
+#include "shared/Provider.h"
+#include "shared/RefObj.h"
+#include "shared/RefStub.h"
+#include "shared/ScatterTable.h"
+#include "shared/Scratch.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StreamBuffer.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x1412ea370
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -36,11 +57,6 @@ namespace ns_BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1799,12 +1815,6 @@ bool GameScript_HitFilter_PassesFilter(Filter* filter, void* context, void* firs
 
 // @f4 0x1412ec9e0
 namespace ns_GameScript_HitFilter_Save {
-struct StreamBuffer {
-    char* begin;
-    char* end;
-    char* cursor;
-};
-
 struct BinaryOutput;
 extern int BSStorage_PrepareStreamBuffer(BinaryOutput*, unsigned);
 
@@ -3877,14 +3887,6 @@ bool BGSGameScriptCombatEventHandler_lambda_d3ac9203_operator_call(Owner* owner,
 
 // @f4 0x1412ef1a0
 namespace ns_BGSGameScriptCombatEventHandler_lambda_83f71752_operator_call {
-struct Provider {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual int find(uint32_t kind, void** out);
-};
-
 struct Validator {
     virtual void unk00();
     virtual void unk08();
@@ -4248,11 +4250,6 @@ struct Localm18
 	unsigned __int64 u8;
 };
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -4465,14 +4462,6 @@ bool BGSGameScriptCombatEventHandler_lambda_a93e9d24_operator_call(Owner* owner,
 
 // @f4 0x1412efac0
 namespace ns_BGSGameScriptCombatEventHandler_lambda_f271e37b_operator_call {
-struct Provider {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual int find(uint32_t kind, void** out);
-};
-
 struct Validator {
     virtual void unk00();
     virtual void unk08();
@@ -5184,14 +5173,6 @@ int Writer::BGSGameScriptCombatEventHandler_lambda_60f920ac_operator_call(void**
 namespace ns_BGSGameScriptCombatEventHandler_lambda_85f69012_operator_call {
 // src: PC_PDB_2019 0x1412f03b0
 
-struct Provider {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual int find(uint32_t kind, void** out);
-};
-
 struct Validator {
     virtual void unk00();
     virtual void unk08();
@@ -5892,12 +5873,6 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
 
 // @f4 0x1412f0f90
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3da14e36_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6213,13 +6188,6 @@ bool BGSGameScriptCombatEventHandler_lambda_5778f0f9_helper_func_cdecl(void* ent
 
 // @f4 0x1412f1a30
 namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6240,13 +6208,6 @@ bool BGSGameScriptCombatEventHandler_lambda_c9fd2939_operator_call(void* context
 
 // @f4 0x1412f1a80
 namespace ns_BGSGameScriptCombatEventHandler_lambda_c9fd2939_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6267,13 +6228,6 @@ bool BGSGameScriptCombatEventHandler_lambda_c9fd2939_helper_func_cdecl(ManagedOb
 
 // @f4 0x1412f1b00
 namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6294,13 +6248,6 @@ bool BGSGameScriptCombatEventHandler_lambda_ed4239ce_operator_call(void* context
 
 // @f4 0x1412f1b50
 namespace ns_BGSGameScriptCombatEventHandler_lambda_ed4239ce_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7489,11 +7436,6 @@ char* GameScript_DispatchAndClean_GameScript_Internal_HitRegistrationList_ctor(c
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lambda_c09462a9 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -7542,11 +7484,6 @@ void* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_lamb
 // @f4 0x1412f3780
 namespace ns_std_function_ctor_HitRegistrationList {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -12035,19 +11972,6 @@ bool Registry::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer
 
 // @f4 0x1412f8490
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_GameScript_Internal_HitRegistrationList_BGSGameScriptCombatEventHandler(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -12190,19 +12114,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BG
 
 // @f4 0x1412f8610
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_BGSGameScriptCombatEventHandler_7(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -15034,11 +14945,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (the key-only storage policy of a scatter-table set)
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry;
 
@@ -15063,11 +14969,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pPtr), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -15172,10 +15073,6 @@ template bool ObjectSetKernel_t::SetAt<ObjectSetKernel_t::NoOpPreviousValueFunct
 
 // @f4 0x1412fc3b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -15254,10 +15151,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x1412fc550
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2 {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -15336,10 +15229,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTS
 
 // @f4 0x1412fc6f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -15418,14 +15307,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTS
 
 // @f4 0x1412fc890
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -15444,14 +15325,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScrip
 
 // @f4 0x1412fc920
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_HitFilterSet(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -15470,14 +15343,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScrip
 
 // @f4 0x1412fc9b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MagicEffectApplyFilterSet(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -15524,14 +15389,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
 
 // @f4 0x1412fcad0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MagicEffectApplyRegistrationList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -15550,14 +15407,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_
 
 // @f4 0x1412fcb60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_RadiationDamageRegistrationList(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_3(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -15599,10 +15448,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -15617,12 +15462,6 @@ struct ScriptArrayCallbackImpl_898abd29 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_898abd2961a84fe7b4220d0b27c32717>, BSTThreadScrapSTLAllocator<void>,
@@ -15661,10 +15500,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -15679,12 +15514,6 @@ struct ScriptArrayCallbackImpl_39ffcfa6 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_39ffcfa6da85b565c1035d777af94bf4>, BSTThreadScrapSTLAllocator<void>,
@@ -15723,10 +15552,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -15741,12 +15566,6 @@ struct ScriptArrayCallbackImpl_898abd29 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_898abd2961a84fe7b4220d0b27c32717>, BSTThreadScrapSTLAllocator<void>,
@@ -16615,15 +16434,6 @@ void BSTSmartPointer_dtor_RadiationDamageRegistrationList(Reference* reference)
 
 // @f4 0x1412ff5a0
 namespace ns_BSTThreadScrapFunction_dtor_HitRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -16653,15 +16463,6 @@ void ObjectStub::BSTThreadScrapFunction_dtor_HitRegistrationList()
 
 // @f4 0x1412ff5f0
 namespace ns_BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -16691,15 +16492,6 @@ void ObjectStub::BSTThreadScrapFunction_dtor_MagicEffectApplyRegistrationList()
 
 // @f4 0x1412ff640
 namespace ns_BSTThreadScrapFunction_dtor_RadiationDamageRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -17034,15 +16826,6 @@ void std_Func_class_dtor_RadiationDamageRegistrationList(OwnerBlock239D* self)
 
 // @f4 0x1412ffa00
 namespace ns_std_function_dtor_HitRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -17072,15 +16855,6 @@ void ObjectStub::std_function_dtor_HitRegistrationList()
 
 // @f4 0x1412ffa50
 namespace ns_std_function_dtor_MagicEffectApplyRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -17110,15 +16884,6 @@ void ObjectStub::std_function_dtor_MagicEffectApplyRegistrationList()
 
 // @f4 0x1412ffaa0
 namespace ns_std_function_dtor_RadiationDamageRegistrationList {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -19599,12 +19364,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BS
 
 // @f4 0x141302570
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_4 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -19635,12 +19394,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 
 // @f4 0x1413025d0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_5 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -19671,12 +19424,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_
 
 // @f4 0x141302630
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BGSGameScriptCombatEventHandler_6 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -19763,12 +19510,6 @@ void Table::BSTScatterTableBase_GetAtImpl_MagicEffectApplyFilterSet(void* const&
 
 // @f4 0x141302750
 namespace ns_BSTScatterTableBase_GetAtImpl_HitRegistrationList {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -19810,12 +19551,6 @@ bool BSTScatterTableBase_GetAtImpl_HitRegistrationList(HashTable* table, uint64_
 
 // @f4 0x1413027f0
 namespace ns_BSTScatterTableBase_GetAtImpl_MagicEffectApplyRegistrationList {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -19857,12 +19592,6 @@ bool BSTScatterTableBase_GetAtImpl_MagicEffectApplyRegistrationList(HashTable* t
 
 // @f4 0x141302890
 namespace ns_BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -20014,16 +19743,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg(Cache
 
 // @f4 0x141302af0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -20071,19 +19790,6 @@ public:
 
 class FixedLengthMemoryManagementPol
 {
-};
-
-template <class T, unsigned int SIZE, class POLICY>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];        // 000
-    char* pString;             // 400
-    unsigned int uiLength;     // 408
 };
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;

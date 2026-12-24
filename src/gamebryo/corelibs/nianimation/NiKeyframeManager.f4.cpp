@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "shared/NiTMapItem.h"
 
 // @f4 0x141c3b1f0
 namespace ns_NiKeyframeManager_LoadBinary {
@@ -448,16 +449,6 @@ class NiSequence : public NiRefObject
 {
 };
 
-// src: Gamebryo (NiTMapItem)
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
-
 // src: PC_PDB_2019 (BSPointerAllocator: the item allocator of the pointer maps, its count first)
 class BSPointerAllocator
 {
@@ -559,15 +550,6 @@ public:
 		return *this;
 	}
 	T* m_pObject;
-};
-
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-	NiTMapItem* m_pkNext;
-	TKEY m_key;
-	TVAL m_val;
 };
 
 template <class T>

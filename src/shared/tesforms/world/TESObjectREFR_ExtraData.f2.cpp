@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x14047e410
 namespace ns_TESObjectREFR_GetCurrentCharge {
@@ -375,11 +376,6 @@ float TESObjectREFR_GetLightSpotNearClip(Holder* self)
 
 // @f4 0x14047ec50
 namespace ns_TESObjectREFR_SetTimeLeft {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);  // unlock after reading
 
@@ -442,7 +438,6 @@ struct ObjectReference {
 
     void TESObjectREFR_SetTimeLeft(float value);
 };
-
 
 // Store `value` in the reference's type-0x27 extra data; drop the entry when it equals the base object's default.
 void ObjectReference::TESObjectREFR_SetTimeLeft(float value)

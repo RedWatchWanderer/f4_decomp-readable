@@ -9,6 +9,7 @@
 #include <math.h>
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x14047d4e0
 namespace ns_TESObjectREFR_MakeReceiver {
@@ -504,10 +505,6 @@ public:
     float fColorRemappingIndex;       // +38 guess
 };
 
-class TESMagicTargetForm
-{
-};
-
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
@@ -631,7 +628,6 @@ public:
         return list.GetExtraData(type);
     }
 };
-
 
 // src: PC_PDB_2019 0x14047d740
 bool TESObjectREFR::SetReceiverActive(bool abActive)

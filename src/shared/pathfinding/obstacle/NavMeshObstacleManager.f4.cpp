@@ -19,6 +19,9 @@
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x140757450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -119,9 +122,6 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
         array.RemoveFast(index, 1);
     return index != 0xffffffff;
 }
-
-struct BSTScatterTableDefaultKVStorage {
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -468,9 +468,6 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
         array.RemoveFast(index, 1);
     return index != 0xffffffff;
 }
-
-struct BSTScatterTableDefaultKVStorage {
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -931,9 +928,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-struct BSTScatterTableDefaultKVStorage {
-};
-
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
     typedef V ValueType;
@@ -1096,11 +1090,6 @@ public:
     uint64_t unk0F0;
     uint64_t unk0F8;
     BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator> ObstacleUndoA;
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -1501,9 +1490,6 @@ public:
     void Unlock() { LeaveCriticalSection(&criticalSection); }
 
     CRITICAL_SECTION criticalSection;
-};
-
-struct BSTSetKeyValuePolicy {
 };
 
 template <class K>
@@ -3272,7 +3258,6 @@ struct BSTScatterTableDefaultHashPolicy<T*> {
     }
 };
 
-
 template <class E>
 struct BSTScatterTableHeapAllocator {
     uint64_t unk00;
@@ -3436,11 +3421,6 @@ public:
 class BSNavmesh : public NiRefObject {
 public:
     BSNavmeshInfo* QNavmeshInfo();
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -4310,7 +4290,6 @@ struct BSTScatterTableDefaultHashPolicy<T*> {
     }
 };
 
-
 template <class E>
 struct BSTScatterTableHeapAllocator {
     uint64_t unk00;
@@ -4486,11 +4465,6 @@ public:
 class BSNavmesh : public NiRefObject {
 public:
     BSNavmeshInfo* QNavmeshInfo();
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -5373,9 +5347,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-struct BSTSetKeyValuePolicy {
-};
-
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     static bool Equal(const K& left, const K& right) { return left == right; }
@@ -5634,11 +5605,6 @@ public:
 class BSNavmesh : public NiRefObject {
 public:
     bool GetBounds(NiPoint3& arMin, NiPoint3& arMax) const;
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -6390,7 +6356,6 @@ struct BSTScatterTableDefaultHashPolicy<T*> {
     }
 };
 
-
 template <class E>
 struct BSTScatterTableHeapAllocator {
     uint64_t unk00;
@@ -6611,11 +6576,6 @@ public:
 class BSNavmesh : public NiRefObject {
 public:
     BSNavmeshInfo* QNavmeshInfo();
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -6897,7 +6857,6 @@ public:
     uint64_t unk020[0x13];
     TESObjectCELL* pParentCell;
 };
-
 
 bool GetNavMeshListForObstacle(const NiPointer<BSNavmeshObstacleData>& aspObstacle, BSScrapArray<NiPointer<NavMesh> >& arNavmeshes);
 

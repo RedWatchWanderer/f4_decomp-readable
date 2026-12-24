@@ -33,6 +33,7 @@
 #include "NiAVObject.h"
 #include "NiExtraData.h"
 #include "NiTransform.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140d72380
 namespace ns_Actor_CanRun {
@@ -165,7 +166,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -226,11 +226,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 class BSHandleRefObject : public NiRefObject {

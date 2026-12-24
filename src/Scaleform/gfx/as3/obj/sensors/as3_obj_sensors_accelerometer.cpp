@@ -3,81 +3,29 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/Counted.h"
+#include "shared/Less.h"
+#include "shared/Matrix3x4.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
 
 // @f4 0x1424184f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0_bool(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -211,78 +159,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors(void* first, Object* object, S
 
 // @f4 0x1424186e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -315,9 +202,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_sensors {
 // Scaleform_GFx_AS3_Value_Pick_fl_sensors: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -540,11 +424,6 @@ void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_dtor(Object* apThis)
 
 // @f4 0x142418970
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -998,11 +877,6 @@ void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInte
 
 // @f4 0x142b37cf0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Sensors_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

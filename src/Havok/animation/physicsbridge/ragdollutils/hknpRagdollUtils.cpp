@@ -9,6 +9,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1419c3420
 namespace ns_hknpRagdollUtils_matchBoneToBody {
@@ -933,12 +936,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -1181,11 +1178,6 @@ void hkArrayBase<hknpConstraintCinfo>::_pushBack(hkMemoryAllocator& alloc, const
 
 // @f4 0x1419c47e0
 namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1452,18 +1444,8 @@ struct Object3
     unsigned char m10; // +0x10
 };
 
-
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserveMore(void*, Object*, int);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {

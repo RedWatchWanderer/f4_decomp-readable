@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406f22e0
 namespace ns_BGSProcedurePursue_InitExecState {
@@ -281,13 +282,6 @@ public:
     // src: PC_PDB_2019 0x14000ab60
     // Looks the object up by handle; a stale handle is cleared. The pointer comes back holding one reference.
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState; its virtual functions are not needed here)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // src: PC_PDB_2019 (BGSProcessContext; 0x18 bytes)

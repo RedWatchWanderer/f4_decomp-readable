@@ -8,6 +8,13 @@
 #include <new>
 #include <float.h>
 #include "TESForm.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c7ce20
 namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor {
@@ -77,13 +84,6 @@ bool ReferenceEffectControllers_lambda_3917b636_operator_call(unsigned int* apVa
 
 // @f4 0x140c7cee0
 namespace ns_ReferenceEffectControllers_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1401,7 +1401,6 @@ namespace ns_ActiveEffectReferenceEffectController_GetNoInitialFlare {
 // Bit 4 of the owning active effect's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (ActiveEffect); the flags field is named in our own words, with a bit test of our own
@@ -1414,13 +1413,6 @@ public:
 
     unsigned char unknown008[0x7C];
     uint32_t flags;   // 084
-};
-
-// src: RTTI (ReferenceEffectController)
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
 };
 
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
@@ -1540,7 +1532,6 @@ namespace ns_ActiveEffectReferenceEffectController_GetHitEffectArt {
 // The hit effect art: none when flag bit 2 is set, otherwise the base effect's art, chosen with flag bit 12.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (BGSArtObject)
@@ -1570,13 +1561,6 @@ public:
     uint32_t flags;   // 084
 };
 
-// src: RTTI (ReferenceEffectController)
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-};
-
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
@@ -1600,7 +1584,6 @@ BGSArtObject* ActiveEffectReferenceEffectController::GetHitEffectArt()
 namespace ns_ActiveEffectReferenceEffectController_GetHitEffectShader {
 // The hit effect shader: none when flag bit 1 is set, otherwise the base effect's shader, chosen with flag bit 12.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 
@@ -1629,13 +1612,6 @@ public:
 
     unsigned char unknown008[0x7C];
     uint32_t flags;   // 084
-};
-
-// src: RTTI (ReferenceEffectController)
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
 };
 
 // src: RTTI (ActiveEffectReferenceEffectController); the owner field is named in our own words
@@ -2639,13 +2615,6 @@ bool ReferenceEffectControllers_lambda_185ae8eb_operator_call(unsigned int* apVa
 
 // @f4 0x140c7e540
 namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2666,13 +2635,6 @@ bool ReferenceEffectControllers_lambda_ce1d5d8c_operator_call(void* context, Man
 
 // @f4 0x140c7e590
 namespace ns_ReferenceEffectControllers_lambda_ce1d5d8c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2728,11 +2690,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -2754,13 +2711,6 @@ bool ReferenceEffectControllers_lambda_6c8ebaaf_operator_call(void* context, Ent
 
 // @f4 0x140c7e6d0
 namespace ns_ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2781,12 +2731,6 @@ bool ReferenceEffectControllers_lambda_6c8ebaaf_helper_func_cdecl(ManagedObject*
 
 // @f4 0x140c7e750
 namespace ns_ReferenceEffectControllers_lambda_292abc07_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2827,11 +2771,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3203,19 +3142,6 @@ void init_bhkConvert_vHk2BSScaleSC_ReferenceEffectControllers()
 
 // @f4 0x142bd5dd0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffectControllers {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

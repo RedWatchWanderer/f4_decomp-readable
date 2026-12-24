@@ -5,6 +5,17 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/AnimationContext.h"
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/Counted.h"
+#include "shared/CreatedObject.h"
+#include "shared/Less.h"
+#include "shared/Matrix3x4.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
 
 // @f4 0x142402180
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits {
@@ -409,78 +420,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, Con
 
 // @f4 0x1424024f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Keyboard {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -499,78 +449,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* s
 
 // @f4 0x142402610
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -675,78 +564,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, Context* 
 
 // @f4 0x142402730
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -796,11 +624,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -1195,11 +1018,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -1362,78 +1180,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, LoadSt
 
 // @f4 0x142402fa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_4 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -1452,78 +1209,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* state
 
 // @f4 0x142403010
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_5 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -2028,9 +1724,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenu {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_ContextMenu(void* a_first, void* a_last, Less a_pred)
@@ -2045,9 +1738,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems(void* a_first, void* a_last, Less a_pred)
@@ -2061,9 +1751,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems {
 // Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -3469,11 +3156,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_dtor(Host* self) {
 
 // @f4 0x142404e80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -3872,11 +3554,6 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_scalar_deletin
 
 // @f4 0x142405150
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -3927,11 +3604,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor
 
 // @f4 0x1424051c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4014,11 +3686,6 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_scalar_deleting_dtor(void* apT
 
 // @f4 0x142405270
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4136,11 +3803,6 @@ Object* Object::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(ui
 
 // @f4 0x142405350
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4223,11 +3885,6 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_scalar_deleting_dtor(void* apThis, u
 
 // @f4 0x142405400
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4300,11 +3957,6 @@ void *Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_scalar_deleting_dtor(void *thi
 
 // @f4 0x1424054b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4386,11 +4038,6 @@ ResourceNode* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_scalar_deleting_dtor(Re
 
 // @f4 0x142405560
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4475,11 +4122,6 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_scalar_deleting_dtor(v
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 struct ObjectOutput
 {
     CreatedObject* object;
@@ -4552,11 +4194,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeIn
 // @f4 0x142405810
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
@@ -5554,11 +5191,6 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGe
 
 // @f4 0x142b368b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Ui_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

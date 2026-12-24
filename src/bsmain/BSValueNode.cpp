@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141cadff0
 namespace ns_BSValueNode_CreateClone {
@@ -904,13 +905,6 @@ bool BSValueNode_lambda_b90ae9b8_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x141cae810
 namespace ns_BSValueNode_lambda_bdb518c9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -931,13 +925,6 @@ bool BSValueNode_lambda_bdb518c9_operator_call(void* context, ManagedObject* con
 
 // @f4 0x141cae860
 namespace ns_BSValueNode_lambda_bdb518c9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

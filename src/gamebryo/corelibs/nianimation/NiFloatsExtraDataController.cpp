@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141c3a370
 namespace ns_NiFloatsExtraDataController_CopyMembers {
@@ -548,16 +550,6 @@ namespace ns_NiFloatsExtraDataController_scalar_deleting_dtor {
 // NiFloatsExtraDataController_scalar_deleting_dtor: NiFloatsExtraDataController, virtual function slot 0 (the deleting destructor).
 // Releases the extra-data name, runs the NiExtraDataController teardown, then returns the object
 // to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

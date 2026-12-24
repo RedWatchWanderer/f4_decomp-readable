@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "NiObject.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c0c660
 namespace ns_NiControllerManager_IsEqual {
@@ -822,10 +823,6 @@ public:
     void* m_spNext;
 };
 
-template <class T>
-class NiTNewInterface {
-};
-
 template <class T, class TAlloc>
 class NiTArray {
 public:
@@ -1214,10 +1211,6 @@ public:
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
     void* m_spNext;
-};
-
-template <class T>
-class NiTNewInterface {
 };
 
 template <class T, class TAlloc>
@@ -2035,10 +2028,6 @@ public:
     void* m_spNext;
 };
 
-template <class T>
-class NiTNewInterface {
-};
-
 template <class T, class TAlloc>
 class NiTArray {
 public:
@@ -2378,10 +2367,6 @@ public:
     float m_fWeightedLastTime;
     float m_fLastScaledTime;
     NiControllerManager* m_pkOwner;
-};
-
-template <class T>
-class NiTNewInterface {
 };
 
 template <class T, class TAlloc>

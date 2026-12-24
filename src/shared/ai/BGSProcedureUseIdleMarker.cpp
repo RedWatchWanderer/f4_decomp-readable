@@ -8,15 +8,21 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include <math.h>
+#include "shared/ArrayCount.h"
+#include "shared/AutoRegisterFactory.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/Form.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140709450
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -175,13 +181,6 @@ struct BGSProcessParams
     TESPackage* pPackage;   // 10
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 // Reasoned: the execution state of a use-idle-marker procedure, holding the marker it uses.
 class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState
 {
@@ -204,13 +203,6 @@ struct BGSProcessContext
 
 // src: PC_PDB_2019 (BGSProcedureBase::ParameterArray::GetParam, bound under this name)
 void* PackageDataArray_GetAt(void* apArray, unsigned int auiIndex, void* apPackage);
-
-// src: PC_PDB_2019 (IPackageData, reduced: the package data interface the parameter array stores)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 // Reasoned: the context a target is evaluated in (the acting actor and its package data).
 struct AITargetContext
@@ -401,9 +393,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -863,7 +852,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-
 // src: symbol map (BSFixedString)
 class BSFixedString
 {
@@ -1005,13 +993,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
 {
@@ -1150,13 +1131,6 @@ public:
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
@@ -1736,12 +1710,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x14070abb0
 namespace ns_BGSProcedureUseIdleMarker_lambda_fe16c2ac_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1756,12 +1724,6 @@ bool BGSProcedureUseIdleMarker_lambda_fe16c2ac_operator_call(uint32_t* key, uint
 
 // @f4 0x14070ac30
 namespace ns_BGSProcedureUseIdleMarker_lambda_57df57c8_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1780,11 +1742,6 @@ namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1808,13 +1765,6 @@ bool BGSProcedureUseIdleMarker_lambda_fdd39f85_operator_call(void* context, Entr
 
 // @f4 0x14070ad30
 namespace ns_BGSProcedureUseIdleMarker_lambda_fdd39f85_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1862,12 +1812,6 @@ bool BGSProcedureUseIdleMarker_lambda_8f6aa29f_helper_func_cdecl(void* const& it
 
 // @f4 0x14070ae20
 namespace ns_BGSProcedureUseIdleMarker_lambda_f1740ad7_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1901,12 +1845,6 @@ int BGSProcedureUseIdleMarker_lambda_dd72e9b4_operator_call(void* apArg1)
 
 // @f4 0x14070aea0
 namespace ns_BGSProcedureUseIdleMarker_lambda_af51ae24_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2024,15 +1962,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureUseIdleMarker;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -2243,11 +2172,6 @@ void TESIdleFormPtrArrayScrap::BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdle
 
 // @f4 0x14070b1b0
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2380,10 +2304,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -2412,10 +2332,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(PolymorphicObject* object, uint32_t flags)
@@ -2580,10 +2496,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProcedure* product)

@@ -6,6 +6,15 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "shared/BSSemaphore.h"
+#include "shared/EntryManager.h"
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413a6590
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor {
@@ -73,11 +82,6 @@ namespace ns_BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -198,11 +202,6 @@ template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocato
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
-class BSSemaphore
-{
-public:
-    void* hSemaphore;  // name is a guess
-};
 class PositionPlayerEvent;
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
                      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
@@ -282,18 +281,6 @@ int mem_EncounterZone_CountActors(BSScript::IVirtualMachine* apVM, unsigned int 
 
 // @f4 0x1413a6a10
 namespace ns_GameScript_BindBGSEncounterZoneTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -333,13 +320,6 @@ bool BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call(unsigned int* apV
 
 // @f4 0x1413a6d30
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -360,13 +340,6 @@ bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call(void* context, Ma
 
 // @f4 0x1413a6d80
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1148,23 +1121,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_ArrayWrappe
 
 // @f4 0x1413a7dd0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -1206,26 +1162,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413a7eb0
 namespace ns_BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -1722,17 +1658,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSEncounterZoneBindings()
 
 // @f4 0x142bf87a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSEncounterZoneBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "Setting.h"
 #include <stdint.h>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140a48970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -135,7 +136,6 @@ inline BSTGlobalEvent::EventSource<CanDisplayNextHUDMessage> *GetEventSource() {
   return BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage;
 }
 
-struct BSTObjectArenaHeapAlloc {};
 template <class T, class A, unsigned N> class BSTObjectArena : public A {
   struct Block;
 
@@ -254,8 +254,6 @@ struct ThrottleMessageData {
     unsigned char rest[24];
 };
 
-struct BSTObjectArenaHeapAlloc {};
-
 template <class T, class Alloc, unsigned int Capacity>
 struct BSTObjectArena {
     unsigned int Add(T&& item);
@@ -358,7 +356,6 @@ struct ThrottleMessageData
 };
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class Alloc, unsigned N> struct BSTObjectArena : Alloc
 {
     struct Page

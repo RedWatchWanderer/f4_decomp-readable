@@ -17,15 +17,21 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stdexcept>
+#include "shared/CountedList.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x1406877b0
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -48,15 +54,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2472,20 +2469,12 @@ struct SceneNode;
 struct Camera;
 struct SceneTarget;
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Point4
 {
     float x;
     float y;
     float z;
     float w;
-
 
 };
 
@@ -5048,12 +5037,6 @@ BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_
 
 // @f4 0x1406908e0
 namespace ns_BSFaceGenUtils_lambda_a8dc1c3c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -5068,12 +5051,6 @@ bool BSFaceGenUtils_lambda_a8dc1c3c_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x140690960
 namespace ns_BSFaceGenUtils_lambda_855723b0_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -5088,12 +5065,6 @@ bool BSFaceGenUtils_lambda_855723b0_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x1406909e0
 namespace ns_BSFaceGenUtils_lambda_2d29e79c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -5118,15 +5089,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
@@ -5145,13 +5107,6 @@ bool BSFaceGenUtils_lambda_d4a4b0ac_operator_call(void* unused, Record** recordS
 
 // @f4 0x140690af0
 namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -5208,15 +5163,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -5235,13 +5181,6 @@ bool BSFaceGenUtils_lambda_b6591a86_operator_call(void* unused, Record** recordS
 
 // @f4 0x140690c70
 namespace ns_BSFaceGenUtils_lambda_b6591a86_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5262,18 +5201,6 @@ bool BSFaceGenUtils_lambda_b6591a86_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140690d30
 namespace ns_BSFaceGenUtils_lambda_996bc586_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -5302,12 +5229,6 @@ int BSFaceGenUtils_lambda_083d9e91_operator_call(void* apArg1)
 
 // @f4 0x140690db0
 namespace ns_BSFaceGenUtils_lambda_6c626738_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5658,11 +5579,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 
 // @f4 0x140691340
 namespace ns_ArrayQuickSortRecursive_BSFaceGenUtils {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BSFaceGenUtils(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSFaceGenUtils(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -6971,13 +6887,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_47265ef1(Table* table, void* visitor
 
 // @f4 0x140692170
 namespace ns_QuickSort_BSFaceGenUtils {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSFaceGenUtils(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -9435,19 +9344,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSFaceGenUtils()
 
 // @f4 0x142bb7560
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenUtils {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

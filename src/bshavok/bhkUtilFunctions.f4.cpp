@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d8bcd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -314,10 +316,6 @@ class bhkNPCollisionObject {
 public:
   char collisionState[0x20];
   bhkPhysicsSystem *spSystem;
-};
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
@@ -1380,15 +1378,6 @@ public:
     unsigned char unknown000[0x20];
     NiPointer<bhkPhysicsSystem> spSystem;
     unsigned int uiSystemBodyIdx;
-};
-
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase, pScrapHeap and the size)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)

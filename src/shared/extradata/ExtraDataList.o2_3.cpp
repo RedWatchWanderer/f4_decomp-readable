@@ -8,24 +8,12 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/SubgraphHandle.h"
 
 // @f4 0x1400b5a30
 namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -913,12 +901,6 @@ struct SmallArrayAllocator
         SmallArrayCore Core;
         unsigned char BufferSpaceExtension[24];
     } ExtendedBuffer;
-};
-
-// SubgraphHandle  // src: PDB 1.10.155
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;
 };
 
 // BSTArray<SubgraphHandle,BSTSmallArrayHeapAllocator<16>>  // src: PDB 1.10.155

@@ -6,6 +6,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/SharedObject.h"
+#include "shared/hkObj.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x14176a8b0
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
@@ -78,11 +81,6 @@ struct Block256 {
 
 struct hknpBodyId {
     uint32_t m_serialAndIndex;
-};
-
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct hknpConstraint {
@@ -393,17 +391,6 @@ void hkMap_dtor_hknpPairCollisionFilter(void* apArg1)
 
 // @f4 0x14176ad70
 namespace ns_hkRefPtr_hknpCollisionFilter_dtor_hknpConstraintCollisionFilter {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCollisionFilter_dtor(SharedObject** slot)
@@ -907,12 +894,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

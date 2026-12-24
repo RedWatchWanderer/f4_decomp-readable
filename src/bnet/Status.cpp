@@ -10,6 +10,7 @@
 #include <type_traits>
 #include <cstdint>
 #include <utility>
+#include "shared/JsonBuilder.h"
 
 // @f4 0x1426141b0
 namespace ns_bnet_Status_GetExtServerStatus {
@@ -171,19 +172,12 @@ void* bnet_Status_ExtServerStatusResult_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142695bc0
 namespace ns_bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor {
-
 extern "C" void operator_delete_BGSAIWorldLocation(void* p);
 
 struct HttpRequestBase {
     virtual ~HttpRequestBase();
 
     char pad08[0x215d0];
-};
-
-struct JsonBuilder {
-    ~JsonBuilder();
-
-    char data[0x1070];
 };
 
 struct HttpRequest : HttpRequestBase {

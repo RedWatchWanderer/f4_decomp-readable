@@ -15,6 +15,14 @@
 #include <float.h>
 #include <atomic>
 #include <new>
+#include "shared/Collector.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141022c60
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -31,13 +39,6 @@ bool CombatDialogueManager_lambda_3917b636_operator_call(unsigned int* apValue, 
 
 // @f4 0x141022cb0
 namespace ns_CombatDialogueManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -631,8 +632,6 @@ public:
     float duration;
 };
 
-template <class T> class CombatBlackboardKey {};
-
 class CombatBlackboard {
 public:
     uint64_t pad00;
@@ -1113,11 +1112,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1139,13 +1133,6 @@ bool CombatDialogueManager_lambda_b2c10b9d_operator_call(void* context, Entry** 
 
 // @f4 0x141023c80
 namespace ns_CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1166,7 +1153,6 @@ bool CombatDialogueManager_lambda_b2c10b9d_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x141023d00
 namespace ns_CombatDialogueManager_lambda_5a6e49cf_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatDialogueManager_lambda_5a6e49cf_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1202,11 +1188,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1328,10 +1309,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatDialogueManager(
 namespace ns_init_CombatDialogueAllyKilledTimerKey {
 extern char str_DialogueAllyKilledTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatDialogueAllyKilledTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1358,10 +1335,6 @@ int init_CombatDialogueAllyKilledTimerKey() {
 // @f4 0x142ab84f0
 namespace ns_init_CombatDialogueAttackTimerKey {
 extern char str_DialogueAttackTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatDialogueAttackTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1390,10 +1363,6 @@ int init_CombatDialogueAttackTimerKey() {
 namespace ns_init_CombatDialogueAvoidThreatTimerKey {
 extern char str_DialogueAvoidThreatTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatDialogueAvoidThreatTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1420,10 +1389,6 @@ int init_CombatDialogueAvoidThreatTimerKey() {
 // @f4 0x142ab85f0
 namespace ns_init_CombatDialogueBleedoutTimerKey {
 extern char str_DialogueBleedoutTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatDialogueBleedoutTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1452,10 +1417,6 @@ int init_CombatDialogueBleedoutTimerKey() {
 namespace ns_init_CombatDialogueFleeTimerKey {
 extern char str_DialogueFleeTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatDialogueFleeTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1483,10 +1444,6 @@ int init_CombatDialogueFleeTimerKey() {
 namespace ns_init_CombatDialogueOrderTimerKey {
 extern char str_DialogueOrderTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatDialogueOrderTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1513,10 +1470,6 @@ int init_CombatDialogueOrderTimerKey() {
 // @f4 0x142ab8770
 namespace ns_init_CombatDialogueProvideSupportTimerKey {
 extern char str_DialogueProvideSupportTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatDialogueProvideSupportTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1581,10 +1534,6 @@ int InitDialogueRequestSupportTimerKey()
 namespace ns_init_CombatDialogueTauntTimerKey {
 extern char str_DialogueTauntTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatDialogueTauntTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1635,10 +1584,6 @@ void init_DEG_1_CombatDialogueManager()
 namespace ns_init_DetectionDialogueEndTimerKey {
 extern char str_DetectionDialogueEndTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject DetectionDialogueEndTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1665,10 +1610,6 @@ int init_DetectionDialogueEndTimerKey() {
 // @f4 0x142ab89b0
 namespace ns_init_DetectionDialogueIdleTimerKey {
 extern char str_DialogueDetectionIdleTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject DetectionDialogueIdleTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1697,10 +1638,6 @@ int init_DetectionDialogueIdleTimerKey() {
 namespace ns_init_DetectionDialogueStartTimerKey {
 extern char str_DialogueDetectionStartTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject DetectionDialogueStartTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1727,10 +1664,6 @@ int init_DetectionDialogueStartTimerKey() {
 // @f4 0x142ab8ab0
 namespace ns_init_DetectionDialogueTransitionTimerKey {
 extern char str_DialogueDetectionTransitionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject DetectionDialogueTransitionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -1854,19 +1787,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatDialogueManager()
 
 // @f4 0x142bea260
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatDialogueManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

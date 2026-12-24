@@ -3,6 +3,9 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
+#include "shared/hknpSparseCompactMap.h"
 
 // @f4 0x141e13cf0
 namespace ns_hknpCompressedMeshShape_ctor_hknpCompressedMeshShapeCinfo {
@@ -323,11 +326,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
 // A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
@@ -400,7 +398,6 @@ public:
     int m_capacityAndFlags;
 };
 
-
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
 public:
@@ -436,14 +433,6 @@ public:
     HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
     HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
     char m_bool;
-};
-// A map from keys to small values, stored compactly.  src: PC_PDB_2019 (class name)
-template <class T>
-class hknpSparseCompactMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hknpSparseCompactMap();
-    unsigned char pad00[0x28];
 };
 // The base of every physics shape.  src: modding community (Buffout 4 PDB)
 class hknpShape : public hkReferencedObject {

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x141cde2d0
 namespace ns_BSSceneGraph_ctor {
@@ -177,13 +178,6 @@ public:
     uint16_t m_usGrowBy;          // 0x136
     uint32_t m_uiDirtyState;      // 0x138
     float m_fMeshLODFadeAmount;   // 0x13C
-};
-
-class NiFrustum
-{
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
 };
 
 class NiCamera : public NiAVObject

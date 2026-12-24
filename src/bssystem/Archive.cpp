@@ -20,6 +20,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x141b59f10
 namespace ns_FindTexturePathOffset {
@@ -4221,13 +4222,6 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_begin(Source* self, void*
 
 // @f4 0x141b60ae0
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

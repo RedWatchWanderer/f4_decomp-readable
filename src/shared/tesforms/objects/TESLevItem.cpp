@@ -9,6 +9,17 @@
 #include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/HashEntry.h"
+#include "shared/IFormFactory.h"
+#include "shared/InstancePool.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PoolState.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14031c630
 namespace ns_TESLevItem_lambda_b4f61d57_ctor {
@@ -258,7 +269,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-
 class TESFile {
 public:
   char fileState[0x2b0];
@@ -411,7 +421,6 @@ static inline unsigned HashFormPointer(const void *p) {
   BSCRC32_GenerateCRC_uint64(value, reinterpret_cast<unsigned __int64>(p), 0);
   return value;
 }
-struct NoOpPreviousValueFunctor {};
 struct NameTable {
   char header[32];
   void *entries;
@@ -700,19 +709,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x14031d030
 namespace ns_BSTScatterTableKernel_GetAt_TESLevItem {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSFixedStringCS_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -743,16 +739,6 @@ namespace ns_BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString {
 // BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString: clears a hash map keyed by names. Every occupied entry is passed to
 // a_visitor before its name is released. When a_release is set the entry block goes back to
 // the pool. The free and good counts are reset to the remaining capacity.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -904,14 +890,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x14031d2f0
 namespace ns_BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -970,26 +948,7 @@ extern "C" Result* BSTScatterTableEntry_ctor_TESLevItem(Result* self, uint64_t v
 
 // @f4 0x14031d4d0
 namespace ns_ConcreteFormFactory_TESLevItem_56_ctor {
-class TESForm;
 class TESLevItem;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1086,26 +1045,7 @@ void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void* tablePtr)
 
 // @f4 0x14031d6c0
 namespace ns_ConcreteFormFactory_TESLevItem_56_dtor {
-class TESForm;
 class TESLevItem;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1364,12 +1304,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESLevItem_BGSLocalizedString(void*
 
 // @f4 0x14031da80
 namespace ns_BSTScatterTableKernel_GetAt_TESLevItem_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1400,12 +1334,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* tabl
 
 // @f4 0x14031dae0
 namespace ns_BSTScatterTableBase_GetAtImpl_TESLevItem {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -1627,23 +1555,10 @@ extern bool BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_BSTScatter
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString(unsigned char* table)

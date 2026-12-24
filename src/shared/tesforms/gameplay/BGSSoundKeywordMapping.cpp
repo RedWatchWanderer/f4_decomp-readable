@@ -8,6 +8,22 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/Counts.h"
+#include "shared/DispatchView.h"
+#include "shared/HashMap.h"
+#include "shared/IFormFactory.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
+#include "shared/TESMagicTargetForm.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1402dad70
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -44,14 +60,6 @@ class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
 };
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -66,9 +74,6 @@ public:
     virtual ~BGSModelMaterialSwap();
     uint8_t pad08[0x38];
 };
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -76,11 +81,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
 };
 // The keyword lookups of a form.  src: PC_PDB_2019 (class name)
 class IKeywordFormBase {
@@ -117,13 +117,6 @@ public:
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
     void* terminal;
-};
-
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
-public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
 };
 
 // A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
@@ -708,7 +701,6 @@ bool BGSSoundKeywordMapping::Load(TESFile* file)
 namespace ns_BGSSoundKeywordMapping_lambda_40111c93_operator_call {
 struct TESForm;
 struct TESFile;
-struct NoOpPreviousValueFunctor {};
 
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* BGSKeyword_RTTI_Type_Descriptor;
@@ -1067,11 +1059,6 @@ unsigned int ArrayPartitionRecursive_lambda_838ded05(KeywordTupleArray& arArray,
 
 // @f4 0x1402dc0a0
 namespace ns_ArrayQuickSortRecursive_lambda_838ded05 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_838ded05(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1237,10 +1224,6 @@ struct EntryTable {
     uint64_t field_10;
     uint64_t field_18;
     Entry* entries;
-};
-
-struct Visitor {
-    uint64_t field_00;
 };
 
 int BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call(Visitor* visitor, int key, void* value);
@@ -1571,11 +1554,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSSoundDescriptorForm(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -1665,12 +1643,6 @@ void BSTScatterTableBase_KillTable_BGSSoundKeywordMapping(EntryTable* table, voi
 
 // @f4 0x1402dc840
 namespace ns_QuickSort_lambda_838ded05 {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_838ded05(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_838ded05(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -1870,14 +1842,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableKe
 
 // @f4 0x1402dcbf0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2181,26 +2145,7 @@ void* BSTSetBase_ctor_BGSKeyword(void* apArg1)
 
 // @f4 0x1402dd2c0
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_ctor {
-class TESForm;
 class BGSSoundKeywordMapping;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2249,11 +2194,6 @@ void BSTTupleUintBGSKeywordArrayScrap::BSScrapArray_BSTTuple_unsigned_int_BGSKey
 
 // @f4 0x1402dd3b0
 namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2338,11 +2278,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -2392,26 +2327,7 @@ void BSTScatterTableBase_dtor_BGSSoundKeywordMapping(Container* container)
 
 // @f4 0x1402dd660
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_dtor {
-class TESForm;
 class BGSSoundKeywordMapping;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3142,7 +3058,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy(u
 
 // @f4 0x1402de020
 namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -3317,23 +3232,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHe
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm(unsigned char* table)
@@ -3610,16 +3512,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping_2(SetTable* table, SetEn
 
 // @f4 0x1402de760
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm(HashMap* map);
@@ -3644,15 +3536,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableHe
 
 // @f4 0x1402de7f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(HashMap* map);

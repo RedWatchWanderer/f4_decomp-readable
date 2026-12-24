@@ -7,15 +7,12 @@
 #include "BSSimpleList.h"
 #include <type_traits>
 #include <Windows.h>
+#include "shared/MovieDefRootNode.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14213de50
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -3666,11 +3663,6 @@ template bool Scaleform::List<Scaleform::Render::ContextImpl::SnapshotPage,
 // @f4 0x14213fcd0
 namespace ns_Scaleform_List_IsNull_ContextCaptureNotify {
 // src: PC_PDB_2019 0x14213fcd0
-
-struct MovieDefRootNode
-{
-    void* m_pValue; // 0x00
-};
 
 // A list node wrapper: the node it wraps sits just before the list object.
 class List

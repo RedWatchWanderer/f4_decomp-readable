@@ -7,6 +7,14 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140e0ea00
 namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
@@ -23,13 +31,6 @@ bool Actor_Interaction_lambda_3917b636_operator_call(unsigned int* apValue, void
 
 // @f4 0x140e0ea50
 namespace ns_Actor_Interaction_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -628,12 +629,6 @@ extern "C" uint32_t Actor_Interaction_lambda_1947092a_operator_call(Functor* fn,
 
 // @f4 0x140e10010
 namespace ns_Actor_Interaction_lambda_48d4baaa_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -700,11 +695,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -726,13 +716,6 @@ bool Actor_Interaction_lambda_849df976_operator_call(void* context, Entry** item
 
 // @f4 0x140e101e0
 namespace ns_Actor_Interaction_lambda_849df976_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -753,12 +736,6 @@ bool Actor_Interaction_lambda_849df976_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x140e102c0
 namespace ns_Actor_Interaction_lambda_0be0a69a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -837,11 +814,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -931,12 +903,6 @@ void __fastcall ForEachPassengerInteraction(const void* arMount, const void* arF
 
 // @f4 0x140e105b0
 namespace ns_BSTSmartPointer_operator_assign_Actor_Interaction {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1212,19 +1178,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Interaction()
 
 // @f4 0x142bdecc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Interaction {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerScanCalculator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141ac0ee0
 namespace ns_hkTrackerScanCalculator_createSnapshot_2 {
@@ -25,11 +26,6 @@ class hkCurrentFunctionUtil
 {
 	public:
 		static void __cdecl getClassName(const char* methodName, char* className);
-};
-
-// Havok 2014.1 hkStringMap.h
-struct hkStringMapOperations
-{
 };
 
 // Havok 2014.1 hkCachedHashMap.h

@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/RefCounted.h"
 
 // @f4 0x140fafd30
 namespace ns_Explosion_AttachLight {
@@ -13,11 +14,6 @@ struct Cls {
     uint8_t* unk_e0;
     uint8_t unk_e8[0x4a0];
     void* unk_588;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void Explosion_AttachLight(Cls* self)

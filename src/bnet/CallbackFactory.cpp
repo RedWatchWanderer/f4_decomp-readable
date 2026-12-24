@@ -20,6 +20,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <Windows.h>
+#include "shared/RespText.h"
 
 // @f4 0x1425aebe0
 namespace ns_bnet_CallbackFactory_Create_EmptyTerminationCB {
@@ -29,18 +30,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_bnet_EmptyTerminationCB(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HttpResp {
     size_t status;
@@ -86,14 +75,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -111,18 +98,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_bnet_EmptyTerminationCB(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -167,14 +142,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -191,18 +164,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HttpResp {
     size_t status;
@@ -248,14 +209,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -272,18 +231,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HttpResp {
     size_t status;
@@ -329,14 +276,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet CallbackWrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -353,18 +298,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_c211967a(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HttpResp {
     size_t status;
@@ -410,14 +343,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -434,17 +365,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_c211967a(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -489,14 +409,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -515,18 +433,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -571,14 +477,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -595,17 +499,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -650,14 +543,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -676,18 +567,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -732,14 +611,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -756,17 +633,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -811,14 +677,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -837,18 +701,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -893,14 +745,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -917,17 +767,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -972,14 +811,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -1425,18 +1262,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_761a9567(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -1481,14 +1306,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -1505,17 +1328,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_761a9567(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -1560,14 +1372,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -1586,18 +1396,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -1642,14 +1440,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -1666,17 +1462,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -1721,14 +1506,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -1747,18 +1530,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -1803,14 +1574,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -1827,17 +1596,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -1882,14 +1640,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
@@ -4746,18 +4502,6 @@ extern "C" {
     void bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(void* self, void* cb);
 }
 
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear()
-    {
-        len = 0;
-        text[0] = '\0';
-    }
-};
-
 struct HttpResp {
     size_t status;
     uint64_t state;
@@ -4802,14 +4546,12 @@ struct DerivedCB : CallbackBase {
     void operator delete(void*, const void*, void*, void*, uint32_t) {}
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
@@ -4826,17 +4568,6 @@ extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
     void bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(void* self, void* cb);
 }
-
-template<size_t Cap>
-struct RespText {
-    size_t len;
-    char text[Cap];
-
-    void Clear() {
-        len = 0;
-        text[0] = '\0';
-    }
-};
 
 struct HdrBuf {
     size_t len;
@@ -4881,14 +4612,12 @@ struct DerivedCB : CallbackBase {
     }
 };
 
-
 struct CallbackHandle {
     void* cb;
 
     // src: reasoned name
     CallbackHandle(const CallbackBase* src, void* a3, void* a4);
 };
-
 
 // Allocates and constructs a callback wrapper object, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {

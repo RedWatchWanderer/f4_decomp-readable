@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/DispatchObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14078a020
 namespace ns_NavMeshSearchHide_ctor {
@@ -37,7 +39,6 @@ NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arg1, v
 
 // @f4 0x14078a090
 namespace ns_NavMeshSearchHide_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NavMeshSearchHide_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 
@@ -89,11 +90,6 @@ struct Cls {
     void* unk_160;
     uint8_t unk168[0x48];
     void* unk_1b0;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void BSNavmeshSearchFilters_dtor(Cls* self)

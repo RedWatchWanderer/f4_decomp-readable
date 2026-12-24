@@ -10,21 +10,24 @@
 #include <new>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/DeletableObject.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/Registrant.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/Writer.h"
 
 // @f4 0x1408bf7b0
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -44,13 +47,6 @@ bool CombatPositionMap_lambda_3917b636_operator_call(const RegistryKey* key, Reg
 
 // @f4 0x1408bf800
 namespace ns_CombatPositionMap_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -76,14 +72,6 @@ struct Vector4 {
     float y;
     float z;
     float w;
-};
-
-struct Writer {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t used;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
@@ -157,7 +145,6 @@ public:
 };
 
 template <class Key, class Value> struct BSTScatterTableEntry;
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -184,7 +171,6 @@ protected:
         : BSTScatterTableKernel<Key, Value>(endEntry), entries(nullptr) {}
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap
     : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
@@ -1267,17 +1253,6 @@ uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *
 namespace ns_CombatPositionMap_lambda_6450b810_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -1297,17 +1272,6 @@ bool CombatPositionMap_lambda_6450b810_operator_call(const RegistryKey* key, Reg
 // @f4 0x1408c2530
 namespace ns_CombatPositionMap_lambda_62b0af7d_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -1351,13 +1315,6 @@ bool CombatPositionMap_lambda_aa1eb00c_helper_func_cdecl(void* object) {
 
 // @f4 0x1408c2630
 namespace ns_CombatPositionMap_lambda_b0cc8873_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1378,13 +1335,6 @@ bool CombatPositionMap_lambda_b0cc8873_operator_call(void* context, ManagedObjec
 
 // @f4 0x1408c2680
 namespace ns_CombatPositionMap_lambda_b0cc8873_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1797,14 +1747,6 @@ void BSTScatterTableBase_KillTable_CombatPositionMap(uint8_t* self, void (*fn)(v
 
 // @f4 0x1408c2d70
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatPositionMap(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1831,10 +1773,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatPositionTracker;
@@ -2061,10 +1999,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2383,12 +2317,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPositionMap(void*, void* bloc
 
 // @f4 0x1408c3a40
 namespace ns_BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_CombatPositionTracker_CombatObjectBase_Destroy(DeletableObject* object) const;
@@ -2962,12 +2890,6 @@ namespace ns_BSTScatterTableKernel_Remove_CombatPositionMap {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -2980,15 +2902,6 @@ bool BSTScatterTableKernel_Remove_CombatPositionMap(ScatterTable64* table, Scatt
 
 // @f4 0x1408c4120
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatPositionMap {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -3073,15 +2986,6 @@ bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatter
 
 // @f4 0x1408c4330
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatPositionMap(HashMap* map);
@@ -3348,17 +3252,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPositionMap()
 
 // @f4 0x142bc5b30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPositionMap {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

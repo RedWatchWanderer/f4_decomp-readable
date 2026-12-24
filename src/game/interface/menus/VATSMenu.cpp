@@ -27,15 +27,23 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/AllocatorStub.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CountedList.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCounted.h"
+#include "shared/SortList.h"
+#include "shared/SortedRange.h"
+#include "shared/Sorter.h"
 
 // @f4 0x140bd38f0
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -62,11 +70,6 @@ namespace ns_VATSMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -774,11 +777,6 @@ extern "C" void VATSMenu_lambda_4aff7326_operator_call(void* self, void* ptr);
 struct Cls {
     void* unk00;
     void* unk08;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" int VATSMenu_lambda_08706dcb_operator_call(Cls* self, void* arg)
@@ -4592,13 +4590,6 @@ bool VATSMenu_lambda_c0246b9e_operator_call(unsigned int* apValue, void** appObj
 
 // @f4 0x140bdfa20
 namespace ns_VATSMenu_lambda_b94130d2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4619,13 +4610,6 @@ bool VATSMenu_lambda_b94130d2_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140bdfa70
 namespace ns_VATSMenu_lambda_b94130d2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4681,11 +4665,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -4707,13 +4686,6 @@ bool VATSMenu_lambda_838c55f0_operator_call(void* context, Entry** item)
 
 // @f4 0x140bdfb90
 namespace ns_VATSMenu_lambda_838c55f0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4792,12 +4764,6 @@ bool VATSMenu_lambda_64454992_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140bdfd10
 namespace ns_VATSMenu_lambda_d83ce2a1_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5122,12 +5088,6 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1
 
 // @f4 0x140bdfe80
 namespace ns_VATSMenu_lambda_05d49c43_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5954,11 +5914,6 @@ uint32_t ArrayPartitionRecursive_VATSMenuPrivate(SortArray* self, ItemCompare co
 
 // @f4 0x140be09c0
 namespace ns_ArrayQuickSortRecursive_lambda_3cc52c5b {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_3cc52c5b(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -5979,11 +5934,6 @@ void ArrayQuickSortRecursive_lambda_3cc52c5b(Sorter* sorter, void* data, uint32_
 
 // @f4 0x140be0a50
 namespace ns_ArrayQuickSortRecursive_VATSMenuPrivate {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_VATSMenuPrivate(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_VATSMenuPrivate(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -6317,10 +6267,6 @@ int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uin
 
 // @f4 0x140be1350
 namespace ns_Find_TESObjectREFR_BSScrapArrayAllocator_NiPointer_TESObjectREFR {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -7364,12 +7310,6 @@ class Projectile : public TESObjectREFR
 {
 };
 
-// src: PC_PDB_2019 (BSPointerHandleManagerInterface)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-};
-
 // A smart pointer looked up from a handle.  src: PC_PDB_2019 (BSPointerHandleSmartPointer)
 template <class Interface>
 class BSPointerHandleSmartPointer
@@ -8252,12 +8192,6 @@ void BSTGlobalEvent_Notify_VATSForcedEnemyHealthPercentEvent(void* item)
 
 // @f4 0x140be2760
 namespace ns_QuickSort_unsigned_int_lambda_3cc52c5b_BSScrapArrayAllocator {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_3cc52c5b(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_3cc52c5b(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -8282,13 +8216,6 @@ void QuickSort_unsigned_int_lambda_3cc52c5b_BSScrapArrayAllocator(SortList* list
 
 // @f4 0x140be27e0
 namespace ns_QuickSort_VATSMenuPrivate {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_VATSMenuPrivate(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_VATSMenuPrivate(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -9086,11 +9013,6 @@ void DestroyScrapArrayStorage(ScrapArrayStorage* array)
 
 // @f4 0x140be3f00
 namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10281,23 +10203,6 @@ OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate(OwnedObje
 namespace ns_VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor {
 extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -10627,23 +10532,6 @@ void* Scaleform_RefCountImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_SWFToCodeFunctionHandler_scalar_deleting_dtor {
 extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -10666,23 +10554,6 @@ void *ObjectStub::SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int fla
 // @f4 0x140be5710
 namespace ns_VATSMenu_scalar_deleting_dtor {
 extern "C" void VATSMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -12643,23 +12514,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12802,23 +12656,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12960,23 +12797,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

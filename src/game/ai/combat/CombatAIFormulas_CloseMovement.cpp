@@ -11,6 +11,13 @@
 #include <type_traits>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x14123bfe0
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -31,11 +38,6 @@ namespace ns_CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -187,13 +189,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -237,7 +232,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -258,8 +252,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -943,13 +935,6 @@ bool CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl(void* entr
 
 // @f4 0x14123c920
 namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -970,13 +955,6 @@ bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call(void* context,
 
 // @f4 0x14123c970
 namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1180,17 +1158,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_CloseMovement()
 
 // @f4 0x142bedfc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_CloseMovement {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

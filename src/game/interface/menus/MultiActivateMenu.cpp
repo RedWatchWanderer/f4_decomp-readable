@@ -10,6 +10,14 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x140b7a790
 namespace ns_MultiActivateMenu_lambda_3763db3e_ctor {
@@ -309,11 +317,6 @@ bool MultiActivateManager::ButtonInfo::operator==(ButtonInfo const& aOther) cons
 
 // @f4 0x140b7b690
 namespace ns_MultiActivateManager_CopyOutButtonDataArray {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -722,13 +725,6 @@ bool Visitor::MultiActivateMenu_lambda_cd6cdcbe_operator_call(Item* const& item)
 
 // @f4 0x140b7be60
 namespace ns_MultiActivateMenu_lambda_cd6cdcbe_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -932,9 +928,6 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     unsigned int m_uiRefCount;
-};
-
-class DynamicMemoryManagementPol {
 };
 
 template <class CharT, int N, class Policy>
@@ -1918,23 +1911,6 @@ void* ScalarDeletingDestructor(MultiActivateManager* object, unsigned int flags)
 namespace ns_MultiActivateMenu_scalar_deleting_dtor {
 extern "C" void MultiActivateMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -2204,23 +2180,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -3025,13 +2984,6 @@ void* BSTArray_begin_BSTSmartPointer(Owner* self, void** dst)
 
 // @f4 0x140b7e4c0
 namespace ns_BSTArray_end_MultiActivateUseRolloverEvent {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3121,13 +3073,6 @@ extern "C" void** BSTArray_end_MultiActivateMenu_2(Cls* self, void** result)
 
 // @f4 0x140b7e590
 namespace ns_BSTArray_end_IMultiActivateUser {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_IMultiActivateUser(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3275,19 +3220,6 @@ void init_bhkConvert_vHk2BSScaleSC_MultiActivateMenu()
 
 // @f4 0x142bce350
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MultiActivateMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

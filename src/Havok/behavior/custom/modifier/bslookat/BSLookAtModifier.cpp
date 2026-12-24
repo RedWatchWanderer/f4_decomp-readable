@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/Alloc.h"
 
 // @f4 0x141f6cc20
 namespace ns_BSLookAtModifier_ctor_hkFinishLoadedObjectFlag {
@@ -643,14 +644,6 @@ ConstraintSettings* BSLookAtModifierBoneData_ctor(ConstraintSettings* target, co
 
 // @f4 0x141f6e7e0
 namespace ns_hkArray_BSLookAtModifierBoneData_hkContainerHeapAllocator_dtor {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -1111,14 +1104,6 @@ hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& allo
 
 // @f4 0x141f6ee90
 namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {

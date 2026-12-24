@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkMultiMap.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a9b6a0
 namespace ns_hkObjectSerialize_writeObject_hkStreamWriter {
@@ -382,7 +383,6 @@ int hkObjectSerialize::writeObject(
 #pragma push_macro("HK_TIMER_END")
 #pragma push_macro("HK_TIMER_INTERN")
 namespace ns_hkObjectSerialize_writeObject_hkReferencedObject {
-
 class hkMonitorStream;
 
 // hkMonitorStream__m_instance, the thread-local slot of the monitor stream (not named in the shared map).
@@ -638,11 +638,6 @@ class hkDataWorld : public hkReferencedObject
 class hkDataClassNative;
 class hkClassNameRegistry;
 class hkTypeInfoRegistry;
-
-// Havok 2014.1 hkCachedHashMap.h, hkStringMap.h, hkStorageStringMap.h, only the layout.
-struct hkStringMapOperations
-{
-};
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap

@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/TESChildCell.h"
 
 // @f4 0x1403a09e0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -83,11 +84,6 @@ public:
 class TESWorldSpace {
 public:
     bool FindLandDataInFile(int aiX, int aiY, TESFile*& apOutFile, unsigned int& aiOutOffset);
-};
-
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 class TESLandTexture : public TESForm {

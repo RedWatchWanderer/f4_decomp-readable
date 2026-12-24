@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include "Setting.h"
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
 
 // @f4 0x142b3e580
 namespace ns_init_autoRegisterMovementHandlerAgentDirectionPassThrough {
@@ -22,16 +24,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

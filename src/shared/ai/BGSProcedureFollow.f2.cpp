@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "Actor.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406de620
 namespace ns_BGSProcedureFollowExecState_ProcessLow {
@@ -403,11 +404,6 @@ public:
 extern float real_bf800000;
 extern NiPoint3 NiPoint3_ZERO;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureFollow;
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 class BGSProcedureFollowExecState : public IProcedureTreeExecState {
 protected:

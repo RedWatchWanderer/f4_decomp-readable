@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <math.h>
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x1425581f0
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
@@ -93,7 +94,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
 };
 
 class BSPathingNode;
-class FindMatchingEdgeFunctorUseHandles {};
 
 // Casts a ray along the navmesh from a start edge location towards an end point.  Field names guessed.
 class BSNavmeshRaycast {

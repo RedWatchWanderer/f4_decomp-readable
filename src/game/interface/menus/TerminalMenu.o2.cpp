@@ -1,26 +1,16 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HashMap.h"
+#include "shared/NodeQueue.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
 
 // @f4 0x140bd3040
 namespace ns_BSTObjectArena_RemoveHeadPage_BSFixedStringCS {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -56,24 +46,6 @@ void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(NodeQueue* queue, bool releas
 
 // @f4 0x140bd30d0
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -293,15 +265,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
 
 // @f4 0x140bd34b0
 namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TerminalMenu(HashMap* map);
@@ -396,24 +359,6 @@ void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(Arg* a, Arg* b)
 
 // @f4 0x140bd3760
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

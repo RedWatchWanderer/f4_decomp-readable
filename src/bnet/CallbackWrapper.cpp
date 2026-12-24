@@ -19,6 +19,9 @@
 #include <memory>
 #include <bitset>
 #include <chrono>
+#include "shared/Tail.h"
+#include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
+#include "shared/bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo.h"
 
 // @f4 0x1425df280
 namespace ns_bnet_CallbackWrapper_dtor_lambda_bcae189c {
@@ -67,16 +70,6 @@ void bnet_CallbackWrapper_Call_lambda_c211967a()
 // @f4 0x1425df7c0
 namespace ns_bnet_CallbackWrapper_Clone_lambda_bcae189c {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -292,16 +285,6 @@ void bnet_CallbackWrapper_Call_lambda_d7c73fab()
 namespace ns_bnet_CallbackWrapper_Clone_lambda_9399aef1 {
 class LocalCallbackWrapper;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
 {
@@ -381,16 +364,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x1425f5170
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_9399aef1 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -493,16 +466,6 @@ void bnet_CallbackWrapper_Call_lambda_ede56f28()
 // @f4 0x1425faaf0
 namespace ns_bnet_CallbackWrapper_Clone_lambda_ede56f28 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -1355,16 +1318,6 @@ void CallbackWrapper::Call()
 namespace ns_bnet_CallbackWrapper_Clone_lambda_4a6a5efa {
 class LocalCallbackWrapper;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
 {
@@ -1445,16 +1398,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 namespace ns_bnet_CallbackWrapper_Clone_lambda_2a3d0974 {
 class LocalCallbackWrapper;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
 {
@@ -1489,16 +1432,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackWrapper::Clo
 // @f4 0x142600230
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_4a6a5efa {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -1579,16 +1512,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x1426002f0
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_2a3d0974 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -1690,16 +1613,6 @@ void bnet_CallbackWrapper_Call_lambda_cb01a838()
 // @f4 0x14260d820
 namespace ns_bnet_CallbackWrapper_Clone_lambda_761a9567 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -1825,16 +1738,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x14260eb70
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_761a9567 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -2013,16 +1916,6 @@ void bnet_CallbackWrapper_Call_lambda_52f20290(Object* apThis)
 namespace ns_bnet_CallbackWrapper_Clone_lambda_52f20290 {
 class LocalCallbackWrapper;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
 {
@@ -2057,16 +1950,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x142615030
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_52f20290 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -2177,12 +2060,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -2271,16 +2148,6 @@ extern "C" void bnet_CallbackWrapper_Call_lambda_588386b9(Cls* self)
 // @f4 0x14264a6d0
 namespace ns_bnet_CallbackWrapper_Clone_lambda_588386b9 {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
@@ -2384,16 +2251,6 @@ void bnet_CallbackWrapper_Call_lambda_bfa368bf()
 namespace ns_bnet_CallbackWrapper_Clone_lambda_bfa368bf {
 class LocalCallbackWrapper;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr
 {
@@ -2428,16 +2285,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x1426c0240
 namespace ns_bnet_CallbackWrapper_MakePtr_lambda_bfa368bf {
 class LocalCallbackWrapper;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackWrapper_Ptr

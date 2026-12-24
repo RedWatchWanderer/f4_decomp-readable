@@ -10,6 +10,7 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <stddef.h>
+#include "shared/IFormFactory.h"
 
 // @f4 0x1405a3c00
 namespace ns_TESEyes_ctor {
@@ -319,26 +320,7 @@ bool TESEyes::Load(TESFile* file)
 
 // @f4 0x1405a3fe0
 namespace ns_ConcreteFormFactory_TESEyes_16_ctor {
-class TESForm;
 class TESEyes;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

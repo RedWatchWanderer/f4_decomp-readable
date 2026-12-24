@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include <type_traits>
 #include <string.h>
+#include "shared/GMemoryHeap.h"
+#include "shared/Pointer.h"
 
 // @f4 0x142329510
 namespace ns_Scaleform_HashSet_Add_Render {
@@ -1207,10 +1209,6 @@ int64_t * Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive(int64_t 
 
 // @f4 0x14232a5e0
 namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive_2 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive_2(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -1623,12 +1621,6 @@ Record_Scaleform_Render_PrimitiveFillData_ctor_Texture::Record_Scaleform_Render_
 
 // @f4 0x14232aa10
 namespace ns_Scaleform_ArrayBase_dtor_Image {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GArray {
@@ -1819,12 +1811,6 @@ void Scaleform_ArrayDataBase_dtor_Primitive(Holder* holder)
 
 // @f4 0x14232ac50
 namespace ns_Scaleform_ArrayDataBase_dtor_Image {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GArray {
@@ -1910,12 +1896,6 @@ void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(PointerArray* array)
 
 // @f4 0x14232ad60
 namespace ns_Scaleform_ArrayLH_dtor_Image {
-struct GMemoryHeap {
-    virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
-    virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
-    virtual void fn40(); virtual void fn48(); virtual void fn50(); virtual void fn58();
-    virtual void Free(void* p);
-};
 extern "C" extern GMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GArray {

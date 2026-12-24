@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/BSIntToType.h"
 
 // @f4 0x14016af20
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
@@ -141,12 +142,6 @@ namespace BSCRC32
     // src: PC_PDB_2019 0x141b10830
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

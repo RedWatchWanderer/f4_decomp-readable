@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406d1c60
 namespace ns_BGSProcedureFind_Process {
@@ -233,10 +235,6 @@ public:
   ObjectHandle GetRef(AITargetContext &arContext) const;
 };
 
-class IPackageData {
-public:
-  virtual ~IPackageData();
-};
 class BGSPackageDataTargetSelector : public IPackageData {
 public:
   void *pType;
@@ -325,10 +323,6 @@ namespace BSRandom {
 float Float(float aMin, float aMax);
 }
 
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
-};
 class BGSProcedureFindExecState : public IProcedureTreeExecState {
 public:
   IAIWorldLocation *pLocation;

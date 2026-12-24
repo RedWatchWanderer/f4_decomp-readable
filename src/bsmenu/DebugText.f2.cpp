@@ -4,6 +4,7 @@
 #include <string.h>
 #include <cmath>
 #include <math.h>
+#include "shared/IDebugText.h"
 
 // @f4 0x14211b780
 namespace ns_DebugText_GetDebugText_char {
@@ -53,13 +54,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) const { return ((T*)data)[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (IDebugText)
-class IDebugText
-{
-public:
-    virtual ~IDebugText();
 };
 
 // src: PC_PDB_2019 (DebugText)

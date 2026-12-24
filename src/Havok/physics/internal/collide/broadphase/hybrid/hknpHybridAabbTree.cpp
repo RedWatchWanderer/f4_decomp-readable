@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "shared/HashSlot.h"
+#include "shared/Less.h"
 
 // @f4 0x141915fe0
 namespace ns_hkMath_prefetch128_hknpHybridAabbTree {
@@ -1179,11 +1181,6 @@ void hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack(Entr
 
 // @f4 0x141917320
 namespace ns_hkArrayBase_reserve_LeafData {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -2338,10 +2335,6 @@ namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_quickSortAabb
 // src: reasoned name
 
 struct SubTask
-{
-};
-
-struct Less
 {
 };
 

@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/RefBase.h"
 
 // @f4 0x14108c3d0
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -2373,13 +2376,6 @@ bool CombatState_lambda_05602a3a_helper_func_cdecl(void* item)
 
 // @f4 0x14108f8e0
 namespace ns_CombatState_lambda_1f5af60d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2400,13 +2396,6 @@ bool CombatState_lambda_1f5af60d_operator_call(void* context, ManagedObject* con
 
 // @f4 0x14108f930
 namespace ns_CombatState_lambda_1f5af60d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3268,19 +3257,6 @@ void NiPointerCombatThreatArray::BSTArray_NiPointer_CombatThreat_BSScrapArrayAll
 
 // @f4 0x141090cf0
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -3369,13 +3345,6 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 
 // @f4 0x141090e40
 namespace ns_NiPointer_CombatThreat_operator_assign_CombatState {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3625,19 +3594,6 @@ void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray
 
 // @f4 0x141091240
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

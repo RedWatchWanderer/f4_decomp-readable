@@ -16,6 +16,10 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <xmmintrin.h>
+#include "shared/HashMap.h"
+#include "shared/MapEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x14252a0e0
 namespace ns_IPathSmootherRayCast_dtor {
@@ -909,14 +913,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// One slot of the map; an unused slot has a null next.
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;
-    MapEntry* next;
-};
-
 typedef void (*EntryDestructor)(uint64_t* key, uint64_t* value);
 
 struct HashMap
@@ -1047,14 +1043,6 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(Hash
 
 // @f4 0x14252cf70
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSNavmeshTriangle(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1974,13 +1962,6 @@ void BSTScatterTableBase_Rehash_BSNavmeshTriangle(ScatterTable* table)
 
 // @f4 0x14252df50
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2031,15 +2012,6 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_BSTScatterTableHeapAllocator(
 
 // @f4 0x14252e0a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshTriangle_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshTriangle_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSNavmeshTriangle(HashMap* map);

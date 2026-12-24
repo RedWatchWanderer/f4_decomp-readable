@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hknpSolverInfo.h"
 #include "havok_base.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x1417790d0
 namespace ns_hknpMultithreadedSimulation_collideStage1 {
@@ -729,12 +730,6 @@ public:
         hknpCollisionCacheStream& inactiveCdCacheStream, hknpCollisionCacheStream& inactiveChildCdCacheStream);
 };
 
-class hknpSimulation
-{
-public:
-    virtual ~hknpSimulation();
-};
-
 class hknpMultithreadedSimulation : public hknpSimulation
 {
 public:
@@ -1285,12 +1280,6 @@ public:
         hknpDeactivatedIsland** islands, int numIslands,
         hknpCollisionCacheStream& mergedInactiveChildCdCacheStream,
         hknpCollisionCacheStream& inactiveCdCacheStream, hknpCollisionCacheStream& inactiveChildCdCacheStream);
-};
-
-class hknpSimulation
-{
-public:
-    virtual ~hknpSimulation();
 };
 
 class hknpPrepare2ndRoundNarrowPhaseTask : public hkTask

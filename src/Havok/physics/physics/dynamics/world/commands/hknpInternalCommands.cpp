@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <stdint.h>
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141772910
 namespace ns_hknpMotionWeldTOICommand_printCommand {
@@ -116,11 +117,6 @@ public:
 
 // src: PDB 1.10.155 (struct, the size, 0x1)
 struct hknpBodyIdBaseDiscriminant
-{
-};
-
-// src: PDB 1.10.155 (struct, the size, 0x1)
-struct hknpConstraintIdDiscriminant
 {
 };
 

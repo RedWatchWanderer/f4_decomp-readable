@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140c6ac60
 namespace ns_ActiveEffectList_Insert {
@@ -1028,13 +1029,6 @@ public:
 
     unsigned short usID;
     BSTSmartPointer<ActiveEffect> spEffect;
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

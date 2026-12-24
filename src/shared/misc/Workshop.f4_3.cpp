@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/SetForEachConstShimFunctor.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -257,13 +258,6 @@ struct BSTObjectArenaScrapAllocBase {
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int size) const;
-};
-
-template <class F>
-struct SetForEachConstShimFunctor {
-    SetForEachConstShimFunctor(const F& functor) : pFunctor(&functor) {}
-
-    const F* pFunctor;
 };
 
 struct PoweredBeforeLambda;

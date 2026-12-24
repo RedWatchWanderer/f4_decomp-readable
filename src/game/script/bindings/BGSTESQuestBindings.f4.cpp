@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <utility>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x141449550
 namespace ns_GameScript_latentMem_Quest_SetCurrentStageID {
@@ -980,7 +981,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -989,12 +989,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1360,7 +1354,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -1396,7 +1389,6 @@ public:
 };
 
 template bool NativeFunction0<TESQuest, unsigned int>::StubHandler<unsigned int, false, NativeFunction0<TESQuest, unsigned int>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESQuest*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings
@@ -1519,7 +1511,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -1528,12 +1519,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1899,7 +1884,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -1935,7 +1919,6 @@ public:
 };
 
 template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false, NativeFunction1<TESQuest, bool, int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESQuest*, int), int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int
@@ -1986,7 +1969,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -1995,12 +1977,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -2366,7 +2342,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -2402,7 +2377,6 @@ public:
 };
 
 template bool NativeFunction1<TESQuest, bool, unsigned int>::StubHandler<bool, unsigned int, false, NativeFunction1<TESQuest, bool, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, TESQuest*, unsigned int), unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2

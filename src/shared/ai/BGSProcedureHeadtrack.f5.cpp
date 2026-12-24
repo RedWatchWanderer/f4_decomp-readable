@@ -5,11 +5,13 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x14000f4c0
 namespace ns_BGSProcedureHeadtrack_Process {
 // BGSProcedureHeadtrack::Process  // src: PC_PDB_2019 0x14000f4c0
-
 
 class AIProcess;
 class Actor;
@@ -472,12 +474,6 @@ public:
     const TESQuest* pQuest;
 };
 
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 template <class Interface>
 class BGSNamedPackageData : public Interface
 {
@@ -534,12 +530,6 @@ public:
     uint8_t unknown018[0x20];
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 template <class T, class Interface>
 class BGSTypedItem : public Interface
 {
@@ -566,12 +556,6 @@ public:
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
-};
-
-class IProcedure
-{
-public:
-    virtual ~IProcedure();
 };
 
 class BGSProcedureBase : public IProcedure

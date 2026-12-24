@@ -9,6 +9,9 @@
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <float.h>
+#include "shared/FixedString.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402d25a0
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -28,13 +31,6 @@ bool BGSInstanceNamingRules_lambda_3917b636_operator_call(const uint32_t& key, v
 
 // @f4 0x1402d25f0
 namespace ns_BGSInstanceNamingRules_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1199,12 +1195,6 @@ uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t argument1
 
 // @f4 0x1402d3730
 namespace ns_BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 // Payload of an entry; torn down by BGSKeywordForm_dtor.
 struct EntryData
 {
@@ -2677,26 +2667,7 @@ Obj* BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_ctor(Obj* se
 
 // @f4 0x1402d5250
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_ctor {
-class TESForm;
 class BGSInstanceNamingRules;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2786,26 +2757,7 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t
 
 // @f4 0x1402d53d0
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_dtor {
-class TESForm;
 class BGSInstanceNamingRules;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2924,9 +2876,6 @@ Container_BGSInstanceNamingRules_dtor::~Container_BGSInstanceNamingRules_dtor() 
 
 // @f4 0x1402d5510
 namespace ns_BGSInstanceNamingRules_RuleData_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedStringCS_dtor(FixedString* string);
 // Destructor of the member at +8.

@@ -4,6 +4,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a9e570
 namespace ns_hkMonitorStreamColorTable_addColor {
@@ -1910,11 +1911,6 @@ template<class T0, class T1> class hkCachedHashMap;
 class hkMonitorStreamAnalyzer;
 struct hkMonitorStreamAnalyzerPrintByTypeInfo;
 struct hkMonitorStreamFrameInfo;
-struct hkStringMapOperations;
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {

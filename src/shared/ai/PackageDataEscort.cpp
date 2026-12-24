@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x140723130
 namespace ns_TESEscortPackageData_ctor_PackageDataEscort {
@@ -125,8 +127,6 @@ void TESEscortPackageData_Copy(Object* apArg1, void* apArg2)
 
 // @f4 0x1407232a0
 namespace ns_TESEscortPackageData_Compare {
-// src: New Vegas reference; FO4 target uses its address-specific name.
-class TESPackageData { public: virtual ~TESPackageData(); };
 class TESEscortPackageData { public: virtual ~TESEscortPackageData(); };
 struct LocationDescriptor;
 struct EscortLocationComparison { bool PackageLocation_Compare(LocationDescriptor*); };
@@ -173,13 +173,6 @@ void TESEscortPackageData::InitItem()
 namespace ns_TESEscortPackageData_SaveGame {
 // src: PC_PDB_2019 0x140723340 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other

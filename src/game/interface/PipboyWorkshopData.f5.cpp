@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140c47e50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -158,7 +159,6 @@ PipboyObject_CreateMember_BSFixedStringCS(PipboyObject *self, const BSFixedStrin
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 
-struct NoOpPreviousValueFunctor {};
 typedef unsigned (*GetValueFunction)(const TESObjectREFR &);
 typedef int (*RatingFunction)(const TESObjectREFR &);
 // SetAt receives the kernel, table, key and value by address. The handler is empty.

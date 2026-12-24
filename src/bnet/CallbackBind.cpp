@@ -18,6 +18,10 @@
 #include <algorithm>
 #include <cstring>
 #include <xutility>
+#include "shared/CallbackBase.h"
+#include "shared/Tail.h"
+#include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
+#include "shared/bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo.h"
 
 // @f4 0x142616b30
 namespace ns_bnet_CallbackBind_dtor_bnet_std_ChunkedUploadFlow {
@@ -113,16 +117,6 @@ extern "C" void bnet_CallbackBind_Call_uint64(bnet_CallbackBind_Call_uint64_Stru
 // @f4 0x142617340
 namespace ns_bnet_CallbackBind_Clone_bnet_std_ChunkedUploadFlow {
 class CallbackBind_142617340;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_142617340Ptr
@@ -461,14 +455,6 @@ void bnet_CallbackBind_dtor_DownloadFlow(void* self)
 
 // @f4 0x14261b620
 namespace ns_bnet_CallbackBind_dtor_CdpFileInfoResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -751,16 +737,6 @@ void CallbackBind::Call()
 namespace ns_bnet_CallbackBind_Clone_bnet_std_DownloadFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -930,16 +906,6 @@ bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo LocalCallbackBind::Clone() const
 // @f4 0x14261d6f0
 namespace ns_bnet_CallbackBind_MakePtr_bnet_std_DownloadFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -1306,16 +1272,6 @@ void bnet_CallbackBind_Call_FixedVector(CallbackBind* self) {
 namespace ns_bnet_CallbackBind_Clone_bnet_std_ListLegalDocumentsFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -1509,14 +1465,6 @@ bnet_CallbackBind_dtor_AccountQuickCreateFlow::~bnet_CallbackBind_dtor_AccountQu
 
 // @f4 0x142652840
 namespace ns_bnet_CallbackBind_dtor_BeamUserData {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -1950,12 +1898,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -2018,16 +1960,6 @@ void bnet_CallbackBind_Call_AnonymousAuthenticationFlow(Object* object)
 // @f4 0x1426545f0
 namespace ns_bnet_CallbackBind_Clone_AnonymousAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -2232,12 +2164,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -2344,16 +2270,6 @@ bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo LocalCallbackBind::Clone(
 // @f4 0x142655040
 namespace ns_bnet_CallbackBind_MakePtr_SessionAnonymousCreateFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -2499,12 +2415,6 @@ struct Base {
         m10 = o.m10;
         bnet_SessionAuthResult_ctor_2(inner18);
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackWrapper : public Base {
@@ -2770,12 +2680,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -2802,14 +2706,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 
 // @f4 0x142657660
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -2968,16 +2864,6 @@ bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() c
 // @f4 0x142657b60
 namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_UserCredentialsAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -3215,12 +3101,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -3261,14 +3141,6 @@ void bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow(void* self)
 
 // @f4 0x142659730
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_ExternalAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -3413,16 +3285,6 @@ void bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow(Obj* se
 namespace ns_bnet_CallbackBind_Clone_bnet_std_ExternalAuthenticationFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -3502,16 +3364,6 @@ bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() c
 // @f4 0x142659c80
 namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_ExternalAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -3794,12 +3646,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -3883,16 +3729,6 @@ void bnet_CallbackBind_Call_GameCodeAuthenticationFlow(Obj* self) {
 // @f4 0x14265ab10
 namespace ns_bnet_CallbackBind_Clone_GameCodeAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -3986,14 +3822,6 @@ void bnet_CallbackBind_dtor_UnlinkAccountFlow(void* self)
 
 // @f4 0x14265bf10
 namespace ns_bnet_CallbackBind_dtor_UpgradeTokenResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -4103,16 +3931,6 @@ void CallbackBind::Call()
 // @f4 0x14265c460
 namespace ns_bnet_CallbackBind_Clone_bnet_std_UnlinkAccountFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -4282,14 +4100,6 @@ bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo LocalCallbackBind::MakeP
 
 // @f4 0x142661cd0
 namespace ns_bnet_CallbackBind_dtor_ExternalAccountInfo {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -4571,12 +4381,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -4638,16 +4442,6 @@ void bnet_CallbackBind_Call_GameAccountLinkFlow(Obj* self) {
 // @f4 0x142669040
 namespace ns_bnet_CallbackBind_Clone_GameAccountLinkFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -4838,12 +4632,6 @@ struct Base {
         m10 = o.m10;
         bnet_SessionAuthResult_ctor_2(inner18);
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackWrapper : public Base {
@@ -5140,12 +4928,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -5207,16 +4989,6 @@ void bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow(Obj* self
 // @f4 0x14266a520
 namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkConflictResolveFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -5426,12 +5198,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -5458,14 +5224,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 
 // @f4 0x14266b4e0
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -5624,16 +5382,6 @@ bnet_UniquePtr_dtor_BeamAuthResult_HttpResponseInfo LocalCallbackBind::Clone() c
 // @f4 0x14266b860
 namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -5871,12 +5619,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -5983,16 +5725,6 @@ void bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationF
 namespace ns_bnet_CallbackBind_Clone_bnet_std_GameAccountExternalAuthenticationFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -6027,16 +5759,6 @@ bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor LocalCal
 // @f4 0x14266cbe0
 namespace ns_bnet_CallbackBind_Clone_SessionAuthResult_GameAccountExternalAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -6274,12 +5996,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -6377,16 +6093,6 @@ void bnet_CallbackBind_Call_GameAccountExternalLinkFlow(Obj* self) {
 // @f4 0x14266d980
 namespace ns_bnet_CallbackBind_Clone_GameAccountExternalLinkFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -6579,12 +6285,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackWrapper : public Base {
     uint64_t a40;
     Sub1 s1;
@@ -6646,16 +6346,6 @@ void bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow(Obj* self) {
 // @f4 0x14266e420
 namespace ns_bnet_CallbackBind_Clone_GameAccountGameCodeAuthenticationFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo
-{
-public:
-    ~bnet_UniquePtr_dtor_SessionAuthResult_HttpResponseInfo();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -6846,12 +6536,6 @@ struct Base {
         m10 = o.m10;
         bnet_SessionAuthResult_ctor_2(inner18);
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackWrapper : public Base {
@@ -7050,16 +6734,6 @@ void bnet_CallbackBind_Call_NewGameSessionFlow(Object* object)
 namespace ns_bnet_CallbackBind_Clone_NewGameSessionFlow {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -7152,14 +6826,6 @@ void bnet_CallbackBind_dtor_UgcMtxPurchaseFlow(void* self)
 
 // @f4 0x142688bc0
 namespace ns_bnet_CallbackBind_dtor_PurchaseResult_UgcMtxPurchaseFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -7257,16 +6923,6 @@ void CallbackBind::Invoke()
 // @f4 0x1426894f0
 namespace ns_bnet_CallbackBind_Clone_bnet_std_UgcMtxPurchaseFlow {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -7436,14 +7092,6 @@ bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBin
 
 // @f4 0x1426bac20
 namespace ns_bnet_CallbackBind_dtor_FileChunk_LegalDocument {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -7699,14 +7347,6 @@ void bnet_CallbackBind_dtor_FixedString(LocalCallback* p)
 
 // @f4 0x1426beca0
 namespace ns_bnet_CallbackBind_dtor_LegalDocument_AuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };

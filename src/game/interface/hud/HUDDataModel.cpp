@@ -6,15 +6,20 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/Descriptor.h"
+#include "shared/EventSinkObject.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/FixedString.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140a50c90
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -29,13 +34,6 @@ bool HUDDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) 
 
 // @f4 0x140a50ce0
 namespace ns_HUDDataModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1014,12 +1012,6 @@ void HUDDataModel_PerformInputProcessing(Record* record)
 
 // @f4 0x140a51dc0
 namespace ns_HUDDataModel_lambda_aa1665de_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1034,12 +1026,6 @@ bool HUDDataModel_lambda_aa1665de_operator_call(uint32_t* key, uint64_t* value) 
 
 // @f4 0x140a51e40
 namespace ns_HUDDataModel_lambda_89b8a106_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1097,13 +1083,6 @@ bool HUDDataModel_lambda_ec163b69_operator_call(void* context, StatefulObject** 
 
 // @f4 0x140a51f20
 namespace ns_HUDDataModel_lambda_ec163b69_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3471,12 +3450,6 @@ struct Singleton
     uint8_t unknown010;
 };
 
-struct Descriptor
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
 extern Singleton* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_FaderMenuDisplayState;
 extern Descriptor* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_FaderMenuDisplayState[];
@@ -3563,12 +3536,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAutoAimActorEvent(void* it
 // @f4 0x140a54830
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_VATSCommandTargetEvent {
 struct Singleton
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-struct Descriptor
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
@@ -3662,12 +3629,6 @@ void BSTGlobalEvent_Notify_ConditionBoyEvent(EventSink* sink)
 // @f4 0x140a54920
 namespace ns_BSTGlobalEvent_Notify_HUDEnemyHealthDisplayEvent {
 struct Singleton
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-struct Descriptor
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
@@ -3855,12 +3816,6 @@ void BSTGlobalEvent_RegisterSink_SaveLoadMessageTypeEvent(void* item)
 // @f4 0x140a54dd0
 namespace ns_BSTGlobalEvent_RegisterSink_VATSForcedEnemyHealthPercentEvent {
 struct Singleton
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-struct Descriptor
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
@@ -4156,13 +4111,6 @@ namespace ns_BSTEventSource_ColorUpdateEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4191,13 +4139,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -4228,13 +4169,6 @@ namespace ns_BSTEventSource_QueueSurvivalBumpDownMessage_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4263,13 +4197,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_RevertPlayerCharacterEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -4300,13 +4227,6 @@ namespace ns_BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4335,13 +4255,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -4427,13 +4340,6 @@ namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4462,13 +4368,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -4499,13 +4398,6 @@ namespace ns_BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4535,13 +4427,6 @@ namespace ns_BSTEventSource_ctor_VATSForcedEnemyHealthPercentEvent {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -4570,13 +4455,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_ConditionBoyEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -5130,19 +5008,6 @@ struct SinkVtableSlot {
     SinkVtableSlot() : vtable(BSTValueEventSink_FaderMenuDisplayState_vftable) {}
 };
 
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
-};
-
 // BSTValueEventSink<FaderMenuDisplayState>: an event sink that keeps the last value it was sent.  src: RTTI
 class BSTValueEventSink_FaderMenuDisplayState {
 public: // members
@@ -5241,13 +5106,6 @@ public:
     ValueLock lock;
 };
 
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
-};
-
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActivatePickRefEvent;
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActivatePickRefEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActivatePickRefEvent[];
@@ -5331,13 +5189,6 @@ public:
     BSTValueState<T> state;
     bool requested;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;
@@ -5425,13 +5276,6 @@ public:
     ValueLock lock;
 };
 
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
-};
-
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent[];
@@ -5517,13 +5361,6 @@ public:
     ValueLock lock;
 };
 
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
-};
-
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent[];
@@ -5565,12 +5402,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Co
 extern "C" uint8_t* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ConditionBoyEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_ConditionBoyEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x8];
@@ -5687,12 +5518,6 @@ extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(void* g
 extern "C" void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(void* self);
 
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
-
 struct PadBase {
     uint8_t pad00[0x8];
     uint8_t flag;
@@ -5731,12 +5556,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Sa
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_RegisterSink_SaveLoadMessageStringEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x10];
@@ -7277,14 +7096,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -8112,9 +7923,6 @@ void HUDEnemyHealthDisplayEvent_dtor(NiAVObject* apArg1)
 
 // @f4 0x140a59db0
 namespace ns_SaveLoadMessageStringData_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedStringCS_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -8679,14 +8487,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -8752,14 +8552,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
 };
 
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
@@ -8828,14 +8620,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -8902,14 +8686,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -8974,14 +8750,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
 };
 
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
@@ -9113,12 +8881,6 @@ void BSTEventSource_ColorUpdateEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
-
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
 void* BSTGlobalEvent_EventSource_ColorUpdateEvent_scalar_deleting_dtor(EventSinkObject* object, uint32_t flags)
@@ -9146,12 +8908,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9181,12 +8937,6 @@ void BSTEventSource_QueueSurvivalBumpDownMessage_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
-
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
 void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_QueueSurvivalBumpDownMessage(EventSinkObject* object, uint32_t flags)
@@ -9214,12 +8964,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_RevertPlayerCharacterEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9335,12 +9079,6 @@ void BSTEventSource_BSTValueRequestEvent_PlayerActivatePickRefEvent_dtor(void* r
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
-
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
 void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_PlayerActivatePickRefEvent(EventSinkObject* object, uint32_t flags)
@@ -9368,12 +9106,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9403,12 +9135,6 @@ void BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_dtor(void* r
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
-
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
 void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_SaveLoadMessageStringEvent(EventSinkObject* object, uint32_t flags)
@@ -9428,7 +9154,6 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_SaveL
 
 // @f4 0x140a5b010
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_VATSCommandTargetEvent {
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_VATSCommandTargetEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9437,12 +9162,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_BSTValueRequestEvent_VATSCommandTargetEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9530,7 +9249,6 @@ void* ForcedEnemyHealthEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 
 // @f4 0x140a5b0f0
 namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_scalar_deleting_dtor {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9539,12 +9257,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_ConditionBoyEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9566,7 +9278,6 @@ void* BSTGlobalEvent_EventSource_ConditionBoyEvent_scalar_deleting_dtor(EventSin
 
 // @f4 0x140a5b160
 namespace ns_BSTGlobalEvent_EventSource_FaderMenuDisplayState_scalar_deleting_dtor {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9575,12 +9286,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_FaderMenuDisplayState_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9645,7 +9350,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 
 // @f4 0x140a5b240
 namespace ns_BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_scalar_deleting_dtor {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9654,12 +9358,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_PlayerAutoAimActorEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9681,7 +9379,6 @@ void* BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_scalar_deleting_dtor(Ev
 
 // @f4 0x140a5b2b0
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_SaveLoadMessageStringEvent {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9690,12 +9387,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_SaveLoadMessageStringEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9760,7 +9451,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_SaveLoadMessageTy
 
 // @f4 0x140a5b390
 namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_scalar_deleting_dtor {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9769,12 +9459,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_VATSCommandTargetEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -9796,7 +9480,6 @@ void* BSTGlobalEvent_EventSource_VATSCommandTargetEvent_scalar_deleting_dtor(Eve
 
 // @f4 0x140a5b400
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent {
-
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9805,12 +9488,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_VATSForcedEnemyHealthPercentEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "shared/Matrix3x4.h"
 
 // @f4 0x1423ffac0
 namespace ns_Scaleform_Render_ShapeDataFloatMP_dtor {
@@ -112,11 +113,6 @@ void Scaleform_Render_ShapeDataFloatMP_CountLayers(Object* apThis)
 
 // @f4 0x142b365f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_ShapeDataFloatMP {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

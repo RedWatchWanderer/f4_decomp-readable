@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "hkMultiMap.h"
 #include <intrin.h>
+#include "shared/AlwaysMatchFunctor.h"
 
 // @f4 0x140ed0030
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -22,10 +23,6 @@ template <class T>
 struct BSTSmartPointer
 {
     T* pObject;
-};
-
-struct AlwaysMatchFunctor
-{
 };
 
 struct ScatterEntry

@@ -18,6 +18,12 @@
 #include <memory>
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "shared/ArrayCount.h"
+#include "shared/Counts.h"
+#include "shared/HashMap.h"
+#include "shared/LookupKey.h"
+#include "shared/RefBase.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x1427acf10
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -2008,10 +2014,6 @@ int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx) {
 
 // @f4 0x1427b1a40
 namespace ns_Find_Umbra_Tome_BSScrapArrayAllocator_Umbra_Tome {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3077,11 +3079,6 @@ TomeCollectionBuildTask::TomeCollectionBuildTask()
 
 // @f4 0x1427b3b90
 namespace ns_BSScrapArray_Umbra_Tome_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3108,11 +3105,6 @@ void AllocatorArray::BSScrapArray_Umbra_Tome_dtor()
 
 // @f4 0x1427b3bc0
 namespace ns_BSScrapArray_Umbra_Vector3_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3139,11 +3131,6 @@ void AllocatorArray::BSScrapArray_Umbra_Vector3_dtor()
 
 // @f4 0x1427b3bf0
 namespace ns_BSTArray_Umbra_Tome_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3195,19 +3182,6 @@ void BSTArray_dtor_CellVisibilityDataRecord(Array* apThis)
 
 // @f4 0x1427b3c60
 namespace ns_BSTArray_dtor_MultiCellVisibilityData {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; };
 
 struct ScrapArr {
@@ -3246,11 +3220,6 @@ void ScrapArr::BSTArray_dtor_MultiCellVisibilityData() {
 
 // @f4 0x1427b3cd0
 namespace ns_BSTArray_Umbra_Vector3_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3280,11 +3249,6 @@ namespace ns_BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -3339,12 +3303,6 @@ namespace ns_BSTSmartPointer_dtor_TomeCollection {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BSPrecomputedVisibility_TomeCollection_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
@@ -4360,19 +4318,6 @@ void ElementArray::BSTArray_Clear_CellVisibilityDataRecord(bool release)
 
 // @f4 0x1427b50e0
 namespace ns_BSTArray_Clear_MultiCellVisibilityData {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -5363,15 +5308,6 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTable
 
 // @f4 0x1427b60e0
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(HashMap* map);

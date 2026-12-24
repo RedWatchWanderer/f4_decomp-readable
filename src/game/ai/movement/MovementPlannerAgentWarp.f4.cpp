@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/IMovementPlannerAgent.h"
 
 // @f4 0x140f3d7e0
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -231,11 +234,6 @@ public:
     virtual ~MovementAgent();
     unsigned int uiUnknown08;       // meaning unknown
     IMovementState* pMovementState; // inferred from the default movement state
-};
-
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
 };
 
 class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {};
@@ -506,16 +504,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

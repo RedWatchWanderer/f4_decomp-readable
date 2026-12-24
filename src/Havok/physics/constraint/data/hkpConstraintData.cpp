@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "shared/Stats.h"
+#include "shared/hkpConstraintInfo.h"
 
 // @f4 0x1419c8270
 namespace ns_hkMath_max2_int_int_hkpConstraintData {
@@ -290,14 +292,6 @@ namespace ns_hkpConstraintData_getConstraintInfoUtil {
 #endif
 struct hkpConstraintAtom;
 class hkpConstraintData;
-struct hkpConstraintInfo;
-struct hkpConstraintInfo
-{
-	int m_maxSizeOfSchema;
-	int m_sizeOfSchemas;
-	int m_numSolverResults;
-	int m_numSolverElemTemps;
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -737,14 +731,6 @@ template void hkpConstraintInfo::addMultiple<hkpJacobianSchemaInfo::Angular1D>(i
 namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
-
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpConstraintInfo* info, int n)
 {
     info->m_sizeOfSchemas += (n * 3) * 16;
@@ -756,14 +742,6 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpCo
 // @f4 0x1419c86f0
 namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
 
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConstraintInfo* object, int n)
 {
@@ -872,13 +850,6 @@ void hkpAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 
 // @f4 0x1419c8770
 namespace ns_hkpAngFrictionConstraintAtom_addToConstraintInfo {
-struct hkpConstraintInfo {
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
-
 struct hkpAngFrictionConstraintAtom {
     unsigned short m_type;
     unsigned char m_isEnabled;
@@ -905,14 +876,6 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
 
 // @f4 0x1419c8790
 namespace ns_hkpAngLimitConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -974,14 +937,6 @@ void hkpBallSocketConstraintAtom_addToConstraintInfo(const hkpBallSocketConstrai
 
 // @f4 0x1419c87c0
 namespace ns_hkpCogWheelConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -992,14 +947,6 @@ void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c87d0
 namespace ns_hkpConeLimitConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1013,14 +960,6 @@ namespace ns_hkpDeformableAngConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c87e0
 // hkpDeformableAngConstraintAtom::addToConstraintInfo
 // Adds the size and the solver counts of this constraint atom to the constraint info.
-
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;      // 0x00
-    int m_sizeOfSchemas;        // 0x04
-    int m_numSolverResults;     // 0x08
-    int m_numSolverElemTemps;   // 0x0c
-};
 
 struct hkpDeformableAngConstraintAtom
 {
@@ -1056,14 +995,6 @@ void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBloc
 
 // @f4 0x1419c8800
 namespace ns_hkpLinConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1075,14 +1006,6 @@ void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 // @f4 0x1419c8810
 namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c8810
-
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;     // 0x00
-    int m_sizeOfSchemas;       // 0x04
-    int m_numSolverResults;    // 0x08
-    int m_numSolverElemTemps;  // 0x0c
-};
 
 struct hkpLinMotorConstraintAtom
 {
@@ -1107,14 +1030,6 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 
 // @f4 0x1419c8820
 namespace ns_hkpLinLimitConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1143,14 +1058,6 @@ void hkpLinMotorConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c8840
 namespace ns_hkpLinSoftConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1161,14 +1068,6 @@ void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c8850
 namespace ns_hkpPulleyConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1179,14 +1078,6 @@ void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c8860
 namespace ns_hkpRackAndPinionConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1222,14 +1113,6 @@ void hkpRagdollMotorConstraintAtom_addToConstraintInfo(const hkpRagdollMotorCons
 
 // @f4 0x1419c8880
 namespace ns_hkpStiffSpringConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1240,14 +1123,6 @@ void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats
 
 // @f4 0x1419c8890
 namespace ns_hkpTwistLimitConstraintAtom_addToConstraintInfo {
-struct Stats
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-};
-
 void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1258,13 +1133,6 @@ void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c88a0
 namespace ns_hkpWheelFrictionConstraintAtom_addToConstraintInfo {
-struct hkpConstraintInfo {
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
-
 class hkpWheelFrictionConstraintAtom {
 public:
     void addToConstraintInfo(hkpConstraintInfo& infoOut) const;

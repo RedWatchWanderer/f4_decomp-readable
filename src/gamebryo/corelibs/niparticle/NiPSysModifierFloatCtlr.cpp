@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141c7fec0
 namespace ns_NiPSysModifierFloatCtlr_CopyMembers {
@@ -455,12 +456,6 @@ void* NiPSysModifierFloatCtlr_ctor_char(void* self, const char* name)
 
 // @f4 0x141c80240
 namespace ns_NiPSysModifierFloatCtlr_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiPSysModifierCtlr_ctor(ConstructedObject* object);
 

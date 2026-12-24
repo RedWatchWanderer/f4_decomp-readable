@@ -13,15 +13,43 @@
 #include "MemoryManager.h"
 #include <type_traits>
 #include <cstdint>
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathingRequestBuilder.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/CombatTargetLocationAngle.h"
+#include "shared/ConstructedObject.h"
+#include "shared/EntryManager.h"
+#include "shared/Factory.h"
+#include "shared/FactoryManager.h"
+#include "shared/FactoryRegistry.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "shared/LocationPoint.h"
+#include "shared/ManagedObject.h"
+#include "shared/NullPtr_.h"
+#include "shared/ObjectRegistration.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/Params.h"
+#include "shared/PathSource.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/Range2_.h"
+#include "shared/Range2_b.h"
+#include "shared/RefCounted.h"
+#include "shared/Registrant.h"
+#include "shared/RemovedEntry.h"
+#include "shared/Zero_.h"
 
 // @f4 0x141091de0
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -48,11 +76,6 @@ namespace ns_CombatTargetMap_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1264,14 +1287,6 @@ public:
     }
 };
 
-class CombatTargetLocationAngle {
-public:
-    float fAngle;
-    float fWidth;
-    float fStart;
-    float fEnd;
-};
-
 class CombatTargetReservation {
 public:
     bool GetReservedAngle(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, CombatTargetLocationAngle& arAngle) const;
@@ -1668,11 +1683,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1694,13 +1704,6 @@ bool CombatTargetMap_lambda_648ee4cc_operator_call(void* context, Entry** item)
 
 // @f4 0x1410966c0
 namespace ns_CombatTargetMap_lambda_648ee4cc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1737,20 +1740,6 @@ struct Object {
 struct LocalReference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
-};
-
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
-struct Params {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    PathSource* source;
-    uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    float radius;
 };
 
 struct Filter {
@@ -1817,13 +1806,6 @@ struct Object {
 struct ReferenceCopy {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
-};
-
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
 };
 
 struct Params {
@@ -2019,9 +2001,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -2147,9 +2126,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -2655,10 +2631,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -2698,7 +2670,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     arbFoundExact = false;
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-
 
 typedef unsigned int SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
@@ -3309,21 +3280,6 @@ void WriteCombatPathingGoalPolicyFindTargetLocationType(CombatPathingTypeSink* s
 
 // @f4 0x1410982c0
 namespace ns_BSTScatterTableBase_KillTable_uint_CombatTargetReservation {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3657,20 +3613,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatC
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_8;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatCoveredPath_4;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatTargetMap();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -3706,20 +3648,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_7;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatPath_4;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -3757,20 +3685,6 @@ namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatT
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_4;
 extern char AutoRegisterCombatObject_vftable;
 
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
-
 uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
@@ -3806,20 +3720,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_3;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatPath_CombatPathRequestGeneric;
-
-struct ObjectRegistration {
-    void* vtable;
-};
-
-struct FactoryManager {
-    char fields_0000[0x3018];
-    void* table;
-};
-
-struct FactoryRegistry {
-    void* field_0000;
-    FactoryManager manager;
-};
 
 uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
@@ -3862,10 +3762,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatTargetLocation;
@@ -3915,10 +3811,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatTargetLocationSearch;
 extern char AutoRegisterCombatObject_CombatTargetLocationSearch_vftable;
 extern unsigned int CombatTargetLocationSearch_GetClassType_uiclassType;
@@ -3964,10 +3856,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatTargetLocationSearchResult;
@@ -4338,10 +4226,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingG
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation[];
 extern const void* const AutoRegisterCreator_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -4828,9 +4712,6 @@ class CombatPathingRequestGeneric;
 typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,
     CombatPathingSearchPolicyStandard> FindTargetLocationRequest;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator {};
-
 struct PathingFactoryMap;
 typedef BSTDerivedCreator<FindTargetLocationRequest, BSPathingRequest> FindTargetLocationCreator;
 
@@ -5082,10 +4963,6 @@ template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathin
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation {
 extern const uint8_t AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyFindTargetLocation;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -5383,12 +5260,6 @@ template CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatP
 
 // @f4 0x141099bc0
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
 
@@ -5440,10 +5311,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -5487,13 +5354,6 @@ public:
     struct Flags_ { uint32_t v; bool b; Flags_() : v(0x10000), b(false) {} } flags;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -5547,10 +5407,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -5594,13 +5450,6 @@ public:
     struct Flags_ { uint32_t v; bool b; Flags_() : v(0x10000), b(false) {} } flags;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -5654,10 +5503,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
@@ -5693,13 +5538,6 @@ public:
     struct Flags_ { uint32_t v; bool b; Flags_() : v(0x10000), b(false) {} } flags;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -5753,10 +5591,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-
-struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
-struct Zero_ { int v; Zero_() : v(0) {} };
 class CombatPath : public NiRefObject {
 public:
     CombatPath() : field30(0) { field38 = 0; }
@@ -5793,13 +5627,6 @@ public:
     bool unk4c;
 };
 
-class CombatPathRequestFlight {
-public:
-    CombatPathRequestFlight();
-    char data[0x08];
-};
-
-struct NullPtr_ { void* p; NullPtr_() : p(0) {} };
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
 class CombatPathDestinationLocation {
 public:
@@ -5857,11 +5684,6 @@ struct Cls {
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Param2 {
@@ -7012,13 +6834,6 @@ void ArrayOwner::CombatTargetReservation_dtor()
 
 // @f4 0x14109ad80
 namespace ns_NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -8751,18 +8566,6 @@ template <class T0, class T1> class AutoRegisterPathBuilderFactory;
 
 template <class T0, class T1> class CombatPathingRequestGeneric;
 
-// src: RTTI (.?AVIPathBuilderFactoryBase@@)
-class IPathBuilderFactoryBase {
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-};
-
-// src: RTTI (.?AVCombatPathingRequestBuilder@@)
-class CombatPathingRequestBuilder : public IPathBuilderFactoryBase {
-public:
-    virtual ~CombatPathingRequestBuilder() {}
-};
-
 // src: RTTI (.?AV?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@)
 template <>
 class AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder> : public CombatPathingRequestBuilder {
@@ -9266,13 +9069,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetLocationSearchResul
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatTargetReservation {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -10899,10 +10695,6 @@ CombatObjectBase* BSTDerivedCreator<CombatTargetLocationSearchResult, CombatObje
 
 // @f4 0x14109d9e0
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -11142,10 +10934,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* product)
@@ -11162,10 +10950,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap(void*, CombatObjectBase* product)
@@ -11182,10 +10966,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTarge
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTargetMap(void*, CombatObjectBase* product)
@@ -11202,10 +10982,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestG
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void*, CombatObjectBase* product)
@@ -11242,10 +11018,6 @@ namespace ns_BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -11262,10 +11034,6 @@ namespace ns_BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -11282,10 +11050,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatTargetLocationSearchResult {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatTargetLocationSearchResult(void*, CombatObjectBase* product)
@@ -12935,7 +12699,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-class CombatNavmeshSearch;
 class CombatPathingRequest;
 
 // The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
@@ -12963,12 +12726,6 @@ public:
     }
 
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -13112,14 +12869,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -13178,7 +12927,6 @@ class BGSSaveGameBuffer;
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -13304,12 +13052,6 @@ public:
     }
 
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
@@ -14284,12 +14026,6 @@ namespace ns_BSTScatterTableKernel_Remove_CombatTargetReservation {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -15240,16 +14976,6 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllo
 
 // @f4 0x1410a21d0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatTargetReservation(HashMap* map);

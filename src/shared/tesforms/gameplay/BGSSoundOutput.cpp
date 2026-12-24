@@ -7,6 +7,14 @@
 #include <string.h>
 #include <utility>
 #include <stdlib.h>
+#include "shared/ArenaPage.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/ObjectArena.h"
+#include "shared/PoolBlock.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1404bfb90
 namespace ns_BGSSoundOutput_ctor {
@@ -126,14 +134,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -291,13 +291,6 @@ __forceinline MemoryManager& GetMemoryManager()
 }
 
 void* AllocateDefaultAlignedBytes(size_t size);
-
-// src: symbol map (BSISoundOutputModel)
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();
-};
 
 class BGSAudioEffectChain;
 
@@ -1282,25 +1275,6 @@ uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t arg1)
 
 // @f4 0x1404c0e50
 namespace ns_BSTObjectArena_dtor_BSISoundOutputModel {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -1603,24 +1577,6 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
 
 // @f4 0x1404c1310
 namespace ns_BSTObjectArena_Begin_BSISoundOutputModel {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2209,24 +2165,6 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool release)
 
 // @f4 0x1404c1880
 namespace ns_BSTObjectArena_Reserve_BSISoundOutputModel {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)

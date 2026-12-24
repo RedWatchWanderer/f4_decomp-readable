@@ -5,21 +5,11 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/FixedString.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413a4e20
 namespace ns_GameScript_BindActorValueTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -100,11 +90,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
 
 // @f4 0x142ad61c0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString sBaseObjectNameC_BGSActorValueBindings;
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings();

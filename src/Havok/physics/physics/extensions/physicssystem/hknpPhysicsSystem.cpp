@@ -10,6 +10,20 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <algorithm>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkObj.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSlot.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpDeactivationState.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x1414dc4b0
 namespace ns_hknpPhysicsSystemData_findBodyByName {
@@ -774,12 +788,9 @@ namespace ns_hknpPhysicsSystem_disableCollisionsBetweenConstraintBodies {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hkBlockStream;
 template<class T0> class hknpGrid;
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
@@ -817,7 +828,6 @@ class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
 struct hkSignal;
 struct hkSignal0;
-struct hkSlot;
 class hkTask;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
@@ -836,7 +846,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCdPairStream;
 struct hknpClosestPointsQuery;
@@ -859,7 +868,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -877,7 +885,6 @@ class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
 class hknpDeactivationManager;
-struct hknpDeactivationState;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 struct hknpEvent;
@@ -919,7 +926,6 @@ class hknpShapeManager;
 struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
@@ -1153,16 +1159,6 @@ public:
     hknpBodyId m_bodyB;
     hkFlags<hknpConstraint::FlagsEnum,unsigned char> m_flags;
 };
-template<class T0> struct hkBitFieldStorage
-{
-    T0 m_words;
-    int m_numBits;
-};
-template<class T0> class hkBitFieldBase
-{
-public:
-    T0 m_storage;
-};
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -1266,17 +1262,6 @@ public:
     unsigned int m_peakMotionIndex;
     hkArray<hknpMotionManager::CellData,hkContainerHeapAllocator> m_activeMotionGrid;
     hkBool m_isLocked;
-};
-template<class T0, class T1, int V2> class hkPtrAndInt
-{
-public:
-    unsigned __int64 m_ptrAndInt;
-};
-struct hkSlot
-{
-    virtual ~hkSlot();
-    hkPtrAndInt<hkSlot,unsigned int,3> m_next;
-    void* m_object;
 };
 struct hkSignal
 {
@@ -1586,7 +1571,6 @@ public:
     struct ReadCheck { hknpThreadSafetyCheck* m_check; ReadCheck(hknpThreadSafetyCheck* c) : m_check(c) { m_check->acquireReadAccess(); } ~ReadCheck() throw() { m_check->releaseReadAccess(); } };
     const hknpConstraint& getConstraint(hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> id);
 
-
     hknpBodyManager m_bodyManager;
     hknpMotionManager m_motionManager;
     hknpConstraintManager m_constraintManager;
@@ -1666,9 +1650,6 @@ public:
 struct hknpMotionIdBaseDiscriminant
 {
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 class hknpModifierManager
 {
 public:
@@ -1699,11 +1680,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSimulation
-{
-public:
-    virtual ~hknpSimulation();
-};
 class hknpSpaceSplitter : public hkBaseObject
 {
 public:
@@ -1717,11 +1693,6 @@ public:
     hkPadSpu<unsigned int> m_type;
     hkPadSpu<int> m_numGridCells;
     hkPadSpu<int> m_numLinks;
-};
-class hknpBroadPhase
-{
-public:
-    virtual ~hknpBroadPhase();
 };
 namespace hkBlockStreamBase {
     class Range
@@ -2353,15 +2324,6 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
     hkPadSpu<float> m_hitTolerance;
     hkPadSpu<hknpBody const *> m_body;
 };
-struct hknpDeactivationState
-{
-    unsigned int m_referencePosition;
-    unsigned int m_referenceOrientation;
-    short m_accumVelocityDiff;
-    unsigned char m_frameCounter;
-    unsigned char m_numDeactivationChecks;
-    unsigned char m_velocityScaleSquared[2];
-};
 class hknpCollisionCacheRange : public hkBlockStreamBase::Range
 {
 public:
@@ -2546,7 +2508,6 @@ void hknpPhysicsSystem::disableCollisionsBetweenConstraintBodies(int groupFilter
         m_world->setBodyCollisionFilterInfo(bodyB, parentCollisionFilterInfo, (hknpWorld::RebuildCachesMode)0);
     }
 }
-
 
 }   // namespace ns_hknpPhysicsSystem_disableCollisionsBetweenConstraintBodies
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2778,10 +2739,6 @@ void hkDeallocateStack_int(int* ptr, int n)
 namespace ns_hkDeallocateStack_hknpConstraintIdDiscriminant {
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
 
-struct hknpConstraintIdDiscriminant
-{
-};
-
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkHandle
 {
@@ -3007,13 +2964,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hknpConstraintIdDiscriminant(ValueBuffer* buffer)
@@ -3284,27 +3234,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpPhysicsSystem_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -3525,12 +3454,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4192,11 +4115,6 @@ namespace ns_hkArrayBase_reserve_hknpConstraintIdDiscriminant {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -4282,11 +4200,6 @@ namespace ns_hkArrayBase_hknpMotionCinfo_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -4318,11 +4231,6 @@ HashSlot* hkArrayBase_hknpMotionCinfo_reserve(HashTable* table, HashSlot* slot, 
 namespace ns_hkArrayBase_hknpMotionId_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

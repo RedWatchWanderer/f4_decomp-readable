@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141f71d50
 namespace ns_BSRagdollContactListenerModifier_ctor {
@@ -279,12 +280,6 @@ struct hkbContext
     hkbBehaviorGraph* m_behavior;     // 0x10
     uint8_t unk18[8];
     hkQueue<hkbEvent>* m_eventQueue;  // 0x20
-};
-
-struct hkbEventProperty
-{
-    int m_id;        // 0x58
-    void* m_payload; // 0x60
 };
 
 // src: PC_PDB_2019 0x141f72310

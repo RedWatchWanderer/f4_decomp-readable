@@ -1,15 +1,10 @@
 // Functions of bsgraphics/win32/BSGraphicsRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x142af6070
 namespace ns_init_NVHBAO_fBias {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
-
 void atexit_NVHBAO_fBias();
 extern Setting NVHBAO_fBias; // src: fBias:NVHBAO
 

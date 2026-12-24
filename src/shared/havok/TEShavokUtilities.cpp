@@ -16,15 +16,32 @@
 #include <utility>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSink.h"
+#include "shared/DispatchSource.h"
+#include "shared/Dispatcher.h"
+#include "shared/Filter.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/QueryFilterData.h"
+#include "shared/Shape.h"
+#include "shared/Walker.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x14063b7c0
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -47,15 +64,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1122,12 +1130,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -1138,11 +1140,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -1297,7 +1294,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -1481,34 +1477,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -1543,43 +1511,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -1845,18 +1776,6 @@ void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryC
 
 // @f4 0x14063d510
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1874,10 +1793,8 @@ void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(void* object, Di
 namespace ns_hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -2501,12 +2418,6 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t arg1, uint64_t
 
 // @f4 0x14063eb00
 namespace ns_TEShavokUtilities_lambda_dcd4d85f_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2551,15 +2462,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -2578,13 +2480,6 @@ bool TEShavokUtilities_lambda_88ea4e13_operator_call(void* unused, Record** reco
 
 // @f4 0x14063ec60
 namespace ns_TEShavokUtilities_lambda_88ea4e13_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3377,23 +3272,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -3422,14 +3300,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -4365,17 +4235,6 @@ void init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities()
 
 // @f4 0x142b70600
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TEShavokUtilities {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

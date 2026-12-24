@@ -18,6 +18,18 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/Registrant.h"
 
 // @f4 0x1410a6260
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -38,11 +50,6 @@ namespace ns_CombatThreatMap_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1149,11 +1156,6 @@ Obj* Obj::CombatThreatMap_ctor()
 namespace ns_CombatThreatMap_dtor {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -1487,16 +1489,11 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed) throw();
 }
 
-
 template <class T1, class T2>
 struct BSTTuple
 {
     T1 first;
     T2 second;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -1508,20 +1505,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1589,7 +1572,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 inline typename BSTScatterTableBase<Traits>::entry_type* BSTScatterTableBase<Traits>::FindImpl(const key_type& kKey) const throw()
 {
@@ -1616,7 +1598,6 @@ inline typename BSTScatterTableBase<Traits>::entry_type* BSTScatterTableBase<Tra
     return pFound;
 }
 
-
 template <class Traits>
 template <class V>
 inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& rValue) const throw()
@@ -1629,7 +1610,6 @@ inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& r
     }
     return false;
 }
-
 
 template <class T>
 class NiPointer
@@ -2821,11 +2801,6 @@ public:
     T* m_pObject;
 };
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2839,12 +2814,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -3868,11 +3837,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -3894,13 +3858,6 @@ bool CombatThreatMap_lambda_367007b3_operator_call(void* context, Entry** item)
 
 // @f4 0x1410aa180
 namespace ns_CombatThreatMap_lambda_367007b3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3946,13 +3903,6 @@ bool CombatThreatMap_lambda_50354582_helper_func_cdecl(void* entry)
 
 // @f4 0x1410aa250
 namespace ns_CombatThreatMap_lambda_2d00aead_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3973,13 +3923,6 @@ bool CombatThreatMap_lambda_2d00aead_operator_call(void* context, ManagedObject*
 
 // @f4 0x1410aa2a0
 namespace ns_CombatThreatMap_lambda_2d00aead_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5532,10 +5475,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatThreatExplosion;
 extern char AutoRegisterCombatObject_CombatThreatExplosion_vftable;
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
@@ -5583,10 +5522,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatThreatLOF;
 extern char AutoRegisterCombatObject_CombatThreatLOF_vftable;
 extern unsigned int CombatThreatLOF_GetClassType_uiclassType;
@@ -5632,10 +5567,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatThreatMelee;
@@ -5777,10 +5708,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatThreatExplosion {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
 extern const void* const AutoRegisterCreator_vftable_CombatThreatExplosion[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -7825,10 +7752,6 @@ namespace ns_BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -7845,10 +7768,6 @@ namespace ns_BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -7865,10 +7784,6 @@ namespace ns_BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -7885,10 +7800,6 @@ namespace ns_BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -8915,16 +8826,6 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAlloc
 
 // @f4 0x1410adf30
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatThreat(HashMap* map);
@@ -9205,19 +9106,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatThreatMap()
 
 // @f4 0x142beaf00
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

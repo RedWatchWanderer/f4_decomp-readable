@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141cd4660
 namespace ns_BSNiNode_CreateClone {
@@ -136,7 +137,6 @@ Object* BSNiNode_ctor(Object* apThis)
 
 // @f4 0x141cd4a20
 namespace ns_BSNiNode_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSNiNode_vftable[];
 void NiNode_dtor(DispatchObject* self);
 

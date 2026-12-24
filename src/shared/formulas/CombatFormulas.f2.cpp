@@ -6,6 +6,7 @@
 #include <cmath>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x14065fa90
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
@@ -152,12 +153,6 @@ class BGSObjectInstance
 
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance
 {
-};
-
-class BGSEquipIndex
-{
-  public:
-    unsigned int uiIndex;
 };
 
 class VATS

@@ -11,6 +11,16 @@
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
 #include "Setting.h"
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementSetPathFollowing.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/MovementPlannerUpdateDataSmallDelta.h"
 
 // @f4 0x142504a60
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
@@ -133,10 +143,6 @@ struct MovementTweenerAgentOutputData {
     NiPoint3 Rotation;
     uint64_t unk18;
     void Reset() { Translation = NiPoint3_ZERO; Rotation = NiPoint3_ZERO; }
-};
-
-struct MovementPlannerUpdateDataSmallDelta {
-    float fTimeDelta;
 };
 
 class MovementPlannerAgentReturnDataSmallDelta {
@@ -584,46 +590,10 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
-// src: PC_PDB_2019 (class name)
 class IMovementPathManagerAgent {
 public:
     virtual ~IMovementPathManagerAgent();
     virtual void ClearPath() = 0;
-};
-
-// src: PC_PDB_2019 (class name)
-class IMovementQueryPathFollowing {
-public:
-    virtual ~IMovementQueryPathFollowing();
-};
-
-// src: PC_PDB_2019 (class name)
-class IMovementSetPathFollowing {
-public:
-    virtual ~IMovementSetPathFollowing();
-};
-
-// src: PC_PDB_2019 (class name)
-class IMovementPlayIdleResult {
-public:
-    virtual ~IMovementPlayIdleResult();
-};
-
-// src: PC_PDB_2019 (class name)
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
-};
-
-// src: PC_PDB_2019 (class name)
-class IMovementTweenerAgent {
-public:
-    virtual ~IMovementTweenerAgent();
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1133,40 +1103,10 @@ public:
     uint64_t pad08[2];
 };
 
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
-class IMovementPathManagerAgent {
-public:
-    virtual ~IMovementPathManagerAgent();
-};
-
 class IMovementQueryPathFollowing {
 public:
     virtual ~IMovementQueryPathFollowing();
     virtual bool HasCurrentGoalAngle() const = 0;
-};
-
-class IMovementSetPathFollowing {
-public:
-    virtual ~IMovementSetPathFollowing();
-};
-
-class IMovementPlayIdleResult {
-public:
-    virtual ~IMovementPlayIdleResult();
-};
-
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
-};
-
-class IMovementTweenerAgent {
-public:
-    virtual ~IMovementTweenerAgent();
 };
 
 class MovementAgentPathFollowerStandard
@@ -1524,35 +1464,11 @@ protected:
     IMovementState* movementState;
 };
 
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
-};
-class IMovementPathManagerAgent {
-public:
-    virtual ~IMovementPathManagerAgent();
-};
 class IMovementQueryPathFollowing {
 public:
     virtual ~IMovementQueryPathFollowing();
     virtual bool FindClosestPointOnPath(const NiPoint3A& position, float& parameter,
                                         NiPoint3A& closestPoint, NiPoint3A& direction) const = 0;
-};
-class IMovementSetPathFollowing {
-public:
-    virtual ~IMovementSetPathFollowing();
-};
-class IMovementPlayIdleResult {
-public:
-    virtual ~IMovementPlayIdleResult();
-};
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
-};
-class IMovementTweenerAgent {
-public:
-    virtual ~IMovementTweenerAgent();
 };
 
 class BSReadWriteLock {
@@ -2532,16 +2448,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

@@ -8,6 +8,8 @@
 #include <xutility>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/CallbackSlot.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1425c2600
 namespace ns_bnet_impl_detail_FixedString_capacity_32_1 {
@@ -263,13 +265,6 @@ void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block)
 
 // @f4 0x1425c28c0
 namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -603,12 +598,6 @@ void ManagedHandle::bnet_UniquePtr_bnet_ExternalAuthInfo_reset()
 
 // @f4 0x1425c2bf0
 namespace ns_bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -620,12 +609,6 @@ void bnet_UniquePtr_bnet_SteamExternalAuthInfo_reset(CallbackSlot* slot) {
 
 // @f4 0x1425c2c30
 namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -637,12 +620,6 @@ void bnet_UniquePtr_reset_Callback_FixedVector_LegalDocument(CallbackSlot* slot)
 
 // @f4 0x1425c2c70
 namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -654,12 +631,6 @@ void bnet_UniquePtr_reset_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot
 
 // @f4 0x1425c2cb0
 namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -671,12 +642,6 @@ void bnet_UniquePtr_reset_AccountLinkingResult_HttpResponseInfo(CallbackSlot* sl
 
 // @f4 0x1425c2cf0
 namespace ns_bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -688,12 +653,6 @@ void bnet_UniquePtr_reset_Callback_AccountResult_AccountAuthenticationStatus(Cal
 
 // @f4 0x1425c2d30
 namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -705,12 +664,6 @@ void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_reset(CallbackSlot*
 
 // @f4 0x1425c2d70
 namespace ns_bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -722,12 +675,6 @@ void bnet_UniquePtr_reset_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
 
 // @f4 0x1425c2db0
 namespace ns_bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -739,12 +686,6 @@ void bnet_UniquePtr_reset_LegalDocument_BSBNetAccountManager(CallbackSlot* slot)
 
 // @f4 0x1425c2df0
 namespace ns_bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -756,12 +697,6 @@ void bnet_UniquePtr_reset_Vector_Entitlements_Item_BSBNetAccountManager(Callback
 
 // @f4 0x1425c2e30
 namespace ns_bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -773,12 +708,6 @@ void bnet_UniquePtr_reset_AccountLinkingResult_BSBNetAccountManager(CallbackSlot
 
 // @f4 0x1425c2e70
 namespace ns_bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -790,12 +719,6 @@ void bnet_UniquePtr_reset_AccountResult_AccountAuthenticationStatus_BSBNetAccoun
 
 // @f4 0x1425c2eb0
 namespace ns_bnet_UniquePtr_reset_bool {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_bool(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -807,12 +730,6 @@ void bnet_UniquePtr_reset_bool(CallbackSlot* slot) {
 
 // @f4 0x1425c2ef0
 namespace ns_bnet_UniquePtr_reset_FixedVector_LegalDocument {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -824,12 +741,6 @@ void bnet_UniquePtr_reset_FixedVector_LegalDocument(CallbackSlot* slot) {
 
 // @f4 0x1425c2f30
 namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -841,12 +752,6 @@ void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_reset(CallbackSlot* 
 
 // @f4 0x1425c2f70
 namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_AccountLinkingResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -858,12 +763,6 @@ void bnet_UniquePtr_bnet_AccountLinkingResult_reset(CallbackSlot* slot) {
 
 // @f4 0x1425c2fb0
 namespace ns_bnet_UniquePtr_bnet_AccountResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_AccountResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -875,12 +774,6 @@ void bnet_UniquePtr_bnet_AccountResult_reset(CallbackSlot* slot) {
 
 // @f4 0x1425c2ff0
 namespace ns_bnet_UniquePtr_bnet_User_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_User_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {

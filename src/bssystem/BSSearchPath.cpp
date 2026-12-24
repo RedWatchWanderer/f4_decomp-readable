@@ -6,6 +6,7 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141b67250
 namespace ns_BSSearchPath_GetNextSearchPath {
@@ -77,12 +78,6 @@ SearchPath* BSSearchPath_GetBSSearchPath()
 
 // @f4 0x141b67310
 namespace ns_BSSearchPath_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiSearchPath_ctor(ConstructedObject* object);
 

@@ -8,6 +8,7 @@
 #include "IKeywordFormBase.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140140ee0
 namespace ns_IKeywordFormBase_dtor {
@@ -554,13 +555,6 @@ bool BGSKeywordForm_lambda_3917b636_operator_call(const uint32_t& key, void* con
 
 // @f4 0x140141a40
 namespace ns_BGSKeywordForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -669,13 +663,6 @@ bool BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl(void* const& item)
 
 // @f4 0x140141cc0
 namespace ns_BGSKeywordForm_lambda_824e76f5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -696,13 +683,6 @@ bool BGSKeywordForm_lambda_824e76f5_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140141d10
 namespace ns_BGSKeywordForm_lambda_824e76f5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -723,13 +703,6 @@ bool BGSKeywordForm_lambda_824e76f5_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140141d90
 namespace ns_BGSKeywordForm_lambda_0cf9b78a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -750,13 +723,6 @@ bool BGSKeywordForm_lambda_0cf9b78a_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140141de0
 namespace ns_BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

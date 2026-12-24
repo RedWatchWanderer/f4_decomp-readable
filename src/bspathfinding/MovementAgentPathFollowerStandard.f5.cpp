@@ -19,6 +19,13 @@
 #include "BSTArray_inst.h"
 #include "IMovementState.h"
 #include <float.h>
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementSetPathFollowing.h"
+#include "shared/IMovementTweenerAgent.h"
 
 // @f4 0x1425051d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -368,12 +375,6 @@ class MovementAgent
     IMovementControllerInterface* pMovementController;
 };
 
-class IMovementPlannerAgent
-{
-  public:
-    virtual ~IMovementPlannerAgent();
-};
-
 class IMovementPathManagerAgent
 {
   public:
@@ -381,36 +382,6 @@ class IMovementPathManagerAgent
     virtual void unk08();
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest,
                             const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution) = 0;
-};
-
-class IMovementQueryPathFollowing
-{
-  public:
-    virtual ~IMovementQueryPathFollowing();
-};
-
-class IMovementSetPathFollowing
-{
-  public:
-    virtual ~IMovementSetPathFollowing();
-};
-
-class IMovementPlayIdleResult
-{
-  public:
-    virtual ~IMovementPlayIdleResult();
-};
-
-class IMovementHandlerAgent
-{
-  public:
-    virtual ~IMovementHandlerAgent();
-};
-
-class IMovementTweenerAgent
-{
-  public:
-    virtual ~IMovementTweenerAgent();
 };
 
 struct PathFollowerStatePlayIdle
@@ -981,7 +952,6 @@ struct __declspec(align(16)) AlignedPoint : public NiPoint3A {
 
 class BSPathingNode;
 class IMovementSelectIdle;
-class IMovementQueryPathFollowing;
 class MovementAgentPathFollowerStandard;
 
 namespace Movement {
@@ -1244,35 +1214,6 @@ public:
     const MovementStateVTable &GetState() const {
         return *reinterpret_cast<const MovementStateVTable *>(pMovementState);
     }
-};
-
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
-};
-class IMovementPathManagerAgent {
-public:
-    virtual ~IMovementPathManagerAgent();
-};
-class IMovementQueryPathFollowing {
-public:
-    virtual ~IMovementQueryPathFollowing();
-};
-class IMovementSetPathFollowing {
-public:
-    virtual ~IMovementSetPathFollowing();
-};
-class IMovementPlayIdleResult {
-public:
-    virtual ~IMovementPlayIdleResult();
-};
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
-};
-class IMovementTweenerAgent {
-public:
-    virtual ~IMovementTweenerAgent();
 };
 
 class MovementAgentPathFollowerStandard : public MovementAgent,

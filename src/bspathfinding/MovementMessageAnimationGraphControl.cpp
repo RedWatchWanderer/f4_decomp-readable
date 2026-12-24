@@ -7,6 +7,9 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "shared/DispatchObject.h"
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x1424f5f30
 namespace ns_MovementMessageFreezeDirection_ctor {
@@ -43,7 +46,6 @@ MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t directio
 
 // @f4 0x1424f5f60
 namespace ns_MovementMessageFreezeDirection_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char MovementMessageFreezeDirection_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
 
@@ -266,10 +268,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection, MovementMe
 namespace ns_AutoRegisterPathing_ctor_MovementMessageFreezeDirection {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageFreezeDirection;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageFreezeDirection;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -538,10 +536,6 @@ namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_De
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(void*, MovementMessage* product)

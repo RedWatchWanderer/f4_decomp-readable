@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include <windows.h>
+#include "shared/AllocInfo.h"
 
 // @f4 0x142126560
 namespace ns_Scaleform_HashSet_Add_ResourceWeakLib {
@@ -3917,10 +3918,6 @@ Resource* ResourceLib::ResourceSlot::WaitForResolve() {
 
 // @f4 0x1421294d0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Resource {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

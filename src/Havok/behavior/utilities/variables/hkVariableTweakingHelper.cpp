@@ -8,6 +8,11 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141f54ed0
 namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph {
@@ -102,9 +107,7 @@ namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph {
 // enums:      hkJobSpuType, hkJobType, hkbBehaviorGraph::VariableMode, hkbNode::CloneState, hkbNodeInfo::Flags, hkbNodeType, hkbStateMachine::StartStateMode, hkbStateMachine::StateMachineSelfTransitionMode (no class record: taken as enums, 4 bytes; enumerators not in the facts)
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
-
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkVariableTweakingHelper;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
@@ -113,9 +116,7 @@ class hkbBehaviorJob;
 class hkbBindable;
 class hkbCustomIdSelector;
 class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
-class hkbEventPayload;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
@@ -132,7 +133,6 @@ class hkbSymbolIdMap;
 class hkbVariableBindingSet;
 struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
@@ -332,13 +332,6 @@ public:
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
     float m_nativePlaybackSpeed;   // 0xa4
 };
-// havok/source/behavior/behavior/event/hkbevent.h:22  (size 0x10)
-class hkbEventBase
-{
-public:
-    int m_id;   // 0x0
-    hkbEventPayload* m_payload;   // 0x8
-};
 // havok/source/behavior/behavior/event/hkbevent.h:82  (size 0x18)
 class hkbEvent : public hkbEventBase
 {
@@ -384,13 +377,6 @@ public:
     hkBool m_echoNextUpdate;   // 0x141
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
-};
-// Havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h:15  (size 0x8)
-class hkPseudoRandomGenerator
-{
-public:
-    unsigned int m_seed;   // 0x0
-    unsigned int m_current;   // 0x4
 };
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h:25  (size 0x70)
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -497,11 +483,6 @@ public:
     enum VariableType { VARIABLE_TYPE_INVALID = -1, VARIABLE_TYPE_BOOL = 0, VARIABLE_TYPE_INT8 = 1, VARIABLE_TYPE_INT16 = 2, VARIABLE_TYPE_INT32 = 3, VARIABLE_TYPE_REAL = 4, VARIABLE_TYPE_POINTER = 5, VARIABLE_TYPE_VECTOR3 = 6, VARIABLE_TYPE_VECTOR4 = 7, VARIABLE_TYPE_QUATERNION = 8 };
     hkbRoleAttribute m_role;   // 0x0
     hkEnum<hkbVariableInfo::VariableType,signed char> m_type;   // 0x4
-};
-class hkbVariableValue
-{
-public:
-    int m_value;   // 0x0
 };
 class hkbBehaviorGraphStringData : public hkReferencedObject
 {
@@ -1861,18 +1842,6 @@ public:
 	virtual void Unknown02();
 	virtual void Unknown03();
 	virtual void Free(void* p, int numBytes);
-};
-
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>

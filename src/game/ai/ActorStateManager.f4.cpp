@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140e24290
 namespace ns_ActorStateManager_TestInterpretedAction {
@@ -61,10 +62,6 @@ template <class T> class BGSObjectInstanceT {
 public:
     T *pObject;
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
 };
 class AIProcess {
 public:

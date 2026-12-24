@@ -6,6 +6,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbnpRefCountedId.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1418d42c0
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorldCinfo {
@@ -999,9 +1002,6 @@ public:
   virtual void getNearbyRigidBodies(const hkVector4f &, float, unsigned,
                                     hkArray<hkReferencedObject *> &) const = 0;
 };
-template <class Id> struct hkbnpRefCountedId : hkReferencedObject {
-  Id m_id;
-};
 class hkbnpPhysicsInterface : public hkReferencedObject,
                               public hkbSpatialQueryInterface {
 public:
@@ -1052,13 +1052,6 @@ void hkbnpPhysicsInterface::getNearbyRigidBodies(
 
 // @f4 0x1418d5bb0
 namespace ns_hkbnpPhysicsInterface_isRigidBodyInWorld {
-class hkpSolverResults
-{
-public:
-    float m_impulseApplied;       // 0x00
-    float m_internalSolverData;   // 0x04
-};
-
 struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -1153,7 +1146,6 @@ public:
 };
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
-
 
 struct hkSlot;
 template <class P, class I, int B> struct hkPtrAndInt { unsigned long long m_ptrAndInt; };
@@ -1512,18 +1504,15 @@ struct hknpWorld : public hkReferencedObject
     }
 };
 
-
 namespace hkbRigidBodySetup {
     enum Type { INVALID = -1, KEYFRAMED = 0, DYNAMIC = 1, FIXED = 2 };
 }
 
-class hkaRaycastInterface { public: virtual ~hkaRaycastInterface(); };
 class hkbSpatialQueryInterface : public hkaRaycastInterface {};
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface {};
 
 template <class ID>
 struct hkbnpRefCountedId : public hkReferencedObject { ID m_id; };
-
 
 class hkbnpPhysicsInterface : public hkbPhysicsInterface
 {
@@ -1553,11 +1542,6 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionIdDiscriminant;
 struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
-
-template <class Id>
-struct hkbnpRefCountedId : hkReferencedObject {
-    Id m_id;
-};
 
 class hknpBody {
 public:

@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14027ba60
 namespace ns_NVFlex_NiPoint3Min {
@@ -185,17 +187,8 @@ public:
     float z;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

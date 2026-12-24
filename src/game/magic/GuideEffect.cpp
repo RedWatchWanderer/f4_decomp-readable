@@ -13,6 +13,12 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c5d950
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
@@ -29,13 +35,6 @@ bool GuideEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x140c5d9a0
 namespace ns_GuideEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -203,13 +202,6 @@ bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& entry)
 
 // @f4 0x140c5dea0
 namespace ns_GuideEffect_lambda_c81bac20_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -236,11 +228,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -262,13 +249,6 @@ bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** item)
 
 // @f4 0x140c5df50
 namespace ns_GuideEffect_lambda_b27ff77c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1100,11 +1080,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-// Owns the slot table BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries; the lookup is done in the interface below.
-class HandleManager
-{
-};
-
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface
 {
@@ -1182,12 +1157,6 @@ public:
 };
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
@@ -1561,17 +1530,6 @@ void init_bhkConvert_vHk2BSScaleSC_GuideEffect()
 
 // @f4 0x142bd5110
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -15,6 +15,14 @@
 #include <memory>
 #include <algorithm>
 #include <type_traits>
+#include "shared/CallbackBase.h"
+#include "shared/CallbackSlot.h"
+#include "shared/CallbackStub.h"
+#include "shared/CountedList.h"
+#include "shared/DeleterPtrStub.h"
+#include "shared/MovePair.h"
+#include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x14257cbc0
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -3338,11 +3346,6 @@ uint32_t ArrayPartitionRecursive_lambda_dee51a7f(BSTArray<BSString>& arArray, co
 
 // @f4 0x142586200
 namespace ns_ArrayQuickSortRecursive_lambda_dee51a7f {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_dee51a7f(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_dee51a7f(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -4353,30 +4356,6 @@ void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSModsManager_
 
 // @f4 0x142586f10
 namespace ns_bnet_Callback_DefaultData_10_16 {
-// src: PC_PDB_2019 0x142586f10
-// A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
-// deleter into a local, release the pointer through the deleter, and let the local's destructor run the
-// deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {
@@ -4384,11 +4363,6 @@ inline T Take(T &slot)
 	slot = 0;
 	return taken;
 }
-
-struct CallbackStub {
-	char pad[0x18];
-	DeleterPtrStub owned;
-};
 
 void bnet_Callback_DefaultData_10_16(CallbackStub *self)
 {
@@ -5647,17 +5621,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_10_16[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5756,17 +5719,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_UgcContent_25[];
     extern void* bnet_CallbackBind_vftable_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -5867,17 +5819,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_FileChunk_BSModsManager[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -5977,17 +5918,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_UgcChunkUploadResult[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -6086,17 +6016,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_UniquePtr_UgcContent[];
     extern void* bnet_CallbackBind_vftable_UgcContent_BSModsManager[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -6320,17 +6239,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_UgcListCategoriesResult_BSModsManager[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -6429,17 +6337,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_UgcPagedContentListResult[];
     extern void* bnet_CallbackBind_vftable_UgcPagedContentListResult_BSModsManager[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -6656,13 +6553,6 @@ template FixedString<64, 1, 1, StdAllocator<char> >* Memory::PlacementNew<FixedS
 
 // @f4 0x1425884d0
 namespace ns_QuickSort_lambda_dee51a7f {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_dee51a7f(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_dee51a7f(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -9540,7 +9430,6 @@ char* ByteVector::std_vector_Ucopy_char_move_iterator(ByteIterator a_first, Byte
 
 // @f4 0x14258a5e0
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Umove_char_BSModsManager {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_BSModsManager(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -9576,7 +9465,6 @@ void std_vector_Umove_FixedString_64(void* apThis, void* apA, void* apB, void* a
 
 // @f4 0x14258a650
 namespace ns_std_vector_Umove_Platform {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_Platform(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -9712,8 +9600,6 @@ void std_Uninit_def_fill_n_char_Scalar_ptr_iterator_tag(void* apA, void* apB, vo
 
 // @f4 0x14258a7c0
 namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Scalar_ptr_iterator_tag_BSModsManager {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_BSModsManager(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -9869,8 +9755,6 @@ bnet::Platform* std_Uninit_move_Platform(bnet::Platform* first, bnet::Platform* 
 
 // @f4 0x14258a880
 namespace ns_std_Uninit_move_Platform_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_Platform(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -9922,8 +9806,6 @@ void std_Uninitialized_default_fill_n_char_bnet(void* apA, void* apB, void* apC)
 
 // @f4 0x14258a900
 namespace ns_std_Uninitialized_move_BSModsManager {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_BSModsManager(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -9953,8 +9835,6 @@ void std_Uninitialized_move_FixedString_64(void* a_arg1, void* a_arg2, void* a_a
 
 // @f4 0x14258a940
 namespace ns_std_Uninitialized_move_Platform {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_Platform(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -14103,14 +13983,6 @@ void BSPlatform_BSAsyncRequest_dtor_char(BSPlatform::BSAsyncRequestDerived *self
 
 // @f4 0x1425902e0
 namespace ns_bnet_Callback_dtor_10_16 {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -15395,12 +15267,6 @@ void bnet_impl_ScopedMutex_bnet_impl_SharedMutex_dtor(Holder* holder)
 
 // @f4 0x142590eb0
 namespace ns_bnet_UniquePtr_dtor_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15412,12 +15278,6 @@ void bnet_UniquePtr_dtor_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x142590ef0
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15429,12 +15289,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor(Cal
 
 // @f4 0x142590f30
 namespace ns_bnet_UniquePtr_dtor_Callback_FixedVector_FixedString_10 {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Callback_FixedVector_FixedString_10(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15446,12 +15300,6 @@ void bnet_UniquePtr_dtor_Callback_FixedVector_FixedString_10(CallbackSlot* slot)
 
 // @f4 0x142590f70
 namespace ns_bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15463,12 +15311,6 @@ void bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
 
 // @f4 0x142590fb0
 namespace ns_bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15480,12 +15322,6 @@ void bnet_UniquePtr_dtor_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
 
 // @f4 0x142590ff0
 namespace ns_bnet_UniquePtr_dtor_UgcChunkUploadResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcChunkUploadResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15497,12 +15333,6 @@ void bnet_UniquePtr_dtor_UgcChunkUploadResult_HttpResponseInfo(CallbackSlot* slo
 
 // @f4 0x142591030
 namespace ns_bnet_UniquePtr_dtor_UgcContent_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcContent_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15514,12 +15344,6 @@ void bnet_UniquePtr_dtor_UgcContent_HttpResponseInfo(CallbackSlot* slot) {
 
 // @f4 0x142591070
 namespace ns_bnet_UniquePtr_dtor_UgcCreationResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15531,12 +15355,6 @@ void bnet_UniquePtr_dtor_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot) 
 
 // @f4 0x1425910b0
 namespace ns_bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15548,12 +15366,6 @@ void bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot* 
 
 // @f4 0x1425910f0
 namespace ns_bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15565,12 +15377,6 @@ void bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo(CallbackSlot
 
 // @f4 0x142591130
 namespace ns_bnet_UniquePtr_dtor_bnet_std_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_bnet_std_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15582,12 +15388,6 @@ void bnet_UniquePtr_dtor_bnet_std_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x142591170
 namespace ns_bnet_UniquePtr_dtor_10_16_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_10_16_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15599,12 +15399,6 @@ void bnet_UniquePtr_dtor_10_16_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x1425911b0
 namespace ns_bnet_UniquePtr_dtor_UgcContent_25_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcContent_25_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15616,12 +15410,6 @@ void bnet_UniquePtr_dtor_UgcContent_25_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x1425911f0
 namespace ns_bnet_UniquePtr_dtor_FileChunk_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_FileChunk_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15633,12 +15421,6 @@ void bnet_UniquePtr_dtor_FileChunk_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x142591230
 namespace ns_bnet_UniquePtr_dtor_UgcChunkUploadResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15650,12 +15432,6 @@ void bnet_UniquePtr_dtor_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot) 
 
 // @f4 0x142591270
 namespace ns_bnet_UniquePtr_dtor_UgcContent_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcContent_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15667,12 +15443,6 @@ void bnet_UniquePtr_dtor_UgcContent_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x1425912b0
 namespace ns_bnet_UniquePtr_dtor_UgcCreationResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcCreationResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15684,12 +15454,6 @@ void bnet_UniquePtr_dtor_UgcCreationResult_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x1425912f0
 namespace ns_bnet_UniquePtr_dtor_UgcListCategoriesResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15701,12 +15465,6 @@ void bnet_UniquePtr_dtor_UgcListCategoriesResult_BSModsManager(CallbackSlot* slo
 
 // @f4 0x142591330
 namespace ns_bnet_UniquePtr_dtor_UgcPagedContentListResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15718,12 +15476,6 @@ void bnet_UniquePtr_dtor_UgcPagedContentListResult_BSModsManager(CallbackSlot* s
 
 // @f4 0x142591370
 namespace ns_bnet_UniquePtr_dtor_FixedVector_UgcContent {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15735,12 +15487,6 @@ void bnet_UniquePtr_dtor_FixedVector_UgcContent(CallbackSlot* slot) {
 
 // @f4 0x1425913b0
 namespace ns_bnet_UniquePtr_bnet_FileChunk_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_FileChunk_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15752,12 +15498,6 @@ void bnet_UniquePtr_bnet_FileChunk_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425913f0
 namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcChunkUploadResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15769,12 +15509,6 @@ void bnet_UniquePtr_bnet_UgcChunkUploadResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x142591430
 namespace ns_bnet_UniquePtr_bnet_UgcContent_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcContent_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15786,12 +15520,6 @@ void bnet_UniquePtr_bnet_UgcContent_dtor(CallbackSlot* slot) {
 
 // @f4 0x142591470
 namespace ns_bnet_UniquePtr_bnet_UgcCreationResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcCreationResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15803,12 +15531,6 @@ void bnet_UniquePtr_bnet_UgcCreationResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425914b0
 namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcListCategoriesResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -15820,12 +15542,6 @@ void bnet_UniquePtr_bnet_UgcListCategoriesResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425914f0
 namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcPagedContentListResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {

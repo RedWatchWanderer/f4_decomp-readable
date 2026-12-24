@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/Alloc.h"
 
 // @f4 0x141dfcea0
 namespace ns_finishLoadedObjecthclObjectSpaceMeshMeshDeformPNOperator {
@@ -221,14 +222,6 @@ hclObjectSpaceMeshMeshDeformPNOperator::hclObjectSpaceMeshMeshDeformPNOperator()
 
 // @f4 0x141dfd0e0
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_FourBlendEntryBlock {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -382,14 +375,6 @@ void hkArray_dtor_hclObjectSpaceDeformer_OneBlendEntryBlock(PhysicsArrayStorage*
 
 // @f4 0x141dfd270
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_ThreeBlendEntryBlock {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -882,14 +867,6 @@ void hkArrayBase_hclObjectSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hk
 
 // @f4 0x141dfd8e0
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_FourBlendEntryBlock {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -1022,14 +999,6 @@ void EntryBuffer::hkArray_clearAndDeallocate_hclObjectSpaceDeformer_OneBlendEntr
 
 // @f4 0x141dfda70
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_ThreeBlendEntryBlock {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1412d4b40
 namespace ns_GameScript_FragmentSystem_SetQuestFragment {
@@ -668,11 +669,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -918,11 +914,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : Storage<Key, Value>
 {
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2373,11 +2364,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -2626,11 +2612,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : Storage<Key, Value>
 {
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -3156,11 +3137,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -3415,11 +3391,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -3672,11 +3643,6 @@ template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : Storage<Key, Value>
 {
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>

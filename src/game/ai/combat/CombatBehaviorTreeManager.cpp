@@ -10,6 +10,19 @@
 #include <stddef.h>
 #include <atomic>
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ChainTarget.h"
+#include "shared/DispatchObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1410c9ee0
 namespace ns_CombatBehaviorTreeManager_lambda_3917b636_operator_call {
@@ -26,13 +39,6 @@ bool CombatBehaviorTreeManager_lambda_3917b636_operator_call(unsigned int* apVal
 
 // @f4 0x1410c9f30
 namespace ns_CombatBehaviorTreeManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -363,10 +369,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -376,19 +378,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -606,10 +595,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -619,19 +604,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -966,13 +938,6 @@ bool CombatBehaviorTreeManager_lambda_4d1615bc_helper_func_cdecl(void* entry)
 
 // @f4 0x1410ca6a0
 namespace ns_CombatBehaviorTreeManager_lambda_2a619663_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -993,13 +958,6 @@ bool CombatBehaviorTreeManager_lambda_2a619663_operator_call(void* context, Mana
 
 // @f4 0x1410ca6f0
 namespace ns_CombatBehaviorTreeManager_lambda_2a619663_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1290,14 +1248,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(Scatter
 
 // @f4 0x1410caa60
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorTreeManager {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1350,7 +1300,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBehaviorTreeManager(uint64_t
 
 // @f4 0x1410cab60
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorParallel_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1364,7 +1313,6 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorParallel_ctor(Dispatc
 
 // @f4 0x1410cab90
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1547,16 +1495,6 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBehaviorTreeManager(ArrayAlloc
 
 // @f4 0x1410caf70
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorTreeManager {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -1624,12 +1562,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Exit(void* param_se
 
 // @f4 0x1410cb120
 namespace ns_BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1661,13 +1593,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBehaviorTreeManager_2(T
 // @f4 0x1410cb180
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorTreeManager {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -1966,13 +1891,6 @@ void BSTHashMapBase_SetAt_CombatBehaviorTree(Object* apArg1)
 
 // @f4 0x1410cb5c0
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2023,15 +1941,6 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager_2(ScatterTable* table
 
 // @f4 0x1410cb710
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatBehaviorTreeManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBehaviorTreeManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatBehaviorTreeManager(HashMap* map);
@@ -2278,17 +2187,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTreeManager()
 
 // @f4 0x142beb630
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

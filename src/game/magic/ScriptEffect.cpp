@@ -4,6 +4,11 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/HandleManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c7eaf0
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
@@ -20,13 +25,6 @@ bool ScriptEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140c7eb40
 namespace ns_ScriptEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -216,13 +214,6 @@ namespace ns_ScriptEffect_SaveGame {
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
 
 class BGSLoadFormBuffer;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -431,13 +422,6 @@ bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry*
 
 // @f4 0x140c7f1f0
 namespace ns_ScriptEffect_lambda_36ed6259_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -487,13 +471,6 @@ bool ScriptEffect_lambda_e6b961f6_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c7f2c0
 namespace ns_ScriptEffect_lambda_7279a5ce_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -514,13 +491,6 @@ bool ScriptEffect_lambda_7279a5ce_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c7f310
 namespace ns_ScriptEffect_lambda_7279a5ce_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -940,11 +910,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-// Owns the slot table BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries; the lookup is done in the interface below.
-class HandleManager
-{
-};
-
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface
 {
@@ -1184,17 +1149,6 @@ void init_bhkConvert_vHk2BSScaleSC_ScriptEffect()
 
 // @f4 0x142bd5e80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

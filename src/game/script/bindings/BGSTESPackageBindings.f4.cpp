@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <utility>
 #include <stdint.h>
+#include "shared/VarType.h"
 
 // @f4 0x141447f70
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESPackageBindings {
@@ -22,13 +23,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -168,13 +162,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

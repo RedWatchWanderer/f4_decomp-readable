@@ -29,6 +29,10 @@
 #include "BSPointerHandle.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/IMenu.h"
+#include "shared/InvInterfaceStateChangeEvent.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140b176c0
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -416,12 +420,6 @@ extern ExamineConfirmMenu::ICallback* ExamineConfirmMenu_pConfirmCallback;
 extern bool ExamineConfirmMenu_ConfirmDebounce;
 // The menus' cursor state.  src: reasoned
 extern int ImageSpaceEffectTemporalAA_MaskS;
-
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
-};
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
 class SWFToCodeFunctionHandler {
@@ -2637,12 +2635,6 @@ public:
     uint8_t pad10[0x130];
 };
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -12749,12 +12741,6 @@ public:
     void* spStackData;
 };
 
-struct InvInterfaceStateChangeEvent {
-    InvInterfaceStateChangeEvent(int aeChange, unsigned int auiIndex) : eChange(aeChange), uiIndex(auiIndex) {}
-    int eChange;
-    unsigned int uiIndex;
-};
-
 class InvInterfaceStateChangeEventSource {
 public:
     void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent& arEvent);
@@ -13962,9 +13948,9 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
 	bool Insert(uint32_t auiIndex, const T& arItem)
 	{
-		bool bOk = InsertUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QBuffer(), QAllocSize(), auiIndex, sizeof(T));
-		if (!bOk) return false;
-		new (static_cast<T*>(QBuffer()) + auiIndex) T(arItem);
+		bool bOk = InsertUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QBuffer(), QAllocSize(), auiIndex, sizeof(T));
+		if (!bOk) return false;
+		new (static_cast<T*>(QBuffer()) + auiIndex) T(arItem);
 		return true;
 	}
 
@@ -15119,10 +15105,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class ExamineMenu : public IMenu {

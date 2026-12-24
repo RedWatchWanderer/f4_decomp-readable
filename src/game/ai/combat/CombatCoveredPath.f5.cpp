@@ -10,6 +10,7 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -20,8 +21,6 @@ namespace ns_CombatCoveredPath_ProcessEvent {
 
 // src: PC_PDB_2019 0x1408ab9a0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names and layouts of the stand-in types; untouched ranges are gaps named by their offset)
-
-class HandleManager;
 
 // src: PDB 1.10.155 (the destructor slot, IncRefCount and DecRefCount)
 class BSHandleRefObject : public NiRefObject
@@ -466,11 +465,6 @@ public:
     }
 
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
-};
-
-// src: PDB 1.10.155 (class)
-class HandleManager
-{
 };
 
 // src: PDB 1.10.155 (members, the constructor from a handle, the conversion and the dereference)

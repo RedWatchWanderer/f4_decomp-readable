@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSAssociationType in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/IFormFactory.h"
 
 // @f4 0x14055b010
 namespace ns_BGSAssociationType_ctor {
@@ -445,26 +446,7 @@ void BGSAssociationType_GetAssociationLabel(int64_t argument1,int argument2,int 
 
 // @f4 0x14055b4e0
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_ctor {
-class TESForm;
 class BGSAssociationType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -489,26 +471,7 @@ ConcreteFormFactory<BGSAssociationType, 127>::ConcreteFormFactory(const char* na
 
 // @f4 0x14055b550
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_dtor {
-class TESForm;
 class BGSAssociationType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

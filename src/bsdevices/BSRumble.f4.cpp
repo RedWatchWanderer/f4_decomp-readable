@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141b26070
 namespace ns_Rumble_AddDiscreteRumble {
@@ -71,11 +72,6 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
 
 // @f4 0x141b26390
 namespace ns_Rumble_ModifyContinuous {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:

@@ -9,6 +9,11 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include "hkPlanarPrelude.h"
+#include "shared/BSIAudioEffectParameters.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/FixedString.h"
+#include "shared/IBSTCreator.h"
+#include "shared/StreamBuffer.h"
 
 // @f4 0x141aeb9b0
 namespace ns_BSIAudioEffectChain_dtor {
@@ -158,14 +163,6 @@ class BSTSingletonImplicit
 {
 public:
     static T& QInstance();
-};
-
-// src: PC_PDB_2019 (IBSTCreator: makes one object of its class)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
 };
 
 // src: PC_PDB_2019 (BSTFactoryManager: the creators by class id, in a hash map; capacity at 0x0c, the end-of-chain entry at
@@ -339,12 +336,6 @@ uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(Target* self)
 
 // @f4 0x141aebd20
 namespace ns_BSAudioEffects_BSOverdriveParams_Serialize {
-struct StreamBuffer {
-    char* begin;
-    char* end;
-    char* cursor;
-};
-
 struct BinaryOutput;
 extern int BSStorage_PrepareStreamBuffer(BinaryOutput*, unsigned);
 
@@ -895,12 +886,6 @@ public:
     }
 };
 
-class BSIAudioEffectParameters
-{
-public:
-    virtual ~BSIAudioEffectParameters();
-};
-
 namespace BSAudioEffects
 {
     class BSStateVariableFilterParams : public BSIAudioEffectParameters
@@ -1026,12 +1011,6 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNa
 
 // @f4 0x141aec740
 namespace ns_BSAudioEffects_BSDelayEffectParams_Clone {
-// src: PC_PDB_2019 0x141aec740
-class BSIAudioEffectParameters {
-public:
-    virtual ~BSIAudioEffectParameters();
-};
-
 namespace BSAudioEffects {
 // src: PC_PDB_2019 0x141aec740
 class BSDelayEffectParams : public BSIAudioEffectParameters {
@@ -1546,10 +1525,6 @@ namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams {
 extern const void* const AutoRegisterFactory_vftable_BSDelayEffectParams[];
 extern const void* const AutoRegisterCreator_vftable_BSDelayEffectParams[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1583,10 +1558,6 @@ namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 extern const void* const AutoRegisterCreator_vftable_BSOverdriveParams[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -1622,10 +1593,6 @@ namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams {
 extern const void* const AutoRegisterFactory_vftable_BSStateVariableFilterParams[];
 extern const void* const AutoRegisterCreator_vftable_BSStateVariableFilterParams[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1660,9 +1627,6 @@ namespace BSAudioEffects
     class BSDelayEffectParams;
 }
 class BSIAudioEffectParameters;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {};
 
 struct AudioEffectFactoryMap;
 typedef BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters> DelayEffectCreator;
@@ -1756,9 +1720,6 @@ namespace BSAudioEffects
     class BSStateVariableFilterParams;
 }
 class BSIAudioEffectParameters;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {};
 
 struct AudioEffectFactoryMap;
 typedef BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters> StateVariableFilterCreator;
@@ -2629,11 +2590,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
-class BSIAudioEffectParameters {
-public:
-    virtual ~BSIAudioEffectParameters();
-};
-
 namespace BSAudioEffects {
 class BSDelayEffectParams : public BSIAudioEffectParameters {
 public:
@@ -2771,10 +2727,6 @@ namespace ns_BSTDerivedCreator_Destroy_BSDelayEffectParams {
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-class BSIAudioEffectParameters {
-public:
-    virtual ~BSIAudioEffectParameters();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* product)
@@ -2791,10 +2743,6 @@ namespace ns_BSTDerivedCreator_Destroy_BSOverdriveParams {
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-class BSIAudioEffectParameters {
-public:
-    virtual ~BSIAudioEffectParameters();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* product)
@@ -2811,10 +2759,6 @@ namespace ns_BSTDerivedCreator_Destroy_BSStateVariableFilterParams {
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
 #define BSIAudioEffectParameters_DESTRUCTOR_DECLARED
-class BSIAudioEffectParameters {
-public:
-    virtual ~BSIAudioEffectParameters();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* product)

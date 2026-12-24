@@ -11,6 +11,24 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/InitObject.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerEntry.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x1410bf510
 namespace ns_CombatBehaviorController_lambda_3917b636_operator_call {
@@ -31,11 +49,6 @@ namespace ns_CombatBehaviorController_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -811,10 +824,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -824,19 +833,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1961,12 +1957,6 @@ void BuildThreadMap(BSTScrapHashMap<unsigned int, CombatBehaviorThread*>& arMap,
 
 // @f4 0x1410c0ed0
 namespace ns_CombatBehaviorController_lambda_59d9ef57_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2033,11 +2023,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2059,13 +2044,6 @@ bool CombatBehaviorController_lambda_716294d8_operator_call(void* context, Entry
 
 // @f4 0x1410c10a0
 namespace ns_CombatBehaviorController_lambda_716294d8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2663,14 +2641,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThre
 
 // @f4 0x1410c19c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CombatBehaviorResource(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2689,7 +2659,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatt
 
 // @f4 0x1410c1a50
 namespace ns_BSScrapArray_CombatBehaviorThread_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_CombatBehaviorThread_ctor(InitializedOwner* self)
@@ -2704,7 +2673,6 @@ InitializedOwner* BSScrapArray_CombatBehaviorThread_ctor(InitializedOwner* self)
 
 // @f4 0x1410c1a80
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -2719,12 +2687,6 @@ InitializedOwner* BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_ctor(Initi
 
 // @f4 0x1410c1ab0
 namespace ns_BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -2790,26 +2752,6 @@ FuncState* BSTDefaultScrapScatterTable_unsigned_int_CombatBehaviorThread_ctor(Fu
 
 // @f4 0x1410c1bb0
 namespace ns_BSTHashMapBase_ctor_CombatBehaviorThread {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
@@ -2927,26 +2869,6 @@ void* BSTScatterTableScrapAllocator_ctor_CombatBehaviorThread(void* apArg1)
 
 // @f4 0x1410c1e00
 namespace ns_BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
@@ -2974,11 +2896,6 @@ InitObject* BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor(InitObject* s
 
 // @f4 0x1410c1e70
 namespace ns_BSScrapArray_CombatBehaviorThread_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3005,11 +2922,6 @@ void AllocatorArray::BSScrapArray_CombatBehaviorThread_dtor()
 
 // @f4 0x1410c1ea0
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3549,14 +3461,6 @@ TableEntry* EntryTable::BSTScatterTableKernel_GetAt_CombatBehaviorResource(Table
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBehaviorThread {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -3694,13 +3598,6 @@ UintCombatBehaviorThreadEntry* UintCombatBehaviorThreadEntryKernel::GetNewEntry(
 
 // @f4 0x1410c2940
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBehaviorResource {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t entryCount;
@@ -4346,12 +4243,6 @@ namespace ns_BSTScatterTableKernel_Remove_CombatBehaviorResource {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -4364,15 +4255,6 @@ bool BSTScatterTableKernel_Remove_CombatBehaviorResource(ScatterTable64* table, 
 
 // @f4 0x1410c3000
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatBehaviorResource {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -4463,13 +4345,6 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorController_2(ScatterTable* table,
 
 // @f4 0x1410c3210
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -4520,16 +4395,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_BSTScatter
 
 // @f4 0x1410c3360
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThread_CombatBehaviorController_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBehaviorController(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatBehaviorThread(HashMap* map);
@@ -4554,15 +4419,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_CombatBehaviorThre
 
 // @f4 0x1410c33f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBehaviorResource_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatBehaviorResource(HashMap* map);
@@ -4788,17 +4644,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorController()
 
 // @f4 0x142beb340
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

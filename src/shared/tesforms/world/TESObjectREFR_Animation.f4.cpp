@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/IAnimationStreamWrite.h"
 
 // @f4 0x140430d30
 namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder {
@@ -924,10 +925,6 @@ public:
     T* pObject;
 };
 
-class IAnimationStreamWrite {
-public:
-    virtual ~IAnimationStreamWrite();
-};
 class AnimationStreamSaveGame : public IAnimationStreamWrite {};
 
 class IAnimationGraphManagerHolder {

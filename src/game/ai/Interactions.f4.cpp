@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/SyncQueueObj.h"
 
 // @f4 0x140e93ae0
 namespace ns_MountInteraction_BeginInteractionImpl {
@@ -1119,14 +1120,6 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;   // +20 guess
 };
 
-class SyncQueueObj
-{
-public:
-    virtual ~SyncQueueObj();
-
-    volatile long uiRefCount;   // +08
-};
-
 class RefrInteraction;
 
 class ExtraDataList
@@ -1953,14 +1946,6 @@ extern NiPoint3 NiPoint3_ZERO;              // guess: NiPoint3::ZERO
 extern TaskQueueInterface* TaskQueueInterface_pInstance;   // TaskQueueInterface singleton
 extern Actor* TESObjectREFR_pPlayerRefr;                // guess: the player character
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;         // PlayerCamera::pinstanceS
-
-class SyncQueueObj
-{
-public:
-    virtual ~SyncQueueObj();
-
-    volatile long uiRefCount;   // +08
-};
 
 class RefrInteraction : public SyncQueueObj
 {

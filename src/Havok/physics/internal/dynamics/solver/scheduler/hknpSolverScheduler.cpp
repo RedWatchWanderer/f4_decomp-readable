@@ -7,6 +7,10 @@
 #include <new>
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "shared/HashSlot.h"
+#include "shared/StackAlloc.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1419e0750
 namespace ns_hknpSolverSchedulerTask_process {
@@ -457,14 +461,6 @@ namespace ns_hkAllocateStack_hkTaskGraph_Dependency {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkTaskGraph_Dependency(int n, const char*) {
@@ -815,12 +811,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -845,12 +835,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -1030,11 +1014,6 @@ TaskEntry* hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_expandOne(Ta
 namespace ns_hkArray_CellInfo_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

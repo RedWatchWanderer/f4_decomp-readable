@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESFileContainer.h"
 #include "Setting.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x1402daeb0
 namespace ns_BGSSoundKeywordMapping_GetSortedKeywordArray {
@@ -631,15 +632,6 @@ namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class BGSSoundKeywordMapping;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -686,15 +678,6 @@ namespace ns_atexit_sSoundKeywordMappingFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class BGSSoundKeywordMapping;  // src: RTTI
 

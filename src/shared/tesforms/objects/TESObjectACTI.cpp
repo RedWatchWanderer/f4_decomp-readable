@@ -14,6 +14,22 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/Collector.h"
+#include "shared/FixedStr.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NiTFlags.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -33,13 +49,6 @@ bool TESObjectACTI_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x140327940
 namespace ns_TESObjectACTI_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1186,13 +1195,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -1314,10 +1316,6 @@ class BGSModelMaterialSwap : public TESModel
 public:
     BGSMaterialSwap* pSwapForm;       // +30 guess
     float fColorRemappingIndex;       // +38 guess
-};
-
-class TESMagicTargetForm
-{
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent
@@ -2913,13 +2911,6 @@ bool TESObjectACTI_lambda_c72a8852_helper_func_cdecl(void** handle)
 
 // @f4 0x140329c60
 namespace ns_TESObjectACTI_lambda_108f7b0b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2940,13 +2931,6 @@ bool TESObjectACTI_lambda_108f7b0b_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140329cb0
 namespace ns_TESObjectACTI_lambda_108f7b0b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2967,18 +2951,6 @@ bool TESObjectACTI_lambda_108f7b0b_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x140329d50
 namespace ns_TESObjectACTI_lambda_afa4033b_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -3014,11 +2986,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3469,11 +3436,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_BGSKeyword(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -3517,11 +3479,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_TESCondition(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -3651,10 +3608,6 @@ struct RadioReceiverData {
     uint64_t unk00;
 };
 }
-
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>
@@ -3981,7 +3934,6 @@ bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(HashTable
 
 // @f4 0x14032aba0
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor {
-struct FixedStr { void* pData; };
 extern "C" {
 void BSFixedStringCS_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedStringCS_operator_assign(FixedStr* dst, const FixedStr* src);
@@ -4177,11 +4129,6 @@ struct Arg2
 	unsigned int u0;
 };
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned int u0;
@@ -4203,26 +4150,7 @@ Object* BSTScatterTableEntry_ctor_uint_BGSLocalizedString(Object* apThis, unsign
 
 // @f4 0x14032b2d0
 namespace ns_ConcreteFormFactory_TESObjectACTI_27_ctor {
-class TESForm;
 class TESObjectACTI;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -4478,26 +4406,7 @@ void BSTScatterTableBase_dtor_uint_BGSLocalizedString(void* tablePtr)
 
 // @f4 0x14032b870
 namespace ns_ConcreteFormFactory_TESObjectACTI_27_dtor {
-class TESForm;
 class TESObjectACTI;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -5531,14 +5440,6 @@ bool BSTScatterTableBase_GetAtImpl_TESObjectACTIDefs(HashTable* table, const uin
 namespace ns_BSTScatterTableBase_GetAtImpl_TESCondition {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -6273,23 +6174,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_BSTS
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESObjectACTIDefs(unsigned char* table)
@@ -6347,23 +6235,10 @@ extern bool BSTScatterTableKernel_SetAt_TESCondition_BSTScatterTableHeapAllocato
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESCondition(unsigned char* table)
@@ -6421,23 +6296,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSLocalizedString_BSTScatterTableHeapAl
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_BGSLocalizedString(unsigned char* table)
@@ -6899,16 +6761,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocalizedString_BSTScatterTableHeapAllocator
 
 // @f4 0x14032d270
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESObjectACTIDefs_RadioReceiverData_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_TESObjectACTIDefs(HashMap* map);
@@ -6933,16 +6785,6 @@ void BSTScatterTableBase_SetAtImpl_uint_TESObjectACTIDefs_RadioReceiverData_BSTS
 
 // @f4 0x14032d300
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESCondition_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESCondition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_TESCondition(HashMap* map);
@@ -6967,16 +6809,6 @@ void BSTScatterTableBase_SetAtImpl_uint_TESCondition_BSTScatterTableHeapAllocato
 
 // @f4 0x14032d390
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSLocalizedString_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSLocalizedString_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSLocalizedString(HashMap* map);
@@ -7278,17 +7110,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectACTI()
 
 // @f4 0x142b647a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectACTI {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

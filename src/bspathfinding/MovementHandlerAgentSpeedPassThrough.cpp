@@ -1,6 +1,9 @@
 // Functions of bspathfinding/MovementHandlerAgentSpeedPassThrough in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142547a30
 namespace ns_MovementHandlerAgentSpeedPassThrough_ctor {
@@ -183,16 +186,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPass
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSpeedPassThrough;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -413,10 +406,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentSpeedPassThrough(void*, MovementAgent* product)

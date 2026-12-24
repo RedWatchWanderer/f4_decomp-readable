@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <cstdint>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140cfc9f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,10 +251,6 @@ void BGSCellNumericIDArrayMap::AddReference(unsigned int aiCellID, unsigned int 
 
 // @f4 0x140cfcd00
 namespace ns_BGSSaveLoadReferencesMap_dtor {
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class T>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -260,11 +258,6 @@ struct BSTScatterTableDefaultHashPolicy
 
 template <class K, class V, class KVStorage>
 struct BSTScatterTableEntry
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

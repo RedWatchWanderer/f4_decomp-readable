@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bf0770
 namespace ns_NiSphereBV_CreateFromStream {
@@ -515,12 +516,6 @@ public:
     float SqrLength() const { return Dot(*this); }
 };
 
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
-};
-
 class NiSphereBV : public NiBoundingVolume
 {
 public:
@@ -601,11 +596,6 @@ extern float NiPoint3_ZERO[3];
 
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* initState);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
-};
 
 struct NiSphere {
     float center[3];

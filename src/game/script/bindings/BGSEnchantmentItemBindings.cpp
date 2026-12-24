@@ -8,6 +8,9 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <memory>
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413bf3f0
 namespace ns_GameScript_BindEnchantmentItemTypeToScript {
@@ -84,13 +87,6 @@ bool BGSEnchantmentItemBindings_lambda_43758ad8_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413bf6a0
 namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -111,13 +107,6 @@ bool BGSEnchantmentItemBindings_lambda_cfbc4ffc_operator_call(void* context, Man
 
 // @f4 0x1413bf6f0
 namespace ns_BGSEnchantmentItemBindings_lambda_cfbc4ffc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -306,26 +295,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_EnchantmentItem(LocalVariable
 
 // @f4 0x1413bf900
 namespace ns_BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);

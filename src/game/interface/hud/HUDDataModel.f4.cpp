@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "shared/BSTOptional.h"
 
 // @f4 0x140a50d30
 namespace ns_GameUIModel_ctor {
@@ -2531,23 +2532,6 @@ public:
     ~BSFixedString();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

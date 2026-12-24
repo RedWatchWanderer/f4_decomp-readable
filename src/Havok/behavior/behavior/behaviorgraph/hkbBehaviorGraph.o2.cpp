@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <new>
 #include <stdint.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x14173c7f0
 namespace ns_hkbBehaviorGraph_setRootGenerator {
@@ -1426,12 +1427,6 @@ public:
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 struct Owner {
     uint8_t unk00[0x40];

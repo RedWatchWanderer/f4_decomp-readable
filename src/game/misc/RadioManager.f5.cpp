@@ -7,6 +7,8 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cc4510
 namespace ns_AddDetectedTransmitter {
@@ -114,9 +116,6 @@ template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
-
-struct BSTSetKeyValuePolicy {
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -287,7 +286,6 @@ inline bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash
     }
     return false;
 }
-
 
 template <class Traits>
 class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
@@ -492,7 +490,6 @@ struct FloatIntEntry {
     FloatIntEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor {};
 struct AlwaysMatchFunctor {};
 
 struct FloatIntMap;

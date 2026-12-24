@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/Input.h"
 
 // @f4 0x142655c70
 namespace ns_bnet_AccountDeletionRequest_dtor {
@@ -37,12 +38,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142655d50
 namespace ns_bnet_AccountDeletionRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

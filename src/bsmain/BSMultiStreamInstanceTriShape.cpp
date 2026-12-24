@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141cc2f80
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
@@ -827,7 +828,6 @@ Object* BSInstanceTriShape_ctor_uint64(Object* apThis, unsigned __int64 auiArg1,
 
 // @f4 0x141cc50d0
 namespace ns_BSInstanceTriShape_ctor_BSMultiStreamInstanceTriShape {
-struct DispatchObject { const void* dispatch; };
 extern const char BSInstanceTriShape_vftable[];
 void BSTriShape_ctor(DispatchObject* self);
 

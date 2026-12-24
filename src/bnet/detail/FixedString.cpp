@@ -34,20 +34,12 @@
 #include <wchar.h>
 #include <math.h>
 #include <xmemory0>
+#include "shared/FixedVectorBase.h"
+#include "shared/SmallBufferArray.h"
+#include "shared/TextBuffer.h"
 
 // @f4 0x1425a9020
 namespace ns_bnet_impl_detail_FixedString_ctor_char_40_1 {
-// src: PC_PDB_2019 0x1425a9020
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -405,21 +397,6 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_2000() const
 
 // @f4 0x1425e27c0
 namespace ns_bnet_impl_detail_FixedString_ctor_char_10_1 {
-
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    char* first;
-    char* last;
-    char* end;
-};
-
 namespace bnet {
 namespace _impl {
 template <class T> class StdAllocator {};
@@ -547,17 +524,6 @@ int DynFixedString::FormatV(const char* fmt, va_list args) {
 
 // @f4 0x1425e8ce0
 namespace ns_bnet_impl_detail_FixedString_ctor_char_256_1_0 {
-// src: PC_PDB_2019 0x1425e8ce0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -812,17 +778,6 @@ bool bnet_impl_detail_FixedString_IsUsingDynamicBuffer_257_0()
 
 // @f4 0x1425f94d0
 namespace ns_bnet_impl_detail_FixedString_char_4_1_1_bnet_impl_StdAllocator_char_ctor {
-// src: PC_PDB_2019 0x1425f94d0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -962,15 +917,6 @@ bnet_impl_detail_FixedString_operator_assign_257_0::bnet_impl_detail_FixedString
 
 // @f4 0x1425f9e80
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_40_1 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_40_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -1855,17 +1801,6 @@ FixedStringMove::FixedStringMove(FixedStringMove&& other)
 
 // @f4 0x14260aa60
 namespace ns_bnet_impl_detail_FixedString_ctor_2000_uint64 {
-// src: PC_PDB_2019 0x14260aa60
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -3590,17 +3525,6 @@ void* bnet_impl_detail_FixedString_append_64_uint64(void* apThis)
 
 // @f4 0x142627be0
 namespace ns_bnet_impl_detail_FixedString_ctor_4048_uint64 {
-// src: PC_PDB_2019 0x142627be0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -4149,15 +4073,6 @@ void* bnet_impl_detail_FixedString_append_10_uint64(void* apThis)
 
 // @f4 0x14262fb30
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_64_1_2 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_64_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -4234,17 +4149,6 @@ void* bnet_impl_detail_FixedString_append_32_uint64(void* apThis)
 
 // @f4 0x142633900
 namespace ns_bnet_impl_detail_FixedString_ctor_128_uint64 {
-// src: PC_PDB_2019 0x142633900
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -4320,15 +4224,6 @@ bnet::_impl::_detail::FixedString<char, 128, 1, 1, bnet::_impl::StdAllocator<cha
 
 // @f4 0x142635b00
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_128 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_128_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -4420,15 +4315,6 @@ AppendState* bnet_impl_detail_FixedString_operator_assign_char_1024(AppendState*
 
 // @f4 0x14263b5e0
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_10_1 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_10_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -4864,15 +4750,6 @@ FixedWString::FixedWString(const FixedWString& that) : m_length(0)
 
 // @f4 0x142644300
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_2048_1 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_2048_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -5172,17 +5049,6 @@ void* bnet_impl_detail_FixedString_operator_add_assign_char_256(void* apThis)
 
 // @f4 0x142647f90
 namespace ns_bnet_impl_detail_FixedString_ctor_49_uint64 {
-// src: PC_PDB_2019 0x142647f90
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -5881,15 +5747,6 @@ FixedString::FixedString(FixedString&& other)
 
 // @f4 0x142667f40
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_2000_1_2 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_2000_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -6290,17 +6147,6 @@ long long bnet_impl_detail_FixedString_length_50_0(Self* self) {
 
 // @f4 0x142674b10
 namespace ns_bnet_impl_detail_FixedString_ctor_char_4096 {
-// src: PC_PDB_2019 0x142674b10
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -7049,17 +6895,6 @@ bnet_impl_detail_FixedString_char_4_0_1_bnet_impl_StdAllocator_char_ctor_uint64:
 
 // @f4 0x1426818f0
 namespace ns_bnet_impl_detail_FixedString_ctor_32_uint64 {
-// src: PC_PDB_2019 0x1426818f0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -7367,17 +7202,6 @@ InlineStringValue4000::InlineStringValue4000(const InlineStringValue4000& other)
 
 // @f4 0x142684150
 namespace ns_bnet_impl_detail_FixedString_ctor_char_4000_1_3 {
-// src: PC_PDB_2019 0x142684150
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -7399,15 +7223,6 @@ FixedVectorImpl2::FixedVectorImpl2()
 
 // @f4 0x142684440
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_4000_1 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_4000_0_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -7607,17 +7422,6 @@ FixedStringMove::FixedStringMove(FixedStringMove&& other)
 
 // @f4 0x142688680
 namespace ns_bnet_impl_detail_FixedString_ctor_char_32_1_4 {
-// src: PC_PDB_2019 0x142688680
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -7662,15 +7466,6 @@ void bnet_impl_detail_FixedString_dtor_32_0(Object* apArg1)
 
 // @f4 0x142688fb0
 namespace ns_bnet_impl_detail_FixedString_operator_assign_32_0 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_32_0_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -8338,17 +8133,6 @@ bnet::_impl::_detail::FixedString<char, 256, 1, 1, bnet::_impl::StdAllocator<cha
 
 // @f4 0x14269a420
 namespace ns_bnet_impl_detail_FixedString_ctor_char_256_1_2 {
-// src: PC_PDB_2019 0x14269a420
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -8454,17 +8238,6 @@ void* bnet_impl_detail_FixedString_append_96_uint64(void* apThis)
 
 // @f4 0x14269e2e0
 namespace ns_bnet_impl_detail_FixedString_ctor_256_uint64 {
-// src: PC_PDB_2019 0x14269e2e0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -8610,17 +8383,6 @@ void* bnet_impl_detail_FixedString_append_1000_uint64(void* apThis)
 
 // @f4 0x1426a8dc0
 namespace ns_bnet_impl_detail_FixedString_ctor_16_uint64 {
-// src: PC_PDB_2019 0x1426a8dc0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -9050,15 +8812,6 @@ FixedString::FixedString(FixedString&& other)
 
 // @f4 0x1426aa750
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_300_1_2 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_300_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -10009,15 +9762,6 @@ InlineStringValue1800::InlineStringValue1800(const InlineStringValue1800& other)
 
 // @f4 0x1426bf150
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_1100 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_1100_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -10041,15 +9785,6 @@ SmallBufferArray* bnet_impl_detail_FixedString_operator_assign_char_1100(SmallBu
 
 // @f4 0x1426bf1c0
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_1800 {
-struct SmallBufferArray
-{
-    char* begin;        // 00
-    void* current;      // 08
-    char* storage;      // 10
-    uint64_t size; // 18
-    char buffer[8];      // 20
-};
-
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
 void bnet_impl_detail_FixedString_Append_1800_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
@@ -10248,17 +9983,6 @@ void* bnet_impl_detail_FixedString_append_200_uint64(void* apThis)
 
 // @f4 0x1426cd9b0
 namespace ns_bnet_impl_detail_FixedString_ctor_6000_uint64 {
-// src: PC_PDB_2019 0x1426cd9b0
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -10401,17 +10125,6 @@ size_t LastByteIndexOr24(const unsigned char* const* fields) {
 
 // @f4 0x1426d1a30
 namespace ns_bnet_impl_detail_FixedString_ctor_char_40_uint64 {
-// src: PC_PDB_2019 0x1426d1a30
-struct FixedVectorBase
-{
-	void* volatile m_p0;
-	void* volatile m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
-
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;

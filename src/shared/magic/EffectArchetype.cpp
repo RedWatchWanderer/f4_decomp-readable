@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <cstring>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14006c380
 namespace ns_EffectArchetypes_GetArchetypeName {
@@ -186,13 +188,6 @@ bool EffectArchetype_lambda_19620b83_helper_func_cdecl(void** handle)
 
 // @f4 0x14006c690
 namespace ns_EffectArchetype_lambda_2904f904_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -213,13 +208,6 @@ bool EffectArchetype_lambda_2904f904_operator_call(void* context, ManagedObject*
 
 // @f4 0x14006c6e0
 namespace ns_EffectArchetype_lambda_2904f904_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -292,10 +280,6 @@ extern char BSTEventSink_MainStatus_StageEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

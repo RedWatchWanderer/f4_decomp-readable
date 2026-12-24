@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string.h>
 #include <new>
+#include "shared/IAnimationStreamWrite.h"
 
 // @f4 0x140f8f910
 namespace ns_AnimationStreamLoadGame_dtor {
@@ -570,13 +571,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class IAnimationStreamWrite
-{
-public:
-    virtual ~IAnimationStreamWrite();
-};
-
-// src: PDB 1.10.155
 class AnimationStreamSaveGame : public IAnimationStreamWrite
 {
 public:
@@ -675,12 +669,6 @@ protected:
     unsigned char* pBuffer;
     unsigned uiCapacity;
     unsigned uiPosition;
-};
-
-class IAnimationStreamWrite
-{
-public:
-    virtual ~IAnimationStreamWrite();
 };
 
 class AnimationStreamSaveGame : public IAnimationStreamWrite

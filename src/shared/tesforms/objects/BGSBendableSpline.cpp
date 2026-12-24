@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/IFormFactory.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1402e6d00
 namespace ns_BGSBendableSpline_ctor {
@@ -102,14 +104,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -254,7 +248,6 @@ public:
 
     uint8_t pad08[0x10 - 0x08];
 };
-
 
 class BGSTextureSet;
 
@@ -421,26 +414,7 @@ bool TESForm_InitItemTT_BGSTextureSet(BGSTextureSet **apData, uint32_t *auiID, T
 
 // @f4 0x1402e71e0
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_ctor {
-class TESForm;
 class BGSBendableSpline;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -465,26 +439,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>::ConcreteFormFactory(const char* name
 
 // @f4 0x1402e7250
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_dtor {
-class TESForm;
 class BGSBendableSpline;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

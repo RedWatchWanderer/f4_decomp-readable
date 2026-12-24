@@ -18,6 +18,31 @@
 #include <type_traits>
 #include "BSPointerHandle.h"
 #include <stdarg.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/Counts.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapEntry.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
+#include "shared/OwnedObject.h"
+#include "shared/PointerEntry.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefCounted.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
+#include "shared/Visitor.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -34,13 +59,6 @@ bool TESAudio_lambda_3917b636_operator_call(unsigned int* apValue, void** appObj
 
 // @f4 0x140c8be40
 namespace ns_TESAudio_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2470,12 +2488,6 @@ void HandleWeatherFadeInIniChange(const float* settings)
 
 // @f4 0x140c8f440
 namespace ns_ApplyWeatherAtten {
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-};
-
 class CategoryBase
 {
 public:
@@ -3506,11 +3518,6 @@ struct Cls {
     uint8_t* unk00;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int TESAudio_lambda_34daa4db_operator_call(Cls* self, void* a)
 {
     void* result = nullptr;
@@ -3726,11 +3733,6 @@ struct Cls {
     uint32_t unk00;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(Cls* self)
 {
     uint32_t val = self->unk00;
@@ -3770,10 +3772,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3783,19 +3781,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -3992,7 +3977,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 class Setting;
 namespace TESAudio
@@ -4352,10 +4336,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -4365,19 +4345,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -4526,7 +4493,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -4552,7 +4518,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -4619,11 +4584,6 @@ class BGSScene
 {
 public:
     float CalcClosestActorDistSq() const;
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
 };
 
 template <class Key, class Value>
@@ -5561,12 +5521,6 @@ bool TESAudio_lambda_9f9cf601_operator_call(const RequestPriority& priority, Res
 
 // @f4 0x140c92c90
 namespace ns_TESAudio_lambda_a0d07c4f_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -5624,11 +5578,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -5650,13 +5599,6 @@ bool TESAudio_lambda_9ded3bbf_operator_call(void* context, Entry** item)
 
 // @f4 0x140c92de0
 namespace ns_TESAudio_lambda_9ded3bbf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5683,12 +5625,6 @@ public:
 	virtual ~TESForm();
 
 	char formData[24];
-};
-
-// The interface a sound output model offers to the audio system.  src: PC_PDB_2019 0x140c92ec0
-class BSISoundOutputModel {
-public:
-	virtual ~BSISoundOutputModel();
 };
 
 // A sound output model form: TESForm at 0, BSISoundOutputModel at 32.  src: PC_PDB_2019 0x140c92ec0
@@ -6931,10 +6867,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int NotInRegionFinder_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -6982,10 +6914,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -6995,19 +6923,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -7163,7 +7078,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-
 // src: reasoned names (only the field at +0x4c is used here)
 class BGSSoundCategory
 {
@@ -7218,27 +7132,10 @@ void BSTBinaryHeap_ForEachImpl(void)
 
 // @f4 0x140c94230
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f1e205ac {
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
 
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -7777,8 +7674,6 @@ void RefHandleScatterTable::BSTScatterTableBase_ForEachImpl_lambda_5856d309(cons
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2eb0e3dc {
 // Pauses or unpauses every sound category kept in a hash table.
 
-class BSISoundCategory;
-
 // src: PC_PDB_2019 0x141aee0e0
 class BSSoundCategoryHandle {
 public:
@@ -7799,11 +7694,6 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-};
-
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
 };
 
 // src: RTTI
@@ -8245,21 +8135,6 @@ void BSTScatterTableBase_KillTable_BGSSoundCategory_BSTSetKeyValuePolicy(EntryTa
 
 // @f4 0x140c94b70
 namespace ns_BSTScatterTableBase_KillTable_SnapTransitionData {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8343,21 +8218,6 @@ void BSTScatterTableBase_KillTable_BGSScene_float_BSTScatterTableScrapAllocator(
 
 // @f4 0x140c94cd0
 namespace ns_BSTScatterTableBase_KillTable_DuckingMgmt {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -9078,19 +8938,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
 
 // @f4 0x140c957a0
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundCategory_TESAudio_SnapTransitionData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SnapTransitionData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -9247,19 +9094,6 @@ bool BSTScatterTableKernel_SetAt_BGSScene_float_BSTScatterTableScrapAllocator_No
 
 // @f4 0x140c95a80
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Setting_TESAudio_TESAudio {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -9628,14 +9462,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSSoundHandle_BSTScatterTableKernel(Obje
 
 // @f4 0x140c96120
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSoundCategory_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9654,14 +9480,6 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_BSTSetKeyValuePolicy_BSTScat
 
 // @f4 0x140c961b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_TESAudio_SnapTransitionData_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SnapTransitionData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_TESAudio_SnapTransitionData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9680,14 +9498,6 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_TESAudio_SnapTransitionData_
 
 // @f4 0x140c96240
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScene_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSScene_float_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSScene_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9706,14 +9516,6 @@ void BSTScatterTableBase_SetAtImpl_BGSScene_float_BSTScatterTableScrapAllocator_
 
 // @f4 0x140c962d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_Setting_TESAudio_TESAudio {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_DuckingMgmt(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Setting_TESAudio_TESAudio(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -9948,12 +9750,6 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x140c967d0
 namespace ns_BSTArray_ctor_TESAudio {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -10791,11 +10587,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -11004,11 +10795,6 @@ namespace ns_BSTScatterTableBase_dtor_CategoryDuckingType {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -11672,11 +11458,6 @@ void TESAudio_DuckingMgmt_InstancedIni_dtor(char* arg0)
 
 // @f4 0x140c98de0
 namespace ns_NotInRegionFinder_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12298,13 +12079,6 @@ void* ScalarDeletingDestructor(BSTEventSink<MenuModeCounterChangedEvent>* object
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSSoundHandle_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -13425,11 +13199,6 @@ extern "C" bool NonDialogSubCategory_CategoryPaused(Cls* self)
 namespace ns_TESAudio_VoiceCategoryMgmt_SpeechEntry_CheckExpired {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -13905,12 +13674,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_TESAudio_4(Entry* entries, uint
 
 // @f4 0x140c9b220
 namespace ns_BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableScrapAllocator {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -13941,12 +13704,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTabl
 
 // @f4 0x140c9b280
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Setting_TESAudio_TESAudio_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -14052,14 +13809,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESAudio_6(TableEntry* table,
 // @f4 0x140c9b3f0
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSSoundHandle {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -14201,13 +13950,6 @@ bool SceneScatterTableBase::GetAtImpl(BGSScene const* const& aKey, float& aValue
 // @f4 0x140c9b5b0
 namespace ns_BSTScatterTableBase_GetAtImpl_DuckingMgmt {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -14735,13 +14477,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_BSTSetKeyValuePoli
 // @f4 0x140c9bba0
 namespace ns_BSTScatterTableKernel_GetNewEntry_SnapTransitionData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -16322,13 +16057,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -16482,13 +16210,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community

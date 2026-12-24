@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/NavmeshSearchEdgeLengthFilter.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -157,7 +159,6 @@ public:
     float ComputeCenter(const NiPoint3& arPoint, NiPoint3& arOutCenter) const;   // src: PC_PDB_2019
 };
 
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount policy)
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -282,7 +283,6 @@ public:
         iKey(0), pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 };
 
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
     struct Page;
@@ -399,14 +399,12 @@ template<class T, class E> struct CopyConstructNodeHelper {
     AStarNode<T,E>* Create() const { return rHeap.AllocateNode(rNodeData); }
 };
 
-
 // src: PC_PDB_2019 (AStarSearchBase: BSIntrusiveRefCounted subobject at +8 of AStarSearch)
 class AStarSearchBase : public BSIntrusiveRefCounted {};
 template<class FirstType, class SecondType> struct BSTTuple {
     FirstType First;
     SecondType Second;
 };
-
 
 // src: PC_PDB_2019 (AStarSearch<NodeData, LinkData, 3>, 360 bytes; pStartAStarNode at +288)
 template <typename T, typename E, int N>
@@ -473,11 +471,9 @@ AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::AddNode(
     return pastarNode;
 }
 
-
 typedef AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3> AStarSearch3;
 static_assert(offsetof(AStarSearch3, pStartAStarNode) == 288, "pStartAStarNode");
 static_assert(sizeof(AStarSearch3) == 360, "AStarSearch size");
-
 
 struct INavmeshSearchFilterSet;
 struct NavmeshSearchTraversalData;
@@ -569,11 +565,6 @@ struct NavmeshSearchTriangleFlagFilter {
 // src: PC_PDB_2019 (NavmeshSearchAvoidNodeFilter, 8 bytes)
 struct NavmeshSearchAvoidNodeFilter {
     NiPointer<BSPathingAvoidNodeArray> spAvoidNodes;
-};
-
-// src: PC_PDB_2019 (NavmeshSearchEdgeLengthFilter, 4 bytes)
-struct NavmeshSearchEdgeLengthFilter {
-    float fMaxEdgeLength;
 };
 
 // src: PC_PDB_2019 (BSNavmeshSearchFilters, 448 bytes)

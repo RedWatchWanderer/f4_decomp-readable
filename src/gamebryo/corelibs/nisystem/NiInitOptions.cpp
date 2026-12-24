@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b3f8c0
 namespace ns_NiInitOptions_ctor {
@@ -102,7 +103,6 @@ __int64 NiInitOptions_GetAllocator(const __int64* value)
 
 // @f4 0x141b3f990
 namespace ns_NiStandardAllocator_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiStandardAllocator_vftable[];
 
 DispatchObject* NiStandardAllocator_ctor(DispatchObject* self)

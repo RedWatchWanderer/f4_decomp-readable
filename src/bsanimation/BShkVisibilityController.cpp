@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/BShkNonTransformController.h"
 
 // @f4 0x14171c1b0
 namespace ns_BShkVisibilityControllerForceRef {
@@ -413,10 +414,6 @@ namespace ns_BSTDerivedCreator_Destroy_BShkVisibilityController {
 
 #ifndef BShkNonTransformController_DESTRUCTOR_DECLARED
 #define BShkNonTransformController_DESTRUCTOR_DECLARED
-class BShkNonTransformController {
-public:
-    virtual ~BShkNonTransformController();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformController* product)

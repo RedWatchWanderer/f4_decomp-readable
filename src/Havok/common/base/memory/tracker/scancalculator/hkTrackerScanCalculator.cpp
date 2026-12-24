@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include <windows.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141ac0e80
 namespace ns_hkTrackerScanCalculator_createSnapshot {
@@ -283,12 +284,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

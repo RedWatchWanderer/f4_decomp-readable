@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14077b420
 namespace ns_PathingNumericIDVisitor_FixupNumericID {
@@ -102,10 +103,6 @@ extern char BSPathingNumericIDVisitor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -134,10 +131,6 @@ extern char BSPathingNumericIDVisitor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* PathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

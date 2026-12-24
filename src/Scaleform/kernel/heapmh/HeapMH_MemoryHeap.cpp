@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <windows.h>
+#include "shared/CriticalSection.h"
 
 // @f4 0x1420390e0
 namespace ns_Scaleform_Lock_Locker_ctor {
@@ -572,16 +573,6 @@ void Scaleform_MemoryHeapMH_GetRootStats(MemoryHeapMH *apHeap, RootStats *apStat
 
 // @f4 0x14203a0b0
 namespace ns_Scaleform_MemoryHeapMH_GetUsedSpace {
-struct CriticalSection
-{
-    void* debugInfo;
-    long lockCount;
-    long recursionCount;
-    void* owningThread;
-    void* lockSemaphore;
-    uintptr_t spinCount;
-};
-
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* lock);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* lock);
 

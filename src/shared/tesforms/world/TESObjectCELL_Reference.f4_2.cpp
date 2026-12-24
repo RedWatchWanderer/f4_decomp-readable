@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "shared/BSTScatterTableBase.h"
 
 // @f4 0x1403e7710
 namespace ns_QueuedCellAttachManager_dtor {
@@ -34,12 +35,6 @@ struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {};
-
-template <class Traits>
-class BSTScatterTableBase {
-protected:
-    ~BSTScatterTableBase();
-};
 
 typedef BSTScatterTableBase<
     BSTScatterTableTraits<
@@ -123,12 +118,6 @@ struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {};
-
-template <class Traits>
-class BSTScatterTableBase {
-protected:
-    ~BSTScatterTableBase();
-};
 
 typedef BSTScatterTableBase<
     BSTScatterTableTraits<

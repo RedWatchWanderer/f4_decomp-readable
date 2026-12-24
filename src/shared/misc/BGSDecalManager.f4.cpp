@@ -28,6 +28,8 @@
 #include <DirectXMath.h>
 #include <new>
 #include "NiPointer_NiTexture.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTMessageQueue.h"
 
 // @f4 0x140180860
 namespace ns_BGSDecalManager_AddDecal {
@@ -426,17 +428,6 @@ public:
 	T* operator->() const { return m_pObject; }
 
 	T* m_pObject;
-};
-
-template <class T>
-class BSTMessageQueue
-{
-public:
-	virtual ~BSTMessageQueue();
-	virtual bool Push(const T& arMessage);
-	virtual bool TryPush(const T& arMessage);
-	virtual bool Pop(T& arMessage);
-	virtual bool TryPop(T& arMessage);
 };
 
 template <class T, unsigned int N>
@@ -1656,13 +1647,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

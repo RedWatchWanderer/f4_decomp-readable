@@ -3,6 +3,11 @@
 #include <windows.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/ByteBuffer.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141e077e0
 namespace ns_cleanupLoadedObjecthknpVehicleDataWheelComponentParams {
@@ -156,12 +161,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkArray_signed_char_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -221,27 +220,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpVehicleData_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -268,12 +246,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -381,12 +353,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {

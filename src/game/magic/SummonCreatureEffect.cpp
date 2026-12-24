@@ -13,6 +13,10 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <atomic>
+#include "shared/Collector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c85120
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -29,13 +33,6 @@ bool SummonCreatureEffect_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x140c85170
 namespace ns_SummonCreatureEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2126,13 +2123,6 @@ bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, v
 
 // @f4 0x140c87540
 namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2153,13 +2143,6 @@ bool SummonCreatureEffect_lambda_754e3c5e_operator_call(void* context, ManagedOb
 
 // @f4 0x140c87590
 namespace ns_SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2205,13 +2188,6 @@ bool SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl(void* apArg)
 
 // @f4 0x140c87660
 namespace ns_SummonCreatureEffect_lambda_71689667_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2232,13 +2208,6 @@ bool SummonCreatureEffect_lambda_71689667_operator_call(void* context, ManagedOb
 
 // @f4 0x140c876b0
 namespace ns_SummonCreatureEffect_lambda_71689667_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2311,11 +2280,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -3132,17 +3096,6 @@ void init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect()
 
 // @f4 0x142bd6230
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

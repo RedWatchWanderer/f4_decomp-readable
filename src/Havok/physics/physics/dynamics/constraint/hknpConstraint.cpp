@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <new>
 #include <windows.h>
+#include "shared/hkpConstraintInfo.h"
 
 // @f4 0x141760e00
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -283,14 +284,6 @@ typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpIm
 struct hkpConstraintAtom;
 class hkpConstraintRuntime;
 
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
-
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -556,14 +549,6 @@ typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpIm
 
 struct hkpConstraintAtom;
 class hkpConstraintRuntime;
-
-struct hkpConstraintInfo
-{
-    int m_maxSizeOfSchema;
-    int m_sizeOfSchemas;
-    int m_numSolverResults;
-    int m_numSolverElemTemps;
-};
 
 class hkpConstraintData : public hkReferencedObject
 {

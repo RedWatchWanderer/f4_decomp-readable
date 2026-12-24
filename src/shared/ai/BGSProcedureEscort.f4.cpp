@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406d0110
 namespace ns_BGSProcedureEscortExecState_ctor {
@@ -60,17 +62,6 @@ public:
     BSTSmartPointer<BSPathingSolution> spSolution;
     void* pOwner;
     bool bPending;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 class BGSProcedureEscortExecState : public BGSTypedItem<BGSProcedureEscortExecState, IProcedureTreeExecState>

@@ -10,6 +10,8 @@
 #include "NiObject.h"
 #include <emmintrin.h>
 #include <new>
+#include "shared/HkReferencedObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141e1d3f0
 namespace ns_hknpBSCharacterRigidBody_setWorld {
@@ -23,17 +25,7 @@ struct Object
     unsigned char ma8; // +0xa8
 };
 
-
 void* hknpBSCharacterRigidBody_removeWorldSubscriptions(Object*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1698,12 +1690,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

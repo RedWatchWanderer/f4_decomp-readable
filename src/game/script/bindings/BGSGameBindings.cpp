@@ -15,6 +15,17 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/BSScriptStackFrame.h"
+#include "shared/Collector.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandlePolicy.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413bfb20
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -31,13 +42,6 @@ bool BGSGameBindings_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x1413bfb70
 namespace ns_BGSGameBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -826,11 +830,6 @@ void st_Game_FadeOutGame(BSScript::IVirtualMachine*, unsigned int, void*, bool a
 
 // @f4 0x1413c03e0
 namespace ns_GameScript_st_Game_FastTravel {
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
 void BSScript_ICachedErrorMessage_dtor(void* self) throw();
@@ -4199,12 +4198,6 @@ void GameScript_BindGameToScript_st_Game_UsingGamepad_Game_UsingGamepad()
 
 // @f4 0x1413c5b80
 namespace ns_BGSGameBindings_lambda_c9b04b66_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4265,13 +4258,6 @@ bool BGSGameBindings_lambda_4621e94e_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413c5d20
 namespace ns_BGSGameBindings_lambda_e164cd1f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4292,13 +4278,6 @@ bool BGSGameBindings_lambda_e164cd1f_operator_call(void* context, ManagedObject*
 
 // @f4 0x1413c5d70
 namespace ns_BGSGameBindings_lambda_e164cd1f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5258,11 +5237,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -5365,10 +5339,6 @@ int PtrArray::Find_Actor_ArrayEqualFunctor_Actor_Actor_BSScrapArrayAllocator_Act
 
 // @f4 0x1413c6c00
 namespace ns_Find_Actor_BSScrapArrayAllocator_Actor {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -8775,23 +8745,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413cb1a0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_int_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -8827,23 +8780,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint3
 
 // @f4 0x1413cb250
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_float_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -8960,23 +8896,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSSoundDescriptorForm(ItemSo
 
 // @f4 0x1413cb3b0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9012,23 +8931,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, uint32_t first, vo
 
 // @f4 0x1413cb460
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_1_BGSGameBindings_2 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9159,23 +9061,6 @@ char BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_bool_1_BGSG
 
 // @f4 0x1413cb5c0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BGSGameBindings {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9211,23 +9096,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, float first, void*
 
 // @f4 0x1413cb670
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_float {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9344,23 +9212,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_Actor_1(Ite
 
 // @f4 0x1413cb7e0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_ActorValueInfo {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9477,23 +9328,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSCameraShot(ItemSource*, It
 
 // @f4 0x1413cb940
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9529,23 +9363,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, uint3
 
 // @f4 0x1413cba20
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_float_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9581,23 +9398,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, float
 
 // @f4 0x1413cbae0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_bool_1_BGSGameBindings_2 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9633,23 +9433,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool s
 
 // @f4 0x1413cbb90
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_bool_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -9685,23 +9468,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, bool first, bool s
 
 // @f4 0x1413cbc80
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool_1 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -10024,26 +9790,6 @@ void* BSScript_TypeTraits_ActorValueInfo_CreateVarFromValue(void* apThis)
 
 // @f4 0x1413cc050
 namespace ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -10154,26 +9900,6 @@ void* BSScript_TypeTraits_BGSCameraShot_ExtractFromVariable(const BSScript::Vari
 
 // @f4 0x1413cc1d0
 namespace ns_BSScript_TypeTraits_BGSListForm_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -10210,26 +9936,6 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x1413cc290
 namespace ns_BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -10297,13 +10003,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* 
 
 // @f4 0x1413cc3f0
 namespace ns_BSScript_TypeTraits_ActorValueInfo_GetFromStackFrame_BGSGameBindings {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -10321,13 +10020,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 
 // @f4 0x1413cc430
 namespace ns_BSScript_TypeTraits_BGSCameraShot_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -10345,13 +10037,6 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 
 // @f4 0x1413cc470
 namespace ns_BSScript_TypeTraits_BGSListForm_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value
@@ -11524,12 +11209,6 @@ int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindin
 
 // @f4 0x1413ccbf0
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float_BSFixedString {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 struct StackFrame;
 struct VMState;
 struct VMHandle;
@@ -14642,17 +14321,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameBindings()
 
 // @f4 0x142bf9600
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

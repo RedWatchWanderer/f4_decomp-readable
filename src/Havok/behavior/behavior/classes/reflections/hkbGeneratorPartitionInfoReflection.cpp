@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x1419cbda0
 namespace ns_finishLoadedObjecthkbGeneratorPartitionInfo {
@@ -43,13 +44,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkbGeneratorPartitionInfo_operator_delete(void* object)

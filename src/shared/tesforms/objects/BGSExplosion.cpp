@@ -6,6 +6,9 @@
 #include <new>
 #include <stddef.h>
 #include "BSSimpleList.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402eca60
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -25,13 +28,6 @@ bool BGSExplosion_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1402ecab0
 namespace ns_BGSExplosion_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -373,12 +369,6 @@ public:
     EnchantmentItem* m_enchantment;     // 08
     uint16_t m_castingType;             // 10
     uint16_t m_amountOfEnchantment;     // 12
-};
-
-class BGSPreloadable
-{
-public:
-    virtual ~BGSPreloadable();
 };
 
 class BGSImageSpaceModifiableForm
@@ -906,13 +896,6 @@ bool BGSExplosion_lambda_73f8acca_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1402ede00
 namespace ns_BGSExplosion_lambda_8b923e74_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -933,13 +916,6 @@ bool BGSExplosion_lambda_8b923e74_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402ede50
 namespace ns_BGSExplosion_lambda_8b923e74_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1041,26 +1017,7 @@ bool PluginFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestina
 
 // @f4 0x1402ee060
 namespace ns_ConcreteFormFactory_BGSExplosion_90_ctor {
-class TESForm;
 class BGSExplosion;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1085,26 +1042,7 @@ ConcreteFormFactory<BGSExplosion, 90>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402ee0d0
 namespace ns_ConcreteFormFactory_BGSExplosion_90_dtor {
-class TESForm;
 class BGSExplosion;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

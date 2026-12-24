@@ -5,6 +5,7 @@
 #include <new>
 #include <memory>
 #include <stdint.h>
+#include "shared/Member8_Object.h"
 
 // @f4 0x141b0cb80
 namespace ns_BSCompanionDirectListener_dtor {
@@ -31,11 +32,6 @@ struct Object;
 struct Local10;
 struct Local8;
 struct Arg1;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

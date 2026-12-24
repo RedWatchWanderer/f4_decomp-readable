@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417f3020
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_insert {
@@ -320,12 +321,6 @@ struct hkResult
     int m_enum;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 struct HandleMap
 {
     unsigned long long hkMapBase_hkDataObject_Handle_int_HandleOps_findKey(hkDataObject_Handle key);
@@ -353,7 +348,6 @@ hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagf
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve {
 class hkMemoryAllocator;
 struct hkResult { hkResult() {} int m_enum; };
-struct hkDataObject_Handle { void* p0; void* p1; };
 namespace { struct HandleOps {}; }
 template <class K, class V, class Ops>
 class hkMapBase {

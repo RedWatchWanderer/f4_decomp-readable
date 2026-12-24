@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402f83c0
 namespace ns_BGSOutfit_ctor {
@@ -83,26 +84,7 @@ extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(EightByteArray*
 
 // @f4 0x1402f8a10
 namespace ns_ConcreteFormFactory_BGSOutfit_128_ctor {
-class TESForm;
 class BGSOutfit;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -127,26 +109,7 @@ ConcreteFormFactory<BGSOutfit, 128>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402f8a80
 namespace ns_ConcreteFormFactory_BGSOutfit_128_dtor {
-class TESForm;
 class BGSOutfit;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

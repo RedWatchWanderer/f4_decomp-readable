@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "shared/MemoryHeap.h"
 
 // @f4 0x14203ebb0
 namespace ns_Scaleform_Thread_ctor_ThreadState {
@@ -155,24 +156,6 @@ namespace Scaleform
 
 // @f4 0x14203ef90
 namespace ns_Scaleform_ThreadList_dtor {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap

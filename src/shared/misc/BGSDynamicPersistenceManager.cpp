@@ -9,6 +9,18 @@
 #include "BSScrapArray.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "shared/ArenaPage.h"
+#include "shared/BlockPool.h"
+#include "shared/DispatchView.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/ObjectArena.h"
+#include "shared/PoolBlock.h"
+#include "shared/PoolState.h"
+#include "shared/QueuedPromoteReferencesTask.h"
 
 // @f4 0x14018b5e0
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -28,13 +40,6 @@ bool BGSDynamicPersistenceManager_lambda_3917b636_operator_call(const uint32_t& 
 
 // @f4 0x14018b630
 namespace ns_BGSDynamicPersistenceManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -802,13 +807,6 @@ bool BGSDynamicPersistenceManager_lambda_f8b0ce1b_operator_call(const uint32_t& 
 
 // @f4 0x14018cfb0
 namespace ns_BGSDynamicPersistenceManager_lambda_030f33e1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -829,13 +827,6 @@ bool BGSDynamicPersistenceManager_lambda_030f33e1_operator_call(void* context, M
 
 // @f4 0x14018d000
 namespace ns_BGSDynamicPersistenceManager_lambda_030f33e1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -882,18 +873,6 @@ bool BGSDynamicPersistenceManager_lambda_b2c00633_helper_func_cdecl(void* const&
 
 // @f4 0x14018d150
 namespace ns_BGSDynamicPersistenceManager_lambda_94d1aa38_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -922,12 +901,6 @@ int BGSDynamicPersistenceManager_lambda_74b23085_operator_call(void* apArg1)
 
 // @f4 0x14018d1d0
 namespace ns_BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1858,20 +1831,6 @@ void UnloadedRefDataArray::BSTArray_UnloadedRefData_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14018dfe0
 namespace ns_BSTArray_dtor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
-// A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
-class QueuedPromoteReferencesTask
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -1941,20 +1900,6 @@ template BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>
 
 // @f4 0x14018e050
 namespace ns_BSTArray_dtor_NiPointer {
-// A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
-class QueuedPromoteReferencesTask
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -2084,25 +2029,6 @@ void BTree::BSTBTreePolicy_dtor_uint_BSTScrapSet()
 
 // @f4 0x14018e1e0
 namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -2154,16 +2080,6 @@ namespace ns_NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor {
 // NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor: deleting destructor of a holder that keeps one reference to a counted object.
 // Drops the reference, deleting the object with the last one, then returns the holder to its
 // pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -2644,20 +2560,6 @@ void UnloadedRefDataArray::Clear(bool freeMemory)
 
 // @f4 0x14018ea50
 namespace ns_BSTArray_Clear_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
-// A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
-class QueuedPromoteReferencesTask
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -2719,20 +2621,6 @@ template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAlloc
 
 // @f4 0x14018ead0
 namespace ns_BSTArray_Clear_NiPointer {
-// A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
-class QueuedPromoteReferencesTask
-{
-public:
-    virtual ~QueuedPromoteReferencesTask();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -2783,25 +2671,6 @@ template void BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSTArrayHeapAlloc
 
 // @f4 0x14018eb50
 namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Clear {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 
 inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
@@ -3053,7 +2922,6 @@ void PointerArray::BSTArray_DestructItems_NiPointer(uint32_t a_start, uint32_t a
 
 // @f4 0x14018ef30
 namespace ns_BSTArray_InitialReserve_QueuedPromoteReferencesTask {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -3277,24 +3145,6 @@ void PagedQueue::BSTObjectArena_RemoveHeadPage_UnloadedRefData(bool releasePage)
 
 // @f4 0x14018f300
 namespace ns_BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_UnloadedRefData_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)

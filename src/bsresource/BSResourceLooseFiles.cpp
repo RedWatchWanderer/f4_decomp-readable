@@ -12,6 +12,8 @@
 #include <Windows.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "shared/BSSystemFile.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x141b83b20
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -2235,11 +2237,6 @@ struct Localm18
 	char pad00[0x10];
 };
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x18];
@@ -4213,14 +4210,6 @@ namespace ns_BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead {
 // src: PC_PDB_2019 0x141b87930 (LooseFileAsyncBase::StartPacketAlignedBufferedRead in BSResource/BSResourceLooseFiles.cpp)
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
-
-// src: PC_PDB_2019 (BSSystemFile)
-class BSSystemFile
-{
-public:
-    unsigned int uiFlags;   // 0x00
-    void* hFile;            // 0x08
-};
 
 namespace BSResource
 {

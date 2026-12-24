@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
 
 // @f4 0x14007d200
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -77,13 +80,6 @@ bool SpellItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x14007d2c0
 namespace ns_SpellItem_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1785,13 +1781,6 @@ bool SpellItem_lambda_6df4946c_helper_func_cdecl(void** handle)
 
 // @f4 0x14007e0f0
 namespace ns_SpellItem_lambda_f4465f32_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1812,13 +1801,6 @@ bool SpellItem_lambda_f4465f32_operator_call(void* context, ManagedObject* const
 
 // @f4 0x14007e140
 namespace ns_SpellItem_lambda_f4465f32_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1839,13 +1821,6 @@ bool SpellItem_lambda_f4465f32_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14007e1c0
 namespace ns_SpellItem_lambda_5a5863c5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1866,13 +1841,6 @@ bool SpellItem_lambda_5a5863c5_operator_call(void* context, ManagedObject* const
 
 // @f4 0x14007e210
 namespace ns_SpellItem_lambda_5a5863c5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1895,20 +1863,6 @@ bool SpellItem_lambda_5a5863c5_helper_func_cdecl(ManagedObject* const& object)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42(PointerList* list, MatchContext* context) {

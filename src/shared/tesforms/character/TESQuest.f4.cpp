@@ -26,6 +26,13 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/QUEST_DATA.h"
 
 // @f4 0x1405d4b60
 namespace ns_TESQuest_Load {
@@ -959,10 +966,6 @@ struct WriteLock {
   }
 };
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *ptr;
   BSTArrayIterator(T *p) : ptr(p) {}
@@ -1336,10 +1339,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiValue2);
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1666,7 +1665,6 @@ public:
 	BGSLocation* GetAliasedLoc(unsigned int auiAliasID) const;
 	void StoreRefHandleInAlias(unsigned int auiAliasID, RefHandle ahHandle);
 
-
 	uint64_t unk020;
 	uint64_t unk028;
 	uint64_t unk030;
@@ -1947,11 +1945,6 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 
 // @f4 0x1405daa60
 namespace ns_TESQuest_ClearAliases {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T* current;
     explicit BSTArrayIterator(T* p) : current(p) {}
@@ -2187,11 +2180,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// ---- BSTHashMap (the scatter table family; KillTable from the verified Clear of BGSScene::KillSDM 0x14058a7e0) ----
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2351,12 +2339,6 @@ public:
             size = 0;
         }
     }
-};
-
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>
@@ -5895,15 +5877,6 @@ public:
     BSStringPoolEntry* pData;
 };
 
-// src: PDB 1.10.155 (struct QUEST_DATA: the members)
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
-};
-
 // src: PDB 1.10.155 (class TESCondition: the member)
 class TESCondition
 {
@@ -9090,15 +9063,6 @@ namespace ns_ConcreteObjectFormFactory_TESQuest_80_46_5_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class TESQuest;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -9246,10 +9210,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -9259,19 +9219,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -9420,7 +9367,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -9446,7 +9392,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -9762,15 +9707,6 @@ namespace ns_atexit_sQuestFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESQuest;  // src: RTTI
 

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402f8e10
 namespace ns_BGSPackIn_ctor {
@@ -82,13 +84,6 @@ bool BGSPackIn_lambda_bae68704_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1402f9150
 namespace ns_BGSPackIn_lambda_95130e03_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -109,13 +104,6 @@ bool BGSPackIn_lambda_95130e03_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1402f91a0
 namespace ns_BGSPackIn_lambda_95130e03_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -161,26 +149,7 @@ bool BGSPackIn_lambda_f831c2dc_helper_func_cdecl(void** handle)
 
 // @f4 0x1402f92b0
 namespace ns_ConcreteFormFactory_BGSPackIn_139_ctor {
-class TESForm;
 class BGSPackIn;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -205,26 +174,7 @@ ConcreteFormFactory<BGSPackIn, 139>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402f9320
 namespace ns_ConcreteFormFactory_BGSPackIn_139_dtor {
-class TESForm;
 class BGSPackIn;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140f9d3a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -433,10 +437,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -446,19 +446,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -642,10 +629,6 @@ struct BSTSetTraits
     typedef Key value_type;
     typedef BSTSetEntry<Key> entry_type;
     typedef HashPolicy<Key> hash_policy;
-};
-
-struct BSTSetKeyValuePolicy
-{
 };
 
 // The scatter table sits at +8: MSVC gives the second empty base a byte, padded to the table's alignment.

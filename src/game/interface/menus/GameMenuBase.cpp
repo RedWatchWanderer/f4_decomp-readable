@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/AllocatorStub.h"
 
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
@@ -632,23 +633,6 @@ template void InstantiateVtable<GameMenuBase>();
 // @f4 0x140b32ee0
 namespace ns_GameMenuBase_scalar_deleting_dtor {
 extern "C" void GameMenuBase_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

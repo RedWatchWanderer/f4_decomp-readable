@@ -12,6 +12,10 @@
 #include "BSTArray.h"
 #include "havok_base.h"
 #include <new>
+#include "shared/Alloc.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141dbcb40
 namespace ns_bhkCollisionQuery_InitSDM {
@@ -1086,11 +1090,6 @@ class hkMemoryAllocator {};
 
 struct hknpCollisionFilter {
     void* vtable;
-};
-
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct ReadAccessScope {
@@ -2511,14 +2510,6 @@ void hkArray_hknpShape_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array)
 
 // @f4 0x141dc05d0
 namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -2996,15 +2987,6 @@ struct Object2
     int m48; // +0x48
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -3074,15 +3056,6 @@ struct Object
     int m44;
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
-
 static inline void HkRemoveReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -3127,12 +3100,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

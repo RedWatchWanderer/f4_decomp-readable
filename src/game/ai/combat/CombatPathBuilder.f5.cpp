@@ -12,6 +12,7 @@
 #include <float.h>
 #include <stdlib.h>
 #include <new>
+#include "shared/IPathBuilder.h"
 
 // @f4 0x1411e3cf0
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
@@ -142,11 +143,6 @@ public:
 class CombatUtilities {
 public:
     static float CalculatePathingDistanceSquared(const NiPoint3& arFrom, const NiPoint3& arTo, float afFromHeight, float afToHeight);
-};
-
-class IPathBuilder {
-public:
-    virtual ~IPathBuilder();
 };
 
 class CombatPathBuilder : public IPathBuilder {
@@ -287,11 +283,6 @@ public:
 
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern BSPathingCellManager *BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
-
-class IPathBuilder {
-public:
-  virtual ~IPathBuilder();
-};
 
 class CombatPathBuilder : public IPathBuilder {
 public:

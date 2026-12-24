@@ -15,6 +15,10 @@
 #include "BSSpinLock.h"
 #include <stdarg.h>
 #include <stdio.h>
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140044900
 namespace ns_InitActionI_SaveGame {
@@ -908,13 +912,6 @@ bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* c
 
 // @f4 0x140045430
 namespace ns_ExtraInitActions_lambda_d1e6bd98_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -935,13 +932,6 @@ bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject
 
 // @f4 0x140045480
 namespace ns_ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1349,13 +1339,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_InitActionI_16_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_InitActionI();
 FactoryCreator* BSTFactoryManager_GetFactory_InitActionI(FactoryManager* manager, const BSFixedString& name);
 
@@ -1534,26 +1517,9 @@ namespace ns_BSTSingletonImplicit_QInstance_InitActionI {
 // src: PC_PDB_2019 0x140046020
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class InitActionI;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_InitActionI;

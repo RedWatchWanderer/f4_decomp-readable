@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/TESPackageData.h"
 
 // @f4 0x14071c510
 namespace ns_TESPackage_IsTargetAtSecondLocation {
@@ -537,13 +538,6 @@ struct PACKAGE_DATA
     char cPreferredSpeed;               // 06
     uint16_t iInterruptFlags;           // 08
     uint16_t iPackageSpecificFlags;     // 0a
-};
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: RTTI (TESCustomPackageData: TESPackageData at 0)

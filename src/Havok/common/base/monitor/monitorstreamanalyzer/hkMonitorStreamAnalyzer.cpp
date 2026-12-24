@@ -10,6 +10,13 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <emmintrin.h>
+#include "shared/AllocatorVtable.h"
+#include "shared/ByteBuffer.h"
+#include "shared/HashSlot.h"
+#include "shared/StackAlloc.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a9e400
 namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
@@ -2598,14 +2605,6 @@ namespace ns_hkAllocateStack_hkMonitorStreamAnalyzer_Node {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkMonitorStreamAnalyzer_Node(int n, const char*) {
@@ -2714,23 +2713,12 @@ begin:
 namespace ns_hkStringMap_ctor_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x141aa61b0
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
 
 struct hkMonitorStreamAnalyzerPrintByTypeInfo
 {
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -3459,12 +3447,6 @@ public:
 
 extern Allocator hkContainerDebugAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void Indenter_dtor_hkMonitorStreamAnalyzer(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -3648,13 +3630,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkMonitorStreamFrameInfo_operator_delete(void* object)
@@ -4038,12 +4013,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_double_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -4072,12 +4041,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -4104,12 +4067,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkMonitorStreamAnalyzerPrintByTypeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -4977,11 +4934,6 @@ void hkArrayBase_hkMonitorStream_TimerCommand_pushBack(TwoQwordEntryArray* array
 
 // @f4 0x141aa7a00
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

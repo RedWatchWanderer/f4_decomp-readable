@@ -2,15 +2,10 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x141b264a0
 namespace ns_Rumble_Update {
-class BSTArrayIteratorBase
-{
-public:
-	~BSTArrayIteratorBase() {}
-};
-
 template <class TElement, class TArrayAllocator = BSTArrayHeapAllocator>
 class BSTArrayIterator : public BSTArrayIteratorBase
 {

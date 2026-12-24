@@ -4,6 +4,7 @@
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
 #include "havok_base.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140062bb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -42,7 +43,6 @@ struct DisabledTable {
   void *allocator;
   DisabledEntry *entries;
 };
-struct NoOpPreviousValueFunctor {};
 static inline unsigned Hash(TESObjectREFR *ref) {
   unsigned crc;
   BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<unsigned __int64>(ref), 0);

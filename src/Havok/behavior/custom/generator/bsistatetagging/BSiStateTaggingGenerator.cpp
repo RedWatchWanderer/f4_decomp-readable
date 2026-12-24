@@ -8,6 +8,10 @@
 #include <cstring>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/DispatchObject.h"
+#include "shared/HashSlot.h"
+#include "shared/hkObj.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x14171c540
 namespace ns_BSiStateTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -419,7 +423,6 @@ Object* BSiStateTaggingStateListener_ctor_int(Object* apThis, unsigned int auiAr
 
 // @f4 0x14171c940
 namespace ns_BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char BSiStateTaggingStateListener_vftable[];
 
 DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -1586,12 +1589,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbGenerator_dtor(self);
     if (flags & 1) {
@@ -1619,12 +1616,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1725,12 +1716,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -1793,11 +1778,6 @@ void IiStateTaggingListenerSingleton_OnStateListenerExit(void* object, void* dat
 
 // @f4 0x14171d330
 namespace ns_hkArrayBase_hkbNodeChildInfo_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1884,7 +1864,6 @@ hkbGeneratorSyncInfo& hkbGenerator::accessSyncInfo()
 // @f4 0x14171d470
 namespace ns_hkbNode_activate {
 struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
 class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
@@ -1995,7 +1974,6 @@ void hkbNode_discardNodeInfo(Object* apArg1)
 // @f4 0x14171d530
 namespace ns_hkbNode_getActiveEvents {
 struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
 class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
@@ -2020,7 +1998,6 @@ void hkbNode::getChildren(int flags, ChildrenInfo& childrenInfo)
 // @f4 0x14171d540
 namespace ns_hkbNode_getActiveVariablesSpecial {
 struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
 class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
@@ -2062,7 +2039,6 @@ void hkbNode::getInternalStateUser(hkbBehaviorGraph const& rootBehavior, hkRefer
 // @f4 0x14171d560
 namespace ns_hkbNode_getInternalState {
 struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
 class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;
@@ -2087,7 +2063,6 @@ void hkbNode::getInternalState(hkReferencedObject& internalState) const
 // @f4 0x14171d570
 namespace ns_hkbNode_getInternalStateUser {
 struct hkbContext;
-struct hkbEvent { void* m_payload; int m_id; void* m_sender; };
 class hkReferencedObject;
 struct hkContainerHeapAllocator;
 template <class K, class V, class A> class hkPointerMap;

@@ -4,6 +4,12 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/EffectSetting.h"
+#include "shared/HeldObject.h"
+#include "shared/RefOwner.h"
+#include "shared/RefPtr.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14107c750
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
@@ -16,55 +22,6 @@ extern char CombatMagicCasterArmor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor(RefOwner* owner)
@@ -98,55 +55,6 @@ extern char CombatMagicCasterBoundItem_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem(RefOwner* owner)
 {
@@ -178,55 +86,6 @@ extern char CombatMagicCasterChameleon_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon(RefOwner* owner)
@@ -260,55 +119,6 @@ extern char CombatMagicCasterCloak_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak(RefOwner* owner)
 {
@@ -340,55 +150,6 @@ extern char CombatMagicCasterDisarm_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm(RefOwner* owner)
@@ -422,55 +183,6 @@ extern char CombatMagicCasterInvisibility_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility(RefOwner* owner)
 {
@@ -502,55 +214,6 @@ extern char CombatMagicCasterLight_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight(RefOwner* owner)
@@ -604,55 +267,6 @@ extern char CombatMagicCasterParalyze_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze(RefOwner* owner)
@@ -728,55 +342,6 @@ extern char CombatMagicCasterScript_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript(RefOwner* owner)
 {
@@ -808,55 +373,6 @@ extern char CombatMagicCasterStagger_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger(RefOwner* owner)
@@ -890,55 +406,6 @@ extern char CombatMagicCasterSummon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon(RefOwner* owner)
 {
@@ -970,55 +437,6 @@ extern char CombatMagicCasterTargetEffect_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(RefOwner* owner)
@@ -1074,55 +492,6 @@ extern char CombatMagicCasterArmor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor(RefOwner* owner)
 {
@@ -1154,55 +523,6 @@ extern char CombatMagicCasterBoundItem_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem(RefOwner* owner)
@@ -1236,55 +556,6 @@ extern char CombatMagicCasterChameleon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon(RefOwner* owner)
 {
@@ -1316,55 +587,6 @@ extern char CombatMagicCasterCloak_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak(RefOwner* owner)
@@ -1398,55 +620,6 @@ extern char CombatMagicCasterDisarm_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm(RefOwner* owner)
 {
@@ -1479,55 +652,6 @@ extern char CombatMagicCasterInvisibility_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility(RefOwner* owner)
 {
@@ -1559,55 +683,6 @@ extern char CombatMagicCasterLight_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight(RefOwner* owner)
@@ -1662,55 +737,6 @@ extern char CombatMagicCasterParalyze_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze(RefOwner* owner)
@@ -1788,55 +814,6 @@ extern char CombatMagicCasterScript_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript(RefOwner* owner)
 {
@@ -1868,55 +845,6 @@ extern char CombatMagicCasterStagger_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger(RefOwner* owner)
@@ -1950,55 +878,6 @@ extern char CombatMagicCasterSummon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon(RefOwner* owner)
 {
@@ -2030,55 +909,6 @@ extern char CombatMagicCasterTargetEffect_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(RefOwner* owner)
@@ -2134,55 +964,6 @@ extern char CombatMagicCasterArmor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor(RefOwner* owner)
 {
@@ -2214,55 +995,6 @@ extern char CombatMagicCasterBoundItem_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem(RefOwner* owner)
@@ -2296,55 +1028,6 @@ extern char CombatMagicCasterChameleon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon(RefOwner* owner)
 {
@@ -2377,55 +1060,6 @@ extern char CombatMagicCasterCloak_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak(RefOwner* owner)
 {
@@ -2457,55 +1091,6 @@ extern char CombatMagicCasterDisarm_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm(RefOwner* owner)
@@ -2619,55 +1204,6 @@ extern char CombatMagicCasterLight_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight(RefOwner* owner)
@@ -2863,55 +1399,6 @@ extern char CombatMagicCasterScript_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript(RefOwner* owner)
 {
@@ -2943,55 +1430,6 @@ extern char CombatMagicCasterStagger_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger(RefOwner* owner)
@@ -3025,55 +1463,6 @@ extern char CombatMagicCasterSummon_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon(RefOwner* owner)
 {
@@ -3105,55 +1494,6 @@ extern char CombatMagicCasterTargetEffect_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
-struct RefOwner {
-    virtual void slot_0();
-    virtual void slot_1();
-    virtual void slot_2();
-    virtual void slot_3();
-    virtual void slot_4();
-    virtual void slot_5();
-    virtual void slot_6();
-    virtual void slot_7();
-    virtual void slot_8();
-    virtual void slot_9();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void* slot_22();
-
-    uint32_t refCount;
-};
-
-struct RefPtr {
-    RefOwner* ptr;
-
-    RefPtr& operator=(RefOwner* newPtr)
-    {
-        ptr = newPtr;
-        if (newPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&newPtr->refCount));
-        return *this;
-    }
-
-    RefOwner* operator->() const { return ptr; }
-};
-
-struct HeldObject {
-    const void* vtable;
-    uint32_t refCount;
-    RefPtr owner;
-    void* value;
-};
 
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(RefOwner* owner)
@@ -3223,10 +1563,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterArmor(void*, CombatObjectBase* product)
@@ -3243,10 +1579,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
@@ -3263,10 +1595,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
@@ -3283,10 +1611,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterCloak(void*, CombatObjectBase* product)
@@ -3303,10 +1627,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
@@ -3323,10 +1643,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
@@ -3343,10 +1659,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterLight(void*, CombatObjectBase* product)
@@ -3363,10 +1675,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
@@ -3383,10 +1691,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
@@ -3403,10 +1707,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
@@ -3423,10 +1723,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterRestore(void*, CombatObjectBase* product)
@@ -3443,10 +1739,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterScript(void*, CombatObjectBase* product)
@@ -3463,10 +1755,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterStagger(void*, CombatObjectBase* product)
@@ -3483,10 +1771,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterSummon(void*, CombatObjectBase* product)
@@ -3503,10 +1787,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
@@ -3523,10 +1803,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemMagic_CombatMagicCasterWard(void*, CombatObjectBase* product)
@@ -3543,10 +1819,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterArmor(void*, CombatObjectBase* product)
@@ -3579,10 +1851,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
@@ -3599,10 +1867,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterCloak(void*, CombatObjectBase* product)
@@ -3619,10 +1883,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
@@ -3639,10 +1899,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
@@ -3659,10 +1915,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterLight(void*, CombatObjectBase* product)
@@ -3679,10 +1931,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
@@ -3699,10 +1947,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
@@ -3719,10 +1963,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
@@ -3739,10 +1979,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterRestore(void*, CombatObjectBase* product)
@@ -3759,10 +1995,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterScript(void*, CombatObjectBase* product)
@@ -3779,10 +2011,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterStagger(void*, CombatObjectBase* product)
@@ -3799,10 +2027,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterSummon(void*, CombatObjectBase* product)
@@ -3819,10 +2043,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
@@ -3839,10 +2059,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterWard(void*, CombatObjectBase* product)
@@ -3859,10 +2075,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterArmor(void*, CombatObjectBase* product)
@@ -3879,10 +2091,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
@@ -3899,10 +2107,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
@@ -3919,10 +2123,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterCloak(void*, CombatObjectBase* product)
@@ -3939,10 +2139,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
@@ -3959,10 +2155,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
@@ -3979,10 +2171,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterLight(void*, CombatObjectBase* product)
@@ -3999,10 +2187,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
@@ -4019,10 +2203,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
@@ -4039,10 +2219,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
@@ -4059,10 +2235,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterRestore(void*, CombatObjectBase* product)
@@ -4079,10 +2251,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterScript(void*, CombatObjectBase* product)
@@ -4099,10 +2267,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterStagger(void*, CombatObjectBase* product)
@@ -4119,10 +2283,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterSummon(void*, CombatObjectBase* product)
@@ -4139,10 +2299,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
@@ -4159,10 +2315,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCast
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemScroll_CombatMagicCasterWard(void*, CombatObjectBase* product)
@@ -4179,10 +2331,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterArmor(void*, CombatObjectBase* product)
@@ -4199,10 +2347,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void*, CombatObjectBase* product)
@@ -4219,10 +2363,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterChameleon(void*, CombatObjectBase* product)
@@ -4239,10 +2379,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterCloak(void*, CombatObjectBase* product)
@@ -4259,10 +2395,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterDisarm(void*, CombatObjectBase* product)
@@ -4279,10 +2411,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void*, CombatObjectBase* product)
@@ -4299,10 +2427,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterLight(void*, CombatObjectBase* product)
@@ -4319,10 +2443,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterOffensive(void*, CombatObjectBase* product)
@@ -4339,10 +2459,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterParalyze(void*, CombatObjectBase* product)
@@ -4359,10 +2475,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterReanimate(void*, CombatObjectBase* product)
@@ -4379,10 +2491,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterRestore(void*, CombatObjectBase* product)
@@ -4399,10 +2507,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterScript(void*, CombatObjectBase* product)
@@ -4419,10 +2523,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterStagger(void*, CombatObjectBase* product)
@@ -4439,10 +2539,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterSummon(void*, CombatObjectBase* product)
@@ -4459,10 +2555,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void*, CombatObjectBase* product)
@@ -4479,10 +2571,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCaste
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemStaff_CombatMagicCasterWard(void*, CombatObjectBase* product)
@@ -4499,10 +2587,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4519,10 +2603,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4539,10 +2619,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4559,10 +2635,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4579,10 +2651,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy 
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4599,10 +2667,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_De
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4619,10 +2683,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4639,10 +2699,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4659,10 +2715,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destro
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4679,10 +2731,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4699,10 +2747,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4719,10 +2763,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy 
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4739,10 +2779,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4759,10 +2795,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy 
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4779,10 +2811,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_De
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -4799,10 +2827,6 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -5766,12 +3790,6 @@ void BSTHashMapBase_GetAt_CombatMagicEffectData(Object* apArg1)
 
 // @f4 0x14107f310
 namespace ns_BSTScatterTableKernel_GetAt_CombatMagicCaster_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -6042,15 +4060,6 @@ struct EffectItemData {
     float magnitude;
     int area;
     int duration;
-};
-
-class EffectSetting {
-public:
-    unsigned char precedingData[0x70];
-    struct EffectSettingData {
-        unsigned char precedingArchetype[0x60];
-        int archetype;
-    } data;
 };
 
 class EffectItem {
@@ -6368,15 +4377,6 @@ struct EffectItemData {
     float magnitude;
     int area;
     int duration;
-};
-
-class EffectSetting {
-public:
-    unsigned char precedingData[0x70];
-    struct EffectSettingData {
-        unsigned char precedingArchetype[0x60];
-        int archetype;
-    } data;
 };
 
 class EffectItem {
@@ -6701,15 +4701,6 @@ struct EffectItemData {
     int duration;
 };
 
-class EffectSetting {
-public:
-    unsigned char precedingData[0x70];
-    struct EffectSettingData {
-        unsigned char precedingArchetype[0x60];
-        int archetype;
-    } data;
-};
-
 class EffectItem {
 public:
     EffectItemData data;
@@ -7010,15 +5001,6 @@ struct EffectItemData {
     float magnitude;
     int area;
     int duration;
-};
-
-class EffectSetting {
-public:
-    unsigned char precedingData[0x70];
-    struct EffectSettingData {
-        unsigned char precedingArchetype[0x60];
-        int archetype;
-    } data;
 };
 
 class EffectItem {

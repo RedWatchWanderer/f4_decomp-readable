@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <winsock2.h>
 #include "Setting.h"
+#include "shared/NonscalarPtrIteratorTag.h"
 
 // @f4 0x1425e5d10
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_reserve {
@@ -414,7 +415,6 @@ void std_Sort_heap_ConfigurationEntry(SortItem** first, SortItem** last, ItemLes
 
 // @f4 0x1425e83c0
 namespace ns_std_vector_Umove_bnet_ConfigurationEntry {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_bnet_ConfigurationEntry(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -515,8 +515,6 @@ void* std_Uninit_move_bnet_ConfigurationEntry(const uint64_t* begin, const uint6
 
 // @f4 0x1425e8630
 namespace ns_std_Uninit_move_ConfigurationEntry_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_bnet_ConfigurationEntry(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -528,8 +526,6 @@ void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 
 // @f4 0x1425e8650
 namespace ns_std_Uninitialized_move_bnet_ConfigurationEntry {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_bnet_ConfigurationEntry(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)

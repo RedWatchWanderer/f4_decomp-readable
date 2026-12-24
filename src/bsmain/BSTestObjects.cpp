@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSSpinLock.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141cdea80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -142,15 +143,6 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arExtents, const NiColorA* 
 // @f4 0x141cdee90
 namespace ns_BSTestObjects_CreateBox_float {
 // src: PC_PDB_2019 0x141cdee90
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPoint3
 {

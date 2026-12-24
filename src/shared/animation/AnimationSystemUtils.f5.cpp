@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140800740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -40,10 +41,6 @@ public:
 };
 extern NiPoint3 NiPoint3_ZERO;        // NiPoint3::ZERO
 extern NiQuaternion NiQuaternion_IDENTITY;    // NiQuaternion::IDENTITY
-
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
 
 struct AnimationGraphData {
     struct WeightedClipData {

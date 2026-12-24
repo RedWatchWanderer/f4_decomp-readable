@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c605d0
 namespace ns_BSPSysHavokUpdateModifier_CopyMembers {
@@ -1180,13 +1181,6 @@ void NiPSysMeshUpdateModifier_dtor(Object* apThis)
 
 // @f4 0x141c60ed0
 namespace ns_NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

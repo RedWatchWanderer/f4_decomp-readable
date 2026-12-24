@@ -11,6 +11,13 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "shared/EntryManager.h"
+#include "shared/EntryNode.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -31,11 +38,6 @@ namespace ns_ShaderReferenceEffect_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1961,12 +1963,6 @@ bool ShaderReferenceEffect_lambda_ac39cb0b_operator_call(unsigned int* apValue, 
 
 // @f4 0x140c82010
 namespace ns_ShaderReferenceEffect_lambda_8a093397_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2032,13 +2028,6 @@ bool ShaderReferenceEffect_lambda_931a34ae_helper_func_cdecl(ManagedItem* item)
 
 // @f4 0x140c82190
 namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2059,13 +2048,6 @@ bool ShaderReferenceEffect_lambda_6a67d0fb_operator_call(void* context, ManagedO
 
 // @f4 0x140c821e0
 namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2086,13 +2068,6 @@ bool ShaderReferenceEffect_lambda_6a67d0fb_helper_func_cdecl(ManagedObject* cons
 
 // @f4 0x140c82280
 namespace ns_ShaderReferenceEffect_lambda_f48876d2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2113,13 +2088,6 @@ bool ShaderReferenceEffect_lambda_f48876d2_operator_call(void* context, ManagedO
 
 // @f4 0x140c822d0
 namespace ns_ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2321,10 +2289,6 @@ void BSTArray_dtor_NiTexture(void* apArg1)
 
 // @f4 0x140c826d0
 namespace ns_BSTTuple_dtor_BSResource {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
 
@@ -3007,13 +2971,6 @@ void* BSTArray_begin_RHandleType(Owner* self, void** dst)
 
 // @f4 0x140c82f50
 namespace ns_BSTArray_end_RHandleType {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_RHandleType(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3254,17 +3211,6 @@ void init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect()
 
 // @f4 0x142bd5f10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

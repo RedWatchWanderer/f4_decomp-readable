@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x1428c6710
 namespace ns_BSNiAlphaPropertyTestRefController_CreateClone {
@@ -224,12 +225,6 @@ void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
 
 // @f4 0x1428c6a30
 namespace ns_BSNiAlphaPropertyTestRefController_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiFloatInterpController_ctor(ConstructedObject* object);
 

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "shared/BSSemaphore.h"
 
 // @f4 0x1428e0200
 namespace ns_BSDirectoryMonitor_ctor {
@@ -261,13 +262,6 @@ public:
         virtual ~NotificationReceiver();
         virtual void OnFileModified(const char* apPath);
     };
-};
-
-// src: PC_PDB_2019 (BSSemaphore, 8 bytes)
-class BSSemaphore
-{
-public:
-    void* hSemaphore;
 };
 
 // src: PC_PDB_2019 (BSThread, 0x50 bytes; only ThreadProc's slot is used here, the rest of the layout is unknown)

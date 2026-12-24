@@ -7,6 +7,9 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/SetForEachConstShimFunctor.h"
 
 // @f4 0x140245490
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -22,12 +25,6 @@ void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 
 // shared end-of-chain marker of the scatter tables
 extern char BSTScatterTableKernel_deadbeef_PowerUtils_GridConnection[];
-
-struct BSTScatterTableDefaultKVStorage {
-};
-
-struct BSTSetKeyValuePolicy {
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -252,13 +249,6 @@ struct BSTDefaultScatterTable;
 namespace PowerUtils {
 struct CollectNodesLambda;
 }
-
-template <class F>
-struct SetForEachConstShimFunctor {
-    SetForEachConstShimFunctor(const F& functor) : pFunctor(&functor) {}
-
-    const F* pFunctor;
-};
 
 template <class K, template <class> class HashPolicy>
 class BSTSet {

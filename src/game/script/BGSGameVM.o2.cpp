@@ -9,26 +9,15 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HashMap.h"
+#include "shared/NodeQueue.h"
+#include "shared/QueueNode.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1413838c0
 namespace ns_BSTObjectArena_RemoveHeadPage_Object {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -106,15 +95,6 @@ void PopFrontPage(ChunkQueue* queue, bool freePages) {
 
 // @f4 0x1413839c0
 namespace ns_BSTScatterTableBase_RemoveImpl_ErrorLogger {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_ErrorLogger(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -182,13 +162,6 @@ uint64_t* SlotAllocator::BSTObjectArena_Reserve_Object()
 
 // @f4 0x141383ab0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -239,15 +212,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTa
 
 // @f4 0x141383c00
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(HashMap* map);
@@ -950,24 +914,6 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e(ScrapAllocator*, size_
 
 // @f4 0x1413844b0
 namespace ns_BSTObjectArena_begin_Object {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

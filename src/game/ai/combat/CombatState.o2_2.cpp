@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x14108dda0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -117,10 +118,6 @@ public:
   char threatData[0x54 - sizeof(NiRefObject)];
   ObjectRefHandle hSource;
   void Release() { DecRefCount(); }
-};
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *current;

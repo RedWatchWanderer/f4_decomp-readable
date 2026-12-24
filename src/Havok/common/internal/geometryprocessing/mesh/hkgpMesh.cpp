@@ -15,6 +15,16 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "shared/AllocatorVtable.h"
+#include "shared/Edge.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ItemList.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/Triangle.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141947120
 namespace ns_hkMath_quadSinCos_hkgpMesh {
@@ -707,59 +717,6 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void __fastcall hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 }
 
-struct Triangle {
-    Triangle* m_next;
-    uint8_t pad08[0x20];
-    uintptr_t m_links[3];
-    uint8_t pad40[0x10];
-    int32_t m_part;
-    uint32_t pad54;
-    int32_t m_mat;
-
-    __forceinline Triangle* GetLinkedTriangle(int32_t idx) const {
-        return reinterpret_cast<Triangle*>(m_links[idx] & ~3ull);
-    }
-    __forceinline int32_t GetIndex(int32_t idx) const {
-        return static_cast<int32_t>(m_links[idx] & 3);
-    }
-    __forceinline int32_t GetMaterial() const {
-        return m_mat;
-    }
-    __forceinline int32_t GetPart() const {
-        return m_part;
-    }
-    __forceinline void SetPart(int32_t p) {
-        m_part = p;
-    }
-};
-
-struct Edge {
-    Triangle* m_triangle;
-    int32_t m_index;
-
-    __forceinline Edge() {}
-    __forceinline Edge(Triangle* t, int32_t i) : m_triangle(t), m_index(i) {}
-
-    __forceinline Edge link() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        int32_t idx = m_triangle->GetIndex(m_index);
-        return Edge(lt, idx);
-    }
-
-    __forceinline bool isMaterialBoundary() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        return lt != 0 && m_triangle->GetMaterial() != lt->GetMaterial();
-    }
-
-    __forceinline Edge next() const {
-        return Edge(m_triangle, (0x09 >> (m_index * 2)) & 3);
-    }
-
-    __forceinline Edge prev() const {
-        return Edge(m_triangle, (0x12 >> (m_index * 2)) & 3);
-    }
-};
-
 struct EdgeArray {
     Edge* m_data;
     int32_t m_size;
@@ -838,59 +795,6 @@ extern "C" {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void __fastcall hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 }
-
-struct Triangle {
-    Triangle* m_next;
-    uint8_t pad08[0x20];
-    uintptr_t m_links[3];
-    uint8_t pad40[0x10];
-    int32_t m_part;
-    uint32_t pad54;
-    int32_t m_mat;
-
-    __forceinline Triangle* GetLinkedTriangle(int32_t idx) const {
-        return reinterpret_cast<Triangle*>(m_links[idx] & ~3ull);
-    }
-    __forceinline int32_t GetIndex(int32_t idx) const {
-        return static_cast<int32_t>(m_links[idx] & 3);
-    }
-    __forceinline int32_t GetMaterial() const {
-        return m_mat;
-    }
-    __forceinline int32_t GetPart() const {
-        return m_part;
-    }
-    __forceinline void SetPart(int32_t p) {
-        m_part = p;
-    }
-};
-
-struct Edge {
-    Triangle* m_triangle;
-    int32_t m_index;
-
-    __forceinline Edge() {}
-    __forceinline Edge(Triangle* t, int32_t i) : m_triangle(t), m_index(i) {}
-
-    __forceinline Edge link() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        int32_t idx = m_triangle->GetIndex(m_index);
-        return Edge(lt, idx);
-    }
-
-    __forceinline bool isMaterialBoundary() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        return lt != 0 && m_triangle->GetMaterial() != lt->GetMaterial();
-    }
-
-    __forceinline Edge next() const {
-        return Edge(m_triangle, (0x09 >> (m_index * 2)) & 3);
-    }
-
-    __forceinline Edge prev() const {
-        return Edge(m_triangle, (0x12 >> (m_index * 2)) & 3);
-    }
-};
 
 struct EdgeArray {
     Edge* m_data;
@@ -4934,12 +4838,6 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
-};
-
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_destruct_hkgpMesh(ItemList* lists, uint32_t count)
@@ -5040,59 +4938,6 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void __fastcall hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 }
 
-struct Triangle {
-    Triangle* m_next;
-    uint8_t pad08[0x20];
-    uintptr_t m_links[3];
-    uint8_t pad40[0x10];
-    int32_t m_part;
-    uint32_t pad54;
-    int32_t m_mat;
-
-    __forceinline Triangle* GetLinkedTriangle(int32_t idx) const {
-        return reinterpret_cast<Triangle*>(m_links[idx] & ~3ull);
-    }
-    __forceinline int32_t GetIndex(int32_t idx) const {
-        return static_cast<int32_t>(m_links[idx] & 3);
-    }
-    __forceinline int32_t GetMaterial() const {
-        return m_mat;
-    }
-    __forceinline int32_t GetPart() const {
-        return m_part;
-    }
-    __forceinline void SetPart(int32_t p) {
-        m_part = p;
-    }
-};
-
-struct Edge {
-    Triangle* m_triangle;
-    int32_t m_index;
-
-    __forceinline Edge() {}
-    __forceinline Edge(Triangle* t, int32_t i) : m_triangle(t), m_index(i) {}
-
-    __forceinline Edge link() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        int32_t idx = m_triangle->GetIndex(m_index);
-        return Edge(lt, idx);
-    }
-
-    __forceinline bool isMaterialBoundary() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        return lt != 0 && m_triangle->GetMaterial() != lt->GetMaterial();
-    }
-
-    __forceinline Edge next() const {
-        return Edge(m_triangle, (0x09 >> (m_index * 2)) & 3);
-    }
-
-    __forceinline Edge prev() const {
-        return Edge(m_triangle, (0x12 >> (m_index * 2)) & 3);
-    }
-};
-
 struct EdgeArray {
     Edge* m_data;
     int32_t m_size;
@@ -5172,59 +5017,6 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void __fastcall hkArrayUtil_reserveMore(void* alloc, void* arr, int32_t elemSize);
 }
 
-struct Triangle {
-    Triangle* m_next;
-    uint8_t pad08[0x20];
-    uintptr_t m_links[3];
-    uint8_t pad40[0x10];
-    int32_t m_part;
-    uint32_t pad54;
-    int32_t m_mat;
-
-    __forceinline Triangle* GetLinkedTriangle(int32_t idx) const {
-        return reinterpret_cast<Triangle*>(m_links[idx] & ~3ull);
-    }
-    __forceinline int32_t GetIndex(int32_t idx) const {
-        return static_cast<int32_t>(m_links[idx] & 3);
-    }
-    __forceinline int32_t GetMaterial() const {
-        return m_mat;
-    }
-    __forceinline int32_t GetPart() const {
-        return m_part;
-    }
-    __forceinline void SetPart(int32_t p) {
-        m_part = p;
-    }
-};
-
-struct Edge {
-    Triangle* m_triangle;
-    int32_t m_index;
-
-    __forceinline Edge() {}
-    __forceinline Edge(Triangle* t, int32_t i) : m_triangle(t), m_index(i) {}
-
-    __forceinline Edge link() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        int32_t idx = m_triangle->GetIndex(m_index);
-        return Edge(lt, idx);
-    }
-
-    __forceinline bool isMaterialBoundary() const {
-        Triangle* lt = m_triangle->GetLinkedTriangle(m_index);
-        return lt != 0 && m_triangle->GetMaterial() != lt->GetMaterial();
-    }
-
-    __forceinline Edge next() const {
-        return Edge(m_triangle, (0x09 >> (m_index * 2)) & 3);
-    }
-
-    __forceinline Edge prev() const {
-        return Edge(m_triangle, (0x12 >> (m_index * 2)) & 3);
-    }
-};
-
 struct EdgeArray {
     Edge* m_data;
     int32_t m_size;
@@ -5295,14 +5087,6 @@ namespace ns_hkAllocateStack_hkgpMeshBase_Triangle {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -8573,13 +8357,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -8677,13 +8454,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {
@@ -9644,13 +9414,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -9695,13 +9458,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {
@@ -9837,13 +9593,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -9891,13 +9640,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_8_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
@@ -11220,27 +10962,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkgpAbstractMesh_operator_delete_hkgpTriangulatorType(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -11258,27 +10979,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkgpAbstractMesh_operator_delete_hkgpMeshBase(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -11295,27 +10995,6 @@ namespace ns_hkgpTriangulatorType_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkgpTriangulatorType_operator_delete(GameObject* object, uint64_t index)
 {
@@ -11336,13 +11015,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkgpMeshInternals_ConcaveEdgeJob_operator_delete(void* object)
@@ -11546,27 +11218,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkgpMesh_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -11583,27 +11234,6 @@ namespace ns_hkgpTriangulatorBase_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkgpTriangulatorBase_operator_delete(GameObject* object, uint64_t index)
 {
@@ -12749,12 +12379,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkgpMesh_dtor(self);
     if (flags & 1) {
@@ -12782,12 +12406,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -16985,12 +16603,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
-};
-
 struct ListArray {
     ItemList* data;
     uint32_t size;
@@ -17648,13 +17260,6 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
-
 struct ListArray {
     ItemList* data;   // 0x00
     uint32_t size;              // 0x08
@@ -17699,13 +17304,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {
@@ -17802,13 +17400,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void Free(void* block, uint32_t size);
-};
-
-// A small growable list; the top bit of capacity marks storage that must not be freed.
-struct ItemList {
-    void* data;             // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
 };
 
 struct ListArray {

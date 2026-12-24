@@ -11,6 +11,8 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140017bb0
 namespace ns_BGSProcedureRangeExecState_ctor {
@@ -136,15 +138,6 @@ extern float AITimer_fTimer;
 extern const uint32_t uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern const float fRangingCompanionFailsAtDistanceRatio_uValue_str;
 
-// The state of one running procedure of an actor's package.  src: PC_PDB_2019 (class name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-// Names the concrete type of an item.  src: PC_PDB_2019 (class name)
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
 // Receives events of one type.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSink {

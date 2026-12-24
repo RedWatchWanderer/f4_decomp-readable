@@ -7,6 +7,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <cstdint>
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140d098b0
 namespace ns_BGSSaveGameBuffer_ctor {
@@ -117,12 +118,6 @@ public:
 	uint8_t* pData;
 };
 
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
-};
-
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 struct BGSNumericIDIndex {
@@ -183,12 +178,6 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm {
 class BGSSaveLoadBuffer {
 public:
 	uint8_t* pData;
-};
-
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -260,12 +249,6 @@ public:
 	uint8_t* pData;
 };
 
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
-};
-
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 class BGSSaveGameBuffer {
@@ -331,12 +314,6 @@ public:
 	uint8_t* pData;
 };
 
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
-};
-
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 class BGSSaveGameBuffer {
@@ -387,12 +364,6 @@ namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue {
 class BGSSaveLoadBuffer {
 public:
 	uint8_t* pData;
-};
-
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
@@ -456,12 +427,6 @@ namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2 {
 class BGSSaveLoadBuffer {
 public:
 	uint8_t* pData;
-};
-
-class BGSSaveLoadManager {
-public:
-	uint8_t _pad[0x3c];
-	bool bSkipWrites;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;

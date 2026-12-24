@@ -11,21 +11,23 @@
 #include <intrin.h>
 #include <atomic>
 #include "NiPoint3.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/EventSinkObject.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/HUDRolloverIsCrime.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OptionalEventValue.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140a23970
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -45,13 +47,6 @@ bool HUDCrosshair_lambda_3917b636_operator_call(const RegistryKey* key, Registry
 
 // @f4 0x140a239c0
 namespace ns_HUDCrosshair_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -236,17 +231,6 @@ void* nsFlashCrosshair_QCSDot()
 namespace ns_HUDCrosshair_lambda_bc6ba475_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -267,17 +251,6 @@ bool HUDCrosshair_lambda_bc6ba475_operator_call(const RegistryKey* key, Registry
 namespace ns_HUDCrosshair_lambda_28bd3819_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -296,13 +269,6 @@ bool HUDCrosshair_lambda_28bd3819_operator_call(const RegistryKey* key, Registry
 
 // @f4 0x140a24690
 namespace ns_HUDCrosshair_lambda_9e333730_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -323,13 +289,6 @@ bool HUDCrosshair_lambda_9e333730_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140a246e0
 namespace ns_HUDCrosshair_lambda_9e333730_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -774,13 +733,6 @@ namespace ns_BSTEventSource_HUDRolloverIsCrime_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -809,13 +761,6 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -850,19 +795,6 @@ extern const void* const BSTValueEventSink_HUDRolloverIsCrime_vftable[];
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_HUDRolloverIsCrime_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<HUDRolloverIsCrime>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -1224,14 +1156,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -1242,11 +1166,6 @@ public:
 
     Event value;    // 08
     bool hasValue;  // 09
-};
-
-// src: RTTI (HUDRolloverIsCrime): the event; its value is one byte.
-struct HUDRolloverIsCrime {
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<HUDRolloverIsCrime>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime;  // the event's value source
@@ -1291,12 +1210,6 @@ void BSTEventSource_HUDRolloverIsCrime_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
-
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
 void* BSTGlobalEvent_EventSource_HUDRolloverIsCrime_scalar_deleting_dtor(EventSinkObject* object, uint32_t flags)
@@ -1324,12 +1237,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -1846,23 +1753,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2014,31 +1904,6 @@ public:
     BSSpinLock* lock;
 };
 
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
 // guarding them.
 template <class Event>
@@ -2048,11 +1913,6 @@ struct ValueEventSinkFields {
     bool changed;                      // 0A
     char pad0B;                        // 0B
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (HUDRolloverIsCrime): the event; its value is one byte.
-struct HUDRolloverIsCrime {
-    uint8_t value;
 };
 
 // src: reasoned name (BSTValueEventSink<HUDRolloverIsCrime>, called from its ProcessEvent at 0x140a265e0). Stores the value
@@ -2609,17 +2469,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCrosshair()
 
 // @f4 0x142bc8670
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

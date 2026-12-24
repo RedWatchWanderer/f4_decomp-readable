@@ -10,6 +10,16 @@
 #include <vector>
 #include <xmemory>
 #include <memory>
+#include "shared/CopyableBlock.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefStub.h"
 
 // @f4 0x14069af40
 namespace ns_ActorValue_lambda_3763db3e_ctor {
@@ -66,12 +76,6 @@ unsigned int* ActorValue_lambda_3917b636_ctor(unsigned int* self, const unsigned
 
 // @f4 0x14069afb0
 namespace ns_ActorValue_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -94,15 +98,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2130,12 +2125,6 @@ int ActorValue_lambda_a71f1a11_helper_func_cdecl(void* apArg1)
 
 // @f4 0x1406a0080
 namespace ns_ActorValue_lambda_fca0a2ee_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2150,12 +2139,6 @@ bool ActorValue_lambda_fca0a2ee_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x1406a0100
 namespace ns_ActorValue_lambda_edf36e9d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2206,15 +2189,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -2233,13 +2207,6 @@ bool ActorValue_lambda_161c2771_operator_call(void* unused, Record** recordSlot)
 
 // @f4 0x1406a0250
 namespace ns_ActorValue_lambda_161c2771_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3017,26 +2984,7 @@ Obj* BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1406a0f50
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_ctor {
-class TESForm;
 class ActorValueInfo;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -3214,15 +3162,6 @@ void std_Func_class_dtor_Actor(OwnerBlock239D* self)
 
 // @f4 0x1406a1210
 namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3252,15 +3191,6 @@ void ObjectStub::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor()
 
 // @f4 0x1406a1260
 namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3497,10 +3427,6 @@ extern char std_Func_base_vftable_ActorValueOwner;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* object, uint32_t flags)
 {
@@ -3529,10 +3455,6 @@ extern char std_Func_base_vftable_Actor;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32_t flags)
@@ -3563,10 +3485,6 @@ extern char std_Func_base_vftable_ActorValueOwner;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* object, uint32_t flags)
 {
@@ -3595,10 +3513,6 @@ extern char std_Func_base_vftable_Actor;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32_t flags)
@@ -4021,12 +3935,6 @@ extern "C" void ActorValueInfo_SetModifiedCallback(Cls* self, Cls* other)
 
 // @f4 0x1406a1950
 namespace ns_std_Func_impl_Copy_ActorValueOwner {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_ActorValueOwner;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4057,12 +3965,6 @@ CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, Copyabl
 
 // @f4 0x1406a19c0
 namespace ns_std_Func_impl_Copy_Actor {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Actor;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4260,12 +4162,6 @@ bool NiPointer::std_Func_class_Local_Actor()
 
 // @f4 0x1406a1bc0
 namespace ns_std_Func_impl_Move_ActorValueOwner {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_ActorValueOwner;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4296,12 +4192,6 @@ CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, Copyabl
 
 // @f4 0x1406a1c30
 namespace ns_std_Func_impl_Move_Actor {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_Actor;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4703,17 +4593,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorValue()
 
 // @f4 0x142bb8090
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorValue {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

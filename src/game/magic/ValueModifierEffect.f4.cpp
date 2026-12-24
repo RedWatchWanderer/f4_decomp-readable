@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c8a960
 namespace ns_ValueModifierEffect_Instantiate {
@@ -130,7 +131,6 @@ public:
 
     uint32_t uiRefCount;
 };
-
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -416,7 +416,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
 class BSPointerHandleSmartPointer;
@@ -438,12 +437,6 @@ public:
 };
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
@@ -518,7 +511,6 @@ public:
 
     // src: f4decomp_symbols.json (ActiveEffect::GetMagnitude)
     float GetMagnitude() const;
-
 
     ActiveEffectReferenceEffectController HitEffectController;
     BSSoundHandle PersistentSound;

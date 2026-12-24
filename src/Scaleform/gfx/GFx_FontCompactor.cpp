@@ -6,6 +6,8 @@
 #include <new>
 #include <stddef.h>
 #include <string.h>
+#include "shared/AllocInfo.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x142423e50
 namespace ns_Scaleform_HashSetBase_Get_ushort {
@@ -1050,11 +1052,6 @@ PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ul
 
 // @f4 0x142424d80
 namespace ns_Scaleform_GFx_FontCompactor_GlyphKeyType_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -5069,10 +5066,6 @@ void ShapePathPacker::CloseLastContour() {  // src: reasoned
 
 // @f4 0x14242a2c0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -5301,10 +5294,6 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x14242a410
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

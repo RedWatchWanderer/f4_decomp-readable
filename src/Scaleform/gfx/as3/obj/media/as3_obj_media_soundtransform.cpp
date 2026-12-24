@@ -6,6 +6,26 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/AllocatorStub.h"
+#include "shared/AnimationContext.h"
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Counted.h"
+#include "shared/CreatedObject.h"
+#include "shared/Frame.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/Less.h"
+#include "shared/Matrix3x4.h"
+#include "shared/MovieRoot.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
+#include "shared/ScaleformVMState.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1423b8cf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
@@ -50,12 +70,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5(void* first, Ob
 
 // @f4 0x1423b8d80
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_6 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -254,12 +268,6 @@ Pickable<ClassTraits::fl_media::SoundMixer> ClassTraits::fl_media::SoundMixer::M
 
 // @f4 0x1423b8f70
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_8 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -459,12 +467,6 @@ Pickable<ClassTraits::fl_media::SoundTransform> ClassTraits::fl_media::SoundTran
 
 // @f4 0x1423b9150
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_10 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -860,78 +862,17 @@ Pickable<ClassTraits::fl_media::SoundChannel> ClassTraits::fl_media::SoundChanne
 
 // @f4 0x1423b94c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -950,12 +891,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* s
 
 // @f4 0x1423b9530
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1042,11 +977,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -1435,12 +1365,6 @@ Pickable<ClassTraits::fl_media::ID3Info> ClassTraits::fl_media::ID3Info::MakeCla
 
 // @f4 0x1423b9aa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1496,12 +1420,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b9b10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_1 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1557,12 +1475,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b9b80
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1707,10 +1619,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClass
 struct MovieHeap;
 struct MovieLoadContext;
 struct ObjectDefinition;
-struct MovieRoot
-{
-    const void* dispatch;
-};
 struct MovieChild
 {
     const void* dispatch;
@@ -1900,12 +1808,6 @@ Pickable<ClassTraits::fl_media::Microphone> ClassTraits::fl_media::Microphone::M
 
 // @f4 0x1423b9f40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2002,12 +1904,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1(void* first, Ob
 
 // @f4 0x1423ba040
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_2 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2106,12 +2002,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3(void* context, 
 
 // @f4 0x1423ba140
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundTransform_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2299,9 +2189,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ID3Info {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_ID3Info(void* a_first, void* a_last, Less a_pred)
@@ -2316,9 +2203,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_S
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_media_Sound(void* a_first, void* a_last, Less a_pred)
@@ -2332,9 +2216,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundChannel {
 // Scaleform_GFx_AS3_Value_Pick_SoundChannel: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -2365,9 +2246,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundTransform {
 // Scaleform_GFx_AS3_Value_Pick_SoundTransform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -2896,19 +2774,6 @@ struct Source {
 };
 
 // src: reasoned name
-struct Frame {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
-
-// src: reasoned name
 struct Variant {
     int32_t bits;
     uint64_t value;
@@ -2952,12 +2817,6 @@ Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, Context* contex
 
 // @f4 0x1423ba930
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(ConstructedObject* object);
 
@@ -3883,11 +3742,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_dtor(Host* self) {
 
 // @f4 0x1423bb360
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4136,11 +3990,6 @@ void* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_scalar_deleting_dtor(void* ap
 
 // @f4 0x1423bb500
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4223,11 +4072,6 @@ void* Scaleform_GFx_AS3_Classes_fl_media_Microphone_scalar_deleting_dtor(void* a
 
 // @f4 0x1423bb5b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4316,23 +4160,6 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 // @f4 0x1423bb660
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -4497,11 +4324,6 @@ Deletable* Deletable_ScalarDeletingDtor(Deletable* self, unsigned int flags)
 
 // @f4 0x1423bb790
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4621,11 +4443,6 @@ void* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_scalar_deleting_dt
 
 // @f4 0x1423bb880
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -4795,11 +4612,6 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeInstance(void **slo
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 struct ObjectOutput
 {
     CreatedObject* object;
@@ -4883,11 +4695,6 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstan
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 struct ObjectOutput
 {
     CreatedObject* object;
@@ -4930,11 +4737,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_ID3Info_MakeObject(void* object,
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -4958,11 +4760,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_media_Sound_MakeObject(void* object, v
 // @f4 0x1423bbd90
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
@@ -5020,11 +4817,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeObject(voi
 // @f4 0x1423bbe60
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundTransform_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
@@ -5582,11 +5374,6 @@ void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(const Binding
 
 // @f4 0x142b335b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Media_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5601,8 +5388,6 @@ void InitIdentityMatrix()
 
 // @f4 0x142b335f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet(void* event);
@@ -5618,8 +5403,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1() {
 
 // @f4 0x142b33620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr(void* event);
@@ -5635,8 +5418,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info() {
 
 // @f4 0x142b33650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet(void* event);
@@ -5652,8 +5433,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3() {
 
 // @f4 0x142b33680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet(void* event);
@@ -5669,8 +5448,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_4() {
 
 // @f4 0x142b336b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet(void* event);
@@ -5686,8 +5463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5() {
 
 // @f4 0x142b336e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_close(void* event);
@@ -5703,8 +5478,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6() {
 
 // @f4 0x142b33710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet(void* event);
@@ -5720,8 +5493,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong() {
 
 // @f4 0x142b33740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet(void* event);
@@ -5737,8 +5508,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_1() {
 
 // @f4 0x142b33770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet(void* event);
@@ -5754,8 +5523,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_2() {
 
 // @f4 0x142b337a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr(void* event);
@@ -5771,8 +5538,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SoundChannel_SoundTransform() {
 
 // @f4 0x142b337d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop(void* event);
@@ -5788,8 +5553,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5() {
 
 // @f4 0x142b33800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet(void* event);
@@ -5805,8 +5568,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_0() {
 
 // @f4 0x142b33830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet(void* event);
@@ -5822,8 +5583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_2() {
 
 // @f4 0x142b33860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet(void* event);
@@ -5839,8 +5598,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_4() {
 
 // @f4 0x142b33890
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet(void* event);
@@ -5856,8 +5613,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_6() {
 
 // @f4 0x142b338c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet(void* event);
@@ -5873,8 +5628,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_8() {
 
 // @f4 0x142b338f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet(void* event);
@@ -5890,8 +5643,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_10() {
 
 // @f4 0x142b33920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet(void* event);
@@ -5907,8 +5658,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundTransform_0() {
 
 // @f4 0x142b33950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet(void* event);
@@ -5924,8 +5673,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel() {
 
 // @f4 0x142b33980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet(void* event);
@@ -5941,8 +5688,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1() {
 
 // @f4 0x142b339b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet(void* event);
@@ -5958,8 +5703,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3() {
 
 // @f4 0x142b339e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet(void* event);
@@ -5975,8 +5718,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5() {
 
 // @f4 0x142b33a10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet(void* event);
@@ -5992,8 +5733,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7() {
 
 // @f4 0x142b33a40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet(void* event);
@@ -6009,8 +5748,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9() {
 
 // @f4 0x142b33a70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(void* event);
@@ -6026,19 +5763,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11() {
 
 // @f4 0x142b33aa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media {
-// Entry type of the global handler table.  The two int bases make it a
-// multiple-inheritance class, so a pointer-to-member is the 16-byte
-// {function, this-adjustment} pair and the global below holds one such pair.
-class HandlerBaseA {
-public:
-    int field00;
-};
-
-class HandlerBaseB {
-public:
-    int field04;
-};
-
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_load();
@@ -6056,8 +5780,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media()
 
 // @f4 0x142b33ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_media_Sound_play(void* event);

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1405a1270
 namespace ns_BGSVoiceType_ctor {
@@ -140,26 +141,7 @@ extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t input)
 
 // @f4 0x1405a1560
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_ctor {
-class TESForm;
 class BGSVoiceType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -184,26 +166,7 @@ ConcreteFormFactory<BGSVoiceType, 101>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1405a15d0
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_dtor {
-class TESForm;
 class BGSVoiceType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

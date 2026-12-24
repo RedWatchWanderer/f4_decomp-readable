@@ -21,6 +21,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140d84a60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -374,13 +375,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

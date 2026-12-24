@@ -3,6 +3,13 @@
 #include <new>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/ASStringManager.h"
+#include "shared/CheckResult.h"
+#include "shared/Condition.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Frame.h"
+#include "shared/InstTraits.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x14222d770
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits {
@@ -286,12 +293,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_44(int32_t first, void* second, Obj
 
 // @f4 0x14222e2b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_InteractiveObject_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -331,10 +332,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -474,12 +471,6 @@ void Func(
 
 // @f4 0x14222e870
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_45 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -503,12 +494,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_45(void* object, Condition*
 
 // @f4 0x14222e8d0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -532,12 +517,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_1(void* object, Co
 
 // @f4 0x14222f0e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Sprite_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -667,10 +646,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -1030,11 +1005,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -1068,12 +1038,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_display_IBitmapDrawable_MakeClassTrait
 
 // @f4 0x14222fc00
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_InteractiveObject_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1175,12 +1139,6 @@ void ThunkFunc0<Instances::fl_display::DisplayObject, 48, double>::Func(const Th
 
 // @f4 0x14222fcd0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_4 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1204,12 +1162,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_4(void* object, Co
 
 // @f4 0x14222fe20
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObject_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1249,10 +1201,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -1357,10 +1305,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -1698,12 +1642,6 @@ PickableClassTraits MakeClassTraits(LocalVM& vm) {
 
 // @f4 0x142230a30
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_InteractiveObject_9 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -1743,10 +1681,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2222,10 +2156,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2418,10 +2348,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2561,12 +2487,6 @@ void Func(
 
 // @f4 0x1422325f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Sprite_9 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2606,10 +2526,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2901,12 +2817,6 @@ void ThunkFunc1<DisplayObjectContainer, 11, SPtr<DisplayObject>, const ASString&
 
 // @f4 0x142233120
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SimpleButton_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2947,12 +2857,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Sprite(int32_t first, void* second, Objec
 
 // @f4 0x142233870
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_17 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -3707,11 +3611,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -3972,12 +3871,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_2(uint64_t first, uint64_t secon
 
 // @f4 0x142236680
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SimpleButton_11 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4304,10 +4197,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4377,11 +4266,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -4415,12 +4299,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_display_Shader_MakeClassTraits(LocalVM
 
 // @f4 0x142237480
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_26 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4461,10 +4339,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4543,10 +4417,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4637,11 +4507,6 @@ double Scaleform_GFx_NumberUtil_NaN();
 CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4720,12 +4585,6 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_display(
 
 // @f4 0x142237e60
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MovieClip_6 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4765,10 +4624,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4829,12 +4684,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_22(int32_t first, void* second
 
 // @f4 0x142238110
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_28 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4858,12 +4707,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_28(void* object, Condition* conditi
 
 // @f4 0x142238170
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SimpleButton_15 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4904,10 +4747,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4986,10 +4825,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5180,10 +5015,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5407,7 +5238,6 @@ void ThunkFunc1<Instances::fl_display::Stage, 30, const Value, long>::Func(const
 
 // @f4 0x142238e70
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_BitmapData_24 {
-struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
@@ -5903,10 +5733,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5985,12 +5811,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_BitmapData_26(uint64_t first, uint64_t se
 
 // @f4 0x142239b80
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MovieClip_11 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -6194,10 +6014,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6316,12 +6132,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Loader_3(void* context, Object* object, S
 
 // @f4 0x14223a5e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_34 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -7102,10 +6912,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7401,10 +7207,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7681,10 +7483,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7752,11 +7550,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -8173,10 +7966,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -8486,11 +8275,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -16216,11 +16000,6 @@ CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* sel
 extern uint8_t Scaleform_GFx_AS3_fl_display_InteractiveObjectTI;
 }
 
-struct ASStringManager {
-    uint8_t unk00[0x68];
-    uint8_t nullNode[0x28];
-};
-
 struct ASStringNode {
     uint8_t unk00[0x08];
     ASStringManager* pManager;
@@ -17963,18 +17742,6 @@ struct Source {
     uint64_t unk08;
 };
 
-struct Frame {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
-
 struct Variant {
     int32_t bits;
     uint64_t value;
@@ -18166,19 +17933,6 @@ struct Source {
 };
 
 // src: reasoned name
-struct Frame {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
-
-// src: reasoned name
 struct LocalVariant {
     int32_t bits;
     uint64_t value;
@@ -18262,19 +18016,6 @@ struct Source {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-};
-
-// src: reasoned name
-struct Frame {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
 };
 
 // src: reasoned name
@@ -21210,12 +20951,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_ctor(Object* apArg1)
 
 // @f4 0x1422469b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject* object);
 

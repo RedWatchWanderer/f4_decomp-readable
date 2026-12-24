@@ -6,6 +6,11 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "shared/ChildInfo.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141ef2ab0
 namespace ns_hkbScriptGenerator_ctor {
@@ -67,16 +72,6 @@ extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
 }
-
-struct ChildInfo {
-    void* m_node;
-    void* m_propertyBag;
-    uint16_t m_flags;
-    uint8_t m_syncToParent;
-    uint8_t m_ignoreEvents;
-    uint32_t pad14;
-    ChildInfo() : m_node(0), m_propertyBag(0), m_flags(0), m_syncToParent(0), m_ignoreEvents(0) {}
-};
 
 __forceinline void construct(ChildInfo* p, int n) {
     for (int i = 0; i < n; ++i) {
@@ -295,27 +290,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbScriptGenerator_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -342,12 +316,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

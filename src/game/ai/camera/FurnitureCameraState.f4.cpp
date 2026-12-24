@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/TESCamera.h"
 
 // @f4 0x141246100
 namespace ns_FurnitureCameraState_Begin {
@@ -68,11 +69,6 @@ public:
 
 private:
     T* ptr;
-};
-
-class TESCamera {
-public:
-    virtual ~TESCamera();
 };
 
 class PlayerCamera : public TESCamera {

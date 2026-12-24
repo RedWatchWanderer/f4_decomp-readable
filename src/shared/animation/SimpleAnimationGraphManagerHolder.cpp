@@ -6,6 +6,10 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x1408216e0
 namespace ns_SimpleAnimationGraphManagerHolder_ctor {
@@ -359,17 +363,6 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object* apArg1)
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -388,13 +381,6 @@ bool SimpleAnimationGraphManagerHolder_lambda_add39a4f_operator_call(const Regis
 
 // @f4 0x140821d60
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -415,13 +401,6 @@ bool SimpleAnimationGraphManagerHolder_lambda_16bc7d47_operator_call(void* conte
 
 // @f4 0x140821db0
 namespace ns_SimpleAnimationGraphManagerHolder_lambda_16bc7d47_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -528,16 +507,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* self, uint32_t* value)

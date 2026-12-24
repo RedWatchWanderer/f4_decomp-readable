@@ -20,6 +20,13 @@
 #include "BSSpinLock.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiColor.h"
+#include "shared/Texture.h"
+#include "shared/Viewport.h"
 
 // @f4 0x14284d120
 namespace ns_DrawWorld_lambda_466e87fd_ctor {
@@ -293,9 +300,6 @@ struct NiPoint3 {
     z = other.z;
     return *this;
   }
-};
-struct Viewport {
-  float left, right, top, bottom;
 };
 class NiFrustum {
   float bounds[7];
@@ -887,9 +891,6 @@ struct Transform {
 struct ViewFrustum {
   float left, right, top, bottom, nearPlane, farPlane;
   bool orthographic;
-};
-struct Viewport {
-  float left, right, top, bottom;
 };
 struct Camera {
   void *vtable;
@@ -2864,13 +2865,6 @@ namespace ns_DrawWorld_Render_PreUI {
 
 // src: PC_PDB_2019 0x142857480
 
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
-
 class NiColorA : public NiColor {
 public:
     float a;
@@ -3808,12 +3802,6 @@ unsigned int* DrawWorld_lambda_50bb07ff_ctor(unsigned int* self, const unsigned 
 
 // @f4 0x142857c60
 namespace ns_DrawWorld_lambda_50bb07ff_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -3880,11 +3868,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -3906,13 +3889,6 @@ bool DrawWorld_lambda_7404c88b_operator_call(void* context, Entry** item)
 
 // @f4 0x142857e30
 namespace ns_DrawWorld_lambda_7404c88b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4942,11 +4918,6 @@ BSGeometryListCullingProcess::BSGeometryListCullingProcess(NiVisibleArray* apVis
 
 // @f4 0x142858bc0
 namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4973,11 +4944,6 @@ void AllocatorArray::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
 
 // @f4 0x142858bf0
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5917,13 +5883,6 @@ uint64_t BSTArray_SetAllocSize_BSCullingGroup(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x142859ae0
 namespace ns_BSGraphics_Renderer_SetCSTexture {
-// A texture: the GPU resource first, its address mode byte at +0x3c.  src: reasoned name
-struct Texture {
-    void* resource;
-    char unknown008[0x34];
-    uint8_t addressMode;
-};
-
 // The renderer's cached pipeline state (the part for one shader stage).  src: reasoned name
 struct RendererState {
     char unknown000[0x1c];

@@ -13,6 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141da5d80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -70,8 +71,6 @@ public:
         }
     }
 };
-
-struct NoOpPreviousValueFunctor {};
 
 // BSTSet<hkRefPtr<hkaSkeleton>, BSTScatterTableDefaultHashPolicy>
 struct SkeletonSetType {

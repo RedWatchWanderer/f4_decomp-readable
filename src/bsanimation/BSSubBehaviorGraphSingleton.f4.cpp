@@ -14,15 +14,14 @@
 #include <string.h>
 #include <new>
 #include "havok_base.h"
+#include "shared/FixedStr.h"
+#include "shared/IOTask.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/SubgraphHandle.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x141710dc0
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
-// src: PC_PDB_2019 0x141710dc0
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;
-};
-
 inline bool operator==(const SubgraphHandle& arLeft, const SubgraphHandle& arRight)
 {
     return arLeft.ulHandle == arRight.ulHandle;
@@ -481,12 +480,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PC_PDB_2019 (SubgraphHandle)
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;
 };
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<SubgraphHandle,NiPointer<BSSubBehaviorGraphSingletonData>,BSTScatterTableDefaultKVStorage>)
@@ -1075,12 +1068,6 @@ struct LoadedBehavior
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spLoadedBehavior;
 };
 
-// src: PDB 1.10.155 (struct SubgraphIdentifier: the member)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
-
 // src: PDB 1.10.155 (struct SharedBehaviorGraphData: members at their offsets, the size 0x118)
 struct SharedBehaviorGraphData
 {
@@ -1322,7 +1309,6 @@ void ScatterTableBase::KillTable(Callback fn, bool freeMem) {
 
 // @f4 0x141712710
 namespace ns_BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton {
-struct FixedStr { void* pData; };
 struct ValPtr { void* ptr; };
 struct ScatterEntry;
 
@@ -1729,7 +1715,6 @@ struct BindingEntry {
     BindingEntry *next;
 };
 struct BindingKernel;
-struct NoOpPreviousValueFunctor {};
 // The insert takes the kernel and table separately and reads a single binding pointer by reference.
 extern bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(BindingKernel *self, BindingEntry *apTable, unsigned auiHashValue,
                           const BSFixedString& aKey, const BindingPtr& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
@@ -2710,18 +2695,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_MID,
     IO_TASK_PRIORITY_LOW,
     IO_TASK_PRIORITY_VERY_LOW
-};
-
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint32_t uiState;
-    uint8_t pad0C[3];
-    uint8_t ePriority;
-    uint8_t pad10[0x20];
-    volatile long iRefCount;
-    uint8_t pad34[0xc];
 };
 
 class QueuedFile : public IOTask {

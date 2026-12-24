@@ -20,6 +20,23 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "hkPlanarPrelude.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/EventSourceSpinLock.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PointerPair.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/TESEnchantableForm.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -36,13 +53,6 @@ bool Actor_Combat_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140dfc970
 namespace ns_Actor_Combat_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -615,11 +625,6 @@ void Actor_SetCombatStyle(char* arg0)
 
 // @f4 0x140dfcd80
 namespace ns_Actor_AttachArrow {
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
-
 class BSFixedString {
   const char *data;
 public:
@@ -763,11 +768,6 @@ void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
 
 // @f4 0x140dfcf70
 namespace ns_Actor_DetachArrow {
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
-
 class BSFixedString {
   const char *data;
 public:
@@ -2484,11 +2484,6 @@ struct Cls {
     uint8_t unk00[8];
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Pair {
     uint64_t first;
     uint64_t second;
@@ -3125,12 +3120,6 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 
-// src: PC_PDB_2019 0x140e00a20
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
-
 // src: PC_PDB_2019 0x140e007c0
 enum ATTACK_STATE_ENUM {
     ATTACK_STATE_NONE = 0
@@ -3301,12 +3290,6 @@ bool Actor::IsMidAttack(BGSEquipIndex slot) const
 
 // @f4 0x140e00b50
 namespace ns_Actor_IsStartingAttack {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 enum ATTACK_STATE_ENUM : uint32_t { kBash = 6, kRangedAttackEnter = 15 };
 namespace BSContainer
 {
@@ -3768,13 +3751,6 @@ uint8_t Target::Actor_IsMidAction()
 
 // @f4 0x140e00ee0
 namespace ns_Actor_CanMeleeAttack {
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 extern const BGSEquipIndex BGSEquipIndex_INVALID;   // the default (right hand) equip index
 
 // src: PC_PDB_2019 (TESRace: its race data flags at 0x1d8; the flag name is assumed)
@@ -3866,12 +3842,6 @@ bool Actor::CanRangedAttack(BGSEquipIndex slot) const
 
 // @f4 0x140e00fb0
 namespace ns_Actor_CanThrow {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;                   // +0x00
-};
-
 class Actor
 {
 public:
@@ -5458,15 +5428,6 @@ public:
     unsigned int uiIndex;
 };
 
-// src: PC_PDB_2019 0x140e04a80
-class ActorStance
-{
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
-
 // src: PC_PDB_2019 0x14069af10
 enum ACTOR_STANCE : unsigned int;
 enum ACTOR_STANCE_MODIFIER : unsigned int;
@@ -6550,13 +6511,6 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -7267,7 +7221,6 @@ int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* pArg)
 // @f4 0x140e08900
 namespace ns_StopActorAttack {
 class BGSAction;
-class BGSEquipIndex { public: unsigned int uiIndex; };
 enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
 class BSFixedString
 {
@@ -7348,7 +7301,6 @@ public:
     virtual bool DoIt() throw();
 };
 
-
 // src: PC_PDB_2019 0x140e08900
 void StopActorAttack(Actor* apActor, BGSEquipIndex aEquipIndex, ATTACK_STATE_ENUM aeAttackState)
 {
@@ -7389,12 +7341,6 @@ unsigned int Actor_Combat_lambda_193bef10_operator_call(Object* apThis, unsigned
 
 // @f4 0x140e08a40
 namespace ns_Actor_Combat_lambda_0c77c58f_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -7474,11 +7420,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -7500,13 +7441,6 @@ bool Actor_Combat_lambda_5c73b28a_operator_call(void* context, Entry** item)
 
 // @f4 0x140e08c90
 namespace ns_Actor_Combat_lambda_5c73b28a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7527,13 +7461,6 @@ bool Actor_Combat_lambda_5c73b28a_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140e08d10
 namespace ns_Actor_Combat_lambda_6872377f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7554,13 +7481,6 @@ bool Actor_Combat_lambda_6872377f_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140e08d60
 namespace ns_Actor_Combat_lambda_6872377f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7581,12 +7501,6 @@ bool Actor_Combat_lambda_6872377f_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140e08e20
 namespace ns_Actor_Combat_lambda_71e7575b_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -7713,11 +7627,6 @@ uint32_t Closure::Actor_Combat_lambda_eebc0212_operator_call(const EquippedWeapo
 
 // @f4 0x140e09240
 namespace ns_Actor_Combat_lambda_9b50db13_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Actor_Combat_lambda_9b50db13_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -7765,11 +7674,6 @@ extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* se
 
 // @f4 0x140e092d0
 namespace ns_Actor_Combat_lambda_fae163dd_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Actor_Combat_lambda_fae163dd_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -7823,11 +7727,6 @@ int32_t CombatFlagLambda::operator()(const EquippedWeaponInfo* arEquippedWeapon)
 
 // @f4 0x140e09340
 namespace ns_Actor_Combat_lambda_02a0ea38_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Actor_Combat_lambda_02a0ea38_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -7958,11 +7857,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9307,11 +9201,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(Obje
 
 // @f4 0x140e0a6f0
 namespace ns_BGSInventoryList_ForEach_lambda_e687dbce {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -10176,11 +10065,6 @@ uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(uint8_t* a0, uint64_t a1)
 
 // @f4 0x140e0b220
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
-
 struct Node {
     virtual void* slot_00();
     virtual void* slot_01();
@@ -10225,17 +10109,6 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_bfc5a609(TESForm* form, O
 
 // @f4 0x140e0b2d0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_26e7295b {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10271,17 +10144,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_26e7295b(void* object, FlagValue f
 
 // @f4 0x140e0b380
 namespace ns_AIProcess_ForEachEquippedItem_lambda_39c3db01 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10317,17 +10179,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_39c3db01(void* object, FlagValue f
 
 // @f4 0x140e0b530
 namespace ns_AIProcess_ForEachEquippedItem_lambda_4a932601 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10363,17 +10214,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_4a932601(void* object, FlagValue f
 
 // @f4 0x140e0b5e0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_5b112882 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10409,17 +10249,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5b112882(void* object, FlagValue f
 
 // @f4 0x140e0b720
 namespace ns_AIProcess_ForEachEquippedItem_lambda_6ce27c3e {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10455,17 +10284,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_6ce27c3e(void* object, FlagValue f
 
 // @f4 0x140e0b7d0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_747b3f9c {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10501,17 +10319,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_747b3f9c(void* object, FlagValue f
 
 // @f4 0x140e0b880
 namespace ns_AIProcess_ForEachEquippedItem_lambda_88af0a14 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10547,17 +10354,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_88af0a14(void* object, FlagValue f
 
 // @f4 0x140e0b930
 namespace ns_AIProcess_ForEachEquippedItem_lambda_aacee7fb {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10593,17 +10389,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_aacee7fb(void* object, FlagValue f
 
 // @f4 0x140e0b9e0
 namespace ns_AIProcess_ForEachEquippedItem_lambda_ac80c299 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10639,17 +10424,6 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_ac80c299(void* object, FlagValue f
 
 // @f4 0x140e0bb80
 namespace ns_AIProcess_ForEachEquippedItem_lambda_de5c96e4 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -11823,11 +11597,6 @@ struct Cls {
     float unk1c;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" char SweepAttackFunctor_operator_call(Cls* self, void* arg)
 {
     void* result = nullptr;
@@ -12629,23 +12398,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12787,23 +12539,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -13879,19 +13614,6 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Combat()
 
 // @f4 0x142bde9a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_Combat {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/FixedStr.h"
 
 // @f4 0x140cab620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1249,8 +1250,6 @@ bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(
 
 // @f4 0x140cb51c0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor {
-struct FixedStr { void* pData; };
-
 struct ScatterEntry {
     const FixedStr* key;
     uint32_t value;

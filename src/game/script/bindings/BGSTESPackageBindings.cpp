@@ -7,6 +7,13 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandlePolicy.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x141447bc0
 namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
@@ -27,11 +34,6 @@ namespace ns_BGSTESPackageBindings_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -145,18 +147,6 @@ void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key
 
 // @f4 0x141447d50
 namespace ns_GameScript_BindTESPackageTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -184,7 +174,6 @@ unsigned __int64 GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Pa
 
 // @f4 0x1414483f0
 namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int BGSTESPackageBindings_lambda_e533509d_operator_call(const EntryFilter* self, const void* const* entry)
@@ -339,11 +328,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -422,26 +406,6 @@ void* BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor(void* 
 
 // @f4 0x141448a20
 namespace ns_BSScript_TypeTraits_TESPackage_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -783,12 +747,6 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings()
 
 // @f4 0x142adc8a0
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString sSelfVarNameC_BGSTESPackageBindings;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);

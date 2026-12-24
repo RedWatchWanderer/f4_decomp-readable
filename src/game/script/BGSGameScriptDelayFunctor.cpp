@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "shared/RefObject.h"
 
 // @f4 0x1412d45e0
 namespace ns_GameScript_DelayFunctor_dtor {
@@ -318,12 +319,6 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int index)
 
 // @f4 0x1412d49d0
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;

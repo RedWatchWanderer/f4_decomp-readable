@@ -11,6 +11,9 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "ENUM_FORM_ID.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140e1c0b0
 namespace ns_ActorEquipManager_UnequipObject {
@@ -228,7 +231,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-class BSTArrayIteratorBase { public: ~BSTArrayIteratorBase() {} };
 template<class T> class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
     T* current;
@@ -976,12 +978,6 @@ public:
     unsigned int uiFlags;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 class BGSObjectInstance
 {
 public:
@@ -1448,12 +1444,6 @@ struct ObjectEquipParams
     bool bExtraWasDeleted;                        // 0x1d
 };
 
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 // src: PC_PDB_2019 (BSTArray iterator: a pointer to the current element)
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -1501,13 +1491,6 @@ class BGSEquipSlot : public TESForm
 public:
     BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotA;   // 0x20
     unsigned int uiFlags;                                         // 0x38: bit 2 is read here (an item slot)
-};
-
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PC_PDB_2019 (BGSEquipType); the virtual functions before the one used here are numbered

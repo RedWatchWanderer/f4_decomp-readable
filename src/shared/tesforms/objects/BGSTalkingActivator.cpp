@@ -4,6 +4,14 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include <new>
+#include "shared/BGSMovableStatic.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140305d60
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
@@ -23,13 +31,6 @@ bool BGSTalkingActivator_lambda_3917b636_operator_call(const uint32_t& key, void
 
 // @f4 0x140305db0
 namespace ns_BGSTalkingActivator_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -547,13 +548,6 @@ bool BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl(void** handle)
 
 // @f4 0x1403066f0
 namespace ns_BGSTalkingActivator_lambda_23243045_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -574,13 +568,6 @@ bool BGSTalkingActivator_lambda_23243045_operator_call(void* context, ManagedObj
 
 // @f4 0x140306740
 namespace ns_BGSTalkingActivator_lambda_23243045_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -601,18 +588,6 @@ bool BGSTalkingActivator_lambda_23243045_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x1403067e0
 namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -641,12 +616,6 @@ int BGSTalkingActivator_lambda_ce6a7617_operator_call(void* apArg1)
 
 // @f4 0x140306860
 namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -668,26 +637,7 @@ int BGSTalkingActivator_lambda_a16b0356_operator_call(TypeMatcher* matcher, Form
 
 // @f4 0x140306890
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_ctor {
-class TESForm;
 class BGSTalkingActivator;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -712,26 +662,7 @@ ConcreteFormFactory<BGSTalkingActivator, 28>::ConcreteFormFactory(const char* na
 
 // @f4 0x140306900
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_dtor {
-class TESForm;
 class BGSTalkingActivator;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1130,13 +1061,6 @@ unsigned char TESObjectACTI_IsHeadingMarker(const Record* record)
 
 // @f4 0x140306c90
 namespace ns_TESObjectACTI_IsHeadtrackMarker {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
 uint8_t TESObjectACTI_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
@@ -1420,17 +1344,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTalkingActivator()
 
 // @f4 0x142b63730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

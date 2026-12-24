@@ -14,6 +14,15 @@
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefBase.h"
 
 // @f4 0x140f5f9b0
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
@@ -30,13 +39,6 @@ bool DetectionManager_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140f5fa00
 namespace ns_DetectionManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -555,12 +557,6 @@ int32_t DetectionManager_lambda_2f9be478_operator_call(void** owner)
 
 // @f4 0x140f60aa0
 namespace ns_DetectionManager_lambda_f9526f6e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -627,11 +623,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -653,13 +644,6 @@ bool DetectionManager_lambda_2c5fce7e_operator_call(void* context, Entry** item)
 
 // @f4 0x140f60c90
 namespace ns_DetectionManager_lambda_2c5fce7e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -732,11 +716,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -796,12 +775,6 @@ int32_t Find_NiPointer_ActorKnowledge_BSTArray(PointerArray* array, void* const&
 
 // @f4 0x140f60ff0
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -867,12 +840,6 @@ Obj* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManag
 
 // @f4 0x140f610e0
 namespace ns_BSTBinaryHeap_ctor_NiPointer {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -897,12 +864,6 @@ PointerEntryArray* BSTBinaryHeap_ctor_NiPointer(PointerEntryArray* array, uint32
 
 // @f4 0x140f61140
 namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -927,12 +888,6 @@ PointerEntryArray* BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeC
 
 // @f4 0x140f611a0
 namespace ns_BSTPriorityQueue_ctor_NiPointer {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -957,19 +912,6 @@ PointerEntryArray* BSTPriorityQueue_ctor_NiPointer(PointerEntryArray* array, uin
 
 // @f4 0x140f61200
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1037,13 +979,6 @@ void DetectionManager_dtor(Object* apThis)
 
 // @f4 0x140f612e0
 namespace ns_NiPointer_ActorKnowledge_operator_assign_DetectionManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1063,13 +998,6 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
 
 // @f4 0x140f61320
 namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1395,19 +1323,6 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
 
 // @f4 0x140f61690
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -2423,17 +2338,6 @@ void init_bhkConvert_vHk2BSScaleSC_DetectionManager()
 
 // @f4 0x142be6da0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

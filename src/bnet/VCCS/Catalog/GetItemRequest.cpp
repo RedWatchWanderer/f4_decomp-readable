@@ -1,5 +1,6 @@
 // Functions of bnet/VCCS/Catalog/GetItemRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x14268b640
 namespace ns_bnet_VCCS_Catalog_GetItemRequest_ctor_char {
@@ -574,7 +575,6 @@ GetItemRequest::GetItemRequest(const void* apContext, unsigned int auiCount, boo
 namespace ns_bnet_VCCS_Catalog_GetItemRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -588,7 +588,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint8_t raw[0x4bd8];
@@ -618,11 +617,6 @@ struct BNetResponseData {
     uint8_t pad11[7];
     BNetScopedData data;
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {
@@ -657,7 +651,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Catalog_Item(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Catalog_Item(this, p);

@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x1419b9c60
 namespace ns_hkbBlenderGeneratorChild_dtor {
@@ -16,18 +17,8 @@ struct Object
     void* m38; // +0x38
 };
 
-
 extern unsigned char hkbBlenderGeneratorChild_vftable[];
 void hkbBindable_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c50b40
 namespace ns_NiStepColorKey_Interpolate {
@@ -10,11 +11,6 @@ struct NiColorA
     float r, g, b, a;
 };
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiColorKey : public NiAnimationKey
 {
 protected:

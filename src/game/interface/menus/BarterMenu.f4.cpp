@@ -11,6 +11,12 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include <utility>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/DisableHeavyItemsFunc.h"
+#include "shared/IMenu.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140af9a80
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -165,7 +171,6 @@ namespace InterfaceStrings {
     const BSFixedString& QBarterMenu();
 }
 
-
 namespace Scaleform {
 // A counted pointer of Scaleform.  src: PC_PDB_2019 (class name)
 template <class C>
@@ -237,18 +242,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class UIMessage;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -285,7 +278,6 @@ public:
     ContainerMenuBase(const char* apMenuName);
     uint8_t padF0[0x340];
 };
-
 
 // A counter the container menu raises when it opens.  src: reasoned
 struct ContainerMenuCounters {
@@ -429,10 +421,6 @@ struct BarterTableBase {
 struct BarterTable {
     void* mapState;
     BarterTableBase table;
-};
-class BSGFxShaderFXTarget {
-public:
-    virtual ~BSGFxShaderFXTarget();
 };
 class BarterMenu : public ContainerMenuBase {
     BarterTable BarteredItems;
@@ -1573,16 +1561,6 @@ namespace InventoryUserUIUtils {
         Scaleform::GFx::Value& menuObject);
     void PopulateItemCardInfo(const InventoryUserUIInterfaceEntry& entry, Scaleform::GFx::Value& menuObject);
 }
-
-// Tells whether an item is too heavy for the side it would go to.  src: PC_PDB_2019 (class name); layout src:
-// reasoned (the weights and capacities of the container and the player)
-class DisableHeavyItemsFunc {
-public:
-    float containerWeight;                   // +00
-    float containerCapacity;                 // +04
-    float playerWeight;                      // +08
-    float playerCapacity;                    // +0C
-};
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -2985,7 +2963,6 @@ struct StackEntry {
   unsigned value;
   StackEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(void *self, void *apTable, unsigned auiHashValue,
                           unsigned const &aKey, unsigned const &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);
@@ -4235,10 +4212,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class BarterMenu : public IMenu {

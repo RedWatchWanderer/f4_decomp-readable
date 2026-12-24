@@ -30,6 +30,7 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "MagicTarget.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1991,7 +1992,6 @@ public:
     CombatFlagsT<int> Flags;
 };
 
-
 class CombatPath : public CombatObject
 {
 public:
@@ -2141,7 +2141,6 @@ public:
     TSearch SearchData;
 };
 
-
 class CombatCoveredPath : public CombatPath
 {
 public:
@@ -2171,7 +2170,6 @@ public:
 };
 
 bool CombatPathUtilities_CheckUseSharedPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
-
 
 class CombatPathUtilities
 {
@@ -2220,10 +2218,6 @@ class CombatUtilities
 {
 public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arLocation);
-};
-
-class CombatBehaviorAction
-{
 };
 
 template <class Context, class Action>
@@ -2401,7 +2395,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-
 // src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h). Declared here with its non-virtual CanStrafe
 // (0x1424cba60), which the shared header does not carry.
 struct IMovementState
@@ -2464,7 +2457,6 @@ bool Actor_IsPointInAimCone(Actor* apActor, const NiPoint3& arPoint, float afAng
 float Actor_GetRadius(Actor* apActor);
 bool Actor_IsStartingAction(Actor* apActor);
 unsigned char Actor_GetMobilityCrippled(Actor* apActor);
-
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
@@ -2807,10 +2799,6 @@ static CombatController* GetCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class CombatBehaviorAction
-{
-};
-
 template <class Context, class Action>
 class CombatBehaviorContextChild : public Action
 {
@@ -2853,7 +2841,6 @@ extern float AITimer_fTimer;
 extern const float DEG_1_CombatBehaviorRangedMovement;
 extern const float DEG_60_CombatBehaviorRangedMovement;
 extern const float DEG_180_CombatBehaviorRangedMovement;
-
 
 // The default straight path radius.
 extern const float CombatPath_DEFAULT_RADIUS;

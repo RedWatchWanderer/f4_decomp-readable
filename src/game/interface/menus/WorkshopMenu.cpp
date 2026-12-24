@@ -20,6 +20,14 @@
 #include <cstring>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/AllocatorStub.h"
+#include "shared/ArrayCount.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Part.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -36,13 +44,6 @@ bool WorkshopMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140bede40
 namespace ns_WorkshopMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1432,11 +1433,6 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 extern "C" bool Workshop_QNewItemMode();
 extern "C" char Workshop_hPlacementItem;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool Workshop_NewItemQueued()
 {
     void* result = nullptr;
@@ -2393,11 +2389,6 @@ namespace ns_WorkshopMenu_lambda_2bc305e1_operator_call {
 struct Item;
 struct Arg;
 
-// src: reasoned name
-struct Part {
-    char unknown000[1];
-};
-
 struct Owner {
     char unknown000[0x2f0];
     Part part;
@@ -2659,12 +2650,6 @@ uint32_t WorkshopMenu_lambda_bce7471d_operator_call(Lambda* self, TESForm* apFor
 
 // @f4 0x140bf9ab0
 namespace ns_WorkshopMenu_lambda_639634d0_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2739,13 +2724,6 @@ bool WorkshopMenu_lambda_6eceace3_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140bf9d40
 namespace ns_WorkshopMenu_lambda_5cc3d3e4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2766,13 +2744,6 @@ bool WorkshopMenu_lambda_5cc3d3e4_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140bf9d90
 namespace ns_WorkshopMenu_lambda_5cc3d3e4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2793,13 +2764,6 @@ bool WorkshopMenu_lambda_5cc3d3e4_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140bf9df0
 namespace ns_WorkshopMenu_lambda_88470b57_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2820,13 +2784,6 @@ bool WorkshopMenu_lambda_88470b57_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140bf9e40
 namespace ns_WorkshopMenu_lambda_88470b57_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6372,11 +6329,6 @@ struct Cls {
     uint32_t unk38;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" Cls* BaseLoadedInventoryModel_ctor_WorkshopMenu(Cls* self, Cls* src)
 {
     self->unk00 = src->unk00;
@@ -6621,11 +6573,6 @@ void BGSPerkPtrArrayScrap::BSScrapArray_BGSPerk_dtor()
 
 // @f4 0x140bfea20
 namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7573,23 +7520,6 @@ void* ScalarDeletingDestructor(nsInventory3DManager::NewInventoryMenuItemLoadTas
 // @f4 0x140bff6d0
 namespace ns_WorkshopMenu_scalar_deleting_dtor {
 extern "C" void WorkshopMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -8992,19 +8922,6 @@ void init_bhkConvert_vHk2BSScaleSC_WorkshopMenu()
 
 // @f4 0x142bd1d90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorkshopMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

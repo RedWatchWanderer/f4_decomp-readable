@@ -13,6 +13,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/BGSMovableStatic.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402f0c20
 namespace ns_BGSMovableStatic_ctor {
@@ -261,26 +263,7 @@ BaseFormComponent* GetComponentsMSTT(TESForm* form, unsigned int componentID)
 
 // @f4 0x1402f1200
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_ctor {
-class TESForm;
 class BGSMovableStatic;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -305,26 +288,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402f1280
 namespace ns_ConcreteFormFactory_BGSMovableStatic_38_dtor {
-class TESForm;
 class BGSMovableStatic;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -611,13 +575,6 @@ bool TESObjectSTAT_IsHeadingMarker_Object::TESObjectSTAT_IsHeadingMarker() const
 
 // @f4 0x1402f1530
 namespace ns_TESObjectSTAT_IsHeadtrackMarker {
-class BGSMovableStatic {
-public:
-    const void* virtualTable;
-    void* sourceFiles;
-    uint32_t formFlags;
-};
-
 uint8_t TESObjectSTAT_IsHeadtrackMarker(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;

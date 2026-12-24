@@ -7,6 +7,12 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417d8c20
 namespace ns_hkDataWorldNative_getContents {
@@ -802,10 +808,6 @@ namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_ctor {
 
 class hkDataClassNative;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -1061,27 +1063,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkDataWorldNative_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1311,12 +1292,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkDataRefCounted_vftable;
     if (flags & 1) {
@@ -1344,12 +1319,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1422,12 +1391,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -3329,16 +3292,6 @@ void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getWithDefault(void)
 
 // @f4 0x1417daeb0
 namespace ns_hkDataArrayNative_getWorld {
-// hkDataArrayNative_getWorld: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkDataArrayNative_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

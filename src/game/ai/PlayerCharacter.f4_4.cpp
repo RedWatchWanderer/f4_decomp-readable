@@ -8,6 +8,7 @@
 #include <time.h>
 #include <float.h>
 #include <type_traits>
+#include "shared/DFALL.h"
 
 // @f4 0x140e97440
 namespace ns_PlayerCharacter_ctor {
@@ -394,10 +395,6 @@ public:
     TKey m_key;
     TVal m_val;
 };
-
-// src: symbol map (the map's vtable name)
-template <class T>
-class DFALL {};
 
 // src: symbol map (the map's vtable name)
 template <class TAlloc, class TKey, class TVal>

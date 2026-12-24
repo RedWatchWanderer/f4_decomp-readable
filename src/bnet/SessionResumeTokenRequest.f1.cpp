@@ -1,5 +1,6 @@
 // Functions of bnet/SessionResumeTokenRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x1426dd9e0
 namespace ns_bnet_SessionResumeTokenRequest_ApplyResponse {
@@ -36,11 +37,6 @@ struct BNetJsonVal {
 struct BNetResponseData {
     uint8_t pad0[96];
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

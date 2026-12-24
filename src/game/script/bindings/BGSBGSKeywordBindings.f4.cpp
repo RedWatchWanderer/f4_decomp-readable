@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413a83f0
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -957,7 +958,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -966,12 +966,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1337,7 +1331,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3, class P4, class P5>
 class NativeFunction5 {
 public:
@@ -1373,7 +1366,6 @@ public:
 };
 
 template bool NativeFunction5<BGSKeyword, bool, BGSLocation *, TESObjectREFR *, TESObjectREFR *, unsigned int, unsigned int>::StubHandler<bool, BGSLocation *, TESObjectREFR *, TESObjectREFR *, unsigned int, unsigned int, false, NativeFunction5<BGSKeyword, bool, BGSLocation *, TESObjectREFR *, TESObjectREFR *, unsigned int, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, BGSKeyword*, BGSLocation *, TESObjectREFR *, TESObjectREFR *, unsigned int, unsigned int), BGSLocation *, TESObjectREFR *, TESObjectREFR *, unsigned int, unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation

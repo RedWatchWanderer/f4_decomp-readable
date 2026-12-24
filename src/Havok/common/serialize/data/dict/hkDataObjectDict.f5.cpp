@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417d8500
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -86,10 +87,6 @@ typedef hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointerMap<hk
 
 // hkSerializeMultiMap<hkDataClassDict*, hkDataClassDict*, ...>::getFirstIndex
 extern "C" int hkSerializeMultiMap_getFirstIndex_hkDataClassDict_hkPointerMap(const DerivedClassMultiMap* map, hkDataClassDict* key);
-
-struct hkStringMapOperations
-{
-};
 
 // src: Havok 2014.1.0 SDK Common/Base/Container/StringMap/hkCachedHashMap.h
 template <class OPS, class ALLOC>

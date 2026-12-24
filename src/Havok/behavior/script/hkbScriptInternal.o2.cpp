@@ -21,6 +21,7 @@
 #include <poppack.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "shared/CodeGenerator.h"
 
 // @f4 0x141a23ec0
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
@@ -2630,7 +2631,6 @@ struct InternString;
 struct StructProto;
 struct Method { char pad[0xe]; unsigned short m_numLocals; };
 struct FunctionGenerationState { char pad[0x1798]; Method* m_method; };
-struct CodeGenerator { char pad[1]; };
 FunctionGenerationState& hkbInternal_hks_CodeGenerator_getTopFun(const CodeGenerator* cg);
 void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(CodeGenerator* cg, InternString* typestr, int* outType, const StructProto** outProto);
 void hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(CodeGenerator* cg, InternString* name, unsigned int reg, int type, const StructProto* proto);
@@ -6409,7 +6409,6 @@ struct ExpDescription {
   StaticVec16 m_chain;
   int m_inferredType; int pad64; const void* m_inferredProto;
 };
-struct CodeGenerator { char pad[1]; };
 unsigned int hkbInternal_hks_CodeGenerator_resolveConstant_InternString(CodeGenerator* cg, InternString* name);
 void hkbInternal_hks_CodeGenerator_initConstantString(CodeGenerator* self, ExpDescription* exp, InternString* name)
 {
@@ -10314,7 +10313,6 @@ void CodeGenerator::patchJumpListAux(int list, int vtarget, unsigned int reg, in
 namespace ns_hkbInternal_hks_CodeGenerator_dischargeCurrentJumps {
 // src: PC_PDB_2019 0x141a2b970
 struct FunctionGenerationState { char pad0[0x7e8]; int m_a; char pad1[0xc40 - 0x7ec]; int m_pendingJumps; };
-struct CodeGenerator { char pad[1]; };
 FunctionGenerationState& hkbInternal_hks_CodeGenerator_getTopFun(const CodeGenerator* cg);
 void hkbInternal_hks_CodeGenerator_patchJumpListAux(CodeGenerator* cg, int a, int b, unsigned int c, int d);
 void hkbInternal_hks_CodeGenerator_dischargeCurrentJumps(CodeGenerator* self)

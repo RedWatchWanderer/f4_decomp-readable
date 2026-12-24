@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "shared/IPathBuilderTracker.h"
 
 // @f4 0x142522500
 namespace ns_BSPathBuilder_BuildDetailedPath {
@@ -23,7 +24,6 @@ public:
     uint32_t m_nodeCount;
 };
 
-class IPathBuilderTracker {};
 class NullPathBuilderTracker {};
 
 class BSPathingRequest
@@ -40,7 +40,6 @@ public:
     uint8_t m_flags;
 };
 
-class IPathBuilderTracker;
 extern "C" IPathBuilderTracker* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 extern "C" void IPathBuilderTracker_Error(IPathBuilderTracker* tracker, const char* text, int start, int end);
 extern "C" bool BSPathing_AdjustPathStartTangent(void* pathing, BSPathingRequest* request, BSPathingSolution& solution);

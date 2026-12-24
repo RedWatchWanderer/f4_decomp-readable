@@ -25,6 +25,29 @@
 #include <cstring>
 #include <emmintrin.h>
 #include <cstdint>
+#include "shared/ArrayCount.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BlockTree.h"
+#include "shared/Bucket.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/OwnedRef.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefBase.h"
+#include "shared/RefCounted.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/TreeBlock.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1402acc00
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -275,12 +298,6 @@ public:
     T* m_pObject;
 };
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase
 {
@@ -377,8 +394,6 @@ void BSDismembermentExtraData::BSDismembermentExtraData_ClearAndDetachAllObjects
 
 // @f4 0x1402ad630
 namespace ns_DISMEMBERMENT_CREATION_DATA_ctor_DISMEMBERMENT_CREATION_DATA {
-struct BGSObjectInstance;
-
 void BGSObjectInstance_ctor(BGSObjectInstance* a_this, const BGSObjectInstance* a_other);
 
 struct NiMatrix3
@@ -404,12 +419,6 @@ struct BSShaderTextureSet : NiObject {};
 struct BSPointerHandle
 {
 	unsigned int iBits;
-};
-
-struct BGSObjectInstance // src: PDB 1.10.155
-{
-	void* pObject;
-	void* spInstanceData;
 };
 
 struct ActorValueInfo;
@@ -3870,11 +3879,6 @@ struct Found {
     uint32_t unk18;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" int BSDismember_lambda_ec2ceb63_operator_call(Cls* self, void* obj)
 {
     void* found = NiObjectNET_GetExtraData(obj, &BSDismembermentLimbExtraData_sTag);
@@ -3912,11 +3916,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     uint8_t unk00[0x1f0];
@@ -5667,13 +5666,6 @@ bool BSDismember_lambda_10cd3c53_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x1402b7940
 namespace ns_BSDismember_lambda_92956685_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5694,13 +5686,6 @@ bool BSDismember_lambda_92956685_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1402b7990
 namespace ns_BSDismember_lambda_92956685_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5746,18 +5731,6 @@ bool BSDismember_lambda_8bb543cd_helper_func_cdecl(void** handle)
 
 // @f4 0x1402b7ae0
 namespace ns_BSDismember_lambda_8aad6262_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -5902,12 +5875,6 @@ BSDismembermentExtraData* BSDismember_lambda_d2df51ce_helper_func_cdecl()
 
 // @f4 0x1402b7d00
 namespace ns_BSDismember_lambda_3859da8f_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -6311,8 +6278,6 @@ namespace ns_BSTObjectArena_CopyTo_HavokBodySaveLoad {
 struct HavokBodySaveLoad {
     uint64_t data[7];
 };
-
-struct BSTObjectArenaHeapAlloc {};
 
 struct BSTObjectArenaScrapAlloc {
     void* pScrapHeap;
@@ -7744,18 +7709,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;                  // 0x08
-    unsigned short m_usMaxSize;  // 0x10
-    unsigned short m_usSize;     // 0x12
-    unsigned short m_usESize;    // 0x14
-    unsigned short m_usGrowBy;   // 0x16
-};
-
 extern const BSFixedString BSDismembermentLimbExtraData_sTag;
 
 struct DismemberTarget
@@ -8612,21 +8565,6 @@ void BSTScatterTableBase_SetAtImpl_BSDismember(Object* object, uint32_t* id, voi
 
 // @f4 0x1402ba7f0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_ab6f60cb {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BSDismember_lambda_ab6f60cb_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -9962,23 +9900,6 @@ Obj* BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1402bb930
 namespace ns_BSTBTree_ctor_NiPointer {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10000,23 +9921,6 @@ BlockTree* BSTBTree_ctor_NiPointer(BlockTree* tree)
 
 // @f4 0x1402bb980
 namespace ns_BSTBTree_ctor_BSDismember {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10093,23 +9997,6 @@ ScratchBuffer* ScratchBuffer::BSTBTreePolicy_ctor_NiPointer()
 
 // @f4 0x1402bba20
 namespace ns_BSTBTreePolicy_ctor_BSDismember {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10131,23 +10018,6 @@ BlockTree* BSTBTreePolicy_ctor_BSDismember(BlockTree* tree)
 
 // @f4 0x1402bbad0
 namespace ns_BSTHashMapBase_ctor_bhkNPCollisionObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10169,23 +10039,6 @@ BlockTree* BSTHashMapBase_ctor_bhkNPCollisionObject(BlockTree* tree)
 
 // @f4 0x1402bbb20
 namespace ns_BSTHashMapBase_ctor_BSDismember {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10329,23 +10182,6 @@ Object* BSTScatterTableKernel_ctor_BSPointerHandle(Object* apThis)
 
 // @f4 0x1402bbcd0
 namespace ns_BSTScrapSet_NiPointer_bhkNPCollisionObject_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -10599,11 +10435,6 @@ void BSDismember_DismemberCSDataPtrArray::BSTArray_BSDismember_DismemberCSData_B
 
 // @f4 0x1402bc400
 namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10705,19 +10536,6 @@ RefArray_BSTArray_dtor_BSDismember::~RefArray_BSTArray_dtor_BSDismember() throw(
 
 // @f4 0x1402bc4b0
 namespace ns_BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -11385,13 +11203,6 @@ extern "C" TargetStruct* BSTPoint3Base_float_operator_assign(TargetStruct* dest,
 
 // @f4 0x1402bd150
 namespace ns_NiPointer_BSShaderTextureSet_operator_assign_BSDismember {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSShaderTextureSet_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -11478,13 +11289,6 @@ RefCell42a* NiPointer_BSSubIndexTriShape_operator_assign_BSDismember_2(RefCell42
 
 // @f4 0x1402bd210
 namespace ns_NiPointer_bhkNPCollisionObject_operator_assign_BSDismember {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_bhkNPCollisionObject_operator_assign_BSDismember(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -11515,13 +11319,6 @@ void* BSDismember_BoneMapEntry_operator_assign(void* apThis)
 
 // @f4 0x1402bd290
 namespace ns_BSTScrapSet_Entry_operator_assign_NiPointer {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** BSTScrapSet_Entry_operator_assign_NiPointer(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -11967,10 +11764,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -12959,19 +12752,6 @@ void Array::BSTArray_Clear_BSDismember(bool freeMemory)
 
 // @f4 0x1402be370
 namespace ns_BSTArray_NiPointer_BSSubIndexTriShape_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -13280,11 +13060,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDismembermentManager {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDismembermentManager: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDismembermentManager();
@@ -14212,13 +13987,6 @@ struct Matrix3
     float row[3][4];
 };
 
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct __declspec(align(16)) AlignedVector3
 {
     float x;
@@ -14772,23 +14540,10 @@ extern bool BSTScatterTableKernel_SetAt_BSDismember_2(unsigned char* table, void
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_FinalizeDismembermentData(unsigned char* table)
@@ -16062,17 +15817,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 
 // @f4 0x142b61f40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismember {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

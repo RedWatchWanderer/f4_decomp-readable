@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <new>
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c7b5e0
 namespace ns_ReanimateEffect_Start {
@@ -756,7 +757,6 @@ public:
     uint32_t uiRefCount;
 };
 
-
 // Event sink interface.  src: RTTI
 template <class T>
 class BSTEventSink {
@@ -1036,7 +1036,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
 class BSPointerHandleSmartPointer;
@@ -1058,12 +1057,6 @@ public:
 };
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {

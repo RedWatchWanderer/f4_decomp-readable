@@ -8,15 +8,11 @@
 #include <emmintrin.h>
 #include <math.h>
 #include <windows.h>
+#include "shared/TwoPointers.h"
 
 // @f4 0x1428a8850
 namespace ns_Umbra_Vector4_ctor {
 // Same code as 0x140185cb0 (matched). Original name unknown.
-
-struct TwoPointers {
-    void* first;
-    void* second;
-};
 
 TwoPointers* Umbra_Vector4_ctor(TwoPointers* ptr)
 {

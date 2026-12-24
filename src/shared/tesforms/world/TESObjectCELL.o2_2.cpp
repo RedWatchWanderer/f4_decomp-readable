@@ -5,23 +5,13 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Page.h"
+#include "shared/Position.h"
 
 // @f4 0x1403df160
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -79,20 +69,6 @@ Result* Source::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_
 
 // @f4 0x1403df1e0
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -1119,17 +1095,6 @@ void atexit_TESObjectCELL_AutoWaterReflectList() { BSSimpleList_dtor(&TESObjectC
 
 // @f4 0x142b68fc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

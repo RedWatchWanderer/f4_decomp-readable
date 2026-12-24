@@ -22,6 +22,7 @@
 #include <new>
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,10 +65,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 class ActorStance {
 public:
   unsigned char eStance;

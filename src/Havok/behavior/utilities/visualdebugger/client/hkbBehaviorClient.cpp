@@ -8,6 +8,14 @@
 #include <new>
 #include <stdint.h>
 #include <cstdint>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
+#include "shared/hkRefObj.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141f43da0
 namespace ns_hkbBehaviorClient_ctor {
@@ -523,11 +531,6 @@ extern "C" void hkStringBuf_ctor_char(void* self, char const* text);
 extern "C" unsigned int hkStringBuf_startsWith(void* self, char const* prefix);
 extern "C" void hkStringBuf_chompStart(void* self, int count);
 extern "C" void hkRemoteObjectClientSideListener_sendObject(void* self, void* object);
-
-class hkbVariableValue {
-public:
-    int m_value;
-};
 
 struct StringBufStorage {
     char* m_data;
@@ -2358,27 +2361,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbBehaviorClient_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -3046,35 +3028,6 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkReferencedObject(int64_t argument1,u
 namespace ns_hkRefPtr_hkbClientCharacterState_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x141f484c0
 
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
 struct hkRefPtr {
     hkRefObj* m_pntr;
 };
@@ -3125,12 +3078,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbBehaviorClient_dtor(self);
     if (flags & 1) {
@@ -3160,12 +3107,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbClientCharacterState_dtor(self);
     if (flags & 1) {
@@ -3190,12 +3131,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkbBehaviorClientListener_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -3508,11 +3443,6 @@ template class hkArrayBase<hkRefPtr<hkbClientCharacterState>>;
 
 // @f4 0x141f48980
 namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

@@ -6,6 +6,16 @@
 #include "BSFixedString.h"
 #include <new>
 #include "NiPoint3.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/MapEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1402deb70
 namespace ns_BGSSoundTagSet_ctor {
@@ -158,14 +168,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -513,11 +515,6 @@ inline void BSTSwap(T& a, T& b)
     b = t;
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -531,12 +528,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -668,7 +659,6 @@ class BSTScatterTable : public BSTScatterTableKernel<Traits>
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-
     // BSTScatterTable::SetAt, inlined.  src: reasoned name
     __forceinline void SetAt(const typename Traits::KeyType& arKey, const typename Traits::ValueType& arValue)
     {
@@ -742,14 +732,6 @@ void BGSSoundTagSet::InitItemImpl()
 
 // @f4 0x1402df260
 namespace ns_BGSSoundTagSet_ClearData {
-// One chained hash-map slot.  src: reasoned name
-struct MapEntry
-{
-    uint64_t key;                   // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry* next;       // 0x10
-};
-
 // src: reasoned name
 struct HashMap
 {
@@ -1204,14 +1186,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1402df860
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_BGSSoundDescriptorForm(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1377,26 +1351,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSSoundDescriptorForm(uint64_t a,
 
 // @f4 0x1402dfbf0
 namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_ctor {
-class TESForm;
 class BGSSoundTagSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1510,26 +1465,7 @@ void BSTScatterTableBase_dtor_BSFixedString_BGSSoundDescriptorForm(EntryTable* t
 
 // @f4 0x1402dfde0
 namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_dtor {
-class TESForm;
 class BGSSoundTagSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1848,12 +1784,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BGSSoundDescriptorFor
 
 // @f4 0x1402e0270
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagSet_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2320,22 +2250,6 @@ void BSTScatterTable<uint64_t, uint64_t, FormPairRehashMapTag>::Grow() {
 
 // @f4 0x1402e0690
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BGSSoundDescriptorForm(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2374,15 +2288,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSSoundDescriptorForm_BSTScatter
 
 // @f4 0x1402e07e0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_BGSSoundDescriptorForm(HashMap* map);

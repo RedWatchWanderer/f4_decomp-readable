@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1402868e0
 namespace ns_NavMeshObstacleCoverManager_ctor {
@@ -90,7 +91,6 @@ NavMeshObstacleCoverManager::NavMeshObstacleCoverManager()
 namespace ns_NavMeshObstacleCoverManager_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
 
 class TESFile {
 public:
@@ -208,7 +208,6 @@ struct CoverEntry {
   CoverEntry(const BSFixedString &k, const CoverPtr &v, CoverEntry *n)
       : key(k), value(v), next(n) {}
 };
-struct NoOpPreviousValueFunctor {};
 struct CoverKernel {
   unsigned flags, capacity, freeCount, freeIndex;
   CoverEntry *sentinel;

@@ -33,6 +33,9 @@
 #include "hkcdRay.h"
 #include "hkAabb16.h"
 #include "BSTEventSource.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1236,12 +1239,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // guess
-};
-
 class Projectile : public TESObjectREFR
 {
 public:
@@ -1327,7 +1324,6 @@ public:
     uint32_t uiPrevious;
 };
 
-
 // src: PC_PDB_2019 0x140fc91f0
 void Projectile::Manager::Add(Projectile* apProjectile)
 {
@@ -1379,13 +1375,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -1878,13 +1867,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -10602,9 +10584,6 @@ namespace DeferredDeleter {
 }
 
 class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-};
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer<Interface>, reduced)
 template <class Interface>
@@ -10711,13 +10690,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

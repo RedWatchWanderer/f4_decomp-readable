@@ -8,6 +8,10 @@
 #include "BSFixedString.h"
 #include <cstdint>
 #include "Setting.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/IMenu.h"
+#include "shared/NiRect.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140ba8b40
 namespace ns_PromptMenu_ctor {
@@ -116,15 +120,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A rectangle.  src: PC_PDB_2019 (struct name); layout src: modding community (CommonLibF4)
-template <class T>
-struct NiRect {
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
-
 class UIMessage;
 class IMenu;
 class HUDModeType;
@@ -158,18 +153,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -502,13 +485,6 @@ class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
     void* unk08;
-};
-
-// Input event receiver.  src: RTTI
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
 };
 
 // Base of every menu.  src: modding community
@@ -1229,10 +1205,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class PromptMenu : public IMenu {

@@ -3,6 +3,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/HandleOwner.h"
 
 // @f4 0x142869ef0
 namespace ns_ImageSpaceEffectAmbientOcclusion_ctor {
@@ -350,12 +351,6 @@ extern "C" bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float value)
 
 // @f4 0x14286aee0
 namespace ns_ImageSpaceEffectAmbientOcclusion_lambda_8799afb7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

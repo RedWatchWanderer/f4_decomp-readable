@@ -12,6 +12,9 @@
 #include <math.h>
 #include <float.h>
 #include <locale>
+#include "shared/AngleSinCos.h"
+#include "shared/ArrayCount.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x142557b50
 namespace ns_GroundPathRayValidator_ctor {
@@ -75,7 +78,6 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 
 // @f4 0x142557c10
 namespace ns_WaterPathRayValidator_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char WaterPathRayValidator_vftable[];
 
 DispatchObject* WaterPathRayValidator_ctor(DispatchObject* self)
@@ -865,13 +867,6 @@ void Container::BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPa
 
 // @f4 0x142559c40
 namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor {
-// src: PC_PDB_2019 (layout)
-struct AngleSinCos
-{
-    float fCos;     // 00
-    float fSin;     // 04
-};
-
 // src: PC_PDB_2019 (enum key)
 enum ANGLE_DIRECTION
 {
@@ -1546,11 +1541,6 @@ template bool IterateOverArc(WaterNodeAndTangentFunctor&, const BSPathSmootherPO
 
 // @f4 0x14255a450
 namespace ns_PathSmootherAddNodeForWaterPath_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

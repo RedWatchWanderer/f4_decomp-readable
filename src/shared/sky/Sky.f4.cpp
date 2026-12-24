@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include <utility>
 #include "BSSpinLock.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14064c030
 namespace ns_Sky_PerformWeatherStateOp {
@@ -39,23 +41,6 @@ class NiPointer
 {
 public:
     T* pObject;
-};
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // Sets the thread's memory context (declared in Setting.h) for its scope and puts the earlier one back.
@@ -604,15 +589,6 @@ public:
     float r;
     float g;
     float b;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class NiAVObject

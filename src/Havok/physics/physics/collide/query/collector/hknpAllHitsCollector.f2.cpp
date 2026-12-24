@@ -1,13 +1,13 @@
 // Functions of Havok/physics/physics/collide/query/collector/hknpAllHitsCollector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x14151eea0
 namespace ns_hkAlgorithm_quickSortRecursive_hknpCollisionResult {
 // src: PC_PDB_2019 0x14151eea0
 
-struct hknpBodyIdDiscriminant {};
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<uint32_t, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<uint16_t, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 struct hknpCollisionQueryType { enum Enum { kNone = 0 }; };

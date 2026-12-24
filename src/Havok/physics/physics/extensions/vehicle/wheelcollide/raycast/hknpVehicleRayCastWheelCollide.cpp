@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "havok_base.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hkpVehicleFrictionStatus.h"
 
 // @f4 0x141f9d2e0
 namespace ns_hknpVehicleRayCastWheelCollide_dtor {
@@ -218,7 +222,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
 struct hknpCollisionCache;
@@ -238,7 +241,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -288,7 +290,6 @@ class hknpShapeManager;
 struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
@@ -327,7 +328,6 @@ struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
 class hkpVehicleFrictionDescription;
-struct hkpVehicleFrictionStatus;
 class hkContactPoint
 {
 public:
@@ -349,23 +349,6 @@ class hknpUnaryAction : public hknpAction
 {
 public:
 	hknpBodyId m_bodyId;
-};
-struct hkpVehicleFrictionStatus
-{
-	struct AxisStatus;
-	struct AxisStatus
-	{
-		float m_forward_slip_velocity;
-		float m_side_slip_velocity;
-		float m_skid_energy_density;
-		float m_side_force;
-		float m_delayed_forward_impulse;
-		float m_sideRhs;
-		float m_forwardRhs;
-		float m_relativeSideForce;
-		float m_relativeForwardForce;
-	};
-	hkpVehicleFrictionStatus::AxisStatus m_axis[2];
 };
 class hknpVehicleInstance : public hknpUnaryAction
 {
@@ -1165,9 +1148,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 class hknpModifierManager
 {
 public:
@@ -1198,11 +1178,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSimulation
-{
-public:
-	virtual ~hknpSimulation();
-};
 class hknpSpaceSplitter : public hkBaseObject
 {
 public:
@@ -1211,11 +1186,6 @@ public:
 	hkPadSpu<unsigned int> m_type;
 	hkPadSpu<int> m_numGridCells;
 	hkPadSpu<int> m_numLinks;
-};
-class hknpBroadPhase
-{
-public:
-	virtual ~hknpBroadPhase();
 };
 namespace hkBlockStreamBase {
 	class Range

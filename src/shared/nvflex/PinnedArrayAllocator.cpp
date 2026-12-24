@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <atomic>
+#include "shared/ManagedObject.h"
 
 // @f4 0x14026ad40
 namespace ns_NVFlex_PinnedArrayAllocator_Allocate {
@@ -173,13 +174,6 @@ bool PinnedArrayAllocator_lambda_4cd9fae4_operator_call(const uint32_t& key, voi
 
 // @f4 0x14026aff0
 namespace ns_PinnedArrayAllocator_lambda_d1671a3f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -200,13 +194,6 @@ bool PinnedArrayAllocator_lambda_d1671a3f_operator_call(void* context, ManagedOb
 
 // @f4 0x14026b040
 namespace ns_PinnedArrayAllocator_lambda_d1671a3f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x140766650
 namespace ns_ObstacleTaskData_ctor {
@@ -529,8 +530,6 @@ void ObstacleTaskData::Process()
 
 // @f4 0x140767020
 namespace ns_ObstacleTaskData_ReplaceNavMesh {
-
-
 template <class T, template<class> class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
@@ -572,12 +571,6 @@ public:
     unsigned char unknown00c[0x1e0 - 0xc];
     BSTSmartPointer<BSPathingCell> pathingCell;
     BSNavmeshInfo* meshInfo;
-};
-
-// src: RTTI, NavMesh secondary TESChildCell vtable
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 TESFile* TESForm_GetFile(const TESForm*, int); // TESForm::GetFile

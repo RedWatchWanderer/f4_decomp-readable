@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include <new>
 #include <cstdint>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x14182f830
 namespace ns_hkMath_quadAsin_hkGeometryUtils {
@@ -439,12 +443,6 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkGeometryUtils_getGeometryInsideAabb_hkArray(void* obj, void* arg2, void* arg3, void* arg4, ValueBuffer* buffer, uint32_t value);
 
 void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* arg2, void* arg3, void* arg4, uint32_t value)
@@ -797,9 +795,6 @@ struct hkArrayUtil
             new (dst + i) T(src[i]);
     }
 };
-
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 
 template <typename T>
 class hkArrayBase
@@ -3067,11 +3062,6 @@ LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* tab
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

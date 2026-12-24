@@ -16,6 +16,13 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <intrin.h>
+#include "shared/CountedList.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/Point3.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SortedRange.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1402745e0
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -51,13 +58,6 @@ bool utility_lambda_3917b636_operator_call(const uint32_t& key, void* const& ite
 
 // @f4 0x140274730
 namespace ns_utility_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -348,12 +348,6 @@ NiPoint3 NiPoint3Max(NiPoint3 const& a, NiPoint3 const& b)
 
 // @f4 0x14027bac0
 namespace ns_NVFlex_NiPoint3Neg1To1 {
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-
 float BSRandom_FloatNeg1To1();
 
 // Returns the point moved along each axis by a fresh number from the routine times `amount`.
@@ -372,12 +366,6 @@ namespace ns_NVFlex_NiPoint3Neg10To10 {
 extern float real_41200000;
 
 float BSRandom_FloatNeg1To1();
-
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Mover {
     Point3 position;           // 0x00
@@ -545,13 +533,6 @@ bool utility_lambda_c6306509_operator_call(const uint32_t& key, void* const& ite
 
 // @f4 0x14027d060
 namespace ns_utility_lambda_c4e2bb52_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -572,13 +553,6 @@ bool utility_lambda_c4e2bb52_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x14027d0b0
 namespace ns_utility_lambda_c4e2bb52_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -624,11 +598,6 @@ bool utility_lambda_c96a1296_helper_func_cdecl(void** handle)
 
 // @f4 0x14027d3d0
 namespace ns_ArrayQuickSortRecursive_NVFlex {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_NVFlex(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NVFlex(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -731,11 +700,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -771,13 +735,6 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
 
 // @f4 0x14027d790
 namespace ns_QuickSort_NVFlex {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_NVFlex(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NVFlex(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1345,13 +1302,6 @@ void Cls::hkGeometry_operator_delete(uint64_t a2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPoint3_BSTScatterTableDefaultKVStorage {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -2637,13 +2587,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)

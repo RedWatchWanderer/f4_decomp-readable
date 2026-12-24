@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c71890
 namespace ns_NiPSysEmitterSpeedCtlr_CreateClone {
@@ -109,7 +110,6 @@ void NiPSysEmitterSpeedCtlr_IsEqual(void)
 
 // @f4 0x141c71a70
 namespace ns_NiPSysEmitterSpeedCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -123,7 +123,6 @@ DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c71aa0
 namespace ns_NiPSysEmitterSpeedCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

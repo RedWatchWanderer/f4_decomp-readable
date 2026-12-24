@@ -9,6 +9,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141cfd060
 namespace ns_BSMultiBoundCapsule_CreateClone {
@@ -213,12 +214,6 @@ Result1* BSMultiBoundCapsule_CreateObject()
 
 // @f4 0x141cfd360
 namespace ns_BSMultiBoundCapsule_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSMultiBoundShape_ctor(ConstructedObject* object);
 

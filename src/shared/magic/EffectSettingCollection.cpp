@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140072120
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
@@ -683,13 +684,6 @@ bool EffectSettingCollection_lambda_88dd039d_helper_func_cdecl(void** handle)
 
 // @f4 0x140073010
 namespace ns_EffectSettingCollection_lambda_949e8da3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -710,13 +704,6 @@ bool EffectSettingCollection_lambda_949e8da3_operator_call(void* context, Manage
 
 // @f4 0x140073060
 namespace ns_EffectSettingCollection_lambda_949e8da3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

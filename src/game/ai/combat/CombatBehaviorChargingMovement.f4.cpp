@@ -16,6 +16,19 @@
 #include <float.h>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorFunc1.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "shared/CombatBehaviorNode.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/NodeData.h"
+#include "shared/RefObj.h"
 
 // @f4 0x1408460d0
 namespace ns_CombatProblematicTargets_Update {
@@ -2203,11 +2216,6 @@ public:
     }
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -2966,13 +2974,6 @@ public:
     float z;
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID and the SaveFormID
 // template for a handle with its local spForm, with their parameters); the handle overload resolves the handle and
 // saves the form it names, as the game's own copies of them do (SaveFormID<TESObjectREFR, BSUntypedPointerHandle<21,5>
@@ -3173,8 +3174,6 @@ public:
     uint32_t childCapacity;
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
-
-class CombatBehaviorTree {};
 
 class CombatBehaviorAnimate;
 class CombatBehaviorWithdraw;
@@ -4247,12 +4246,6 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct NodeData
-{
-    void* first;
-    void* second;
-};
-
 struct NodeBase
 {
     void* vtable;
@@ -4671,17 +4664,6 @@ public:
     uint32_t size;
 };
 
-// A behavior that waits.  src: RTTI (name); layout src: reasoned (8 bytes)
-class CombatBehaviorIdle {
-public:
-    CombatBehaviorIdle(float duration = 0.25f) { CombatBehaviorIdle_ctor(duration); }
-
-    // CombatBehaviorIdle::CombatBehaviorIdle(float)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorIdle* CombatBehaviorIdle_ctor(float duration);
-
-    uint8_t data[8];
-};
-
 // Makes room for a CombatBehaviorIdle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4718,17 +4700,6 @@ public:
     char* buffer;
     uint32_t capacity;
     uint32_t size;
-};
-
-// A behavior that waits.  src: RTTI (name); layout src: reasoned (8 bytes)
-class CombatBehaviorIdle {
-public:
-    CombatBehaviorIdle(float duration = 0.25f) { CombatBehaviorIdle_ctor(duration); }
-
-    // CombatBehaviorIdle::CombatBehaviorIdle(float)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorIdle* CombatBehaviorIdle_ctor(float duration);
-
-    uint8_t data[8];
 };
 
 // Makes room for a CombatBehaviorIdle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
@@ -5063,21 +5034,6 @@ public:
     Function function;
 };
 
-template <class Function, class Argument>
-class CombatBehaviorFunc1
-{
-public:
-    Function function;
-    Argument argument;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
-};
-
 class CombatBehaviorTreeNode;
 
 template <class Expression>
@@ -5352,7 +5308,6 @@ extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -5361,7 +5316,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class AStarSearch : public AStarSearchBase {
 public:
@@ -7687,8 +7641,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
 
@@ -7893,13 +7845,6 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 };
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -7993,10 +7938,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-// src: PC_PDB_2019 (CombatBehaviorNode)
-class CombatBehaviorNode {
 };
 
 // src: PC_PDB_2019 (ConditionalChildSelector)
@@ -9127,10 +9068,6 @@ struct StreamBuf {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9200,10 +9137,6 @@ struct StreamBuf {
         typedef void (__fastcall *Fn)(void*, void*);
         ((Fn)vtbl[13])(this, out);
     }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {
@@ -9277,10 +9210,6 @@ struct StreamBuf {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9350,10 +9279,6 @@ struct StreamBuf {
         typedef void (__fastcall *Fn)(void*, void*);
         ((Fn)vtbl[13])(this, out);
     }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {
@@ -9427,10 +9352,6 @@ struct StreamBuf {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9500,10 +9421,6 @@ struct StreamBuf {
         typedef void (__fastcall *Fn)(void*, void*);
         ((Fn)vtbl[13])(this, out);
     }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {
@@ -9577,10 +9494,6 @@ struct StreamBuf {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9650,10 +9563,6 @@ struct StreamBuf {
         typedef void (__fastcall *Fn)(void*, void*);
         ((Fn)vtbl[13])(this, out);
     }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {

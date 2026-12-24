@@ -33,6 +33,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140d6d930
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -49,13 +52,6 @@ bool Actor_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject
 
 // @f4 0x140d6d980
 namespace ns_Actor_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -484,12 +480,6 @@ public:
 
     uint8_t objectHeader[0x98];
     NiPoint3 worldTranslate;
-};
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 class BSSoundHandle
@@ -22239,13 +22229,6 @@ namespace ns_Actor_GetAmmoClipPercentage {
 extern const float real_3f800000;
 
 // src: PC_PDB_2019
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
-// src: PC_PDB_2019
 class TESObjectWEAP
 {
 public:
@@ -23952,7 +23935,6 @@ class AIProcess;
 class Actor;
 class BGSScene;
 class BGSSoundOutput;
-class BSISoundOutputModel;
 class BGSSoundDescriptorForm;
 class DialogueItem;
 class ExtraDataList;
@@ -24026,7 +24008,6 @@ public:
     TESTopicInfo* pInfo;
     TESTopic* pTopic;
 };
-class BSISoundOutputModel { public: virtual ~BSISoundOutputModel(); };
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
     char outputState[0x18];

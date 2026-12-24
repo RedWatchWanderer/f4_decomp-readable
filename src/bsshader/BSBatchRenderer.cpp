@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "NiPoint3.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x14287daf0
 namespace ns_BSBatchRenderer_ctor {
@@ -3331,12 +3332,6 @@ int GroupingAlphaCompare(const void* left, const void* right)
 
 // @f4 0x1428822b0
 namespace ns_BSBatchRenderer_lambda_252f7754_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

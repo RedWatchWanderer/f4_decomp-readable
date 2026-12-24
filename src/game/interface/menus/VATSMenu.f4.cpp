@@ -16,6 +16,10 @@
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140bd3a50
 namespace ns_VATSMenu_ctor {
@@ -154,18 +158,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -3193,13 +3185,6 @@ DerivedMsg::~DerivedMsg() {}
 
 // @f4 0x140be59c0
 namespace ns_BSTArray_Add_3_2944 {
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The allocator of a BSTSmallArray: a heap block or N bytes of local storage.  src: RTTI
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
@@ -3475,10 +3460,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class VATSMenu : public IMenu {

@@ -8,6 +8,9 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "shared/FactoryCreator.h"
+#include "shared/IFormFactory.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1404bea90
 namespace ns_BGSSoundDescriptorForm_ctor {
@@ -912,26 +915,7 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 
 // @f4 0x1404bf3f0
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_ctor {
-class TESForm;
 class BGSSoundDescriptorForm;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -956,26 +940,7 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::ConcreteFormFactory(const char
 
 // @f4 0x1404bf480
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_dtor {
-class TESForm;
 class BGSSoundDescriptorForm;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1095,10 +1060,6 @@ extern char BSTEventSink_MainStatus_StageEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AlternatesInitializer_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1162,13 +1123,6 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSound
 namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
 FactoryCreator* BSTFactoryManager_GetFactory_BGSSoundDescriptor(FactoryManager* manager, const BSFixedString& name);

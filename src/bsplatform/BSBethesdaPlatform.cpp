@@ -18,6 +18,10 @@
 #include <utility>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/BGSProcedureRange.h"
+#include "shared/CallbackSlot.h"
+#include "shared/RefStub.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x142571ec0
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
@@ -2504,12 +2508,6 @@ void bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor(StandInStruct* obj)
 
 // @f4 0x142579150
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2521,12 +2519,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor(Cal
 
 // @f4 0x142579190
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2538,12 +2530,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor(Call
 
 // @f4 0x1425791d0
 namespace ns_bnet_UniquePtr_dtor_BNetErrorResult {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_BNetErrorResult(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2555,12 +2541,6 @@ void bnet_UniquePtr_dtor_BNetErrorResult(CallbackSlot* slot) {
 
 // @f4 0x142579210
 namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -2572,12 +2552,6 @@ void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_dtor(CallbackSlot* slot) {
 
 // @f4 0x142579250
 namespace ns_bnet_UniquePtr_bnet_BaseCallback_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_BaseCallback_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3083,15 +3057,6 @@ void std_Tree_comp_dtor_uint64(void* const* storage)
 
 // @f4 0x1425795f0
 namespace ns_std_function_dtor_uint {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3121,15 +3086,6 @@ void ObjectStub::std_function_dtor_uint()
 
 // @f4 0x142579640
 namespace ns_std_function_dtor_BSEntitlement {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3775,12 +3731,6 @@ TreeIterator& TreeIterator::operator--()
 
 // @f4 0x142579e00
 namespace ns_std_default_delete_BSStorage_operator_call {
-class BGSProcedureRange
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
 class BGSProcedureRangeCreator
 {
 public:
@@ -6836,12 +6786,6 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBe
 
 // @f4 0x14257ca00
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6853,12 +6797,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_reset(Ca
 
 // @f4 0x14257ca40
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6870,12 +6808,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_reset(Cal
 
 // @f4 0x14257ca80
 namespace ns_bnet_UniquePtr_reset_BNetErrorResult {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_BNetErrorResult(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6887,12 +6819,6 @@ void bnet_UniquePtr_reset_BNetErrorResult(CallbackSlot* slot) {
 
 // @f4 0x14257cac0
 namespace ns_bnet_UniquePtr_BSPlatform_BSTerminatedCallback_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -6904,12 +6830,6 @@ void bnet_UniquePtr_BSPlatform_BSTerminatedCallback_reset(CallbackSlot* slot) {
 
 // @f4 0x14257cb00
 namespace ns_bnet_UniquePtr_bnet_BaseCallback_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_BaseCallback_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -7130,10 +7050,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

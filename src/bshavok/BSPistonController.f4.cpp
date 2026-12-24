@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141dcebb0
 namespace ns_BSPistonController_AttachPiston {
@@ -61,11 +62,6 @@ public:
     bool operator!=(const NiPointer& aPointer) const { return m_pObject != aPointer.m_pObject; }
 
     T* m_pObject;
-};
-
-template <class T>
-class NiTNewInterface
-{
 };
 
 template <class T, class TAlloc>

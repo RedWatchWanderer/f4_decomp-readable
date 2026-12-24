@@ -9,6 +9,11 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <windows.h>
+#include "shared/Output.h"
+#include "shared/StackBlock.h"
+#include "shared/TimerBuffer.h"
+#include "shared/TimerEntry.h"
+#include "shared/Worker.h"
 
 // @f4 0x141e84770
 namespace ns_hclObjectSpaceSkinPOperator_ctor_hclObjectSpaceSkinPOperatorCpu {
@@ -186,29 +191,6 @@ void SkinJob::hclObjectSpaceSkinPOperator_executeCpu(void* a, SkinItem* item) {
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct StackBlock {
-    uint64_t field_00;
-    uint64_t field_08;
-    int32_t limit;
-    uint32_t field_14;
-    char* cursor;
-    char* end;
-    char* previous;
-};
-
-struct TimerEntry {
-    const char* label;
-    uint32_t ticks;
-    uint32_t field_0c;
-};
-
-struct TimerBuffer {
-    uint64_t field_00;
-    TimerEntry* cursor;
-    uint64_t field_10;
-    TimerEntry* end;
-};
-
 struct HeapTable;
 struct Heap {
     HeapTable* table;
@@ -226,21 +208,6 @@ struct Source {
     uint64_t field_08;
     void* field_10;
     int32_t count;
-};
-
-struct Output {
-    char field_00[0xc0];
-    char field_c0[1];
-};
-
-struct Worker {
-    char field_00[0x20];
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    int32_t count;
-    char field_3c[0xc];
-    char field_48[1];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -325,29 +292,6 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComp
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct StackBlock {
-    uint64_t field_00;
-    uint64_t field_08;
-    int32_t limit;
-    uint32_t field_14;
-    char* cursor;
-    char* end;
-    char* previous;
-};
-
-struct TimerEntry {
-    const char* label;
-    uint32_t ticks;
-    uint32_t field_0c;
-};
-
-struct TimerBuffer {
-    uint64_t field_00;
-    TimerEntry* cursor;
-    uint64_t field_10;
-    TimerEntry* end;
-};
-
 struct HeapTable;
 struct Heap {
     HeapTable* table;
@@ -365,21 +309,6 @@ struct Source {
     uint64_t field_08;
     void* field_10;
     int32_t count;
-};
-
-struct Output {
-    char field_00[0xc0];
-    char field_c0[1];
-};
-
-struct Worker {
-    char field_00[0x20];
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    int32_t count;
-    char field_3c[0xc];
-    char field_48[1];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -464,29 +393,6 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDCompo
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct StackBlock {
-    uint64_t field_00;
-    uint64_t field_08;
-    int32_t limit;
-    uint32_t field_14;
-    char* cursor;
-    char* end;
-    char* previous;
-};
-
-struct TimerEntry {
-    const char* label;
-    uint32_t ticks;
-    uint32_t field_0c;
-};
-
-struct TimerBuffer {
-    uint64_t field_00;
-    TimerEntry* cursor;
-    uint64_t field_10;
-    TimerEntry* end;
-};
-
 struct HeapTable;
 struct Heap {
     HeapTable* table;
@@ -504,21 +410,6 @@ struct Source {
     uint64_t field_08;
     void* field_10;
     int32_t count;
-};
-
-struct Output {
-    char field_00[0xc0];
-    char field_c0[1];
-};
-
-struct Worker {
-    char field_00[0x20];
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    int32_t count;
-    char field_3c[0xc];
-    char field_48[1];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -603,29 +494,6 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct StackBlock {
-    uint64_t field_00;
-    uint64_t field_08;
-    int32_t limit;
-    uint32_t field_14;
-    char* cursor;
-    char* end;
-    char* previous;
-};
-
-struct TimerEntry {
-    const char* label;
-    uint32_t ticks;
-    uint32_t field_0c;
-};
-
-struct TimerBuffer {
-    uint64_t field_00;
-    TimerEntry* cursor;
-    uint64_t field_10;
-    TimerEntry* end;
-};
-
 struct HeapTable;
 struct Heap {
     HeapTable* table;
@@ -643,21 +511,6 @@ struct Source {
     uint64_t field_08;
     void* field_10;
     int32_t count;
-};
-
-struct Output {
-    char field_00[0xc0];
-    char field_c0[1];
-};
-
-struct Worker {
-    char field_00[0x20];
-    void* field_20;
-    void* field_28;
-    void* field_30;
-    int32_t count;
-    char field_3c[0xc];
-    char field_48[1];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;

@@ -6,6 +6,11 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/NiColorA.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1420f16d0
 namespace ns_BSGFxShaderFXTarget_dtor {
@@ -244,14 +249,6 @@ void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1420f1d40
 namespace ns_BSGFxShaderFXTarget_SetToHUDColor {
-// A position or direction.
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern const float real_3f800000;
 
 struct MotionController;
@@ -535,16 +532,6 @@ public:
     T m_right;
     T m_top;
     T m_bottom;
-};
-
-// src: PC_PDB_2019 (NiColorA, 16 bytes)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned
@@ -1016,10 +1003,6 @@ namespace ns_BSTGlobalEvent_Notify_ApplyColorUpdateEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1276,7 +1259,6 @@ ChunkQueue::~ChunkQueue() {
 
 // @f4 0x1420f37f0
 namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ApplyColorUpdateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
@@ -1757,23 +1739,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

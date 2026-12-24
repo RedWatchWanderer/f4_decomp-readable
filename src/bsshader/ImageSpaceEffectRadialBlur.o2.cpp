@@ -5,15 +5,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/Member40_Object.h"
 
 // @f4 0x142899dc0
 namespace ns_ImageSpaceEffectRadialBlur_ctor {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

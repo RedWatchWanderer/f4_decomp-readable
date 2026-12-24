@@ -6,6 +6,11 @@
 #include "hknpSolverInfo.h"
 #include <windows.h>
 #include <Windows.h>
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkFixedArray.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSlot.h"
 
 // @f4 0x14177ff80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -18,11 +23,8 @@ namespace ns_hknpTriangleWeldingModifier_postMeshCollideCallback {
 
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hkRelArray;
 template<class T0> class hknpGrid;
 template<int V0> struct hknpPaddedManifold;
@@ -56,7 +58,6 @@ class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
 struct hkSignal;
-struct hkSlot;
 class hkThreadLocalBlockStreamAllocator;
 class hkUnionFind;
 namespace hkcdGsk {
@@ -290,16 +291,6 @@ public:
     int m_currentGridEntryDebug;   // 0x3d0
     unsigned char pad_03d4[0xc];
 };
-template<class T0> struct hkBitFieldStorage
-{
-    T0 m_words;   // 0x0
-    int m_numBits;   // 0x10
-};
-template<class T0> class hkBitFieldBase
-{
-public:
-    T0 m_storage;   // 0x0
-};
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -491,17 +482,6 @@ struct hknpWorldCinfo
     hknpContactSolverType::Enum m_contactSolverType;   // 0xe8
     float m_unitScale;   // 0xec
     hkBool m_applyUnitScaleToStaticConstants;   // 0xf0
-};
-template<class T0, class T1, int V2> class hkPtrAndInt
-{
-public:
-    unsigned __int64 m_ptrAndInt;   // 0x0
-};
-struct hkSlot
-{
-    virtual ~hkSlot();   // the vptr at 0 (declared only)
-    hkPtrAndInt<hkSlot,unsigned int,3> m_next;   // 0x8
-    void* m_object;   // 0x10
 };
 struct hkSignal
 {
@@ -2046,14 +2026,6 @@ public:
         else
             slowBlockFree(p, alignedSize);
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>

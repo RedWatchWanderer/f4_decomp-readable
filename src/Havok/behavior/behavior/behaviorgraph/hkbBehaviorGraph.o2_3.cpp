@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/ValueBuffer.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x141744340
 namespace ns_hkLocalArray_hkbStateListener_ctor {
@@ -125,14 +127,6 @@ public:
         m_cur = end;
         return p;
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>
@@ -779,13 +773,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hkbVariableValue_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)

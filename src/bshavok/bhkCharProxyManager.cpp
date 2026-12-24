@@ -10,6 +10,10 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141dd1f70
 namespace ns_bhkCharProxyManager_RegisterCharProxyController {
@@ -131,7 +135,6 @@ struct ControllerEntry {
   ControllerEntry(bhkCharProxyController *const &k, const unsigned &v, ControllerEntry *link)
       : key(k), value(v), next(link) {}
 };
-struct NoOpPreviousValueFunctor {};
 
 struct ControllerIndexTable {
   unsigned int hashPolicy;
@@ -913,14 +916,6 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTSc
 
 // @f4 0x141dd2f50
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_bhkCharProxyController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1213,12 +1208,6 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharProxyManager(bst_cdi::Arr*
 
 // @f4 0x141dd3510
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1564,13 +1553,6 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* stor
 
 // @f4 0x141dd3a20
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

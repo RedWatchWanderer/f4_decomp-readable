@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiQuaternionInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c433a0
 namespace ns_NiQuaternionInterpolator_CreateClone {
@@ -115,11 +116,6 @@ protected:
 
 private:
     unsigned char m_padding[24 - 16];
-};
-
-struct NiQuaternion
-{
-    float w, x, y, z;
 };
 
 extern const NiQuaternion NiInterpolator_INVALID_QUATERNION;

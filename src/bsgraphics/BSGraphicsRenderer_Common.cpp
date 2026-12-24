@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/SettingLifetime.h"
 
 // @f4 0x141d35700
 namespace ns_BSGraphics_Renderer_SetVertexBuffer {
@@ -304,10 +305,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

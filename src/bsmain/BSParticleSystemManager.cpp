@@ -9,6 +9,11 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x141cd5910
 namespace ns_BSParticleSystemManager_lambda_615dbdd5_ctor {
@@ -1772,12 +1777,6 @@ void* CullChildMarkersOn3D_BSParticleSystemManager(void* object, bool flag)
 
 // @f4 0x141cd6ae0
 namespace ns_BSParticleSystemManager_lambda_0434e04d_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1806,11 +1805,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1832,13 +1826,6 @@ bool BSParticleSystemManager_lambda_30d21a7c_operator_call(void* context, Entry*
 
 // @f4 0x141cd6bc0
 namespace ns_BSParticleSystemManager_lambda_30d21a7c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1943,21 +1930,6 @@ uint32_t BSTArray_ForEach_BSParticleSystemManager(ItemArray* items)
 
 // @f4 0x141cd6db0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystemManager {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int CullChildMarkersFunctor_operator_call_BSParticleSystemManager(TraversalVisitor* visitor, TraversalNode* node);

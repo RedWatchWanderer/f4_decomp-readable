@@ -22,6 +22,7 @@
 #include <cstddef>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/QUEST_DATA.h"
 
 // @f4 0x140c35120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -544,15 +545,6 @@ public:
     uint8_t unknown079[7];
 };
 
-// src: PDB 1.10.155 (the members and the size, 0x8)
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
-};
-
 // src: PDB 1.10.155 (the quest data member at 0xf0 and the size, 0x2f0)
 class TESQuest
 {
@@ -705,7 +697,6 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
     }
     return BSFixedStringCS_QEmptyString_empty;
 }
-
 
 // src: PC_PDB_2019 0x140c35950 (class layout)
 class PipboyQuestData

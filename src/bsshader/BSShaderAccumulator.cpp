@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <float.h>
 #include "BSTArray.h"
+#include "shared/RenderTargetManager.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -2203,9 +2204,6 @@ inline RenderPassState& CurrentPassState()
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderTargetManager {
-    unsigned char managerData[0xc80];
-};
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern char BSGraphics_gState;
 extern char BSGraphics_gRenderer;

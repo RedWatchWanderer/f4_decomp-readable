@@ -4,6 +4,7 @@
 #include <new>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x1418dea30
 namespace ns_hkbVariableValueSet_setObject {
@@ -21,15 +22,6 @@ struct Object
 struct Object2
 {
     void* m0; // +0x0
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
 };
 
 static inline void HkAddReference(void* p)
@@ -169,15 +161,6 @@ struct hkRefVariant
 {
     void operator=(void* o);
     void* m0; // +0x0
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
 };
 
 static inline void HkAddReference(void* p)

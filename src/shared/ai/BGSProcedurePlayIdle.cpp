@@ -10,6 +10,12 @@
 #include <utility>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140012980
 namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_ctor {
@@ -91,13 +97,6 @@ bool BGSProcedurePlayIdle_lambda_3917b636_operator_call(const uint32_t& key, voi
 
 // @f4 0x140012a40
 namespace ns_BGSProcedurePlayIdle_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -183,9 +182,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -611,13 +607,6 @@ bool BGSProcedurePlayIdle_lambda_ea5d2950_operator_call(const uint32_t& key, voi
 
 // @f4 0x140013680
 namespace ns_BGSProcedurePlayIdle_lambda_e169c451_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -638,13 +627,6 @@ bool BGSProcedurePlayIdle_lambda_e169c451_operator_call(void* context, ManagedOb
 
 // @f4 0x1400136d0
 namespace ns_BGSProcedurePlayIdle_lambda_e169c451_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -693,18 +675,6 @@ bool BGSProcedurePlayIdle_lambda_efb08c9a_helper_func_cdecl(void* const& item)
 
 // @f4 0x1400137c0
 namespace ns_BGSProcedurePlayIdle_lambda_f2020ac5_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1276,10 +1246,6 @@ extern char IPackageDataTypeCheck_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataTargetSelector(PolymorphicObject* object, uint32_t flags)
 {
@@ -1332,10 +1298,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(PolymorphicObject* object, uint32_t flags)
@@ -1398,10 +1360,6 @@ extern char BSTEventSink_TESPickNewIdleEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESPickNewIdleEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1606,11 +1564,6 @@ void BGSActionData::CopyTo(BGSActionData& result) const
 // @f4 0x140014630
 namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy {
 class BGSProcedurePlayIdle;
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 
 template <class Derived, class Base>
 struct BSTDerivedCreator;

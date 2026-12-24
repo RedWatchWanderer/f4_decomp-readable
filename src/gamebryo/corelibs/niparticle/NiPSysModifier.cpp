@@ -9,16 +9,13 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include <new>
+#include "shared/FixedString.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x141c64e00
 namespace ns_NiPSysModifier_CopyMembers {
 struct Object;
 struct Arg1;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -567,9 +564,6 @@ namespace ns_NiPSysModifier_ctor_BSFixedString {
 // vftable of NiPSysModifier.  src: RTTI
 extern const void* const NiPSysModifier_vftable[];
 
-struct FixedString {
-    const char* data;
-};
 // BSFixedString constructor and assignment from a C string.
 void BSFixedString_ctor(FixedString* string);
 void BSFixedString_operator_assign(FixedString* string, const char* text);

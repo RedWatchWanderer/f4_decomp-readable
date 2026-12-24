@@ -14,6 +14,13 @@
 #include <string.h>
 #include "Setting.h"
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/IBehaviorGraphSwapSingleton.h"
+#include "shared/IBehaviorGraphSymbolSwapSingleton.h"
+#include "shared/SubgraphHandle.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1416f3890
 namespace ns_BSBehaviorGraphSwapSingleton_InitializeSubGraph {
@@ -159,12 +166,6 @@ class hkbStateMachine;
 class hkbBehaviorGraph;
 enum IO_TASK_PRIORITY {};
 
-// (layout from the 2019 PC symbols)
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;   // 0x0
-};
-
 namespace
 {
 // One sub-graph swap entry (0x48 bytes); only the members used here are modelled, and their names are reasoned.
@@ -282,18 +283,6 @@ public:
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
-
-// src: PDB 1.10.155 (struct, the handle member)
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;
-};
-
-// src: PDB 1.10.155 (struct, the identifier member)
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 struct BShkbAnimationGraphSwapData;
@@ -865,12 +854,6 @@ public:
     virtual void OnActivateImpl(hkbContext const& arContext, BSBehaviorGraphSwapGenerator& arSwapGenerator) = 0;
 };
 
-class IBehaviorGraphSymbolSwapSingleton
-{
-public:
-    virtual ~IBehaviorGraphSymbolSwapSingleton();
-};
-
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton
 {
 public:
@@ -970,10 +953,6 @@ struct BehaviorGraphSymbolMaps {
     bool operator==(const hkbBehaviorGraph* const& apTemplate) const { return apTemplate == pSubBehaviorTemplate; }
 };
 
-struct SubgraphHandle {
-    unsigned __int64 ulHandle;
-};
-
 struct BehaviorGraphSwapData {
     SubgraphHandle handle;
     const void* pSharedData;
@@ -1024,15 +1003,6 @@ unsigned Find(const BSTSmallArray<T, N>& arArray, const Value& arValue, unsigned
     }
     return found;
 }
-
-class IBehaviorGraphSwapSingleton {
-public:
-    virtual ~IBehaviorGraphSwapSingleton();
-};
-class IBehaviorGraphSymbolSwapSingleton {
-public:
-    virtual ~IBehaviorGraphSymbolSwapSingleton();
-};
 
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton {
     virtual void OnCloneImpl(const hkbBehaviorGraph& arRootBehavior, const hkbBehaviorGraph& arSubBehaviorTemplate, hkbBehaviorGraph& arSubBehaviorClone);
@@ -1088,12 +1058,6 @@ public:
   hkbBehaviorGraph *m_rootBehavior;
 };
 
-struct SubgraphHandle {
-  unsigned __int64 ulHandle;
-};
-struct SubgraphIdentifier {
-  unsigned __int64 ulIdentifier;
-};
 struct BSSubGraphActivationUpdate {
   SubgraphIdentifier IdentifierC;
   bool bActivatedC;
@@ -1152,14 +1116,6 @@ unsigned Find(const BSTArray<T, Allocator> &arArray, const Value &arValue, unsig
   return found;
 }
 
-class IBehaviorGraphSwapSingleton {
-public:
-  virtual ~IBehaviorGraphSwapSingleton();
-};
-class IBehaviorGraphSymbolSwapSingleton {
-public:
-  virtual ~IBehaviorGraphSymbolSwapSingleton();
-};
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton {
 public:
   virtual void OnSubBehaviorActivateImpl(const hkbContext &arContext, hkbBehaviorGraph &arSubBehavior);
@@ -1234,13 +1190,6 @@ public:
     T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
 };
 
-struct SubgraphHandle {
-    unsigned __int64 ulHandle;
-};
-
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
 extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* self);
 
 struct BSSubGraphActivationUpdate {
@@ -1301,15 +1250,6 @@ unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue, unsig
     return found;
 }
 
-class IBehaviorGraphSwapSingleton {
-public:
-    virtual ~IBehaviorGraphSwapSingleton();
-};
-class IBehaviorGraphSymbolSwapSingleton {
-public:
-    virtual ~IBehaviorGraphSymbolSwapSingleton();
-};
-
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton {
     virtual void OnSubBehaviorDeactivateImpl(const hkbContext& arContext, hkbBehaviorGraph& arSubBehavior);
     char singletonBase[8];
@@ -1365,10 +1305,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1402,19 +1338,6 @@ struct BSTScatterTableDefaultHashPolicy<unsigned int>
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1598,7 +1521,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -1688,7 +1610,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -2448,11 +2369,6 @@ struct BSTScatterTableEntry;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

@@ -14,6 +14,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <new>
+#include "shared/IPathBuilder.h"
 
 // @f4 0x142520ee0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -276,13 +277,6 @@ namespace BSRandom
 }
 
 class ScrapHeap;
-
-// src: PC_PDB_2019 IPathBuilder
-class IPathBuilder
-{
-  public:
-    virtual ~IPathBuilder();
-};
 
 // src: PC_PDB_2019 BSPathBuilder
 class BSPathBuilder : public IPathBuilder

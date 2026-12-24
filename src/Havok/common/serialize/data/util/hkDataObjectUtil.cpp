@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "havok_base.h"
+#include "shared/HashSlot.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417db800
 namespace ns_hkDataObjectUtil_toResource {
@@ -1483,11 +1486,6 @@ void hkArrayBase_hkDataObject_Handle_pushBack(TwoQwordEntryArray* array, void* l
 
 // @f4 0x1417dd000
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1963,12 +1961,6 @@ public:
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template <typename KEY>
 struct hkMapOperations;
 
@@ -2126,12 +2118,6 @@ typedef int hkBool32;
 
 class Dummy;
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -2203,12 +2189,6 @@ typedef uint64_t hkUlong;
 typedef int hkBool32;
 
 class Dummy;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -2390,12 +2370,6 @@ namespace hkMath
     }
 }
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -2527,12 +2501,6 @@ namespace hkMath
     }
 }
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -2617,12 +2585,6 @@ template hkResult hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOpera
 // @f4 0x1417ddf20
 namespace ns_hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle {
 // src: PC_PDB_2019 0x1417ddf20
-
-struct hkDataObject_Handle
-{
-    void* p0; // 0x00
-    void* p1; // 0x08
-};
 
 class hkMap
 {
@@ -2737,12 +2699,6 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -2806,12 +2762,6 @@ namespace ns_hkMapBase_getWithDefault_hkDataObject_Handle_hkMapOperations {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -2927,12 +2877,6 @@ void hkMapBase_init_hkDataObjectUtil(Table* table, Slot* slots, uint32_t byteSiz
 namespace ns_hkMap_insert_int_hkMapOperations {
 // src: PC_PDB_2019 0x1417de440
 
-struct hkDataObject_Handle
-{
-    void* p0; // 0x00
-    void* p1; // 0x08
-};
-
 extern char hkContainerHeapAllocator_s_alloc;
 
 extern "C" unsigned int hkMapBase_insert_hkDataObject_Handle(const void*, void*, hkDataObject_Handle, int);
@@ -2966,13 +2910,6 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
 };
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 
 template<typename KEY>
 struct hkMapOperations;
@@ -3047,7 +2984,6 @@ public:
 template <typename K> struct hkMapOperations {};
 
 struct hkVariant { void* m_object; void* m_class; };
-struct hkDataObject_Handle { void* p0; void* p1; };
 namespace Copier {
 struct LiveObjectInfo { hkVariant m_variant; int m_refCount; int m_size; };
 }
@@ -3082,12 +3018,6 @@ unsigned int hkMap<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperations<
 namespace ns_hkMapBase_insert_int {
 class hkMemoryAllocator;
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 struct hkResult
 {
     int m_enum;
@@ -3110,7 +3040,6 @@ public:
 
 protected:
     hkResult resizeTable(hkMemoryAllocator& alloc, int numElems);
-
 
 public:
     Pair* m_elem;
@@ -3149,12 +3078,6 @@ unsigned int hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Ha
 namespace ns_hkMapBase_insert_hkDataObject_Handle_hkMapOperations {
 class hkMemoryAllocator;
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 struct hkResult
 {
     int m_enum;
@@ -3177,7 +3100,6 @@ public:
 
 protected:
     hkResult resizeTable(hkMemoryAllocator& alloc, int numElems);
-
 
 public:
     Pair* m_elem;
@@ -3249,12 +3171,6 @@ namespace hkMath
         return (x > y) ? x : y;
     }
 }
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -3371,12 +3287,6 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 template<typename KEY>
@@ -3532,12 +3442,6 @@ namespace hkMath
         return (x > y) ? x : y;
     }
 }
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -3725,10 +3629,6 @@ protected:
     int m_numElems;
     int m_hashMod;
     MapOps m_ops;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
@@ -4014,12 +3914,6 @@ typedef int hkBool32;
 
 class Dummy;
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -4142,12 +4036,6 @@ private:
     char m_bool;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template <typename KEY>
 struct hkMapOperations;
 
@@ -4208,12 +4096,6 @@ typedef uint64_t hkUlong;
 typedef int hkBool32;
 
 class Dummy;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -4317,12 +4199,6 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 template<typename KEY>
@@ -4595,7 +4471,6 @@ template void hkMapBase<hkDataObject_Handle, hkDataObject_Handle,
 namespace ns_hkMapBase_reserve_Copier {
 class hkMemoryAllocator;
 struct hkResult { hkResult() {} int m_enum; };
-struct hkDataObject_Handle { void* p0; void* p1; };
 namespace Copier { struct LiveObjectInfo; }
 template <class K> struct hkMapOperations {};
 template <class K, class V, class Ops>
@@ -4656,12 +4531,6 @@ namespace hkMath
         return (x > y) ? x : y;
     }
 }
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -4790,12 +4659,6 @@ namespace hkMath
     }
 }
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -4922,12 +4785,6 @@ namespace hkMath
         return (x > y) ? x : y;
     }
 }
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -5284,13 +5141,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -5370,12 +5220,6 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 template<typename KEY>

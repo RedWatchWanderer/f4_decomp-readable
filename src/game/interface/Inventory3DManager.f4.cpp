@@ -22,6 +22,7 @@
 #include "NiRefObject.h"
 #include <utility>
 #include "Setting.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141289f80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -899,7 +900,6 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
 
 struct NiPoint2 { float x, y; };
 struct NiMatrix3 { float entry[3][4]; };
-struct NiQuaternion { float w, x, y, z; };
 
 class BSInputEventUser
 {

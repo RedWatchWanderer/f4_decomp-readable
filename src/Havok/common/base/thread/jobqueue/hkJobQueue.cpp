@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "shared/ItemList.h"
 
 // @f4 0x1418f0010
 namespace ns_hkJobQueue_getNextJob {
@@ -1159,12 +1160,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(void* block, uint32_t size);
-};
-
-struct ItemList {
-    void* data;
-    uint32_t size;
-    uint32_t capacity;
 };
 
 struct ListArray {

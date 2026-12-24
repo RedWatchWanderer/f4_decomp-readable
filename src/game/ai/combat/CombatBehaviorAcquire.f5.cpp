@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x1410cf900
 namespace ns_CombatBehaviorAcquireItem_Update {
@@ -886,11 +887,6 @@ public:
     NiPoint3 kLocation;
     float fDistance;
     uint32_t field2C;
-};
-
-// src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction
-{
 };
 
 // src: PC_PDB_2019 CombatBehaviorAcquireFurniture

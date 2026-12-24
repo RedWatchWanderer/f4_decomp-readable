@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <new>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141c55660
 namespace ns_NiBoolInterpController_CopyMembers {
@@ -150,12 +151,6 @@ void NiBoolInterpController_CreateBlendInterpolator(void* object, uint32_t index
 
 // @f4 0x141c55830
 namespace ns_NiBoolInterpController_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiSingleInterpController_ctor(ConstructedObject* object);
 

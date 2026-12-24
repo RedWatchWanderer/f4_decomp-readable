@@ -12,6 +12,19 @@
 #include <type_traits>
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathRefObject.h"
+#include "shared/CombatPathT.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/OpGreaterThan.h"
+#include "shared/PopStackObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1411a6ed0
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextSearch {
@@ -962,14 +975,6 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
-
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicySearch_SearchPolicyStandard_DestinationNone {
     const void* const* vtable;
@@ -1128,14 +1133,6 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
-
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicySearch_SearchPolicyStandard_DestinationNone {
     const void* const* vtable;
@@ -1178,14 +1175,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
 
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicySearchWander_SearchPolicyStandard_DestinationNone {
@@ -1253,14 +1242,6 @@ extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
-
 // CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_CoveredPath_RequestGeneric_GoalPolicySearch_SearchPolicyStandard_DestinationNone {
     const void* const* vtable;
@@ -1303,14 +1284,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
 
 // CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_CoveredPath_RequestGeneric_GoalPolicySearchWander_SearchPolicyStandard_DestinationNone {
@@ -1377,14 +1350,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* pool, int* initFlag);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// A reference-counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject();
-
-    volatile long refCount;
-};
 
 // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT_Path_RequestGeneric_GoalPolicySearch_SearchPolicyStandard_DestinationNone {
@@ -3754,11 +3719,6 @@ class CombatPathRequestGeneric {
 };
 class CombatPathDestinationNone {};
 
-template<class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-};
 typedef CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SearchWanderPath;
 
 template<class Base>
@@ -4665,10 +4625,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
@@ -4685,10 +4641,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2(void*, CombatObjectBase* product)
@@ -4705,10 +4657,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCover
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3(void*, CombatObjectBase* product)
@@ -4725,10 +4673,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
@@ -4745,10 +4689,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2(void*, CombatObjectBase* product)
@@ -4765,10 +4705,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_3(void*, CombatObjectBase* product)
@@ -4785,10 +4721,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehav
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatBehaviorSearch(void*, CombatObjectBase* product)
@@ -4805,10 +4737,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* product)
@@ -4825,10 +4753,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathR
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(void*, CombatObjectBase* product)
@@ -4845,10 +4769,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestG
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation(void*, CombatObjectBase* product)
@@ -4865,10 +4785,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearch_
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void*, CombatObjectBase* product)
@@ -4885,10 +4801,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearchW
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(void*, CombatObjectBase* product)
@@ -4965,10 +4877,6 @@ namespace ns_BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Destroy {
 
 #ifndef BSPathingLockData_DESTRUCTOR_DECLARED
 #define BSPathingLockData_DESTRUCTOR_DECLARED
-class BSPathingLockData {
-public:
-    virtual ~BSPathingLockData();
-};
 #endif
 
 void BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Destroy(void*, BSPathingLockData* product)
@@ -5017,7 +4925,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class CombatBehaviorContextSearch {};
-struct OpGreaterThan {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -5715,13 +5622,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>::EnterCont
 
 // @f4 0x1411ae210
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Exit {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 class CombatBehaviorStack
 {
 public:
@@ -5856,15 +5756,6 @@ template class CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>;
 
 // @f4 0x1411ae2c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -5897,15 +5788,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Exit(void* owner, Pop
 
 // @f4 0x1411ae300
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -6179,15 +6061,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>::Exit(
 
 // @f4 0x1411ae480
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -10076,11 +9949,6 @@ struct Cls {
     uint32_t unk120;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_LoadGame(Cls* self, void* a2, void* a3)
 {
     uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a2) + 0xc);
@@ -10128,11 +9996,6 @@ struct Cls {
     uint32_t unk0c;
     uint8_t unk10[0x110];
     uint32_t unk120;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_LoadGame(Cls* self, Cls* obj, void* arg)
@@ -10430,11 +10293,6 @@ struct Cls {
     uint32_t unk120;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_LoadGame(Cls* self, Cls* obj, void* arg)
 {
     uint32_t ebx = obj->unk0c + 8;
@@ -10612,18 +10470,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -10746,7 +10592,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -10773,13 +10618,6 @@ public:
     uint8_t padShared[0x40];
     int32_t m_sharedState;          // +40
     uint8_t padShared44[0x58 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
@@ -10854,7 +10692,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -10933,18 +10770,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -11067,7 +10892,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -11114,10 +10938,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-// src: PC_PDB_2019 (CombatPathDestinationNone)
-class CombatPathDestinationNone
-{
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -11149,7 +10969,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -11227,18 +11046,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -11360,7 +11167,6 @@ public:
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
-
 
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
@@ -11462,7 +11268,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -11541,18 +11346,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -11675,7 +11468,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatSharedPathT<T>)
 template <class T>
 class CombatSharedPathT : public T
@@ -11689,13 +11481,6 @@ public:
     uint8_t padShared[0x40];
     int32_t m_sharedState;          // +40
     uint8_t padShared44[0x58 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
@@ -11770,7 +11555,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -11849,18 +11633,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -11983,7 +11755,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatSharedPathT<T>)
 template <class T>
 class CombatSharedPathT : public T
@@ -12017,10 +11788,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-// src: PC_PDB_2019 (CombatPathDestinationNone)
-class CombatPathDestinationNone
-{
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -12052,7 +11819,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -12130,18 +11896,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -12263,7 +12017,6 @@ public:
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
-
 
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
@@ -12352,7 +12105,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -12431,18 +12183,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -12565,7 +12305,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -12577,13 +12316,6 @@ public:
 
     int32_t m_coveredState;         // 40
     uint8_t pad44[0x78 - 0x44];
-};
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
 };
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
@@ -12658,7 +12390,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -12737,18 +12468,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -12871,7 +12590,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -12903,10 +12621,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-// src: PC_PDB_2019 (CombatPathDestinationNone)
-class CombatPathDestinationNone
-{
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -12938,7 +12652,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -13016,18 +12729,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -13149,7 +12850,6 @@ public:
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
-
 
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
@@ -13236,7 +12936,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -13315,18 +13014,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -13449,14 +13136,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
-
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
 {
@@ -13529,7 +13208,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -13608,18 +13286,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -13739,7 +13405,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: symbol map (CombatPathingGoalPolicySearch)
 class CombatPathingGoalPolicySearch
 {
@@ -13758,10 +13423,6 @@ public:
     uint8_t pad00[0x18];
 };
 
-// src: PC_PDB_2019 (CombatPathDestinationNone)
-class CombatPathDestinationNone
-{
-};
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -13793,7 +13454,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -13870,18 +13530,6 @@ __forceinline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
 
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
@@ -14005,7 +13653,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
@@ -14078,7 +13725,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -14204,14 +13850,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
-};
-
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
 struct BSPathingActorAttributes {
     float fRadius;
@@ -14274,7 +13912,6 @@ class BGSSaveGameBuffer;
 class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -14396,12 +14033,6 @@ public:
 
     CombatPathingGoalPolicyLocation GoalLocation;
     float fLOSDistance;
-};
-
-// The head of every pathing search policy.  src: PC_PDB_2019 CombatPathingSearchPolicy
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
 };
 
 // Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard

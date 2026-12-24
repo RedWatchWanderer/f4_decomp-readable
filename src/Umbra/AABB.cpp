@@ -12,16 +12,10 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/Point3.h"
 
 // @f4 0x1428a2e20
 namespace ns_Umbra_AABB_ctor_Vector3 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Segment
 {
     Point3 start;

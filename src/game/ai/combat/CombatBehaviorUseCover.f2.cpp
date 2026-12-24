@@ -14,6 +14,22 @@
 #include <new>
 #include "BSTArray.h"
 #include <cstdint>
+#include "shared/AStarSearchBase.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorEventSink.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatEvent.h"
+#include "shared/CombatEventT.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "shared/NavMeshInfo.h"
+#include "shared/OpLessThan.h"
+#include "shared/PathPoint.h"
+#include "shared/SearchLimits.h"
+#include "shared/SearchSettings.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -33,7 +49,6 @@ namespace ns_CombatBehaviorContextCover_Update {
 // attack location is then kept up to date with what the animation moved to.
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
 
 // The game time in seconds (AITimer::fTimer).
 extern float AITimer_fTimer;
@@ -92,13 +107,6 @@ public:
     unsigned char ucStance;
     unsigned char ucStanceModifier;
     bool bMirrored;
-};
-
-// src: PC_PDB_2019 BGSEquipIndex  (shared/tesforms/character/bgsequipindex.h)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // The stances an actor can be in. The cover code only names the two it tests for a range.
@@ -457,11 +465,6 @@ public:
     bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const throw();   // 0x14108d640
 };
 
-// src: PC_PDB_2019 CombatEvent / CombatEventT<T> / CombatMovementEvent
-class CombatEvent
-{
-};
-
 template <class T>
 class CombatEventT : public CombatEvent
 {
@@ -541,7 +544,6 @@ inline CombatState* GetCombatState()
 
 // The two fields of the attacker pointer the step keeps: the smart pointer that holds a resolved
 // actor alive, and the actor to use.
-
 
 template <class T>
 class CombatHandlePtr
@@ -713,7 +715,6 @@ void CombatBehaviorContextCover::Update()
                     }
                 }
             }
-
 
         }
 
@@ -2100,7 +2101,6 @@ private:
     NiPointer(const NiPointer&);
 };
 
-
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
 // address is not in the shared symbol map, so it keeps its placeholder name.  The bound an unarmed
@@ -2229,13 +2229,6 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
-};
-
-// src: PC_PDB_2019 BGSEquipIndex  (game/bgsequipindex.h)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // The equip index an attack from cover is started with.  Its address is not in the shared symbol
@@ -2755,11 +2748,6 @@ public:
     bool bAttackLocationInvalid;                                        // +0x22
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -2770,11 +2758,6 @@ public:
 template <class TContext>
 class CombatBehaviorContextAction
     : public CombatBehaviorContextChild<TContext, CombatBehaviorAction>
-{
-};
-
-template <class TClass, class TEvent>
-class CombatBehaviorEventSink
 {
 };
 
@@ -3394,11 +3377,6 @@ public:
     bool bAttackLocationInvalid;                                       // +0x22
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -3412,19 +3390,8 @@ class CombatBehaviorContextAction
 {
 };
 
-template <class TClass, class TEvent>
-class CombatBehaviorEventSink
-{
-};
-
 class CombatPath;
 class CombatSuppressiveFireRequest;
-
-// src: PC_PDB_2019 CombatActorHitEvent  (game/ai/combat/combatevents.h)
-template <class T>
-class CombatEventT
-{
-};
 
 class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent>
 {
@@ -3695,23 +3662,6 @@ static_assert(offsetof(CombatBehaviorWaitBehindCover, spPath) == 16,
 
 // @f4 0x1411c5310
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_bool_bool_CombatBehaviorContextCover {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3731,7 +3681,6 @@ template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
 };
-struct OpLessThan {};
 template<class E, class V, class Op> class CombatBehaviorBinaryExpression {
 public:
     E Operand1;
@@ -3751,23 +3700,6 @@ CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCov
 
 // @f4 0x1411c5370
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_OpLessThan {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3787,7 +3719,6 @@ template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
     FunctionType Function;
 };
-struct OpLessThan {};
 template<class E, class V, class Op> class CombatBehaviorBinaryExpression {
 public:
     E Operand1;
@@ -3812,23 +3743,6 @@ CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc
 
 // @f4 0x1411c62a0
 namespace ns_OpLessThan_Apply_bool {
-struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3951,13 +3865,6 @@ public:
         next(0) {}
 };
 typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
-struct CoverSet;
-struct SearchSettings {
-  char parameters[0xc0];
-  float radius;
-  char filters[0x94];
-  CoverSet *cover;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   char state[0x18];
@@ -4146,13 +4053,6 @@ public:
         next(0) {}
 };
 typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> SearchNode;
-struct CoverSet;
-struct SearchSettings {
-  char parameters[0xc0];
-  float radius;
-  char filters[0x94];
-  CoverSet *cover;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   char state[0x18];
@@ -4560,23 +4460,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
 
 // @f4 0x1411cf900
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -4654,12 +4537,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy;
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
@@ -4770,23 +4647,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 
 // @f4 0x1411cfc90
 namespace ns_CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
-struct NavMeshInfo {
-  virtual ~NavMeshInfo();
-  virtual unsigned GetID() const;
-};
-struct PathPoint {
-  float x, y, z;
-  PathPoint &operator=(const PathPoint &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float squaredDistance(const PathPoint &p) const {
-    float dx = x - p.x, dy = y - p.y, dz = z - p.z;
-    return dx * dx + dy * dy + dz * dz;
-  }
-};
 struct PathTriangle {
   NavMeshInfo *mesh;
   unsigned short triangle;
@@ -4864,12 +4724,6 @@ struct SearchIndex {
     }
     return false;
   }
-};
-struct SearchLimits {
-  char request[0x10];
-  PathPoint center;
-  char filter[0x130];
-  float radius, distance;
 };
 struct CostPolicy;
 extern float CombatPathingSearchPolicyStandard_CalculateCost(CostPolicy &, const PathLocation &,
@@ -4975,10 +4829,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 // @f4 0x1411d02f0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_OpLessThan {
 struct CombatBehaviorTreeNode;
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize, uiSize;
-};
 struct BehaviorFrame {
     const CombatBehaviorTreeNode* node;
     unsigned int offset;
@@ -5011,7 +4861,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 class CombatBehaviorContextCover {};
-struct OpLessThan {};
 template<class Context, class F> class CombatBehaviorMemberFunc {
 public:
     F Function;
@@ -6010,11 +5859,6 @@ public:
     void AddNode(AStarNode<NodeT, LinkT>* apNode);
 };
 
-class AStarSearchBase {
-public:
-    uint64_t uiBaseState;
-};
-
 template <class NodeT, class LinkT, int N>
 class AStarSearch : public AStarSearchBase {
 public:
@@ -6038,16 +5882,6 @@ public:
 class CombatPathingSearchArea {
 public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
-};
-
-class BSPathingActorAttributes {
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* pLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
 };
 
 class BSPathingRequest {
@@ -6229,13 +6063,6 @@ public:
         }
         return false;
     }
-};
-
-struct CombatTargetLocationSearch {
-    uint64_t aPrefix[13];
-    uint32_t eState;
-    uint32_t uiGoalLocationIndex;
-    uint64_t uiLock;
 };
 
 struct CombatDirectionalSearchData {
@@ -6425,11 +6252,6 @@ public:
     void AddNode(AStarNode<NodeT, LinkT>* apNode);
 };
 
-class AStarSearchBase {
-public:
-    uint64_t uiBaseState;
-};
-
 template <class NodeT, class LinkT, int N>
 class AStarSearch : public AStarSearchBase {
 public:
@@ -6453,16 +6275,6 @@ public:
 class CombatPathingSearchArea {
 public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
-};
-
-class BSPathingActorAttributes {
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* pLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
 };
 
 class BSPathingRequest {
@@ -6644,13 +6456,6 @@ public:
         }
         return false;
     }
-};
-
-struct CombatTargetLocationSearch {
-    uint64_t aPrefix[13];
-    uint32_t eState;
-    uint32_t uiGoalLocationIndex;
-    uint64_t uiLock;
 };
 
 struct CombatDirectionalSearchData {

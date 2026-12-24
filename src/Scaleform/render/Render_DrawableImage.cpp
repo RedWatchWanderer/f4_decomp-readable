@@ -7,6 +7,10 @@
 #include <new>
 #include <string.h>
 #include <stddef.h>
+#include "shared/ArrData.h"
+#include "shared/Matrix.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1422d0be0
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage {
@@ -5825,11 +5829,6 @@ template class DICommand_SourceRectImpl<DICommand_Threshold>;
 namespace ns_Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -5890,11 +5889,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
@@ -5908,11 +5902,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(Obje
 // @f4 0x1422d3ba0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* replacement)
 {
@@ -11748,16 +11737,6 @@ int Scaleform_Render_DICommand_Threshold_GetCPUCaps()
 
 // @f4 0x1422d9bc0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TreeRoot {
-// Scaleform_ArrayDataBase_GetCapacity_TreeRoot: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TreeRoot(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -13698,12 +13677,6 @@ namespace Scaleform
 
 // @f4 0x1422db9b0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TreeRoot {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_TreeRoot(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -14116,9 +14089,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_DrawableImage()
 
 // @f4 0x142b24170
 namespace ns_init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage {
-struct Matrix {
-    float m[4][4];
-};
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity.

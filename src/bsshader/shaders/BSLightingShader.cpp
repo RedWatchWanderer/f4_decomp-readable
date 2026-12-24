@@ -10,6 +10,9 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -1632,24 +1635,6 @@ public:
     float lodFade;
 };
 
-// src: modding community, Gamebryo color components
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 // src: PC_PDB_2019, lighting shader property layout
 class BSLightingShaderProperty : public BSShaderProperty
 {
@@ -2285,12 +2270,6 @@ unsigned int BSLightingShader_GetBonesVertexConstant(const BSLightingShader*)
 
 // @f4 0x1428a0ba0
 namespace ns_BSLightingShader_lambda_0b08dc26_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

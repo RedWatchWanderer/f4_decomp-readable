@@ -13,15 +13,17 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/AllocatorStub.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Task.h"
 
 // @f4 0x140b37fc0
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -40,11 +42,6 @@ namespace ns_LevelUpMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -642,12 +639,6 @@ void SoundOwner::LevelUpMenu_PlayPerkSound(uint32_t formID)
 
 // @f4 0x140b39ae0
 namespace ns_PerkAccumulatorFunc_ctor {
-struct Task
-{
-    uint8_t unknown000[0x10];
-    uint64_t state;
-};
-
 struct Object
 {
     void* unknown000;
@@ -1277,12 +1268,6 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 
 // @f4 0x140b3a7d0
 namespace ns_LevelUpMenu_lambda_a330234b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1297,12 +1282,6 @@ bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b3a850
 namespace ns_LevelUpMenu_lambda_161bd323_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1317,12 +1296,6 @@ bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b3a8d0
 namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1433,12 +1406,6 @@ bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** a_object)
 
 // @f4 0x140b3a9d0
 namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -1453,13 +1420,6 @@ bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b3aa60
 namespace ns_LevelUpMenu_lambda_dbae1818_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1480,13 +1440,6 @@ bool LevelUpMenu_lambda_dbae1818_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140b3aab0
 namespace ns_LevelUpMenu_lambda_dbae1818_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1536,13 +1489,6 @@ bool LevelUpMenu_lambda_52eb583a_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b3ab80
 namespace ns_LevelUpMenu_lambda_f0d8dbac_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1563,13 +1509,6 @@ bool LevelUpMenu_lambda_f0d8dbac_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140b3abd0
 namespace ns_LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1710,7 +1649,6 @@ uint32_t FindFirstGreaterEqualSorted<BGSPerk*, ArrayQuickSortFunctor<BGSPerk*>, 
 
 // @f4 0x140b3ad90
 namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool {
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1719,10 +1657,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -1763,13 +1697,12 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-
 class BGSPerk;
 typedef const BGSPerk* SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
-    const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
-
+    const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
+
 }   // namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool
 
 // @f4 0x140b3ae30
@@ -2377,23 +2310,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkAdded::Event>* object, unsigned 
 namespace ns_LevelUpMenu_scalar_deleting_dtor {
 extern "C" void LevelUpMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -2733,19 +2649,6 @@ void init_bhkConvert_vHk2BSScaleSC_LevelUpMenu()
 
 // @f4 0x142bcc730
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LevelUpMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -7,6 +7,10 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "shared/AllocatorVtable.h"
+#include "shared/HashSlot.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x141777140
 #pragma push_macro("HK_FORCE_INLINE")
@@ -230,11 +234,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -410,7 +409,6 @@ public:
     }
 
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -1386,13 +1384,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hknpSingleCellSpaceSplitter_operator_delete(void* object)
 {
     if (object != 0)
@@ -1412,13 +1403,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hknpSpaceSplitter_operator_delete(void* object)
@@ -1877,11 +1861,6 @@ template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& 
 
 // @f4 0x141778bd0
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

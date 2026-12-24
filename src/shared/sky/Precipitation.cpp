@@ -6,6 +6,13 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/CullState.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140648cd0
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -1176,12 +1183,6 @@ void UpdateParticles(BSGeometry* apGeom, float afDensity, float afDelta, float a
 
 // @f4 0x14064a830
 namespace ns_Precipitation_lambda_cd9b7838_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1222,15 +1223,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1249,13 +1241,6 @@ bool Precipitation_lambda_60883165_operator_call(void* unused, Record** recordSl
 
 // @f4 0x14064a990
 namespace ns_Precipitation_lambda_60883165_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1834,19 +1819,6 @@ namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Allocate 
 class BSCullingGroup {
 public:
     struct CullerArenaAlloc;
-};
-
-struct CullState {
-    bool planes[5];
-
-    CullState()
-    {
-        planes[0] = false;
-        planes[1] = false;
-        planes[2] = false;
-        planes[3] = false;
-        planes[4] = false;
-    }
 };
 
 class BSCuller {
@@ -2796,17 +2768,6 @@ void init_bhkConvert_vHk2BSScaleSC_Precipitation()
 
 // @f4 0x142b709d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

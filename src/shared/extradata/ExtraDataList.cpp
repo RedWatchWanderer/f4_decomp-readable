@@ -16,6 +16,9 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include <stddef.h>
+#include "shared/ManagedObject.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -35,13 +38,6 @@ bool ExtraDataList_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x14007fc60
 namespace ns_ExtraDataList_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1119,11 +1115,6 @@ void ExtraDataList_AddCulledBone(ExtraDataList* list, void* a, Param* b)
 namespace ns_ExtraDataList_RemoveCulledBone {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct SavedContext
-{
-    uint32_t value;
-};
-
 class BSReadWriteLock
 {
 public:
@@ -1957,11 +1948,6 @@ void ExtraDataList_SetSeedIndex(ExtraDataList* list, uint8_t value)
 namespace ns_ExtraDataList_SetOriginalReferenceHandle {
 struct MemoryManager;
 struct ExtraDataList;
-
-struct ReferenceHandle
-{
-    uint32_t value;
-};
 
 class BSExtraData
 {
@@ -8911,11 +8897,6 @@ struct ExtraMultiBoundRef : BSExtraData
     TESObjectREFR* multiBoundRef;
 
     ExtraMultiBoundRef* ExtraMultiBoundRef_ctor();
-};
-
-struct SavedContext
-{
-    uint32_t value;
 };
 
 class ExtraDataList

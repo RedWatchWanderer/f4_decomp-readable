@@ -8,6 +8,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140f532e0
 namespace ns_EscortPackage_lambda_3917b636_operator_call {
@@ -28,11 +30,6 @@ namespace ns_EscortPackage_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -432,13 +429,6 @@ bool EscortPackage_lambda_541f6a39_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x140f539a0
 namespace ns_EscortPackage_lambda_85403eeb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -459,13 +449,6 @@ bool EscortPackage_lambda_85403eeb_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140f539f0
 namespace ns_EscortPackage_lambda_85403eeb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

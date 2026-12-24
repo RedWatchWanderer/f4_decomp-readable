@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x1402c8460
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -473,21 +474,6 @@ struct STARTSCENEACTIONDATA
     unsigned short usPhase;         // 08
     TESQuest* pQuest;               // 10
     TESCondition Conditions;        // 18
-};
-
-// src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-
-    unsigned int iActorID;          // 08
-    unsigned short iStartPhase;     // 0c
-    unsigned short iEndPhase;       // 0e
-    unsigned int iFlags;            // 10
-    bool bActive : 1;               // 14
-    bool bActionComplete : 1;       // 14
-    unsigned int iUniqueID : 30;    // 18
 };
 
 // src: PC_PDB_2019 (BGSSceneActionStartScene; 0x48 bytes)

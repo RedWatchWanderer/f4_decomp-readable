@@ -14,15 +14,21 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <type_traits>
+#include "shared/ArrayCount.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ObjectSlot.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerList.h"
+#include "shared/TESEnchantableForm.h"
 
 // @f4 0x140aec790
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,11 +47,6 @@ namespace ns_InventoryUserUIInterface_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3362,11 +3363,6 @@ int InventoryUserUIInterface_lambda_ca715b8d_operator_call(Context* context, Bou
 
 // @f4 0x140af2430
 namespace ns_InventoryUserUIInterface_lambda_594ce6ab_operator_call {
-struct FixedString
-{
-    const char* data;
-};
-
 struct BStringT
 {
     char* data;
@@ -3579,7 +3575,6 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
 
     BStringT display;
     ClearBString(display);
-
 
     bool showAsPercent;
     bool isSpecial = true;
@@ -4146,12 +4141,6 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* a0, uin
 
 // @f4 0x140af3140
 namespace ns_InventoryUserUIInterface_lambda_f806de94_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -4166,12 +4155,6 @@ bool InventoryUserUIInterface_lambda_f806de94_operator_call(uint32_t* key, uint6
 
 // @f4 0x140af31c0
 namespace ns_InventoryUserUIInterface_lambda_fed39df3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4186,12 +4169,6 @@ bool InventoryUserUIInterface_lambda_fed39df3_operator_call(uint32_t* key, uint6
 
 // @f4 0x140af3240
 namespace ns_InventoryUserUIInterface_lambda_c6fa199e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -4280,13 +4257,6 @@ bool ResourceVisitor::InventoryUserUIInterface_lambda_2a80f929_operator_call(con
 
 // @f4 0x140af3390
 namespace ns_InventoryUserUIInterface_lambda_2a80f929_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4313,11 +4283,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -4339,13 +4304,6 @@ bool InventoryUserUIInterface_lambda_c41e061a_operator_call(void* context, Entry
 
 // @f4 0x140af3460
 namespace ns_InventoryUserUIInterface_lambda_c41e061a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4366,12 +4324,6 @@ bool InventoryUserUIInterface_lambda_c41e061a_helper_func_cdecl(ManagedObject* c
 
 // @f4 0x140af34e0
 namespace ns_InventoryUserUIInterface_lambda_e011d522_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4814,12 +4766,6 @@ int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* ar
 
 // @f4 0x140af3c00
 namespace ns_InventoryUserUIInterface_lambda_40107f52_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5549,20 +5495,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a669295d
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a669295d(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -6032,11 +5964,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_8a561355(RecordList* list, H
 
 // @f4 0x140af5cf0
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
-
 struct Node {
     virtual void* slot_00();
     virtual void* slot_01();
@@ -7267,11 +7194,6 @@ Cls* Cls::BSTArray_ctor_InventoryUserUIInterface()
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -7455,11 +7377,6 @@ void BSTTupleBGSInventoryItemUintArrayScrap::BSScrapArray_BSTTuple_BGSInventoryI
 
 // @f4 0x140af7540
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -7486,11 +7403,6 @@ void AllocatorArray::BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_
 
 // @f4 0x140af7570
 namespace ns_BSTArray_dtor_BGSInventoryItem_uint {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8950,17 +8862,6 @@ void init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface()
 
 // @f4 0x142bcb710
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InventoryUserUIInterface {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

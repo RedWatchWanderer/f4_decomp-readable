@@ -11,6 +11,13 @@
 #include <float.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorAttacker.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorFunc1.h"
 
 // @f4 0x14088f6e0
 namespace ns_CombatBehaviorContextGun_CheckAmmo {
@@ -199,7 +206,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -220,8 +226,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -851,20 +855,9 @@ public:
 
 class TESObjectWEAP;
 
-template <class T>
-class BGSObjectInstanceT {
-public:
-    T* pObject;
-    void* pInstanceData;
-};
-
 class BGSEquipIndex {
 public:
     uint32_t uiIndex;
-};
-
-template <class T>
-class CombatBehaviorContext {
 };
 
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun> {
@@ -1095,14 +1088,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class TESObjectWEAP;
 class CombatProjectileAimController;
 
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-	T* pObject;             // 00
-	void* pInstanceData;    // 08
-};
-
 class CombatAIFormulas
 {
 public:
@@ -1331,14 +1316,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-	T* pObject;
-	void* pInstanceData;
-};
-
 struct BGSEquipIndex { uint32_t uiIndex; };
 
 struct AITimer { float fStart; float fEnd; };
@@ -1540,14 +1517,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-	T* pObject;
-	void* pInstanceData;
-};
 
 struct BGSEquipIndex { uint32_t uiIndex; };
 
@@ -1790,14 +1759,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-	T* pObject;
-	void* pInstanceData;
-};
 
 struct BGSEquipIndex { uint32_t uiIndex; };
 
@@ -2380,11 +2341,6 @@ extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehavio
 
 class Actor;
 
-// The empty argument tag of a behaviour function: the attacker.
-struct CombatBehaviorAttacker
-{
-};
-
 // The chance: an expression that calls a float function of a reference, given the attacker.
 struct AttackerFunctionChanceExpression
 {
@@ -2417,7 +2373,6 @@ struct AttackerFunctionRandomConditionalNode : CombatBehaviorTreeNode
 	AttackerFunctionRandomCondition m_condition;  // 28
 	bool m_flag40;                             // 40
 };
-
 
 struct TreeBuilder;
 
@@ -2650,21 +2605,6 @@ public:
     char pad08[0x28 - 0x8];
 };
 
-template <class Function, class Argument>
-class CombatBehaviorFunc1
-{
-public:
-    Function function;
-    Argument argument;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
-};
-
 class CombatBehaviorTreeNode;
 
 template <class Expression>
@@ -2698,7 +2638,6 @@ public:
 typedef CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float),
     CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(Actor*), CombatBehaviorTree::CombatBehaviorAttacker> > > >
     ChargingExpression;
-
 
 // src: PC_PDB_2019 0x140894640
 template <>

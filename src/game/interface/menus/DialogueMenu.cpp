@@ -8,6 +8,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include <cmath>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/IMenu.h"
 
 // @f4 0x14126b180
 namespace ns_DialogueMenu_ctor {
@@ -71,10 +73,6 @@ protected:
   unsigned inputState, platform;
   unsigned char depthPriority;
   int inputContext;
-};
-class BSGFxShaderFXTarget {
-public:
-  virtual ~BSGFxShaderFXTarget();
 };
 template <class T> struct OwnedPtr {
   T *ptr;
@@ -290,11 +288,6 @@ public:
     }
     return *this;
   }
-};
-
-class BSGFxShaderFXTarget {
-public:
-  virtual ~BSGFxShaderFXTarget();
 };
 
 template <class T> struct OwnedPtr {
@@ -1088,10 +1081,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class DialogueMenu : public IMenu {

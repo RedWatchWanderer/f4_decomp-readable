@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x14038d330
 namespace ns_BGSLocationRefType_ctor {
@@ -41,26 +42,7 @@ void BGSLocationRefType_dtor(void** apThis)
 
 // @f4 0x14038d390
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_ctor {
-class TESForm;
 class BGSLocationRefType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -85,26 +67,7 @@ ConcreteFormFactory<BGSLocationRefType, 5>::ConcreteFormFactory(const char* name
 
 // @f4 0x14038d400
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_dtor {
-class TESForm;
 class BGSLocationRefType;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

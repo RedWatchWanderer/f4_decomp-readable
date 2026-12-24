@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <Windows.h>
+#include "shared/Member18_Object.h"
 
 // @f4 0x14211ebe0
 namespace ns_Scaleform_HeapMH_AllocEngineMH_ctor {
@@ -528,11 +529,6 @@ void Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* e
 namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH {
 struct Object;
 struct Arg3;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

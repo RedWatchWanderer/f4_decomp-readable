@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/FirstBase.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/SecondBase.h"
 
 // @f4 0x142b184d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_XMLList_39 {
@@ -1233,12 +1237,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_33()
 
 // @f4 0x142b18fb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_15 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XML_AS3descendants();
@@ -1256,12 +1254,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XML_15()
 
 // @f4 0x142b18fe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_6 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3propertyIsEnumerable();
@@ -1279,12 +1271,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_6()
 
 // @f4 0x142b19010
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_21 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3processingInstructions();
@@ -1301,12 +1287,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_21()
 
 // @f4 0x142b19040
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_28 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3insertChildAfter();
@@ -1323,12 +1303,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_28()
 
 // @f4 0x142b19070
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_29 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3insertChildBefore();
@@ -1348,14 +1322,6 @@ namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_31 {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-struct FirstBase
-{
-};
-
-struct SecondBase
-{
-};
-
 class Owner : public FirstBase, public SecondBase
 {
 public:
@@ -1372,18 +1338,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_31()
 
 // @f4 0x142b190d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1402,18 +1356,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_36()
 
 // @f4 0x142b19100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -1432,18 +1374,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_14()
 
 // @f4 0x142b19130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_XMLList_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

@@ -6,6 +6,11 @@
 #include <intrin.h>
 #include <string.h>
 #include "TESForm.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1402c0c20
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -25,13 +30,6 @@ bool BGSSceneActionConversationBase_lambda_3917b636_operator_call(const uint32_t
 
 // @f4 0x1402c0c70
 namespace ns_BGSSceneActionConversationBase_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -725,13 +723,6 @@ bool BGSSceneActionConversationBase_lambda_0872edad_operator_call(const uint32_t
 
 // @f4 0x1402c16f0
 namespace ns_BGSSceneActionConversationBase_lambda_2b178da5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -752,13 +743,6 @@ bool BGSSceneActionConversationBase_lambda_2b178da5_operator_call(void* context,
 
 // @f4 0x1402c1740
 namespace ns_BGSSceneActionConversationBase_lambda_2b178da5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -845,12 +829,6 @@ int BGSSceneActionConversationBase_lambda_b6757e35_operator_call(void* apArg1)
 
 // @f4 0x1402c18d0
 namespace ns_BGSSceneActionConversationBase_lambda_e518e282_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1210,10 +1188,6 @@ extern char BGSSceneAction_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSSceneAction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2128,17 +2102,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionConversationBase()
 
 // @f4 0x142b620e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionConversationBase {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

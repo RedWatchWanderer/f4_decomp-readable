@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1412b5260
 namespace ns_TutorialMenu_ctor {
@@ -70,13 +72,6 @@ void TutorialMenu_OpenTutorialMenu()
 namespace ns_TutorialMenu_SaveGame {
 // src: PC_PDB_2019 0x1412b5650 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -205,13 +200,6 @@ bool TutorialMenu_lambda_6777d0fd_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x1412b59b0
 namespace ns_TutorialMenu_lambda_321f06f0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -232,13 +220,6 @@ bool TutorialMenu_lambda_321f06f0_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1412b5a00
 namespace ns_TutorialMenu_lambda_321f06f0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

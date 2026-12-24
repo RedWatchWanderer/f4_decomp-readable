@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/Member8_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x1407238d0
 namespace ns_TESPatrolPackageData_ctor_PackageDataPatrol {
@@ -51,17 +54,9 @@ namespace ns_TESPatrolPackageData_Copy {
 // Copies the patrol data's two flags from another package data, when that is patrol data too.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 class TESForm;
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: RTTI (TESPatrolPackageData); its two flags are named by their offset
 class TESPatrolPackageData : public TESPackageData
@@ -256,11 +251,6 @@ struct Arg1
 	Member8_Arg1 k8;
 };
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned int u0;
@@ -280,11 +270,6 @@ void PatrolRefData_Copy(Object* apThis, Arg1* apArg1)
 // @f4 0x140723ba0
 namespace ns_PatrolRefData_InitItem {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -329,10 +314,6 @@ extern char TESPackageData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESPatrolPackageData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

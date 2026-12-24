@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/AllocatorStub.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142110970
 namespace ns_BSScaleformManager_dtor {
@@ -853,11 +855,6 @@ namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManage
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_GFx_Movie_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager_2(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -897,11 +894,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSSca
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager_2 {
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager_2(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -1270,23 +1262,6 @@ void* Scaleform_Log_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142112d70
 namespace ns_LoggingDisabler_scalar_deleting_dtor {
 extern "C" void Scaleform_Log_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

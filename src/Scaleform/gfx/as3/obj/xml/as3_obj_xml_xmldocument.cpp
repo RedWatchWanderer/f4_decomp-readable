@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "shared/Counted.h"
+#include "shared/HandleTarget.h"
+#include "shared/Less.h"
 
 // @f4 0x1424177b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_MakeClassTraits {
@@ -345,9 +348,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_xml {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_fl_xml(void* a_first, void* a_last, Less a_pred)
@@ -361,9 +361,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XML
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -619,12 +616,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -705,12 +696,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -846,12 +831,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -876,11 +855,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_dtor(HandleOwner* object) 
 
 // @f4 0x142418050
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -1000,11 +974,6 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_scalar_deleting_dtor(void* 
 
 // @f4 0x142418140
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;

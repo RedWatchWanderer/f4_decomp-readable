@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21,7 +22,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -82,11 +82,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 enum BSEventNotifyControl { kContinue };

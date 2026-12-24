@@ -6,6 +6,13 @@
 #include "havok_base.h"
 #include <cstdint>
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141935b30
 namespace ns_hkTypeManager_Type_findTerminal {
@@ -1643,10 +1650,6 @@ void* hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor(void* apArg1)
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141937840
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -1657,13 +1660,6 @@ public:
     struct Type
     {
     };
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -1685,8 +1681,6 @@ template class hkStringMap<hkTypeManager::Type *, hkContainerHeapAllocator>;
 // @f4 0x141937860
 namespace ns_hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor {
 struct hkContainerHeapAllocator;
-struct hkStringMapOperations {
-};
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap {
@@ -1809,27 +1803,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkTypeManager_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1858,12 +1831,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkTypeManager_dtor(self);
     if (flags & 1) {
@@ -1888,12 +1855,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -2099,10 +2060,6 @@ public:
 
 private:
     char m_bool;
-};
-
-// src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkStringMapOperations {
 };
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>

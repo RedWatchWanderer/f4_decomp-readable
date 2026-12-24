@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include "shared/Member40_Object.h"
 
 // @f4 0x1428d79f0
 namespace ns_ImageSpaceEffectVLSLight_ctor {
@@ -409,11 +410,6 @@ void ImageSpaceEffectVLSLight_SetNewFrame()
 // @f4 0x1428d8880
 namespace ns_ImageSpaceEffectVLS_ctor {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

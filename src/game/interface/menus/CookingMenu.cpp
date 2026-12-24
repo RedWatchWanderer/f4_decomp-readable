@@ -10,15 +10,18 @@
 #include <string.h>
 #include <cstdint>
 #include "BSFixedString.h"
+#include "shared/AllocatorStub.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CountedList.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x140b10bd0
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,13 +36,6 @@ bool CookingMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b10c20
 namespace ns_CookingMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -903,12 +899,6 @@ int lambda_139aa64f2301610636e3611088f8e106::operator()(const SortedItem& arObj1
 
 // @f4 0x140b12780
 namespace ns_CookingMenu_lambda_b31106ee_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -923,12 +913,6 @@ bool CookingMenu_lambda_b31106ee_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b12800
 namespace ns_CookingMenu_lambda_3b0d8ec1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -943,12 +927,6 @@ bool CookingMenu_lambda_3b0d8ec1_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b12880
 namespace ns_CookingMenu_lambda_2e70fc3d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -963,12 +941,6 @@ bool CookingMenu_lambda_2e70fc3d_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b12900
 namespace ns_CookingMenu_lambda_394636be_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -983,12 +955,6 @@ bool CookingMenu_lambda_394636be_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140b12980
 namespace ns_CookingMenu_lambda_11b999de_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1007,11 +973,6 @@ namespace ns_CookingMenu_lambda_86aa905d_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1035,13 +996,6 @@ bool CookingMenu_lambda_86aa905d_operator_call(void* context, Entry** item)
 
 // @f4 0x140b12a60
 namespace ns_CookingMenu_lambda_86aa905d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1068,11 +1022,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1094,13 +1043,6 @@ bool CookingMenu_lambda_2cedf3b0_operator_call(void* context, Entry** item)
 
 // @f4 0x140b12b10
 namespace ns_CookingMenu_lambda_2cedf3b0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1474,11 +1416,6 @@ unsigned int ArrayPartitionRecursive_lambda_139aa64f(ModChoiceArray& arArray, Mo
 
 // @f4 0x140b130c0
 namespace ns_ArrayQuickSortRecursive_BGSConstructibleObject {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BGSConstructibleObject(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1498,11 +1435,6 @@ void ArrayQuickSortRecursive_BGSConstructibleObject(SortedRange* range, void* it
 
 // @f4 0x140b13150
 namespace ns_ArrayQuickSortRecursive_lambda_49c371bf {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_49c371bf(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1522,11 +1454,6 @@ void ArrayQuickSortRecursive_lambda_49c371bf(SortedRange* range, void* items, un
 
 // @f4 0x140b131e0
 namespace ns_ArrayQuickSortRecursive_lambda_139aa64f {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_139aa64f(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1924,13 +1851,6 @@ bool IsInArray(BSTEventSinkTutorialEventPtrArray& array, BSTEventSinkTutorialEve
 
 // @f4 0x140b13900
 namespace ns_QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BGSConstructibleObject(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1953,13 +1873,6 @@ void QuickSort_BGSConstructibleObject_lambda_67c4a64c_BSTArrayHeapAllocator(Coun
 
 // @f4 0x140b13980
 namespace ns_QuickSort_lambda_49c371bf {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_49c371bf(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1982,13 +1895,6 @@ void QuickSort_lambda_49c371bf(CountedList* list, void* key) {
 
 // @f4 0x140b13a00
 namespace ns_QuickSort_lambda_139aa64f {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_139aa64f(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2138,23 +2044,6 @@ void BGSConstructibleObjectPtrArray::BSTArray_BGSConstructibleObject_BSTArrayHea
 // @f4 0x140b13f30
 namespace ns_CookingMenu_scalar_deleting_dtor {
 extern "C" void CookingMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -2580,23 +2469,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -3097,17 +2969,6 @@ void init_bhkConvert_vHk2BSScaleSC_CookingMenu()
 
 // @f4 0x142bcbe60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CookingMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

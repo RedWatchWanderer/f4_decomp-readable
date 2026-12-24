@@ -10,6 +10,16 @@
 #include <stdint.h>
 #include <time.h>
 #include <xmmintrin.h>
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PointerEntry.h"
+#include "shared/PoolState.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140e93870
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -26,13 +36,6 @@ bool Interactions_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140e938c0
 namespace ns_Interactions_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -574,11 +577,6 @@ struct Cls {
     void* unk100;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void MountInteraction_AssignInteractionImpl(Cls* self, void* arg)
 {
     void* result = nullptr;
@@ -914,11 +912,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -940,13 +933,6 @@ bool Interactions_lambda_01417fc1_operator_call(void* context, Entry** item)
 
 // @f4 0x140e94d70
 namespace ns_Interactions_lambda_01417fc1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -967,12 +953,6 @@ bool Interactions_lambda_01417fc1_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140e94e10
 namespace ns_Interactions_lambda_fda10884_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1013,11 +993,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1115,10 +1090,6 @@ namespace ns_AutoRegisterCreator_ctor_MountInteraction {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_MountInteraction[];
 extern const void* const AutoRegisterCreator_vftable_MountInteraction[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -1280,12 +1251,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorCopyGraphVariableChanne
 
 // @f4 0x140e95200
 namespace ns_BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1549,16 +1514,6 @@ namespace ns_MountInteraction_scalar_deleting_dtor {
 // MountInteraction_scalar_deleting_dtor: MountInteraction, virtual function slot 0 (deleting destructor): tears down
 // the member at +0x20 and the base interaction, then returns the object to the small-block
 // pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -2026,8 +1981,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* registerMountInteraction;

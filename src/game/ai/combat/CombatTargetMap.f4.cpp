@@ -10,6 +10,10 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/CombatTargetLocationAngle.h"
 
 // @f4 0x1410922d0
 namespace ns_CombatTargetLocation_SaveGame {
@@ -190,13 +194,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, SaveFormID by id, the
@@ -557,15 +554,6 @@ public:
 
 class Actor;
 
-class CombatTargetLocationAngle
-{
-public:
-    float fAngle;
-    float fWidth;
-    float fStart;
-    float fEnd;
-};
-
 class CombatTargetReservation
 {
 public:
@@ -742,7 +730,6 @@ extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -751,7 +738,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class AStarSearch : public AStarSearchBase {
 public:
@@ -834,7 +820,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSear
  CombatPathingGoalPolicyFindTargetLocation::Setup(this);
  CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::Setup(this);
 }
-
 
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 

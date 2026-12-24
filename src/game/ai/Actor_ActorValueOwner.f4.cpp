@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140df6c50
 namespace ns_Actor_GetActorValue {
@@ -157,13 +158,6 @@ class BGSObjectInstanceT
 public:
     T* pObject;                                       // 00
     BSTSmartPointer<TBO_InstanceData> spInstanceData;   // 08
-};
-
-// src: PC_PDB_2019
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;   // the default (right hand) equip index

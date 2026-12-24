@@ -17,6 +17,16 @@
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/Collector.h"
+#include "shared/CountedList.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/EntryFilter.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -33,13 +43,6 @@ bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x14125a6d0
 namespace ns_Console_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1379,13 +1382,6 @@ bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x14125f920
 namespace ns_Console_lambda_89f8948f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1406,13 +1402,6 @@ bool Console_lambda_89f8948f_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x14125f970
 namespace ns_Console_lambda_89f8948f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1458,7 +1447,6 @@ bool Console_lambda_f21365fe_helper_func_cdecl(void* entry)
 
 // @f4 0x14125fac0
 namespace ns_Console_lambda_94d05c44_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* entry)
@@ -1494,11 +1482,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1776,11 +1759,6 @@ template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BS
 
 // @f4 0x141260080
 namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1800,11 +1778,6 @@ void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* range, void* items, un
 
 // @f4 0x141260110
 namespace ns_ArrayQuickSortRecursive_lambda_56de112c {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1824,11 +1797,6 @@ void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* range, void* items, un
 
 // @f4 0x1412601a0
 namespace ns_ArrayQuickSortRecursive_lambda_d8c81905 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1848,11 +1816,6 @@ void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* range, void* items, un
 
 // @f4 0x141260230
 namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344 {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -2165,10 +2128,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -2209,7 +2168,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-
 struct TESObjectREFR;
 template <int IndexBits, int GenerationBits>
 struct BSUntypedPointerHandle {
@@ -2230,7 +2188,6 @@ namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea {
 // src: PC_PDB_2019 0x141260650
 // BSTArray<TESForm*, BSTArrayHeapAllocator>::ForEach<lambda> (Game/Interface/Menus/Console.cpp): appends
 // "<name> (<form id>)" for every form of the array to a console string, comma separated.
-
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
@@ -2311,10 +2268,6 @@ public:
 
     char pad08[0x14 - 0x08];
     unsigned int iFormID;   // 14
-};
-
-class DynamicMemoryManagementPol
-{
 };
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>)
@@ -2489,10 +2442,6 @@ class lambda_059ee31355b11eccdb860613ab8860e8;
 typedef lambda_059ee31355b11eccdb860613ab8860e8 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -2662,13 +2611,6 @@ int Visitor::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
 
 // @f4 0x141260a10
 namespace ns_QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2691,13 +2633,6 @@ void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* 
 
 // @f4 0x141260a90
 namespace ns_QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2720,13 +2655,6 @@ void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* 
 
 // @f4 0x141260b10
 namespace ns_QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -2749,13 +2677,6 @@ void QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator(CountedList* l
 
 // @f4 0x141260b90
 namespace ns_QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -4868,19 +4789,6 @@ void atexit_Console_ConsolePickRefs()
 
 // @f4 0x142bf09b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Console {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

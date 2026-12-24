@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x1402f7940
 namespace ns_BGSNavmeshableObject_LoadEmbeddedNavmesh {
@@ -240,12 +241,6 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-};
-
-// src: PC_PDB_2019
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 // A navigation mesh.  src: PC_PDB_2019

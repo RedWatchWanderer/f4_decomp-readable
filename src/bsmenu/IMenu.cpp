@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include <wchar.h>
+#include "shared/AllocatorStub.h"
+#include "shared/Member20_Object.h"
 
 // @f4 0x14210ed80
 namespace ns_IMenu_dtor {
@@ -319,11 +321,6 @@ void IMenu_OnSetSafeRect(IMenu* self)
 // @f4 0x14210f210
 namespace ns_IMenu_SetMenuCodeObject {
 struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1095,23 +1092,6 @@ ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu(const Obj
 // @f4 0x14210fb80
 namespace ns_IMenu_scalar_deleting_dtor {
 extern "C" void IMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

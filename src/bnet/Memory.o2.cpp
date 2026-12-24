@@ -25,6 +25,8 @@
 #include <stdarg.h>
 #include <cstdarg>
 #include <stddef.h>
+#include "shared/MovePair.h"
+#include "shared/Tail.h"
 
 // @f4 0x1426519e0
 namespace ns_bnet_impl_Memory_New_LegalDocument_5 {
@@ -669,12 +671,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -702,17 +698,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_BeamAuthResult[];
     extern void* bnet_CallbackBind_vftable_BeamAuthResult_UserCredentialsAuthenticationFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -747,12 +732,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -1083,12 +1062,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -1158,12 +1131,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -1191,17 +1158,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_BeamAuthResult[];
     extern void* bnet_CallbackBind_vftable_BeamAuthResult_ExternalAuthenticationFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -1236,12 +1192,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -1707,12 +1657,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -1782,12 +1726,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -1815,17 +1753,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_UpgradeTokenResult[];
     extern void* bnet_CallbackBind_vftable_UpgradeTokenResult[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -1860,12 +1787,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_UpgradeTokenResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -2283,12 +2204,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -2316,17 +2231,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_ExternalAccountInfo[];
     extern void* bnet_CallbackBind_vftable_ExternalAccountInfo[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -2361,12 +2265,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_ExternalAccountInfo), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -2987,12 +2885,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -3020,17 +2912,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_BeamAuthResult[];
     extern void* bnet_CallbackBind_vftable_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -3065,12 +2946,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -3372,12 +3247,6 @@ struct Base {
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -3970,12 +3839,6 @@ struct Base {
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -4606,12 +4469,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -4639,17 +4496,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_PurchaseResult[];
     extern void* bnet_CallbackBind_vftable_PurchaseResult_UgcMtxPurchaseFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -4684,12 +4530,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_PurchaseResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -5860,17 +5700,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_FileChunk_LegalDocument[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -6471,12 +6300,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -6504,17 +6327,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_LegalDocument[];
     extern void* bnet_CallbackBind_vftable_LegalDocument_AuthenticationFlow[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -6549,12 +6361,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_LegalDocument), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {
@@ -6626,12 +6432,6 @@ struct Base {
     }
 };
 
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
 struct CallbackBind : public Base {
     Tail tail;
 
@@ -6659,17 +6459,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_CdpAuthenticationResult[];
     extern void* bnet_CallbackBind_vftable_CdpAuthenticationResult[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -6704,12 +6493,6 @@ struct Base {
         : vtbl(bnet_Callback_vftable_CdpAuthenticationResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
-};
-
-struct Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
 };
 
 struct CallbackBind : public Base {

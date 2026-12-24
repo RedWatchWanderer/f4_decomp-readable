@@ -3,6 +3,16 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Filter.h"
+#include "shared/Shape.h"
+#include "shared/Walker.h"
 
 // @f4 0x14178f300
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase {
@@ -22,34 +32,6 @@ struct KeyPath
 
     unsigned int key;           // 0x00
     int size;                   // 0x04
-};
-
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
 };
 
 // The query being run (0x38 bytes).
@@ -86,43 +68,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -361,18 +306,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(hknpCollisionQue
 
 // @f4 0x14178f880
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpHybridBroadPhase {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpHybridBroadPhase(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 

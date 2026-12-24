@@ -1,6 +1,7 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpHingeConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141de1140
 namespace ns_finishLoadedObjecthkpHingeConstraintDataAtoms {
@@ -92,12 +93,6 @@ const void* getVtablehkpHingeConstraintData()
 
 // @f4 0x141de11e0
 namespace ns_hkpHingeConstraintData_ctor_hkFinishLoadedObjectFlag {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 

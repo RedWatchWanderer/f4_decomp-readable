@@ -10,15 +10,24 @@
 #include <type_traits>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTValueState.h"
+#include "shared/Form.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/HUDRolloverIsCrime.h"
+#include "shared/HeldLazyCache.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/OptionalSourceValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
+#include "shared/RegisteredObject.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140ab6060
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,13 +42,6 @@ bool HUDRolloverModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140ab60b0
 namespace ns_HUDRolloverModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1855,17 +1857,6 @@ void* HUDRolloverModel_lambda_1ee20242_operator_call(const ChainHolder* holder)
 
 // @f4 0x140ab9530
 namespace ns_HUDRolloverModel_lambda_f1836b7b_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2075,17 +2066,6 @@ bool HUDRolloverModel_lambda_8d2ff190_operator_call(Holder** argument1)
 
 // @f4 0x140ab98e0
 namespace ns_HUDRolloverModel_lambda_21324943_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2124,17 +2104,6 @@ bool HUDRolloverModel_lambda_21324943_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140ab9940
 namespace ns_HUDRolloverModel_lambda_7fab286b_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2173,17 +2142,6 @@ bool HUDRolloverModel_lambda_7fab286b_operator_call(HeldLazyCache** holder)
 
 // @f4 0x140ab99b0
 namespace ns_HUDRolloverModel_lambda_cdaa485b_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
@@ -2873,17 +2831,6 @@ bool HUDRolloverModel_lambda_54915b0c_operator_call(CheckOwner* self)
 
 // @f4 0x140aba2d0
 namespace ns_HUDRolloverModel_lambda_0428deb9_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
     bool value;    // 00
@@ -2944,17 +2891,6 @@ bool HUDRolloverModel_lambda_0428deb9_operator_call(LazyTestAndObject* functor)
 
 // @f4 0x140aba360
 namespace ns_HUDRolloverModel_lambda_bca777f3_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
     bool value;    // 00
@@ -3015,17 +2951,6 @@ bool HUDRolloverModel_lambda_bca777f3_operator_call(LazyTestAndObject* functor)
 
 // @f4 0x140aba3f0
 namespace ns_HUDRolloverModel_lambda_de2e7829_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
     bool value;    // 00
@@ -6967,12 +6892,6 @@ CrosshairMode lambda_8022aa1ecef21b90f81b2e7ef14cf80a::operator()() const
 
 // @f4 0x140abd110
 namespace ns_HUDRolloverModel_lambda_03c7709e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -6987,12 +6906,6 @@ bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140abd190
 namespace ns_HUDRolloverModel_lambda_92b90809_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -7007,12 +6920,6 @@ bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140abd210
 namespace ns_HUDRolloverModel_lambda_c4c4193c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -7027,12 +6934,6 @@ bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140abd290
 namespace ns_HUDRolloverModel_lambda_06bcbbef_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -7047,12 +6948,6 @@ bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140abd310
 namespace ns_HUDRolloverModel_lambda_e89e96f0_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -7067,13 +6962,6 @@ bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, uint64_t* val
 
 // @f4 0x140abd3a0
 namespace ns_HUDRolloverModel_lambda_e5a74b3b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7094,13 +6982,6 @@ bool HUDRolloverModel_lambda_e5a74b3b_operator_call(void* context, ManagedObject
 
 // @f4 0x140abd3f0
 namespace ns_HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7146,13 +7027,6 @@ bool HUDRolloverModel_lambda_1c457169_helper_func_cdecl(void* object) {
 
 // @f4 0x140abd4c0
 namespace ns_HUDRolloverModel_lambda_421ebae4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7173,13 +7047,6 @@ bool HUDRolloverModel_lambda_421ebae4_operator_call(void* context, ManagedObject
 
 // @f4 0x140abd510
 namespace ns_HUDRolloverModel_lambda_421ebae4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7250,12 +7117,6 @@ bool HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl(void* object) {
 
 // @f4 0x140abd650
 namespace ns_HUDRolloverModel_lambda_19554d22_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -7289,12 +7150,6 @@ int HUDRolloverModel_lambda_43fc41bf_operator_call(void *object) {
 
 // @f4 0x140abd6d0
 namespace ns_HUDRolloverModel_lambda_1410aff3_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -8887,10 +8742,6 @@ namespace ns_BSTGlobalEvent_Notify_HUDRolloverIsCrime {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -8948,10 +8799,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* 
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -9011,10 +8858,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -9040,10 +8883,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled(Item* item)
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -9103,10 +8942,6 @@ namespace ns_BSTGlobalEvent_Notify_HUDRolloverModel {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -9133,10 +8968,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent 
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -9162,10 +8993,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent(Item* it
 namespace ns_BSTGlobalEvent_Notify_HUDRolloverStateEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -9225,10 +9052,6 @@ namespace ns_BSTGlobalEvent_Notify_PlayerActivatePickRefEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -9254,10 +9077,6 @@ void BSTGlobalEvent_Notify_PlayerActivatePickRefEvent(Item* item)
 namespace ns_BSTGlobalEvent_Notify_PlayerCrosshairModeEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -10238,19 +10057,6 @@ struct SinkVtableSlot {
     SinkVtableSlot() : vtable(BSTValueEventSink_AutoLoadDoorRolloverEvent_vftable) {}
 };
 
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
-};
-
 // BSTValueEventSink<AutoLoadDoorRolloverEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 class BSTValueEventSink_AutoLoadDoorRolloverEvent {
 public: // members
@@ -10327,16 +10133,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -10346,13 +10142,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
@@ -10505,16 +10294,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -10524,13 +10303,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
@@ -10574,19 +10346,6 @@ extern const void* const BSTValueEventSink_InventoryUpdateEvent_vftable[];
 struct SinkVtableSlot {
     const void* const* vtable;
     SinkVtableSlot() : vtable(BSTValueEventSink_InventoryUpdateEvent_vftable) {}
-};
-
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
 };
 
 // BSTValueEventSink<InventoryUpdateEvent>: an event sink that keeps the last value it was sent.  src: RTTI
@@ -10687,13 +10446,6 @@ public:
     ValueLock lock;
 };
 
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
-};
-
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent[];
@@ -10758,16 +10510,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -10777,13 +10519,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
@@ -10850,16 +10585,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -10869,13 +10594,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;
@@ -10920,12 +10638,6 @@ extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(void* g
 extern "C" void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(void* self);
 
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
-
 struct PadBase {
     uint8_t pad00[0x1];
     uint8_t flag;
@@ -10965,12 +10677,6 @@ extern "C" uint8_t* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRolloverI
 extern "C" void BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDRolloverIsCrime_BroadcastEvent(void* self);
 
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
-
 struct PadBase {
     uint8_t pad00[0x1];
     uint8_t flag;
@@ -11009,12 +10715,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HU
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x28];
@@ -12887,37 +12587,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -12998,37 +12667,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -13040,11 +12678,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (HUDRolloverIsCrime): the event; its value is one byte.
-struct HUDRolloverIsCrime {
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<HUDRolloverIsCrime>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime;  // where requests come from
@@ -13107,37 +12740,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
 };
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
@@ -13219,37 +12821,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
 };
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
@@ -13377,7 +12948,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_AutoLoadDoorRolloverEvent
 
 // @f4 0x140ac5930
 namespace ns_BSTGlobalEvent_EventSource_dtor_HUDCommmandModeEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
@@ -13418,7 +12988,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_HUDReinitializedEvent()
 
 // @f4 0x140ac5990
 namespace ns_BSTGlobalEvent_EventSource_dtor_PickRefStateChangedEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
@@ -13433,7 +13002,6 @@ void BSTGlobalEvent_EventSource_dtor_PickRefStateChangedEvent(RegisteredObject* 
 
 // @f4 0x140ac59c0
 namespace ns_BSTGlobalEvent_EventSource_dtor_CompanionMenuEnabled {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
@@ -13448,7 +13016,6 @@ void BSTGlobalEvent_EventSource_dtor_CompanionMenuEnabled(RegisteredObject* self
 
 // @f4 0x140ac59f0
 namespace ns_BSTGlobalEvent_EventSource_dtor_InventoryUpdateEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
@@ -13490,7 +13057,6 @@ void BSTGlobalEvent_EventSource_dtor_PlayerCommandTypeEvent(EventSourcePlayerCom
 
 // @f4 0x140ac5a50
 namespace ns_BSTGlobalEvent_EventSource_dtor_QuickContainerStateRequiresUpdate {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_dtor_QuickContainerStateRequiresUpdate(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
@@ -13531,7 +13097,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_InventoryUpdateEvent_dtor()
 
 // @f4 0x140ac5ab0
 namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_PipboyLightEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
@@ -13546,7 +13111,6 @@ void BSTGlobalEvent_EventSource_PipboyLightEvent_dtor(RegisteredObject* self)
 
 // @f4 0x140ac5ae0
 namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_PlayerCommandTypeEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
@@ -14309,17 +13873,6 @@ CachedLookup* BSTCachedCalculation_lambda_1ee20242_operator_call(CachedLookup* c
 
 // @f4 0x140ac6930
 namespace ns_BSTCachedCalculation_lambda_21324943_operator_call {
-class CacheSource;
-class CachedObject;
-
-// src: reasoned name. A pointer cached from a two-step lookup on the source held at +0x10.
-struct HeldLazyCache {
-    CachedObject* value;  // 00
-    bool present;         // 08
-    char unk09[7];        // 09
-    CacheSource* source;  // 10
-};
-
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
     bool value;              // 00

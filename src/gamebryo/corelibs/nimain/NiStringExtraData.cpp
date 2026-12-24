@@ -13,16 +13,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/Member18_Object.h"
 
 // @f4 0x141ba9ed0
 namespace ns_NiStringExtraData_CopyMembers {
 struct Object;
 struct Arg1;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

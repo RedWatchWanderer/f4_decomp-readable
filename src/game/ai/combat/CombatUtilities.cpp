@@ -27,6 +27,17 @@
 #include "Actor.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "shared/ArrayCount.h"
+#include "shared/Collector.h"
+#include "shared/EntryFilter.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Point3.h"
+#include "shared/PointerList.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -43,13 +54,6 @@ bool CombatUtilities_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x1410ae130
 namespace ns_CombatUtilities_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6383,12 +6387,6 @@ int Lambda::CombatUtilities_lambda_e3ac6f6d_operator_call(const BGSObjectInstanc
 
 // @f4 0x1410baa30
 namespace ns_CombatUtilities_lambda_bb16ea95_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -6437,13 +6435,6 @@ bool CombatUtilities_lambda_0be706ab_operator_call(unsigned int* apValue, void**
 
 // @f4 0x1410babc0
 namespace ns_CombatUtilities_lambda_e283d843_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6464,13 +6455,6 @@ bool CombatUtilities_lambda_e283d843_operator_call(void* context, ManagedObject*
 
 // @f4 0x1410bac10
 namespace ns_CombatUtilities_lambda_e283d843_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6516,13 +6500,6 @@ bool CombatUtilities_lambda_91229bb5_helper_func_cdecl(void* entry)
 
 // @f4 0x1410bad00
 namespace ns_CombatUtilities_lambda_a0d8056c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6543,13 +6520,6 @@ bool CombatUtilities_lambda_a0d8056c_operator_call(void* context, ManagedObject*
 
 // @f4 0x1410bad50
 namespace ns_CombatUtilities_lambda_a0d8056c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6570,7 +6540,6 @@ bool CombatUtilities_lambda_a0d8056c_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x1410bae10
 namespace ns_CombatUtilities_lambda_03cb7385_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatUtilities_lambda_03cb7385_operator_call(const EntryFilter* self, const void* const* entry)
@@ -6906,11 +6875,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -7976,8 +7940,6 @@ namespace CombatNavmeshUtilities {
     struct CheckNavmeshLineOfSightFilter {};
 }
 
-class FindMatchingEdgeFunctorUseHandles {};
-
 class BSNavmeshRaycast {
 public:
     BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& arStart, const NiPoint3& arEnd) : rStart(arStart), rEnd(arEnd) {}
@@ -8095,8 +8057,6 @@ namespace CombatNavmeshUtilities {
     struct CheckPathingLineOfSightFilter {};
 }
 
-class FindMatchingEdgeFunctorUseHandles {};
-
 class BSNavmeshRaycast {
 public:
     BSNavmeshRaycast(const BSFastNavmeshEdgeLocation& arStart, const NiPoint3& arEnd) : rStart(arStart), rEnd(arEnd) {}
@@ -8143,13 +8103,6 @@ struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
 struct NavmeshQueryFilter;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct NavmeshQueryResult
 {
@@ -8272,8 +8225,6 @@ extern TES* tes_2;
 namespace CombatNavmeshUtilities {
     class CheckStraightPathLineOfSightFilter {};
 }
-
-class FindMatchingEdgeFunctorUseHandles {};
 
 class BSNavmeshRaycast {
 public:
@@ -9004,20 +8955,6 @@ BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const AccurateAttackRange
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerList* list, MatchContext* context) {
@@ -10197,11 +10134,6 @@ hknpBSCustomCollisionFilter::hknpBSCustomCollisionFilter() throw()
 
 // @f4 0x1410be610
 namespace ns_BSScrapArray_BSTTuple_BSFastNavmeshEdgeHandle_float_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10228,11 +10160,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_BSFastNavmeshEdgeHandle_float_dtor()
 
 // @f4 0x1410be640
 namespace ns_BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10259,11 +10186,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float
 
 // @f4 0x1410be670
 namespace ns_BSTArray_dtor_BSFastNavmeshEdgeHandle_float {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -10290,11 +10212,6 @@ void AllocatorArray::BSTArray_dtor_BSFastNavmeshEdgeHandle_float()
 
 // @f4 0x1410be6a0
 namespace ns_BSTArray_dtor_LineSegment {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11201,17 +11118,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 
 // @f4 0x142beb030
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142502540
 namespace ns_MovementAgentActorState_ctor {
@@ -148,11 +152,6 @@ struct Cls {
     void* unk50;
     uint8_t unk58[8];
     void* unk60;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void MovementAgentActorState_dtor(Cls* self)
@@ -643,16 +642,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor {
 extern void* AutoRegisterFactory_vftable_MovementAgentActorState;
 extern void* AutoRegisterMovementAgentCreator_MovementAgentActorState_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -944,10 +933,6 @@ namespace ns_BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy(void*, MovementAgent* product)

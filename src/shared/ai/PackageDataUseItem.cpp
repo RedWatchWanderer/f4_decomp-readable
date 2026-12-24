@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/TESPackageData.h"
 
 // @f4 0x140723c20
 namespace ns_TESUseItemPackageData_ctor {
@@ -32,11 +33,6 @@ public:
 };
 PackageLocation* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(PackageLocation* location, PackageLocation* source, int32_t flags);
-
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
-};
 
 class TESUseItemPackageData : public TESPackageData {
 public:
@@ -77,12 +73,6 @@ class AF50Location
     bool PackageLocation_Compare(AF50Location* pkOther);
 };
 
-class TESPackageData
-{
-  public:
-    virtual ~TESPackageData();
-};
-
 class TESUseItemPackageData : public TESPackageData
 {
   public:
@@ -91,7 +81,6 @@ class TESUseItemPackageData : public TESPackageData
 
     AF50Location* m_pkLocation;
 };
-
 
 bool TESUseItemPackageData::Compare(TESPackageData* pkOtherData)
 {

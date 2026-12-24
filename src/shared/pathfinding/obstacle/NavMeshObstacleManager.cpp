@@ -16,6 +16,23 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <cstdint>
+#include "shared/AlwaysMatch.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/EntryManager.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/HashTable.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/PoolState.h"
+#include "shared/RefBase.h"
+#include "shared/RefObject.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140756860
 namespace ns_NavMeshObstacleManager_ctor {
@@ -4502,12 +4519,6 @@ int ValidateTask(void* self) { return 1; }
 
 // @f4 0x14075e500
 namespace ns_NavMeshObstacleManager_lambda_247771fc_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4522,12 +4533,6 @@ bool NavMeshObstacleManager_lambda_247771fc_operator_call(uint32_t* key, uint64_
 
 // @f4 0x14075e580
 namespace ns_NavMeshObstacleManager_lambda_396b34f1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -4542,12 +4547,6 @@ bool NavMeshObstacleManager_lambda_396b34f1_operator_call(uint32_t* key, uint64_
 
 // @f4 0x14075e600
 namespace ns_NavMeshObstacleManager_lambda_61c0c2c1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -4566,11 +4565,6 @@ namespace ns_NavMeshObstacleManager_lambda_073d2146_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -4594,13 +4588,6 @@ bool NavMeshObstacleManager_lambda_073d2146_operator_call(void* context, Entry**
 
 // @f4 0x14075e720
 namespace ns_NavMeshObstacleManager_lambda_073d2146_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4648,13 +4635,6 @@ bool NavMeshObstacleManager_lambda_c214d74f_helper_func_cdecl(void* const& item)
 
 // @f4 0x14075e7f0
 namespace ns_NavMeshObstacleManager_lambda_a84d2e16_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4675,13 +4655,6 @@ bool NavMeshObstacleManager_lambda_a84d2e16_operator_call(void* context, Managed
 
 // @f4 0x14075e840
 namespace ns_NavMeshObstacleManager_lambda_a84d2e16_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5082,8 +5055,6 @@ struct ScatterEntry {
     }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -5209,8 +5180,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -6984,21 +6953,6 @@ bool IsInArray_TESObjectREFR_BSTArrayHeapAllocator_TESObjectREFR(PointerArray* a
 
 // @f4 0x1407605e0
 namespace ns_BSTScatterTableBase_KillTable_ObstacleTaskData {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8525,19 +8479,6 @@ Owner_BSTArray_dtor_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSS
 
 // @f4 0x1407620b0
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -9236,12 +9177,6 @@ void hkSignal2_MemberSlot_operator_delete_hknpBodyId_NavMeshObstacleManager(void
 
 // @f4 0x1407628f0
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -10133,16 +10068,6 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSTSetKe
 // BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSTSetKeyValuePolicy: allocator callback. Allocates room for a_count 16-byte elements from the pool,
 // setting the pool up first if needed.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -10287,19 +10212,6 @@ void BSTArray_Clear_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSS
 
 // @f4 0x140763960
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -10765,14 +10677,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_ObstacleTaskData(HashTable* table, const
 // @f4 0x140764220
 namespace ns_BSTScatterTableBase_GetAtImpl_ObstacleTaskData_BSTScatterTableScrapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -11823,13 +11727,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -12070,12 +11967,6 @@ namespace ns_BSTScatterTableKernel_Remove_bhkNPCollisionObject_BSNavmeshObstacle
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSNavmeshObstacleData(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -12300,10 +12191,6 @@ struct ObstacleScatterTable
     void* pTable;
 };
 
-struct AlwaysMatchFunctor
-{
-};
-
 __int64 BSTScatterTableKernel_ConditionalRemoveAt_ObstacleTaskData(ObstacleScatterTable* self, void* pTable, unsigned int crc, unsigned int* aKey,
                       AlwaysMatchFunctor* functor);
 
@@ -12342,15 +12229,6 @@ void* BSTScatterTableBase_RemoveImpl_BSNavmeshReferenceObstacleArray(UnkMap* map
 
 // @f4 0x140765980
 namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSTSetKeyValuePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -12365,15 +12243,6 @@ bool BSTScatterTableBase_RemoveImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy(Ha
 
 // @f4 0x1407659d0
 namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObject_BSNavmeshObstacleData {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSNavmeshObstacleData(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -12571,22 +12440,6 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_BSTSetKeyValuePolicy_BSTSc
 
 // @f4 0x140765ea0
 namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleManager_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSNavmeshObstacleData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -12625,16 +12478,6 @@ bool BSTScatterTableKernel_SetAt_NavMeshObstacleManager_2(HashTable* table, Hash
 
 // @f4 0x140765ff0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_ObstacleTaskData_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ObstacleTaskData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_ObstacleTaskData(HashMap* map);
@@ -12659,16 +12502,6 @@ void BSTScatterTableBase_SetAtImpl_uint_ObstacleTaskData_BSTScatterTableHeapAllo
 
 // @f4 0x140766080
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_BSNavmeshReferenceObstacleArray {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_BSNavmeshReferenceObstacleArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSNavmeshReferenceObstacleArray(HashMap* map);
@@ -12693,15 +12526,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_NiPointer_BSNavmes
 
 // @f4 0x140766110
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSTSetKeyValuePolicy(HashMap* map);
@@ -12719,15 +12543,6 @@ void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy_BST
 
 // @f4 0x1407661a0
 namespace ns_BSTScatterTableBase_SetAtImpl_NavMeshObstacleManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NavMeshObstacleManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData(HashMap* map);

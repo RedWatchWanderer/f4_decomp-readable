@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/MemberValue.h"
 
 // @f4 0x140b85d60
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -267,7 +269,6 @@ void PipboyMapMenu_UpdateData(MapMenu* menu) {
 
 // @f4 0x140b86720
 namespace ns_PipboyMapMenu_UpdateTravelLocationMarkers {
-
 // Private stand-ins for the engine and Scaleform types this function touches (layouts from the PDB facts and
 // the function's own accesses).
 
@@ -582,12 +583,6 @@ public:
     unsigned __int64 unk38;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
-};
-
-class BSPathingLockData
-{
-public:
-    virtual ~BSPathingLockData();
 };
 
 class PathingLockData : public BSPathingLockData
@@ -1742,12 +1737,6 @@ struct FixedText
     const char* data;
 };
 
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
-};
-
 template <class T>
 struct PrimitiveValue : MemberValue
 {
@@ -1808,7 +1797,6 @@ struct ObjectWithValue28
     PipboyObject** items;        // 18
 };
 
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 extern FixedText PipboyMapData_MarkerPositionXKeySC;
@@ -1817,7 +1805,6 @@ extern FixedText PipboyMapData_MarkerHeightStateKeySC;
 extern "C" const char str_x[];
 extern "C" const char str_y[];
 uint32_t PipboyValue_GetId(PipboyObject* object);
-
 
 struct TextBase_BSFixedStringCS_dtor : FixedText
 {
@@ -2277,12 +2264,6 @@ struct FixedText
     const char* data;
 };
 
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
-};
-
 template <class T>
 struct PrimitiveValue : MemberValue
 {
@@ -2343,11 +2324,9 @@ struct ObjectWithValue28
     PipboyObject** items;        // 18
 };
 
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 uint32_t BSFixedStringCS_QLength(const FixedText* text);
-
 
 struct TextBase_BSFixedStringCS_dtor : FixedText
 {
@@ -2415,7 +2394,6 @@ struct GFxValue
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
 };
-
 
 uint32_t Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* objInterface, void* data);
 

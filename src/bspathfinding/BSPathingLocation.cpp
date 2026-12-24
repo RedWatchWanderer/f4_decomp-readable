@@ -13,6 +13,10 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <atomic>
+#include "shared/BSStream.h"
+#include "shared/FactoryCreator.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
 
 // @f4 0x142488da0
 namespace ns_BSPathingLocation_ctor {
@@ -631,11 +635,6 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
 
 // @f4 0x142489280
 namespace ns_BSPathingLocation_SetNavMeshInfo {
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     uint8_t unk00[0x10];
     void* ptr10;
@@ -969,11 +968,6 @@ struct Cls {
     void* unk10;
     uint8_t unk18[0x10];
     uint16_t unk28;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Out {
@@ -1873,11 +1867,6 @@ struct Cls {
     uint8_t unk2a;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void BSPathingLocation_SetupData_NiPoint3(Cls* self, const uint32_t* src, void** ref)
 {
     self->unk00 = src[0];
@@ -2139,12 +2128,6 @@ bool Object::BSPathingStreamRead_Read_BSNavmeshInfo_BSPathingLocation(void** out
 
 // @f4 0x14248bc80
 namespace ns_BSTSmartPointer_operator_assign_BSPathingLocation {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -2171,13 +2154,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSPathingLocation(RefObject* oth
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingCell_64_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_BSPathingCell();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingCell(FactoryManager* manager, const BSFixedString& name);
@@ -2340,13 +2316,6 @@ void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_
 
 // @f4 0x14248bfb0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingCell {
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
-
 struct PathingObj {
     void (**vtbl)(void);
     volatile long refCount;

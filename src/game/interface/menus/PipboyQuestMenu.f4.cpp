@@ -7,6 +7,7 @@
 #include <utility>
 #include <string.h>
 #include <stdarg.h>
+#include "shared/PipboyValue.h"
 
 // @f4 0x140b99a10
 namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call {
@@ -382,7 +383,6 @@ BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStri
     return *self;
 }
 
-
 extern const char str_empty[];
 extern const char *sHUDFailed_UpperCase_uValue_str, *sOr_uValue_str;
 
@@ -410,10 +410,6 @@ static __forceinline void clearText(BSString &s) {
   }
 }
 
-struct PipboyValue {
-  void *methods;
-  char valueState[16];
-};
 template <class T> struct Primitive : PipboyValue {
   T value;
   T GetValue() const { return value; }

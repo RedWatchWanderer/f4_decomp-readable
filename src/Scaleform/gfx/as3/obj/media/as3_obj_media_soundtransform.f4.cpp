@@ -1,10 +1,11 @@
 // Functions of Scaleform/gfx/as3/obj/media/as3_obj_media_soundtransform in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/CheckResult.h"
+#include "shared/Subject.h"
 
 // @f4 0x1423b96b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media {
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
@@ -117,11 +118,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_media_SoundTransformTI;

@@ -1,16 +1,16 @@
 // Functions of Scaleform/gfx/as3/obj/security/as3_obj_security_iuridereferencer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
+#include "shared/ConstructedObject.h"
+#include "shared/Counted.h"
+#include "shared/Matrix3x4.h"
+#include "shared/MovieRoot.h"
 
 // @f4 0x1424173f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
 struct ObjectDefinition;
-struct MovieRoot
-{
-    const void* dispatch;
-};
 struct MovieChild
 {
     const void* dispatch;
@@ -88,10 +88,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClas
 struct MovieHeap;
 struct MovieLoadContext;
 struct ObjectDefinition;
-struct MovieRoot
-{
-    const void* dispatch;
-};
 struct MovieChild
 {
     const void* dispatch;
@@ -166,12 +162,6 @@ MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDere
 
 // @f4 0x1424175b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -297,11 +287,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor(Script
 
 // @f4 0x1424176d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -352,11 +337,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleti
 
 // @f4 0x142417740
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -407,11 +387,6 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_d
 
 // @f4 0x142b37cb0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Security_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

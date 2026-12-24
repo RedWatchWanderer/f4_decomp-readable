@@ -20,6 +20,21 @@
 #include "BSSpinLock.h"
 #include <dxgiformat.h>
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/Bucket.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/Position.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/Shader.h"
+#include "shared/TableEntry.h"
+#include "shared/XMMATRIX.h"
 
 // @f4 0x141d097b0
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -10893,26 +10908,6 @@ struct LocalBSIStream {
     uint8_t valid;
 };
 
-struct Shader {
-    uint32_t header;
-    uint32_t pad04;
-    void* dxShader;
-    uint32_t size;
-    uint32_t pad14;
-    uint64_t f18;
-    void* f20;
-    uint64_t pad28;
-    uint64_t f30;
-    void* f38;
-    uint64_t pad40;
-    uint64_t f48;
-    void* f50;
-    uint64_t pad58;
-    uint64_t f60;
-    uint8_t f68[0x20];
-    uint8_t bytecode[1];
-};
-
 struct D3DDevice {
     void** vtbl;
 };
@@ -11086,26 +11081,6 @@ struct LocalBSIStream {
     uint8_t valid;
 };
 
-struct Shader {
-    uint32_t header;
-    uint32_t pad04;
-    void* dxShader;
-    uint32_t size;
-    uint32_t pad14;
-    uint64_t f18;
-    void* f20;
-    uint64_t pad28;
-    uint64_t f30;
-    void* f38;
-    uint64_t pad40;
-    uint64_t f48;
-    void* f50;
-    uint64_t pad58;
-    uint64_t f60;
-    uint8_t f68[0x20];
-    uint8_t bytecode[1];
-};
-
 struct D3DDevice {
     void** vtbl;
 };
@@ -11195,26 +11170,6 @@ struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
-};
-
-struct Shader {
-    uint32_t header;
-    uint32_t pad04;
-    void* dxShader;
-    uint32_t size;
-    uint32_t pad14;
-    uint64_t f18;
-    void* f20;
-    uint64_t pad28;
-    uint64_t f30;
-    void* f38;
-    uint64_t pad40;
-    uint64_t f48;
-    void* f50;
-    uint64_t pad58;
-    uint64_t f60;
-    uint8_t f68[0x20];
-    uint8_t bytecode[1];
 };
 
 struct D3DDevice {
@@ -11610,26 +11565,6 @@ struct LocalBSIStream {
     uint64_t pad00;
     uint8_t streamTraits[8];
     uint8_t valid;
-};
-
-struct Shader {
-    uint32_t header;
-    uint32_t pad04;
-    void* dxShader;
-    uint32_t size;
-    uint32_t pad14;
-    uint64_t f18;
-    void* f20;
-    uint64_t pad28;
-    uint64_t f30;
-    void* f38;
-    uint64_t pad40;
-    uint64_t f48;
-    void* f50;
-    uint64_t pad58;
-    uint64_t f60;
-    uint8_t f68[0x20];
-    uint8_t bytecode[1];
 };
 
 struct D3DDevice {
@@ -13936,10 +13871,6 @@ namespace BSCRC32
 {
 void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int aSeed);
 }
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <typename TScatterKeyType, typename TScatterValueType, typename TScatterStorageType>
 struct BSTScatterTableEntry
@@ -20339,7 +20270,6 @@ struct ID3D11DeviceContext {
 };
 
 typedef unsigned long long VertexDescriptor;
-struct NoOpPreviousValueFunctor {};
 
 struct LayoutCache {
     struct Entry {
@@ -20656,12 +20586,6 @@ unsigned int* BSGraphicsRenderer_lambda_f8e04f7e_ctor(unsigned int* self, const 
 
 // @f4 0x141d1c030
 namespace ns_BSGraphicsRenderer_lambda_f8e04f7e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -20684,13 +20608,6 @@ bool BSGraphicsRenderer_lambda_f8e04f7e_operator_call(HandleOwner* owner, void**
 
 // @f4 0x141d1c0c0
 namespace ns_BSGraphicsRenderer_lambda_8c269c9c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
@@ -20711,13 +20628,6 @@ bool BSGraphicsRenderer_lambda_8c269c9c_operator_call(void* context, ManagedObje
 
 // @f4 0x141d1c110
 namespace ns_BSGraphicsRenderer_lambda_8c269c9c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(void* list, ManagedObject* object);
@@ -20831,21 +20741,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLa
 
 // @f4 0x141d1c340
 namespace ns_BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -21086,14 +20981,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x141d1c6f0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_ID3D11InputLayout(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -21582,10 +21469,6 @@ struct D3D11_VIEWPORT {
     float Height;     // +0x0c
     float MinDepth;   // +0x10
     float MaxDepth;   // +0x14
-};
-
-struct XMMATRIX {
-    __m128 r[4];   // +0x00
 };
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -22078,13 +21961,6 @@ void* BSTObjectArena_scalar_deleting_dtor_BSGraphics(void* apArg1, int apArg2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ID3D11InputLayout {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -23385,14 +23261,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -23513,11 +23381,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear {
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear();
 
@@ -23539,11 +23402,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear: clears the object's 0x100-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Clear();
@@ -23568,11 +23426,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear {
 // +0x880, +0x900 and +0x980).
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear();
 
@@ -23594,11 +23447,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_Clear()
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_BSGraphics_OcclusionQuery_512_0_Clear();
@@ -24475,12 +24323,6 @@ Node* Owner::BSGraphics_ResourceCache_BSGraphics_TriShape_Get()
 
 // @f4 0x141d1f7a0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_ID3D11InputLayout_BSGraphicsRenderer_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -25849,13 +25691,6 @@ HRESULT SaveToDDSFile(const Image& image, DWORD flags, LPCWSTR szFile)
 
 // @f4 0x141d20c10
 namespace ns_BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -25906,15 +25741,6 @@ bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_BSTScatterTableHeapAll
 
 // @f4 0x141d20d60
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_ID3D11InputLayout_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_ID3D11InputLayout_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_ID3D11InputLayout(HashMap* map);
@@ -26093,14 +25919,6 @@ struct Page
 {
     unsigned char data[0x400];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

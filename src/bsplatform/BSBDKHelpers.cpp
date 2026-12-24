@@ -18,6 +18,13 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/Accessor.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/Less.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnedObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -4797,13 +4804,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bnet {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -4884,12 +4884,6 @@ void BSTHashMapBase_GetAt_BSPlatform_324(Object* apArg1)
 
 // @f4 0x1425a6650
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5062,13 +5056,6 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* 
 // @f4 0x1425a6850
 namespace ns_BSTScatterTableKernel_GetNewEntry_bnet {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -5267,11 +5254,6 @@ void** BSTScatterTableDefaultKVStorage_QValue_bnet(OwnedBlockC* self)
 namespace ns_BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
-struct Accessor {
-    void* m_vftable;  // 0x00
-    void* m_value;    // 0x08
-};
-
 void** BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue(Accessor* self) {
     return &self->m_value;
 }
@@ -5281,11 +5263,6 @@ void** BSTScatterTableDefaultKVStorage_BSPlatform_BNetResult_char_QValue(Accesso
 namespace ns_BSTScatterTableEntry_QValue_bnet {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
 
-struct Accessor {
-    void* m_vftable;  // 0x00
-    void* m_value;    // 0x08
-};
-
 void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
     return &self->m_value;
 }
@@ -5294,11 +5271,6 @@ void** BSTScatterTableEntry_QValue_bnet(Accessor* self) {
 // @f4 0x1425a6ae0
 namespace ns_BSTScatterTableEntry_QValue_BSPlatform_BNetResult {
 // src: reasoned name: accessor returning the address of the member at offset 0x08.
-
-struct Accessor {
-    void* m_vftable;  // 0x00
-    void* m_value;  // 0x08
-};
 
 void** BSTScatterTableEntry_QValue_BSPlatform_BNetResult(Accessor* self) {
     return &self->m_value;
@@ -5443,13 +5415,6 @@ void BSTHashMapBase_SetAt_char(Object* apArg1)
 
 // @f4 0x1425a6c70
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5564,13 +5529,6 @@ void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t value, uint32_t seed);
 struct InsertHint {
 };
 
-// Table entry: key, value and the next entry in its chain.
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 // Scatter table keyed by pointer, with 512 inline entries before the entries pointer.
 struct PointerScatterTable {
     uint32_t unk00;
@@ -5604,8 +5562,6 @@ struct Table
     uint8_t pad0[0x3018];
     void* pTable;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 void BSCRC32_GenerateCRC_2(void*, int, int);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(void*, void*, int, void*, void*, void*);
@@ -6116,9 +6072,6 @@ namespace ns_std_sort_heap_bnet_StringCountryPair_lambda_57038108 {
 // std_sort_heap_bnet_StringCountryPair_lambda_57038108: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_StringCountryPair_lambda_57038108. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void std_Sort_heap_bnet_StringCountryPair_lambda_57038108(void* a_first, void* a_last, Less a_pred);
 

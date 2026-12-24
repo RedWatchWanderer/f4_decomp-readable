@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "shared/BSIMusicTrack.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1404b68f0
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
@@ -1471,10 +1474,6 @@ namespace ns_BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy {
 
 #ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
 #define BSIMusicTrack_DESTRUCTOR_DECLARED
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-};
 #endif
 
 void BSTDerivedCreator_BGSMusicPaletteTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)
@@ -1816,26 +1815,9 @@ namespace ns_BSTSingletonImplicit_QInstance_BSIMusicTrack {
 // src: PC_PDB_2019 0x1404b8250
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIMusicTrack>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSIMusicTrack;
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSIMusicTrack;

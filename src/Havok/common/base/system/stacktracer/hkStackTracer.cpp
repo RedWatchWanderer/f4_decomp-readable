@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/HashSlot.h"
 
 // @f4 0x1418e4400
 namespace ns_hkStackTracer_CallTree_ctor {
@@ -1139,11 +1140,6 @@ void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMem
 
 // @f4 0x1418e5120
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

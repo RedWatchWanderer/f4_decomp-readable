@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bfef60
 namespace ns_NiCapsuleTriIntersector_ctor {
@@ -49,12 +50,6 @@ public:
     NiPoint3 m_kEdge0;
     NiPoint3 m_kEdge1;
     NiTrigon() : m_kOrigin(NiPoint3_ZERO), m_kEdge0(NiPoint3_ZERO), m_kEdge1(NiPoint3_ZERO) {}
-};
-
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiSegment

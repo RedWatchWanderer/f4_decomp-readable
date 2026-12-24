@@ -11,6 +11,19 @@
 #include <cstdint>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/ChainTarget.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/ManagedObject.h"
+#include "shared/MovementAgent.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140280b80
 namespace ns_MovementHandlerAgentAnimationDriven_ctor {
@@ -335,16 +348,6 @@ uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t arg1, uint64_t ar
 
 // @f4 0x1402812c0
 namespace ns_MovementHandlerAgentAnimationDriven_LoadGame {
-// A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
-class BSPathingStreamRead {
-public:
-    virtual ~BSPathingStreamRead();
-    virtual bool ReadFloat(float& arValue);
-    virtual bool Unknown10();
-    virtual bool Unknown18();
-    virtual bool ReadUInt32(uint32_t& arValue);
-};
-
 // The key of the movement interface the handler switches.
 class Unknown_InterfaceID;
 extern const Unknown_InterfaceID IMovementMotionDrivenControl_TypeString;
@@ -387,12 +390,6 @@ public:
     virtual ~MovementAgent();
 
     const IMovementState* pMovementState;
-};
-
-// The interface of a movement handler.  src: RTTI (IMovementHandlerAgent)
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
 };
 
 // A movement agent that handles movement.  src: PC_PDB_2019 MovementHandlerAgent
@@ -501,13 +498,6 @@ bool MovementHandlerAgentAnimationDriven_lambda_029f7e6b_operator_call(const uin
 
 // @f4 0x1402814a0
 namespace ns_MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -528,13 +518,6 @@ bool MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_operator_call(void* con
 
 // @f4 0x1402814f0
 namespace ns_MovementHandlerAgentAnimationDriven_lambda_cc6e57e2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -853,16 +836,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimation
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentAnimationDriven;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -1306,10 +1279,6 @@ extern char IBSTCreator_MovementAgent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentAnimationDriven(PolymorphicObject* object, uint32_t flags)
 {
@@ -1467,16 +1436,6 @@ extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDri
 
 // @f4 0x1402821c0
 namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -1497,10 +1456,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven(void*, MovementAgent* product)
@@ -1583,12 +1538,6 @@ extern float NiPoint3_ZERO_z;
 
 void MovementUtils_ComputeDirectionFromEulerAngles();
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Scaler {
     char unk00[0x10];
     float scale;
@@ -1644,28 +1593,10 @@ namespace ns_BSTSingletonImplicit_QInstance_MovementAgent {
 // src: PC_PDB_2019 0x140282470
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class MovementAgent;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementAgent;
@@ -1835,22 +1766,6 @@ void BSTScatterTableBase_Rehash_MovementAgent(void* self)
 
 // @f4 0x1402826f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_MovementAgent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1993,13 +1908,6 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirectionAndSpeed) {
 
 // @f4 0x140282a50
 namespace ns_BSPathingStream_Trait_NiPoint3_Write {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 class FloatWriter
 {
 public:

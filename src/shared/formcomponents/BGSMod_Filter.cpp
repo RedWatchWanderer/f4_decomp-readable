@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14004ec50
 namespace ns_BGSMod_Filter_lambda_3917b636_operator_call {
@@ -30,13 +31,6 @@ bool BGSMod_Filter_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x14004eca0
 namespace ns_BGSMod_Filter_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

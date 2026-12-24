@@ -7,6 +7,10 @@
 #include <windows.h>
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "shared/ByteBuffer.h"
+#include "shared/StackAlloc.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1417e2b20
 namespace ns_hkBinaryTagfileReader_ctor {
@@ -87,14 +91,6 @@ namespace ns_hkAllocateStack_hkDataObject_MemberHandle {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -587,12 +583,6 @@ public:
 
 extern Allocator hkContainerTempAllocator_s_alloc;
 
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
-
 void hkArray_unsigned_char_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -621,13 +611,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
@@ -1234,12 +1217,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -1313,12 +1290,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -1666,12 +1637,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer)
 {

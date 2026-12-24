@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x14104da10
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -825,12 +826,6 @@ public:
 
 class BGSEquipSlot;
 
-// An index into the equip slots.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
-
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -844,7 +839,6 @@ public:
     // src: f4decomp_symbols.json (Actor::IsMidAttack)
     bool IsMidAttack(BGSEquipIndex aEquipIndex) const;
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -968,7 +962,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
 
 // The handle that points at nothing.
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;

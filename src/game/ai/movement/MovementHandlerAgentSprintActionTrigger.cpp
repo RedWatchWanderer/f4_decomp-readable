@@ -4,14 +4,17 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/CreatorObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryBase.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140f39500
 namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -76,11 +79,6 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_4b841932_operator_ca
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -754,13 +752,6 @@ bool MovementHandlerAgentSprintActionTrigger_lambda_2b8995e1_helper_func_cdecl(v
 
 // @f4 0x140f3a1a0
 namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -781,13 +772,6 @@ bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_operator_call(void*
 
 // @f4 0x140f3a1f0
 namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -833,10 +817,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSprintActionTrigger {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentSprintActionTrigger[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -923,16 +903,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSprintAct
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentSprintActionTrigger;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSprintActionTrigger;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -1564,17 +1534,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger()
 
 // @f4 0x142be5250
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentSprintActionTrigger {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

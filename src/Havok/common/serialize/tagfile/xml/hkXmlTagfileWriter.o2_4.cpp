@@ -1,16 +1,10 @@
 // Functions of Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417f46c0
 namespace ns_Context_writeObject {
-// src: PC_PDB_2019 hkDataObject_Handle
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 // src: RTTI
 class hkDataClassImpl
 {

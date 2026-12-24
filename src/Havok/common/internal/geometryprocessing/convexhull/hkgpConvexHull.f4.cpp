@@ -8,15 +8,10 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x141811d50
 namespace ns_hkgpConvexHull_buildPlanar_hkStridedVertices {
-struct hkStridedVertices {
-    const float* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
-
 class hkgpConvexHull {
 public:
     struct BuildConfig;

@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <stdint.h>
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -26,13 +32,6 @@ bool BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call(const uint32_t& 
 
 // @f4 0x1402c4120
 namespace ns_BGSSceneActionPlayerDialogue_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1209,13 +1208,6 @@ bool BGSSceneActionPlayerDialogue_lambda_28e90981_operator_call(const uint32_t& 
 
 // @f4 0x1402c6830
 namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1236,13 +1228,6 @@ bool BGSSceneActionPlayerDialogue_lambda_f17d5035_operator_call(void* context, M
 
 // @f4 0x1402c6880
 namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1289,18 +1274,6 @@ bool BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_helper_func_cdecl(void* const&
 
 // @f4 0x1402c6990
 namespace ns_BGSSceneActionPlayerDialogue_lambda_4978c533_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1329,12 +1302,6 @@ int BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call(void* apArg1)
 
 // @f4 0x1402c6a10
 namespace ns_BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1752,17 +1719,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionPlayerDialogue()
 
 // @f4 0x142b62220
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPlayerDialogue {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

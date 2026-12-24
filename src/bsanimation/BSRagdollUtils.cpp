@@ -9,6 +9,12 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -834,27 +840,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbRagdollInterface_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -952,12 +937,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -1037,12 +1016,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1211,10 +1184,6 @@ void BSTScatterTableKernel_InitializeTable_short(Object* apArg1, Object2* apArg2
 
 // @f4 0x141735b80
 namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator {
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage {
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<T>)
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {
@@ -1223,11 +1192,6 @@ struct BSTScatterTableDefaultHashPolicy {
 // src: PC_PDB_2019 (BSTScatterTableEntry<K,V,Storage>)
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,Storage,HashPolicy,Allocator,MaxLoad>)
@@ -1300,10 +1264,6 @@ namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b107a0
     void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
 }
-
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>

@@ -15,6 +15,13 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/RefObj.h"
 
 // @f4 0x14116d0c0
 namespace ns_CombatBehaviorFaceAngle_ctor {
@@ -1876,7 +1883,6 @@ public:
     T* pPointer;             // +08
 };
 
-
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
 template <unsigned int N>
@@ -1904,7 +1910,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1925,8 +1930,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2050,7 +2053,6 @@ public:
     void SetFailed(bool abFailed);
     void Ascend();
 };
-
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the thread's current behavior tree data
 
@@ -2813,13 +2815,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-class CombatInventory
-{
-public:
-	uint8_t pad00[0x1b0];
-	float fMaxRange1b0;
-};
-
 class CombatController
 {
 public:
@@ -2879,7 +2874,6 @@ public:
 		Data(BGSEquipIndex akEquipIndex) { kEquipIndex = akEquipIndex; }
 	};
 };
-
 
 extern const float real_7f7fffff;
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -3567,8 +3561,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -3808,11 +3800,6 @@ public:
     float fTime;                // 00
 };
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -3827,12 +3814,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 04
     BSTScatterTableEntry* pNext;    // 08
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,Storage,HashPolicy,Allocator,8>)
@@ -4835,10 +4816,6 @@ struct StreamBuf {
     }
 };
 
-struct RefObj {
-    volatile long refCount;
-};
-
 extern "C" {
     extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4980,10 +4957,6 @@ struct StreamBuf {
         typedef void (__fastcall *Fn)(void*, void*);
         ((Fn)vtbl[13])(this, out);
     }
-};
-
-struct RefObj {
-    volatile long refCount;
 };
 
 extern "C" {

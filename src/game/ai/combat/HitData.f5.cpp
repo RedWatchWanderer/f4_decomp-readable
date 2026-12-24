@@ -21,6 +21,7 @@
 #include "BSHandleRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -157,13 +158,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 public:
     BGSObjectInstanceT() {}
     BGSObjectInstanceT(TESForm* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
-};
-
-// src: PDB 1.10.155
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
 };
 
 // src: PDB 1.10.155
@@ -614,12 +608,6 @@ namespace BGSBodyPartDefs
         kLimb_Torso = 0
     };
 }
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 
 class TESForm
 {
@@ -1113,7 +1101,6 @@ public:
     }
 };
 
-
 class BGSBodyPart
 {
 public:
@@ -1336,7 +1323,6 @@ namespace TESHavokUtilities
 {
     NiAVObject *GetClosestBipedAVObject(NiAVObject *pObject, const hkSphere &sphere, bool abUseRoot);
 }
-
 
 class hkSphere
 {

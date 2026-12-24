@@ -11,6 +11,14 @@
 #include "NiRefObject.h"
 #include <new>
 #include <cstdint>
+#include "shared/AlwaysMatch.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashMap.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/Position.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x142809160
 namespace ns_BSPreCulledObjects_UpdateIDto3DMap {
@@ -188,7 +196,6 @@ struct CallbackEntry {
   VisibilityCallback value;
   CallbackEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern void BSCRC32_GenerateCRC_2(unsigned &crc, unsigned key, unsigned initial);
 inline unsigned HashID(const unsigned &key) {
   unsigned crc;
@@ -1920,8 +1927,6 @@ struct ScatterEntry {
     }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -2475,10 +2480,6 @@ public:
     T* m_pObject;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
 {
@@ -2498,11 +2499,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, akKey, 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2628,14 +2624,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTTuple_bool_BSTScatterTableKernel(Obje
 
 // @f4 0x14280bc90
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTTuple_bool_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiAVObject_BSTTuple(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3102,14 +3090,6 @@ struct Page
 {
     unsigned char data[0x2000];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer
@@ -3888,19 +3868,6 @@ struct BSTScatterTableDefaultHashPolicy
 
 struct BSTScatterTableDefaultKVStorage;
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -4349,15 +4316,6 @@ void* BSTScatterTableBase_RemoveImpl_NiPointer_NiAVObject(UnkMap* map, const uin
 
 // @f4 0x14280d760
 namespace ns_BSTScatterTableBase_RemoveImpl_NiAVObject_BSTTuple_bool {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -4512,16 +4470,6 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_BSTScatterTableHeapAll
 
 // @f4 0x14280db50
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTTuple_bool_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSTTuple_bool(HashMap* map);
@@ -4546,15 +4494,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSTTuple_bool_BSTScatterTableHeapAllocat
 
 // @f4 0x14280dbe0
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTTuple_bool_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTTuple(HashMap* map);
@@ -4576,14 +4515,6 @@ struct Page
 {
     unsigned char data[0x2000];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

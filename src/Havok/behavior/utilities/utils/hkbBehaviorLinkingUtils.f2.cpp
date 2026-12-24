@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbEventBase.h"
 
 // @f4 0x1418b2bf0
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerator {
@@ -63,12 +65,10 @@ namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerat
 // enums:      hkJobSpuType, hkJobType, hkaAnimation::AnimationType, hkaAnimationBinding::BlendHint, hkaDefaultAnimationControl::EaseStatus, hkbClipGenerator::PlaybackMode, hkbNode::CloneState, hkbNodeInfo::Flags, hkbNodeType (no class record: taken as enums, 4 bytes; enumerators not in the facts)
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
-
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 struct hkJob;
 class hkSemaphore;
-struct hkStringMapOperations;
 class hkaAnimatedReferenceFrame;
 class hkaAnimation;
 class hkaAnimationBinding;
@@ -90,7 +90,6 @@ class hkbClipGenerator;
 class hkbClipTrigger;
 class hkbClipTriggerArray;
 class hkbContext;
-class hkbEventBase;
 class hkbGenerator;
 class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
@@ -379,10 +378,6 @@ public:
     hkArray<short,hkContainerHeapAllocator> m_partitionIndices;   // 0x40
     hkEnum<hkaAnimationBinding::BlendHint,signed char> m_blendHint;   // 0x50
 };
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {
@@ -443,8 +438,6 @@ typedef hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator> hkl_t26;
 typedef hkbSymbolIdMap hkl_t27;
 
 // src: rebuilt from the listing and PDB layouts (hkbBehaviorLinkingUtils::convertAnnotationsToTriggers, PDB line map 674-729); API from projectanarchy_2013 Source\Behavior\Utilities\Utils\hkbBehaviorLinkingUtils.h:109
-class hkbEventPayload;
-class hkbEventBase { public: int m_id; hkbEventPayload* m_payload; };
 class hkaAnnotationTrack {
 public:
     struct Annotation { float m_time; hkStringPtr m_text; };
@@ -485,6 +478,5 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbClipGenerator& cli
         }
     }
 }
-
 
 }   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerator

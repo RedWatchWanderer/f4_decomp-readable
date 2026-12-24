@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/HashSlot.h"
 
 // @f4 0x141ab4b70
 namespace ns_hkxVertexBuffer_ctor {
@@ -547,11 +548,6 @@ void hkxVertexBuffer::operator delete(void* p, size_t nbytes) {
 namespace ns_hkArrayBase_unsigned_short_expandBy {
 struct LocalHashSlot;
 struct HashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct Table
 {

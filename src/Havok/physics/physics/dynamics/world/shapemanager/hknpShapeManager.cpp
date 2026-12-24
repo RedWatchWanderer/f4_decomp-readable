@@ -8,6 +8,11 @@
 #include <cstdint>
 #include <windows.h>
 #include <stdint.h>
+#include "shared/AllocatorVtable.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x14174fb10
 namespace ns_hknpShapeManager_ctor {
@@ -182,7 +187,6 @@ class hknpBodyQuality;
 struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
 struct hknpCollisionCache;
@@ -202,7 +206,6 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
@@ -251,7 +254,6 @@ class hknpShapeManager;
 struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
@@ -958,9 +960,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-struct hknpConstraintIdDiscriminant
-{
-};
 class hknpModifierManager
 {
 public:
@@ -991,11 +990,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSimulation
-{
-public:
-	virtual ~hknpSimulation();
-};
 class hknpSpaceSplitter : public hkBaseObject
 {
 public:
@@ -1004,11 +998,6 @@ public:
 	hkPadSpu<unsigned int> m_type;
 	hkPadSpu<int> m_numGridCells;
 	hkPadSpu<int> m_numLinks;
-};
-class hknpBroadPhase
-{
-public:
-	virtual ~hknpBroadPhase();
 };
 namespace hkBlockStreamBase {
 	class Range
@@ -2176,13 +2165,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hknpShapeManager_MutableShapeInfo_operator_delete(void* object)
 {
     if (object != 0)
@@ -2413,12 +2395,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

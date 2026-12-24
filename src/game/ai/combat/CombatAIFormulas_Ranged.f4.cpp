@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x141240f90
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0ace15a6 {
@@ -78,13 +79,6 @@ struct lambda_0ace15a66bf5689397887321cb2b1a74 {
             return (*arFunctor)(arItem);
         return BSContainer::kContinue;
     }
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

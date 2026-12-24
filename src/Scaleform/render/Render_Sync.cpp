@@ -6,16 +6,12 @@
 #include <intrin.h>
 #include <atomic>
 #include <math.h>
+#include "shared/Pointer.h"
+#include "shared/TargetStruct.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1423265a0
 namespace ns_Scaleform_ArrayBase_ctor_Fence {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -28,10 +24,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Fence(TargetStruct* self)
 
 // @f4 0x1423265c0
 namespace ns_Scaleform_ArrayConstPolicy_128_64_1_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_ArrayConstPolicy_128_64_1_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -41,13 +33,6 @@ Pointer* Scaleform_ArrayConstPolicy_128_64_1_ctor(Pointer* ptr)
 
 // @f4 0x1423265d0
 namespace ns_Scaleform_ArrayData_ctor_Fence {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -60,13 +45,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Fence(TargetStruct* self)
 
 // @f4 0x1423265f0
 namespace ns_Scaleform_ArrayDataBase_ctor_Ptr {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Ptr(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -79,13 +57,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Ptr(TargetStruct* self)
 
 // @f4 0x142326610
 namespace ns_Scaleform_ArrayLH_ctor_Fence {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -204,11 +175,6 @@ extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_Render_Sync(TargetStruc
 
 // @f4 0x1423266f0
 namespace ns_Scaleform_ArrayBase_Iterator_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;

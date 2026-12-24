@@ -9,6 +9,15 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <stdlib.h>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14000f410
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -28,13 +37,6 @@ bool BGSProcedureHeadtrack_lambda_3917b636_operator_call(const uint32_t& key, vo
 
 // @f4 0x14000f460
 namespace ns_BGSProcedureHeadtrack_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -75,9 +77,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -427,13 +426,6 @@ bool BGSProcedureHeadtrack_lambda_7f2560cd_helper_func_cdecl(void** handle)
 
 // @f4 0x14000fda0
 namespace ns_BGSProcedureHeadtrack_lambda_de05d200_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -454,13 +446,6 @@ bool BGSProcedureHeadtrack_lambda_de05d200_operator_call(void* context, ManagedO
 
 // @f4 0x14000fdf0
 namespace ns_BGSProcedureHeadtrack_lambda_de05d200_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1586,10 +1571,6 @@ extern char IPackageDataTypeCheck_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataBool(PolymorphicObject* object, uint32_t flags)
 {
@@ -1647,10 +1628,6 @@ extern char IPackageDataTypeCheck_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1704,10 +1681,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHeadtrackExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -1736,10 +1709,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1940,10 +1909,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSProcedureHeadtrackExecState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1972,10 +1937,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayBase_IAllocatorFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2006,10 +1967,6 @@ extern char IPackageDataTypeCheck_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IPackageDataTypeCheck_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2039,10 +1996,6 @@ extern char IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IProcedure_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2071,10 +2024,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IProcedureTreeExecState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2407,13 +2356,6 @@ namespace ns_BSTCreateFactoryManager_BSFixedString_IProcedure_256_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 FactoryCreator* BSTFactoryManager_GetFactory_IProcedure(FactoryManager* manager, const BSFixedString& name);
 
@@ -2547,11 +2489,6 @@ long NiRefObject_DecRefCount(RefObj* self)
 // @f4 0x140011910
 namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Destroy {
 class BGSProcedureHeadtrack;
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 
 template <class Derived, class Base>
 struct BSTDerivedCreator;
@@ -2977,13 +2914,6 @@ bool BGSProcedureHeadtrack_GetMentalOnly()
 
 // @f4 0x140011ca0
 namespace ns_BSTScatterTableKernel_GetNewEntry_IProcedure {
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -3451,28 +3381,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IProcedure {
 // src: PC_PDB_2019 0x140012080
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedure>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedure;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedure;
@@ -3796,10 +3708,6 @@ class IProcedure;
 
 template <class T>
 struct IBSTCreator
-{
-};
-
-struct BSTScatterTableDefaultKVStorage
 {
 };
 

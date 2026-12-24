@@ -1,6 +1,7 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/TESPackageData.h"
 
 // @f4 0x14071ff90
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
@@ -41,12 +42,6 @@ public:
     BGSPackageDataList();
 
     char pad00[0x18];
-};
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 class TESCustomPackageData : public TESPackageData
@@ -166,10 +161,6 @@ public:
 };
 
 class TESPackage;
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
-};
 
 class TESCustomPackageData : public TESPackageData {
 public:

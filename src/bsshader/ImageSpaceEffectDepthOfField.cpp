@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "Setting.h"
 #include <new>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d0750
 namespace ns_ImageSpaceEffectDepthOfField_ctor {
@@ -120,7 +121,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];

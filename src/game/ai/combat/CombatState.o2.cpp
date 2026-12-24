@@ -1,6 +1,9 @@
 // Functions of game/ai/combat/CombatState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/KeyObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x142aba740
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState {
@@ -101,10 +104,6 @@ extern "C" uint32_t init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventI
 // @f4 0x142aba7f0
 namespace ns_init_CombatDisarmedTimeStampKey {
 extern char str_CombatDisarmedTimeStamp;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject CombatDisarmedTimeStampKey;
 extern char CombatBlackboardKey_AITimeStamp_vftable;
@@ -252,17 +251,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatState()
 
 // @f4 0x142beac10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatState {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

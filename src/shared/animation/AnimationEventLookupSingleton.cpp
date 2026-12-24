@@ -6,6 +6,17 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BucketNode.h"
+#include "shared/Descriptor.h"
+#include "shared/EventSinkObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -847,12 +858,6 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy
         return uiHash;
     }
 };
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -1108,13 +1113,6 @@ bool AnimationEventLookupSingleton_lambda_5e1f0cd9_operator_call(const uint32_t&
 
 // @f4 0x14002bcf0
 namespace ns_AnimationEventLookupSingleton_lambda_aa0eab46_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1690,20 +1688,6 @@ ProcedureVisitResult BSTArray_ForEach_ImportantEventData(const ProcedureEntries*
 
 // @f4 0x14002c540
 namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2132,12 +2116,6 @@ void BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer(Self* s
 // @f4 0x14002cb40
 namespace ns_BSTGlobalEvent_RegisterSink_AnimationDataCleanupEvent {
 struct Singleton
-{
-    uint8_t unknown000[0x10];
-    uint8_t unknown010;
-};
-
-struct Descriptor
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
@@ -3026,10 +3004,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_8(PolymorphicObject* object, uint32_t flags)
 {
@@ -3058,10 +3032,6 @@ extern char BSTEventSink_AnimationDataCleanupEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_AnimationDataCleanupEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3092,10 +3062,6 @@ extern char BSTEventSink_AnimationDataSetupEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_AnimationDataSetupEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3124,10 +3090,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3225,12 +3187,6 @@ extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 void BSTEventSource_AnimationDataSetupEvent_dtor(void* registration);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-struct EventSinkObject {
-    void* vtable;
-    uint64_t field_08;
-    uint64_t registration;
-};
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -3824,24 +3780,12 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_DestructItems(ElementAr
 
 // @f4 0x14002ea20
 namespace ns_BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationEventLookupSingleton_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -4743,22 +4687,6 @@ void ImportantEventDataArray::SetAllocSize(uint32_t newSize)
 
 // @f4 0x14002f900
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BehaviorGraphSpecificData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BehaviorGraphSpecificData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 

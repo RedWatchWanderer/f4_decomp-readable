@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140baa5b0
 namespace ns_RobotModMenu_dtor {
@@ -445,12 +446,6 @@ public:
 };
 }
 }
-
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class ArrayIterator : public BSTArrayIteratorBase

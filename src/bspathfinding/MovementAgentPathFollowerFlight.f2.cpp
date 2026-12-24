@@ -16,6 +16,14 @@
 #include "IMovementState.h"
 #include "NiPoint3A.h"
 #include <float.h>
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryFlight.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementQueryState.h"
+#include "shared/IMovementSetState.h"
+#include "shared/MovementPlannerUpdateDataSmallDelta.h"
 
 // @f4 0x142540250
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
@@ -189,10 +197,6 @@ public:
     IMovementControllerAgentInterface* pController;     // 10
 };
 
-// src: PC_PDB_2019 (movement interfaces, reduced)
-class IMovementSetState { public: virtual ~IMovementSetState(); };
-class IMovementQueryState { public: virtual ~IMovementQueryState(); };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent
 {
 public:
@@ -201,9 +205,6 @@ public:
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
                             const BSTSmartPointer<BSPathingSolution>& aspSolution) = 0;
 };
-class IMovementHandlerAgent { public: virtual ~IMovementHandlerAgent(); };
-class IMovementQueryPathFollowing { public: virtual ~IMovementQueryPathFollowing(); };
-class IMovementQueryFlight { public: virtual ~IMovementQueryFlight(); };
 
 // src: PC_PDB_2019 (BSBezierCurve: four control points)
 class BSBezierCurve
@@ -362,22 +363,6 @@ public:
   virtual ~MovementAgent();
   const IMovementState *pMovementState;
 };
-class IMovementSetState {
-public:
-  virtual ~IMovementSetState();
-};
-class IMovementQueryState {
-public:
-  virtual ~IMovementQueryState();
-};
-class IMovementPlannerAgent {
-public:
-  virtual ~IMovementPlannerAgent();
-};
-class IMovementPathManagerAgent {
-public:
-  virtual ~IMovementPathManagerAgent();
-};
 class IMovementHandlerAgent {
 public:
   virtual ~IMovementHandlerAgent();
@@ -396,10 +381,6 @@ public:
   virtual bool GetCurrentPath(BSTSmartPointer<class BSPathingSolution> &) const;
   virtual bool GetCurrentGoalAndRadius(NiPoint3 &, float &) const;
   virtual bool GetDistanceToCurrentGoal(float &) const;
-};
-class IMovementQueryFlight {
-public:
-  virtual ~IMovementQueryFlight();
 };
 class MovementAgentPathFollowerFlight : public MovementAgent,
                                         public IMovementSetState,
@@ -706,10 +687,6 @@ public:
   FACE_TARGET_TYPE eType;
   NiPoint3 Point;
   float fAngle, fAngleToleranceCCW, fAngleToleranceCW;
-};
-
-struct MovementPlannerUpdateDataSmallDelta {
-  float fTimeDelta;
 };
 
 class __declspec(align(16)) MovementVector {

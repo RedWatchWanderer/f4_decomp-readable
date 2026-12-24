@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "shared/ArrData.h"
 
 // @f4 0x1422fc2b0
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ctor {
@@ -728,12 +729,6 @@ namespace Scaleform {
 
 // @f4 0x1422fc9e0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ImageFileHandler {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

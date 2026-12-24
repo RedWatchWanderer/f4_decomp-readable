@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1410c9390
 namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
@@ -21,13 +25,6 @@ bool CombatBehaviorTree_lambda_3917b636_operator_call(unsigned int* apValue, voi
 
 // @f4 0x1410c93e0
 namespace ns_CombatBehaviorTree_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -350,13 +347,6 @@ bool CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl(void* entry)
 
 // @f4 0x1410c9ab0
 namespace ns_CombatBehaviorTree_lambda_765e1562_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -377,13 +367,6 @@ bool CombatBehaviorTree_lambda_765e1562_operator_call(void* context, ManagedObje
 
 // @f4 0x1410c9b00
 namespace ns_CombatBehaviorTree_lambda_765e1562_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -441,12 +424,6 @@ extern "C" CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode_ctor(CombatBeh
 
 // @f4 0x1410c9bf0
 namespace ns_CombatBehaviorTreeRootNode_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -786,17 +763,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTree()
 
 // @f4 0x142beb5a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

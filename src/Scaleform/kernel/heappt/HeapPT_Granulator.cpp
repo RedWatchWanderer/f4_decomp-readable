@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <cstring>
 #include <stddef.h>
+#include "shared/Pointer.h"
 
 // @f4 0x14241d590
 namespace ns_Scaleform_List2_ctor {
@@ -46,10 +47,6 @@ Cls* Cls::Scaleform_List_Scaleform_HeapPT_HdrPage_Scaleform_HeapPT_HdrPage_ctor(
 
 // @f4 0x14241d5b0
 namespace ns_Scaleform_RadixTree_ctor_TreeSeg {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
 {
     ptr->ptr = nullptr;

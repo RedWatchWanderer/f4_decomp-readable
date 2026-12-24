@@ -5,6 +5,10 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x14123abd0
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
@@ -1545,10 +1549,6 @@ void init_registerCombatFollowTargetPathController()
 
 // @f4 0x142ac0ec0
 namespace ns_init_registerCombatPath_Flight_Actor {
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Flight_Actor;
 extern StaticObject registerCombatPath_Flight_Actor_at_8;
 extern StaticObject registerCombatPath_Flight_Actor_at_10;
@@ -1583,10 +1583,6 @@ int init_registerCombatPath_Flight_Actor()
 
 // @f4 0x142ac0f40
 namespace ns_init_registerCombatPath_Flight_Location {
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Flight_Location;
 extern StaticObject registerCombatPath_Flight_Location_at_8;
 extern StaticObject registerCombatPath_Flight_Location_at_10;
@@ -1621,10 +1617,6 @@ int init_registerCombatPath_Flight_Location()
 
 // @f4 0x142ac0fc0
 namespace ns_init_registerCombatPath_Flight_Ref {
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Flight_Ref;
 extern StaticObject registerCombatPath_Flight_Ref_at_8;
 extern StaticObject registerCombatPath_Flight_Ref_at_10;
@@ -1697,11 +1689,6 @@ int init_registerCombatPath_FlyingAttack_None()
 
 // @f4 0x142ac10c0
 namespace ns_init_registerCombatPath_Hover_None {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Hover_None;
 extern StaticObject registerCombatPath_Hover_None_at_8;
 extern StaticObject registerCombatPath_Hover_None_at_10;
@@ -1736,11 +1723,6 @@ int init_registerCombatPath_Hover_None()
 
 // @f4 0x142ac1140
 namespace ns_init_registerCombatPath_Landing_Location {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Landing_Location;
 extern StaticObject registerCombatPath_Landing_Location_at_8;
 extern StaticObject registerCombatPath_Landing_Location_at_10;
@@ -1775,11 +1757,6 @@ int init_registerCombatPath_Landing_Location()
 
 // @f4 0x142ac11c0
 namespace ns_init_registerCombatPath_Multi_Locations {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Multi_Locations;
 extern StaticObject registerCombatPath_Multi_Locations_at_8;
 extern StaticObject registerCombatPath_Multi_Locations_at_10;
@@ -1814,11 +1791,6 @@ int init_registerCombatPath_Multi_Locations()
 
 // @f4 0x142ac1240
 namespace ns_init_registerCombatPath_Multi_Refs {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Multi_Refs;
 extern StaticObject registerCombatPath_Multi_Refs_at_8;
 extern StaticObject registerCombatPath_Multi_Refs_at_10;
@@ -1853,11 +1825,6 @@ int init_registerCombatPath_Multi_Refs()
 
 // @f4 0x142ac12c0
 namespace ns_init_registerCombatPath_Orbit_Location {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Orbit_Location;
 extern StaticObject registerCombatPath_Orbit_Location_at_8;
 extern StaticObject registerCombatPath_Orbit_Location_at_10;
@@ -1892,11 +1859,6 @@ int init_registerCombatPath_Orbit_Location()
 
 // @f4 0x142ac1340
 namespace ns_init_registerCombatPath_Rotate_Location {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Rotate_Location;
 extern StaticObject registerCombatPath_Rotate_Location_at_8;
 extern StaticObject registerCombatPath_Rotate_Location_at_10;
@@ -1931,11 +1893,6 @@ int init_registerCombatPath_Rotate_Location()
 
 // @f4 0x142ac13c0
 namespace ns_init_registerCombatPath_Standard_Actor {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Standard_Actor;
 extern StaticObject registerCombatPath_Standard_Actor_at_8;
 extern StaticObject registerCombatPath_Standard_Actor_at_10;
@@ -1970,11 +1927,6 @@ int init_registerCombatPath_Standard_Actor()
 
 // @f4 0x142ac1440
 namespace ns_init_registerCombatPath_Standard_Location {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Standard_Location;
 extern StaticObject registerCombatPath_Standard_Location_at_8;
 extern StaticObject registerCombatPath_Standard_Location_at_10;
@@ -2009,11 +1961,6 @@ int init_registerCombatPath_Standard_Location()
 
 // @f4 0x142ac14c0
 namespace ns_init_registerCombatPath_Standard_Ref {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Standard_Ref;
 extern StaticObject registerCombatPath_Standard_Ref_at_8;
 extern StaticObject registerCombatPath_Standard_Ref_at_10;
@@ -2048,11 +1995,6 @@ int init_registerCombatPath_Standard_Ref()
 
 // @f4 0x142ac1540
 namespace ns_init_registerCombatPath_Straight_Location {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_Straight_Location;
 extern StaticObject registerCombatPath_Straight_Location_at_8;
 extern StaticObject registerCombatPath_Straight_Location_at_10;
@@ -2087,11 +2029,6 @@ int init_registerCombatPath_Straight_Location()
 
 // @f4 0x142ac15c0
 namespace ns_init_registerCombatPath_WeightedMulti_Locations {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_WeightedMulti_Locations;
 extern StaticObject registerCombatPath_WeightedMulti_Locations_at_8;
 extern StaticObject registerCombatPath_WeightedMulti_Locations_at_10;
@@ -2126,11 +2063,6 @@ int init_registerCombatPath_WeightedMulti_Locations()
 
 // @f4 0x142ac1640
 namespace ns_init_registerCombatPath_WeightedMulti_Refs {
-
-struct StaticObject {
-    void* vtable;
-};
-
 extern StaticObject registerCombatPath_WeightedMulti_Refs;
 extern StaticObject registerCombatPath_WeightedMulti_Refs_at_8;
 extern StaticObject registerCombatPath_WeightedMulti_Refs_at_10;
@@ -2209,19 +2141,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathUtilities()
 
 // @f4 0x142bedaa0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathUtilities {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
@@ -2295,13 +2214,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-};
-
 // Objects that register combat path and creator types while the program starts.
 struct CreatorRegistrations
 {
@@ -2332,13 +2244,6 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-};
-
-// Creates the path builder of one kind of request.
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
 };
 
 // Objects that register combat path and creator types while the program starts.

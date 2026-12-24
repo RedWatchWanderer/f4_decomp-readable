@@ -22,6 +22,12 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSTSingletonSDM.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatEvent.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x1411d8ee0
 namespace ns_CombatPath_dtor {
@@ -72,9 +78,6 @@ struct AITimer {
 };
 
 class CombatPath;
-
-struct AlwaysMatchFunctor {
-};
 
 struct QueuedPathEntry;
 
@@ -285,7 +288,6 @@ public:
     T* pPtr;
 };
 
-
 template <class Event>
 class BSTEventSink
 {
@@ -393,13 +395,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -469,7 +464,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 // Combat handles can cache a raw pointer or own a reference resolved from a handle.
 template<class T> class CombatHandlePtr {
@@ -665,7 +659,6 @@ public:
         SetPathData(apPath, Data);
         return true;
     }
-
 
 protected:
     void SetPathData(const CombatPath* apPath, const QueuedPathData& arData);
@@ -2166,13 +2159,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID and the SaveFormID
 // template for a handle with its local spForm, with their parameters); the handle overload resolves the handle and
 // saves the form it names, as the game's own copies of them do (SaveFormID<Actor, BSUntypedPointerHandle<21,5> >
@@ -3402,11 +3388,6 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
     NiPointer<CombatPathController> spNextController;  // 10
-};
-
-// src: PDB 1.10.155 (the empty base)
-class CombatEvent
-{
 };
 
 // src: PDB 1.10.155 (the class template, from its instance CombatEventT<CombatPathStateChangeEvent> (the
@@ -5779,10 +5760,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSTScatterTable building blocks)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -5793,10 +5770,6 @@ struct BSTScatterTableEntry
     Key key;
     Value value;
     BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits

@@ -29,6 +29,10 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSExtraData.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/SaveSource.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -40,7 +44,6 @@ namespace ns_TESObjectWEAP_EjectShellCasing {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
 
 // src: PC_PDB_2019 TESObjectWEAP::EjectShellCasing 0x14034a9d0 (TESObjectWEAP.obj)
 
@@ -111,13 +114,6 @@ struct __declspec(align(16)) OBJ_REFR
     NiPoint3A Angle;                    // 0x00
     NiPoint3A Location;                 // 0x10
     TESBoundObject* pObjectReference;   // 0x20
-};
-
-// src: PC_PDB_2019 class BGSEquipIndex (size 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PC_PDB_2019 template class NiPointer<T> (size 0x8)
@@ -649,13 +645,6 @@ class MagicItem;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
-
-// src: PDB 1.10.155 (class, member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (the policy and Release): the last reference deletes the object
 template <class T>
@@ -1797,10 +1786,6 @@ public:
     virtual ~BGSEquipType();
     uint8_t pad_008[0x10 - 0x8];
 };
-class BGSPreloadable {
-public:
-    virtual ~BGSPreloadable();
-};
 class BGSMessageIcon {
 public:
     virtual ~BGSMessageIcon();
@@ -2685,7 +2670,6 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
 
 // @f4 0x140356620
 namespace ns_TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData {
-
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -2713,100 +2697,6 @@ struct VersionedBuffer
     ScrapBuffer buffer;   // 00
     void* current;        // 10
     uint16_t version;     // 18
-};
-
-struct SaveSource
-{
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint16_t version;    // 2B0
-    uint16_t unk2B2;
-    uint32_t unk2B4;
-    uint32_t dataSize;   // 2B8
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -2875,15 +2765,6 @@ namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class TESObjectWEAP;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -2916,15 +2797,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_dtor {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectWEAP;  // src: RTTI
 
@@ -3196,15 +3068,6 @@ namespace ns_atexit_sWeaponFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectWEAP;  // src: RTTI
 

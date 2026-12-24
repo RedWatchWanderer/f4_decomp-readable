@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/hkRefObj.h"
+#include "shared/hkbClipTrigger.h"
 
 // @f4 0x141de6e20
 namespace ns_finishLoadedObjecthkbSenseHandleModifierRange {
@@ -14,40 +16,6 @@ void finishLoadedObjecthkbSenseHandleModifierRange() {
 // @f4 0x141de6e30
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange {
 // src: PC_PDB_2019 0x141de6e30
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
-struct hkbClipTrigger {
-    uint8_t unk00[0x8];
-    hkRefObj* m_pntr;
-};
 
 void target(hkbClipTrigger* self) {
     if (self->m_pntr) {
@@ -142,40 +110,6 @@ void* getVtablehkbSenseHandleModifier()
 // @f4 0x141de6f00
 namespace ns_hkbSenseHandleModifier_Range_dtor {
 // src: PC_PDB_2019 0x141de6f00
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
-struct hkbClipTrigger {
-    uint8_t unk00[0x8];
-    hkRefObj* m_pntr;
-};
 
 void target(hkbClipTrigger* self) {
     if (self->m_pntr) {

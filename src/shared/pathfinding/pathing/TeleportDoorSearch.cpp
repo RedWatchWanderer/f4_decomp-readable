@@ -9,6 +9,11 @@
 #include "BSTArray.h"
 #include <atomic>
 #include <cstdint>
+#include "shared/BSPathfindingTemporary.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x14077c8a0
 namespace ns_TeleportDoorSearch_ctor {
@@ -234,12 +239,6 @@ bool TeleportDoorSearch_IsGoalNode(TeleportDoorSearch* self, const SearchNode* a
 
 // @f4 0x14077d200
 namespace ns_TeleportDoorSearch_lambda_befa13b2_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -254,12 +253,6 @@ bool TeleportDoorSearch_lambda_befa13b2_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x14077d280
 namespace ns_TeleportDoorSearch_lambda_00050e13_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -301,13 +294,6 @@ bool TeleportDoorSearch_lambda_dcfaddf6_helper_func_cdecl(void* const& item)
 
 // @f4 0x14077d3c0
 namespace ns_TeleportDoorSearch_lambda_2db1b179_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -328,13 +314,6 @@ bool TeleportDoorSearch_lambda_2db1b179_operator_call(void* context, ManagedObje
 
 // @f4 0x14077d410
 namespace ns_TeleportDoorSearch_lambda_2db1b179_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -357,11 +336,6 @@ bool TeleportDoorSearch_lambda_2db1b179_helper_func_cdecl(ManagedObject* const& 
 namespace ns_BSPathfindingTemporary_PathingDoor_ctor {
 extern "C" void PathingDoor_ctor(void* self, uint32_t val);
 extern "C" void* BSPathfindingTemporary_PathingDoor_vftable;
-
-struct BSPathfindingTemporary {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_ctor(BSPathfindingTemporary* self, uint32_t* val_ptr)
 {
@@ -1945,11 +1919,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct BSPathfindingTemporary {
-    void* vtable;
-    volatile long refCount;
-};
-
 extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_deleting_dtor(BSPathfindingTemporary* self, uint32_t flags)
 {
     self->vtable = &BSPathfindingTemporary_PathingDoor_vftable;
@@ -3306,17 +3275,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch()
 
 // @f4 0x142bbe270
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportDoorSearch {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

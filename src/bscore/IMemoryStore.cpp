@@ -9,10 +9,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b1df80
 namespace ns_IMemoryStoreBase_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMemoryStoreBase_vftable[];
 
 DispatchObject* IMemoryStoreBase_ctor(DispatchObject* self)
@@ -39,7 +39,6 @@ IMemoryStoreBase::~IMemoryStoreBase()
 
 // @f4 0x141b1dfc0
 namespace ns_IMemoryStore_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMemoryStore_vftable[];
 
 DispatchObject* IMemoryStore_ctor(DispatchObject* self)

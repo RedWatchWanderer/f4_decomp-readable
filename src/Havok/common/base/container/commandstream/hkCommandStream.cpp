@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "shared/Pointer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1417696d0
 namespace ns_hkBlockStreamCommandWriter_ctor {
@@ -324,10 +326,6 @@ Object* ErrorCommandDispatcher_ctor(Object* apThis)
 
 // @f4 0x141769a40
 namespace ns_hkBlockStream_Writer_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkBlockStream_Writer_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -500,12 +498,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

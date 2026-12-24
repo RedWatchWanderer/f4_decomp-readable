@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiPoint3A.h"
+#include "shared/CombatProblematicTargets.h"
 
 // @f4 0x14084d300
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -30,7 +31,6 @@ namespace ns_CombatBehaviorFlipDynamicObject_Update {
 // searching the flip animation is started instead.
 #define HKMASKALIGN_SPECIAL_MEMBERS  // the SDK declares the mask table 16-byte aligned
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_CombatBehaviorChargingMovement  // this unit's copy of the float comparison mask table
-
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 
@@ -53,7 +53,6 @@ namespace DirectX
 // The vector whose components are all infinite, used to drop a normalized vector whose length
 // overflowed, and the mask that keeps the magnitude of every component.
 extern const __m128 DirectX_g_XMInfinity;
-
 
 // 16-byte aligned point with inline SIMD point arithmetic.
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -622,7 +621,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;     // 0x140dffd80
 };
 
-
 namespace TESObjectREFR_Events
 {
     void SendHit(const NiPointer<TESObjectREFR>& arspTarget,
@@ -1037,14 +1035,6 @@ class CombatBehaviorContextCloseMovement :
 public:
     NiPointer<CombatTrackTargetAimController> spAimController;      // +0x000
     NiPointer<CombatTargetLocation> spTargetLocation;               // +0x008
-};
-
-class CombatProblematicTargets
-{
-public:
-    unsigned long long Targets000;
-    unsigned long long Targets008;
-    unsigned long long Targets010;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextChargingMovement

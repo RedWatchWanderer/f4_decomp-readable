@@ -15,15 +15,28 @@
 #include "BSTArray.h"
 #include <new>
 #include "BaseFormComponent.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ContainerObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/MapEntry.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1412e1cc0
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -50,11 +63,6 @@ namespace ns_BGSGameScriptHandlePolicy_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2003,13 +2011,6 @@ bool BGSGameScriptHandlePolicy_lambda_e292e621_helper_func_cdecl(void* entry)
 
 // @f4 0x1412e54f0
 namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2030,13 +2031,6 @@ bool BGSGameScriptHandlePolicy_lambda_f509fee2_operator_call(void* context, Mana
 
 // @f4 0x1412e5540
 namespace ns_BGSGameScriptHandlePolicy_lambda_f509fee2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2057,13 +2051,6 @@ bool BGSGameScriptHandlePolicy_lambda_f509fee2_helper_func_cdecl(ManagedObject* 
 
 // @f4 0x1412e55a0
 namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2084,13 +2071,6 @@ bool BGSGameScriptHandlePolicy_lambda_8622111f_operator_call(void* context, Mana
 
 // @f4 0x1412e55f0
 namespace ns_BGSGameScriptHandlePolicy_lambda_8622111f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2559,11 +2539,6 @@ BSContainer::ForEachResult BSTArray_ForEach_FindBaseObjVisitor(const BSTArray<BG
 
 // @f4 0x1412e5cf0
 namespace ns_BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2701,11 +2676,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x1412e5dc0
 namespace ns_BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2784,8 +2754,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
-
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
 {
@@ -2812,16 +2780,8 @@ public:
         unsigned int iCount;
     };
 
-
     TESBoundObject* pObject;
     Stack* pStackData;
-};
-
-// src: PC_PDB_2019 (ContainerObject: the count, then the object)
-struct ContainerObject
-{
-    unsigned int uiCount;
-    TESBoundObject* pObject;
 };
 
 // src: PC_PDB_2019 (TESContainer, 24 bytes)
@@ -3282,21 +3242,6 @@ bool HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BG
 
 // @f4 0x1412e6400
 namespace ns_BSTScatterTableBase_KillTable_uint64_uint {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3352,14 +3297,6 @@ inline void GameHeapFree(void* memory)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
-
-// Hash map bucket: key, value, then the chain link (null when the bucket is unused).
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;   // 0x08
-    MapEntry* next;   // 0x10
-};
 
 // Hash map header (BSTHashMap layout).
 struct HashMap
@@ -3938,23 +3875,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -4144,7 +4064,6 @@ bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int au
     return true;
 }
 
-
 struct BSTDefaultScatterTable;
 
 template <class Key, class Value, class Table>
@@ -4200,13 +4119,6 @@ BSContainer::ForEachResult GameScript::MergeHandlePromoteFunctor::operator()(uns
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -4477,12 +4389,6 @@ void BSTScatterTableHeapAllocator_Deallocate_uint64_bool(void*, void* block)
 
 // @f4 0x1412e7900
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -4513,12 +4419,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy_2(T
 
 // @f4 0x1412e7960
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5181,12 +5081,6 @@ namespace ns_BSTScatterTableKernel_Remove_uint64_BSTScatterTableDefaultKVStorage
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -5201,12 +5095,6 @@ bool BSTScatterTableKernel_Remove_uint64_BSTScatterTableDefaultKVStorage(Scatter
 namespace ns_BSTScatterTableKernel_Remove_uint64_bool {
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
@@ -5311,15 +5199,6 @@ label15:
 
 // @f4 0x1412e8320
 namespace ns_BSTScatterTableBase_RemoveImpl_uint64_uint {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -5334,15 +5213,6 @@ bool BSTScatterTableBase_RemoveImpl_uint64_uint(HashMap* a_map, void** a_key)
 
 // @f4 0x1412e8370
 namespace ns_BSTScatterTableBase_RemoveImpl_uint64_bool {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_uint64_bool(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -5357,13 +5227,6 @@ bool BSTScatterTableBase_RemoveImpl_uint64_bool(HashMap* a_map, void** a_key)
 
 // @f4 0x1412e8400
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5414,13 +5277,6 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy_2(ScatterTable* table
 
 // @f4 0x1412e8550
 namespace ns_BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5471,15 +5327,6 @@ bool BSTScatterTableKernel_SetAt_uint64_bool_BSTScatterTableHeapAllocator(Scatte
 
 // @f4 0x1412e86a0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptHandlePolicy(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_uint64_uint(HashMap* map);
@@ -5497,15 +5344,6 @@ void BSTScatterTableBase_SetAtImpl_uint64_uint_BSTScatterTableHeapAllocator(Hash
 
 // @f4 0x1412e8730
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_uint64_bool(HashMap* map);
@@ -5697,12 +5535,6 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptHandlePolicy()
 
 // @f4 0x142ad28f0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString sUngroupedPropertyGroupNameC_BGSGameScriptHandlePolicy;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -5765,17 +5597,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptHandlePolicy()
 
 // @f4 0x142bf6f30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptHandlePolicy {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

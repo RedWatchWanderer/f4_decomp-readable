@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x140138050
 namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call {
@@ -24,13 +26,6 @@ bool BGSAttackDataForm_lambda_3917b636_operator_call(const uint32_t& key, void* 
 
 // @f4 0x1401380a0
 namespace ns_BGSAttackDataForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -382,13 +377,6 @@ bool BGSAttackDataForm_lambda_cc7662ce_helper_func_cdecl(void** handle)
 
 // @f4 0x1401385e0
 namespace ns_BGSAttackDataForm_lambda_f6c4be98_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -445,13 +433,6 @@ bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& entry)
 
 // @f4 0x140138700
 namespace ns_NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -14,15 +14,17 @@
 #include "NiRefObject.h"
 #include <atomic>
 #include <stdint.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,11 +43,6 @@ namespace ns_BGSStoryTeller_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -986,11 +983,6 @@ void BGSStoryTeller::RemoveWaitingStageForQuest(unsigned auiQuestID, unsigned au
 namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct SavedContext
-{
-    uint32_t value;
-};
-
 struct VisitedObject
 {
     uint8_t unk000[0xf4];
@@ -1412,12 +1404,6 @@ void LoadQuestArrayHelper(BGSLoadGameBuffer* apLoadGameBuffer, Unknown_Array& ar
 
 // @f4 0x1407fb7f0
 namespace ns_BGSStoryTeller_lambda_dd829772_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1432,12 +1418,6 @@ bool BGSStoryTeller_lambda_dd829772_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x1407fb870
 namespace ns_BGSStoryTeller_lambda_e99c2b63_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1456,11 +1436,6 @@ namespace ns_BGSStoryTeller_lambda_5c0267dd_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1484,13 +1459,6 @@ bool BGSStoryTeller_lambda_5c0267dd_operator_call(void* context, Entry** item)
 
 // @f4 0x1407fb950
 namespace ns_BGSStoryTeller_lambda_5c0267dd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2504,12 +2472,6 @@ Obj* BSTArray_TESTopicInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1407fc940
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_ctor_BGSStoryTeller {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -2717,10 +2679,6 @@ extern char BSTEventSink_TESQuestStageItemDoneEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESQuestStageItemDoneEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3193,17 +3151,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller()
 
 // @f4 0x142bc2180
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryTeller {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

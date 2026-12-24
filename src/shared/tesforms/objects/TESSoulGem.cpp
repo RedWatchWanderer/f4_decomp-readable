@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <new>
+#include "shared/IFormFactory.h"
 
 // @f4 0x14035b650
 namespace ns_TESSoulGem_lambda_b4f61d57_operator_call {
@@ -622,26 +623,7 @@ bool TESForm_InitItemTT_TESSoulGem_TESForm_DefaultFormIDResolver_TESSoulGem(Form
 
 // @f4 0x14035bb90
 namespace ns_ConcreteFormFactory_TESSoulGem_54_ctor {
-class TESForm;
 class TESSoulGem;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -666,26 +648,7 @@ ConcreteFormFactory<TESSoulGem, 54>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14035bc00
 namespace ns_ConcreteFormFactory_TESSoulGem_54_dtor {
-class TESForm;
 class TESSoulGem;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

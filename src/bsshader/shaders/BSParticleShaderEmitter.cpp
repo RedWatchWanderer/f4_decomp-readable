@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include <new>
 #include <stdint.h>
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x14284a840
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -180,19 +181,6 @@ public:
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
     unsigned char ucPreviousMeshLODLevel;
-};
-
-// src: modding community
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
 };
 
 class NiNode : public NiAVObject

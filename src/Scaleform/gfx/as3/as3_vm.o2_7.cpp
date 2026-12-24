@@ -11,6 +11,10 @@
 #include <string.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/ASStringNode.h"
+#include "shared/RCntPtr.h"
+#include "shared/StringView.h"
+#include "shared/WeakProxy.h"
 
 // @f4 0x1420cdae0
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
@@ -326,11 +330,6 @@ void Scaleform_GFx_AS3_MultinameHash_Set(Context* context, Object** entryPtr, Ha
 
 // @f4 0x1420cdd40
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_Set_AS3_All {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 // src: PC_PDB_2019 0x1420cdd40
@@ -357,11 +356,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420cddb0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -387,11 +381,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420cde20
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_DisplayObject {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -417,11 +406,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420cde90
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_InstanceTraits_Function_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -447,11 +431,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420cdf00
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -477,11 +456,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420cdf70
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_GlobalObjectScript {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -585,11 +559,6 @@ namespace Scaleform
 
 // @f4 0x1420ce050
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_InstanceTraits_Traits_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -615,11 +584,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x1420ce0c0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -12668,12 +12632,6 @@ struct ValueInterface
     MovieContext* movie;
 };
 
-struct StringView
-{
-    const char* data;
-    size_t length;
-};
-
 struct Namespace
 {
     uint64_t : 64, : 64, : 64, : 64;
@@ -19245,11 +19203,6 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct WeakProxy
-{
-    int32_t refCount;
-};
-
 // A script value: kind in the low five bits of flags, bit 9 marks a weak reference.
 struct Value
 {
@@ -19680,14 +19633,6 @@ void* Scaleform_GFx_AS3_VM_exec_kill(Owner* owner, uint32_t index)
 
 // @f4 0x1420e8570
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_lf32 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -19815,14 +19760,6 @@ void Scaleform_GFx_AS3_TR_State_exec_lf64(const EventAction* action)
 
 // @f4 0x1420e8620
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_li16 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -19890,14 +19827,6 @@ void Scaleform_GFx_AS3_TR_State_exec_li16(Object** self)
 
 // @f4 0x1420e8670
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_li32 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -19965,14 +19894,6 @@ void Scaleform_GFx_AS3_TR_State_exec_li32(Object** self)
 
 // @f4 0x1420e86c0
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_li8 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -25514,14 +25435,6 @@ uint64_t Scaleform_GFx_AS3_VM_exec_setlocal(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1420ed7c0
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_sf32 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -25589,14 +25502,6 @@ void Scaleform_GFx_AS3_TR_State_exec_sf32(Object** self)
 
 // @f4 0x1420ed820
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_sf64 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -25664,14 +25569,6 @@ void Scaleform_GFx_AS3_TR_State_exec_sf64(Object** self)
 
 // @f4 0x1420ed880
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_si16 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -25739,14 +25636,6 @@ void Scaleform_GFx_AS3_TR_State_exec_si16(Object** self)
 
 // @f4 0x1420ed8e0
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_si32 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -25814,14 +25703,6 @@ void Scaleform_GFx_AS3_TR_State_exec_si32(Object** self)
 
 // @f4 0x1420ed940
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_si8 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString

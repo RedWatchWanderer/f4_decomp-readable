@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "shared/MethodIGNORE.h"
+#include "shared/MethodINVERT.h"
 
 // @f4 0x141f88350
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
@@ -304,9 +306,7 @@ class hclObjectSpaceDeformer {
                                            const hkMatrix4f *__restrict, unsigned, hkMatrix4f *__restrict);
 };
 
-struct MethodIGNORE {};
 struct MethodAPPLY {};
-struct MethodINVERT {};
 
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
     enum ScaleNormalBehaviour { IGNORE, APPLY, INVERT };
@@ -757,7 +757,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodIGNORE {};
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;
@@ -861,7 +860,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodINVERT {};
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <stdint.h>
+#include "shared/Color.h"
 
 // @f4 0x1424cb200
 namespace ns_IMovementState_GetDirectionVector {
@@ -413,13 +414,6 @@ float IMovementState::GetMaxSpeed() const
 
 // @f4 0x1424cb7b0
 namespace ns_IMovementState_GetMaxRotationSpeed {
-struct Color
-{
-    float red;
-    float green;
-    float blue;
-};
-
 struct ColorChannel
 {
     float samples[4];

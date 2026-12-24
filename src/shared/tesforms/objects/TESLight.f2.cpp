@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "Setting.h"
+#include "shared/NiColor.h"
 
 // @f4 0x14031fec0
 namespace ns_TESObjectLIGH_Load {
@@ -281,15 +282,6 @@ namespace BSRandom
 {
     float Float(float aMin, float aMax);
 }
-
-// src: PDB 1.10.155 (class, members, the sizes, 0xc and 0x10)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiBound
 {

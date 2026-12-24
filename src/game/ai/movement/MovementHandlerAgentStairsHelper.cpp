@@ -4,14 +4,15 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140f3a780
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -72,13 +73,6 @@ bool MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call(unsigned int
 
 // @f4 0x140f3a840
 namespace ns_MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -414,13 +408,6 @@ bool MovementHandlerAgentStairsHelper_lambda_9fba8c49_helper_func_cdecl(void* en
 
 // @f4 0x140f3acd0
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -441,13 +428,6 @@ bool MovementHandlerAgentStairsHelper_lambda_3a13a112_operator_call(void* contex
 
 // @f4 0x140f3ad20
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -595,16 +575,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_c
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStairsHelper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentStairsHelper;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
@@ -1172,17 +1142,6 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper()
 
 // @f4 0x142be53c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

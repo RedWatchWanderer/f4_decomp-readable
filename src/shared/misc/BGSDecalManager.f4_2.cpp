@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140182000
 namespace ns_BGSDecalManager_SaveAllDecals {
@@ -46,11 +47,6 @@ public:
     if (object)
       object->DecRefCount();
   }
-};
-
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
 };
 
 template <class T>

@@ -9,6 +9,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
@@ -523,13 +526,6 @@ bool BGSMotorAction_lambda_c9bc311e_operator_call(const uint32_t& key, void* con
 
 // @f4 0x14005a020
 namespace ns_BGSMotorAction_lambda_0c283921_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -550,13 +546,6 @@ bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* 
 
 // @f4 0x14005a070
 namespace ns_BGSMotorAction_lambda_0c283921_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -962,17 +951,6 @@ void Cls::hknpUnaryAction_operator_delete(uint64_t a2)
 
 // @f4 0x14005a630
 namespace ns_hkRefPtr_BGSMotorAction_Action_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2393,8 +2371,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* BGSMotorAction_registerFanMotor;

@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x14251a590
 namespace ns_BSNavmeshSearch_ctor {
@@ -37,7 +38,6 @@ Object* BSNavmeshSearch_ctor(Object* apThis)
 
 // @f4 0x14251a5e0
 namespace ns_BSNavmeshSearch_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSNavmeshSearch_vftable[];
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(DispatchObject* self);
 

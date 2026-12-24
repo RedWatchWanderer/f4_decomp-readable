@@ -18,6 +18,10 @@
 #include <emmintrin.h>
 #include <stdlib.h>
 #include "BSHandleRefObject.h"
+#include "shared/ActorHandle.h"
+#include "shared/ConsoleLog.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
 
 // @f4 0x1404c6d20
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -45,15 +49,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -3304,11 +3299,6 @@ inline LocalActor* AsActor(Form* form)
 struct ConditionCheckParams
 {
     Form* pActionRef;
-};
-
-struct ConsoleLog
-{
-    void ConsoleLog_PrintLine(const char* format, ...);
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -23922,11 +23912,6 @@ bool Cmd_PlayerAudioDetection_Eval(ConditionCheckParams& params, void* param1, v
 
 // @f4 0x1404d9540
 namespace ns_Script_GetCombatVisualDetectionConditionFunction {
-// stand-in: ActorHandle
-struct ActorHandle {
-    uint32_t m_handle;                  // 00
-};
-
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject {
 public:

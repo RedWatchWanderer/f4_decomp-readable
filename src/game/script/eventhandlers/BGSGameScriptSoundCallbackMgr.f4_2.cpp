@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "shared/AlwaysMatchFunctor.h"
 
 // @f4 0x141356070
 namespace ns_GameScript_SoundCallbackMgr_LoadGame {
@@ -364,9 +365,6 @@ struct BSTScatterTableEntry {
     Key key;
     Value value;
     BSTScatterTableEntry* pNext;
-};
-
-struct AlwaysMatchFunctor {
 };
 
 template <class Key, class Value>

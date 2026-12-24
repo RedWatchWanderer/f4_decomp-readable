@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x1424d6ab0
 namespace ns_DynamicNavmesh_dtor {
@@ -248,7 +249,6 @@ public:
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-class TESChildCell { public: virtual ~TESChildCell(); };
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();

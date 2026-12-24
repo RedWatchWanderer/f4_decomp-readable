@@ -7,6 +7,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
+#include "shared/Subject.h"
 
 // @f4 0x1423a1f40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_17 {
@@ -2170,11 +2171,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_ArrayTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array_at_8;
@@ -3159,11 +3155,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_text_TextFormatTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat_at_8;
@@ -3313,11 +3304,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Font_Class {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_ClassTI;

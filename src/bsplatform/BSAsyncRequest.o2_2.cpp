@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <utility>
 #include <stdexcept>
+#include "shared/NonscalarPtrIteratorTag.h"
 
 // @f4 0x1425ef0a0
 namespace ns_std_Alloc_destroy_Fn_BaseCallback {
@@ -524,7 +525,6 @@ int std_vector_Ucopy_uint64(void* a_context, void* a_first, void* a_second, void
 
 // @f4 0x1425ef820
 namespace ns_std_vector_Umove_OneToManyObserver {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -574,7 +574,6 @@ void std_vector_Umove_BNetErrorResult(void* apThis, void* apA, void* apB, void* 
 
 // @f4 0x1425ef8d0
 namespace ns_std_vector_Umove_uint64 {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_uint64_bnet(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -688,8 +687,6 @@ void* std_Uninit_move_OneToManyObserver(const uint64_t* begin, const uint64_t* e
 
 // @f4 0x1425efa30
 namespace ns_std_Uninit_move_OneToManyObserver_ConfigurationEntry_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -889,8 +886,6 @@ void std_Uninitialized_copy_uint64(void* apA, void* apB, void* apC, void* apD)
 
 // @f4 0x1425efbf0
 namespace ns_std_Uninitialized_move_OneToManyObserver {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_OneToManyObserver(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -938,8 +933,6 @@ void std_Uninitialized_move_BNetErrorResult(void* a_arg1, void* a_arg2, void* a_
 
 // @f4 0x1425efc50
 namespace ns_std_Uninitialized_move_uint64 {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_uint64_bnet(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)

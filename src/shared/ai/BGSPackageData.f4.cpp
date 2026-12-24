@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <new>
+#include "shared/IAIWorldLocationHandle.h"
 
 // @f4 0x1406a9970
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -288,12 +289,6 @@ enum PACK_INTERRUPT_TARGET {
 
 // src: PC_PDB_2019 PACK_INTERRUPT_LOCATION
 enum PACK_INTERRUPT_LOCATION {
-};
-
-// Something the AI can be sent to.  src: PC_PDB_2019 IAIWorldLocationHandle
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 // Where a package runs.  src: PC_PDB_2019 PackageLocation

@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "shared/ArrayCount.h"
 
 // @f4 0x142be10c0
 namespace ns_atexit_FinePaid_anonymous_namespace_QEventSource_evtSource {
@@ -84,11 +85,6 @@ namespace ns_atexit_FusionCoreConsumed_anonymous_namespace_QEventSource_evtSourc
 struct ArrayStorage
 {
     void* entries;
-};
-
-struct ArrayCount
-{
-    uint32_t size;
 };
 
 extern ArrayStorage evtSource_pPendingUnregistersA_pBuffer_PlayerCharacter_9;

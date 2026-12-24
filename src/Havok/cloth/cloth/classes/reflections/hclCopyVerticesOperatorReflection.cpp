@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <stdint.h>
+#include "shared/Member10_Object.h"
 
 // @f4 0x141dfb650
 namespace ns_hclCopyVerticesOperator_staticClass {
@@ -219,11 +220,6 @@ namespace ns_hclCopyVerticesOperator_scalar_deleting_dtor {
 struct Object;
 struct Result1;
 class Type2_58;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

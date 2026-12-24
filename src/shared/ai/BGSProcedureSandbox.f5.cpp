@@ -23,6 +23,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "shared/HandleManager.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -47,8 +49,6 @@ class TESWorldSpace;
 class TESRace;
 class BSPathingAvoidNodeArray;
 class PackageTarget;
-class HandleManager;
-class IProcedureTreeExecState;
 
 template <class THandleObject, class THandleType = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public THandleType
@@ -853,10 +853,6 @@ public:
 };
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
-class HandleManager
-{
-};
-
 template<class Handle> class BSPointerHandleManager;
 template<>
 class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -1014,12 +1010,6 @@ public:
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedureSitSleepExecState : public IProcedureTreeExecState

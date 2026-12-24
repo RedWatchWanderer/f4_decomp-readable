@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/TESFlora in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x140313e40
 namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_ctor {
@@ -50,15 +51,6 @@ namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_dtor {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESFlora;  // src: RTTI
 

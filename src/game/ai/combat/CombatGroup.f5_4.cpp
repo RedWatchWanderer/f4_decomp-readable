@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "AITimer.h"
 #include "Setting.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x14102e5f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -99,11 +100,6 @@ public:
 class CombatTarget : public CombatActor {
 public:
     char targetState[0xc0];
-};
-
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
 };
 
 template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {

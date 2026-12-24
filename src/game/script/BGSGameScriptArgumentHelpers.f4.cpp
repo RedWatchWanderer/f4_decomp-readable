@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "shared/VarType.h"
 
 // @f4 0x1412c5df0
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers {
@@ -20,13 +21,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

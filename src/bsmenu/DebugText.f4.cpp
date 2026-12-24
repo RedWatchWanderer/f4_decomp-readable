@@ -12,6 +12,8 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "Setting.h"
+#include "shared/IDebugText.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14211a5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -90,15 +92,6 @@ private:
     T* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 struct DebugTextData
@@ -515,10 +508,6 @@ struct MemoryContext {
   }
   ~MemoryContext() { etMemContextS = previous; }
 };
-class IDebugText {
-public:
-  virtual ~IDebugText();
-};
 class DebugText : public IDebugText {
   struct sPrintData {
     DebugTextData *pTextData;
@@ -637,11 +626,6 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     Scaleform::GFx::DrawText* pText;   // 40
-};
-
-class IDebugText {
-public:
-    virtual ~IDebugText();
 };
 
 class DebugText : public IDebugText {
@@ -822,12 +806,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 };
 
 struct DebugTextData;
-
-class IDebugText
-{
-public:
-    virtual ~IDebugText();
-};
 
 class DebugText : public IDebugText
 {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/XMMATRIX.h"
 
 // @f4 0x141cdf900
 namespace ns_BSTestObjects_CreateCappedCylinder {
@@ -54,9 +55,6 @@ public:
 };
 class NiColorA;
 
-struct XMMATRIX {
-  __m128 r[4];
-};
 static inline XMMATRIX XMMatrixRotationX(float Angle) {
   float fSinAngle, fCosAngle;
   DirectX_XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
@@ -155,7 +153,6 @@ public:
                                           unsigned short aiSlices, unsigned short aiStacks,
                                           const NiColorA *apColor);
 };
-
 
 // src: PC_PDB_2019 0x141cdf900
 NiAVObject *BSTestObjects::CreateCappedCylinder(float afBaseRadius, float afTopRadius, float afHeight,

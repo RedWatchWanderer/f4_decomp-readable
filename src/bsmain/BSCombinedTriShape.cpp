@@ -12,6 +12,12 @@
 #include <type_traits>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/HandleOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/Member10_Object.h"
+#include "shared/OwnedRef.h"
+#include "shared/PoolState.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x141cff910
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -787,16 +793,6 @@ namespace ns_BSCombinedTriShapeUtil_CreateLocalMaterialData {
 // by a small trailer, initialises the trailer (count 1 and a pointer back to the block start)
 // and returns the trailer.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -874,12 +870,6 @@ void CreateNS_BSCombinedTriShape_Create(void)
 
 // @f4 0x141d01050
 namespace ns_BSCombinedTriShape_lambda_810dcafc_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1141,11 +1131,6 @@ namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint {
 struct Object;
 struct Localm18;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x10];
@@ -1292,12 +1277,6 @@ namespace ns_BSTSmartPointer_dtor_BSCombinedTriShape {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void BSCombinedTriShape_TextureFileNameArray_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
@@ -1476,13 +1455,6 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
 
 // @f4 0x141d01a50
 namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

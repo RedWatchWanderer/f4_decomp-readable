@@ -9,6 +9,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406ec780
 namespace ns_BGSProcedurePatrol_ProcessHigh {
@@ -266,10 +269,6 @@ public:
   ObjectRefHandle GetCurrentReference();
   bool QHasPatrolPoints() const;
   bool SetNextReferenceForPatrol(bool abRepeatable, bool abWaitForOccupiedPoints);
-};
-class IPackageData {
-public:
-  virtual ~IPackageData();
 };
 class BGSPackageDataBool : public IPackageData {
 public:
@@ -530,7 +529,6 @@ public:
     uint32_t uiRefCount;
 };
 
-
 // Event sink interface.  src: RTTI
 template <class T>
 class BSTEventSink {
@@ -625,7 +623,6 @@ public:
     unsigned char eModelState;
     bool bPredestroyed;
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -750,7 +747,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // The process data of an actor.  src: PC_PDB_2019 AIProcess
 class AIProcess {
 public:
@@ -864,17 +860,6 @@ struct BGSProcessParams {
     IVisitProcedures& rVisitor;
 };
 
-// The state a procedure keeps while it runs.  src: PC_PDB_2019 IProcedureTreeExecState
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-// src: PC_PDB_2019 BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
-
 // The state of a running patrol.  src: PC_PDB_2019 BGSProcedurePatrolExecState
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
 public:
@@ -925,7 +910,6 @@ class Actor;
 class AIProcess;
 class BGSPackageDataList;
 class BGSProcedurePatrol;
-class IProcedureTreeExecState;
 class PatrolPathQueue;
 
 class BSHandleRefObject {
@@ -1064,11 +1048,6 @@ public:
     virtual ~IAITarget();
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 class BGSPackageDataBool : public IPackageData {
 public:
     unsigned char valueFlags;
@@ -1086,11 +1065,6 @@ class BGSPackageDataRef : public IAITarget, public IPackageData {
 public:
     void* worldLocation;
     PackageTarget* target;
-};
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
@@ -2668,11 +2642,6 @@ extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;   // B
 class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState {
 };
 class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
-};
-
-// Ties an item type to its interface.  src: PC_PDB_2019 (base class)
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 // A package data reference (32 bytes; members not modelled).  src: PC_PDB_2019 (field type)

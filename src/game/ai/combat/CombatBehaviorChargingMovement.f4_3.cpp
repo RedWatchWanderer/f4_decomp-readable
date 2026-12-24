@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140874260
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -297,15 +298,6 @@ public:
     uint64_t unk40;   // meaning unknown
     uint64_t unk48;   // meaning unknown
     uint64_t unk50;   // meaning unknown
-};
-
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
@@ -769,15 +761,6 @@ class CombatPathingSearchPolicyWithdraw : public CombatPathingSearchPolicyStanda
 public:
     float fUnknown18;   // meaning unknown
     float fUnknown1c;   // meaning unknown
-};
-
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)

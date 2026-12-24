@@ -8,6 +8,16 @@
 #include <atomic>
 #include <stdlib.h>
 #include "BSSpinLock.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/IBSTCreator.h"
+#include "shared/KeyReference.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x140f646f0
 namespace ns_ResponseDefinitionMissPolicy_OnMiss {
@@ -593,14 +603,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x140f65ca0
 namespace ns_BSTScatterTableBase_SetAtImpl_ActorEventSystem {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1378,13 +1380,6 @@ namespace ns_BSTCreateFactoryManager_Create_IHandlerFunctor {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 FactoryCreator* BSTFactoryManager_GetFactory_IHandlerFunctor(FactoryManager* manager, const BSFixedString& name);
 
@@ -1450,24 +1445,12 @@ void BSTScatterTableKernel_DestructEntry_IHandlerFunctor(void** apThis)
 
 // @f4 0x140f66a70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_ActorEventSystem_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1670,28 +1653,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor {
 // src: PC_PDB_2019 0x140f66d10
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class Actor; template<class Owner,class Name> class IHandlerFunctor;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IHandlerFunctor_256;
@@ -1801,13 +1766,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -1874,22 +1832,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_IHandlerFunctor_Actor() {
 
 // @f4 0x140f66ff0
 namespace ns_BSTScatterTableKernel_SetAt_ActorEventSystem_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_Actor(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1928,15 +1870,6 @@ bool BSTScatterTableKernel_SetAt_ActorEventSystem_2(HashTable* table, HashEntry*
 
 // @f4 0x140f67140
 namespace ns_BSTScatterTableBase_SetAtImpl_ActorEventSystem_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_ActorEventSystem(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_IHandlerFunctor_Actor(HashMap* map);

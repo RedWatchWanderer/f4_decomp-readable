@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <type_traits>
+#include "shared/BSFixedString_dtor_.h"
 
 // @f4 0x141c938f0
 namespace ns_BSUtilities_SetAlwaysDraw {
@@ -382,14 +383,6 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 // @f4 0x141c94030
 namespace ns_BSUtilities_SetSequenceFileName {
 const char* BSFixedString_QString(void* name);
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
 
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* string) throw();
 

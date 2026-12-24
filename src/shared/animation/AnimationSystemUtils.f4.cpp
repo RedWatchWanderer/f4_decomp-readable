@@ -13,6 +13,9 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1407ff8f0
 namespace ns_AnimationSystemUtils_WillEventChangeState {
@@ -727,8 +730,6 @@ public:
     void GetBehaviorGraphName(BSFixedString& arName) const;
 };
 
-class FixedLengthMemoryManagementPol {};
-
 template <typename T, int N, typename Pol>
 class BSStringT {
 public:
@@ -878,19 +879,6 @@ bool GetProjectFromForm(const TESForm& arForm, BSStaticStringT<260>& arstrProjec
 
 // @f4 0x1408023d0
 namespace ns_AnimationSystemUtils_GetPotentialFirstPersonProject {
-template <unsigned N> class BSStaticStringT {
-public:
-  char buffer[N];
-  char *data;
-  uint16_t length;
-  uint16_t capacity;
-  BSStaticStringT() : data(0), length(0), capacity(0) {}
-  ~BSStaticStringT() {
-    if (data)
-      data = 0;
-  }
-  const char *c_str() const { return data ? data : ""; }
-};
 class BSFixedString {
 public:
   void *data;
@@ -939,19 +927,6 @@ bool AnimationSystemUtils::GetPotentialFirstPersonProject(
 
 // @f4 0x140802770
 namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSFixedString {
-template <unsigned N> class BSStaticStringT {
-public:
-  char buffer[N];
-  char *data;
-  uint16_t length;
-  uint16_t capacity;
-  BSStaticStringT() : data(0), length(0), capacity(0) {}
-  ~BSStaticStringT() {
-    if (data)
-      data = 0;
-  }
-  const char *c_str() const { return data ? data : ""; }
-};
 class BSFixedString {
 public:
   void *data;
@@ -1408,10 +1383,6 @@ namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x1408037f0
-
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
 
 class BSTObjectArenaScrapAllocBase {
 public:

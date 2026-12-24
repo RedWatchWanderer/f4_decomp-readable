@@ -6,15 +6,13 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "shared/ArrData.h"
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x14228e6b0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -29,11 +27,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(Object
 // @f4 0x14228e6f0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField {
 void Scaleform_GFx_Resource_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -829,11 +822,6 @@ HashsetCachedNodeEntry<StringLHImageNode, StringLHImageNode::NodeHashF>::Hashset
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -846,11 +834,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void
 // @f4 0x14228f260
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextField {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextField(ObjectSlot* slot, void* replacement)
 {
@@ -5835,16 +5818,6 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
 
 // @f4 0x142293200
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Point {
-// Scaleform_ArrayDataBase_GetCapacity_Point: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Point(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -5853,16 +5826,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Point(Scaleform_ArrayDataBase_GetCa
 
 // @f4 0x142293210
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextField {
-// Scaleform_ArrayDataBase_GetCapacity_TextField: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_TextField(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -10531,12 +10494,6 @@ void ArrayData<UrlZoneRange, AllocatorGH<UrlZoneRange, 2>, ArrayDefaultPolicy>::
 
 // @f4 0x142297a10
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_float {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_float(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

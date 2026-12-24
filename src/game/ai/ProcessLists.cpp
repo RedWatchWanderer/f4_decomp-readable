@@ -29,6 +29,21 @@
 #include <Windows.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/Bucket.h"
+#include "shared/Collector.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SearchValue.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x140f02ca0
 namespace ns_ProcessLists_lambda_3763db3e_ctor {
@@ -99,13 +114,6 @@ bool ProcessLists_lambda_3917b636_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140f02d60
 namespace ns_ProcessLists_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1703,10 +1711,6 @@ public:
 template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 template<class T> struct BSTArrayIterator : BSTArrayIteratorBase {
     T *pCurrent;
     BSTArrayIterator(T *p) : pCurrent(p) {}
@@ -8061,12 +8065,6 @@ bool CheckCanComment(void* source)
 
 // @f4 0x140f14060
 namespace ns_ProcessLists_lambda_3a66876b_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -8151,13 +8149,6 @@ bool ProcessLists_lambda_d45bae11_helper_func_cdecl(void* entry)
 
 // @f4 0x140f141e0
 namespace ns_ProcessLists_lambda_b59614ef_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8178,13 +8169,6 @@ bool ProcessLists_lambda_b59614ef_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140f14230
 namespace ns_ProcessLists_lambda_b59614ef_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8205,12 +8189,6 @@ bool ProcessLists_lambda_b59614ef_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140f14310
 namespace ns_ProcessLists_lambda_68461e95_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -8367,11 +8345,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -8782,11 +8755,6 @@ template unsigned int ArrayPartitionRecursive<BSTTuple<Actor*, float>, ActorScor
 
 // @f4 0x140f14be0
 namespace ns_ArrayQuickSortRecursive_lambda_0877561c {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_0877561c(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -9546,11 +9514,6 @@ struct SearchArray
     void** entries;
     uint8_t unknown008[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray(SearchArray* array, SearchValue* target)
@@ -11533,12 +11496,6 @@ bool SearchTableContains(const SearchTable* table, const void* value)  // src: r
 
 // @f4 0x140f178e0
 namespace ns_QuickSort_BSTTuple_Actor_float_lambda_0877561c_BSScrapArrayAllocator {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_lambda_0877561c(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_0877561c(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -11879,11 +11836,6 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_Actor()
 namespace ns_ChangeProcessLevelFunctor_ctor {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -11975,11 +11927,6 @@ void* LowListIndex_ctor_ProcessLists(void* object)
 
 // @f4 0x140f18640
 namespace ns_BSScrapArray_BSTTuple_Actor_float_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12006,11 +11953,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_Actor_float_dtor()
 
 // @f4 0x140f18670
 namespace ns_BSScrapArray_BSTTuple_Actor_bhkNPCollisionObject_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12037,11 +11979,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_Actor_bhkNPCollisionObject_dtor()
 
 // @f4 0x140f186a0
 namespace ns_BSSimpleList_Actor_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -12068,11 +12005,6 @@ void BSSimpleList_Actor_dtor(ListNode* list)
 
 // @f4 0x140f18740
 namespace ns_BSSimpleList_MuzzleFlash_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -12145,11 +12077,6 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(BSSimpl
 
 // @f4 0x140f18880
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12176,11 +12103,6 @@ void AllocatorArray::BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140f188b0
 namespace ns_BSTArray_BSTTuple_Actor_bhkNPCollisionObject_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12434,11 +12356,6 @@ void BSTObjectArena_dtor_BSPointerHandle(ObjectArena* arena)
 
 // @f4 0x140f18c70
 namespace ns_ChangeProcessLevelFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -13673,17 +13590,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* item) {
 
 // @f4 0x140f19f90
 namespace ns_BSSimpleList_MuzzleFlash_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -14394,11 +14300,6 @@ void BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR(ObjectArena* arena, bool
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Actor {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_Actor: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_Actor();
@@ -16768,17 +16669,6 @@ void atexit_LowListIndex_EndEvent()
 
 // @f4 0x142be44c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ProcessLists {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

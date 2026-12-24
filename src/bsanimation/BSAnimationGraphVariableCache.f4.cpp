@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include <string.h>
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1417213f0
 namespace ns_BSAnimationGraphVariableCache_SetAnimationGraph {
@@ -210,10 +211,6 @@ void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShk
 namespace ns_GetGraphVariableFromCacheHelper_int {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class hkbVariableValue {
-public:
-  int m_value;
-};
 class BShkbAnimationGraph;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer {
@@ -295,10 +292,6 @@ bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &name, int &value,
 
 // @f4 0x141721ce0
 namespace ns_GetGraphVariableFromCacheHelper_float {
-class hkbVariableValue {
-public:
-    int m_value;
-};
 struct AnimVariableCacheInfo {
     BSFixedString VariableName;
     hkbVariableValue* pVariable;
@@ -362,10 +355,6 @@ template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name
 
 // @f4 0x141721eb0
 namespace ns_GetGraphVariableFromCacheHelper_bool {
-class hkbVariableValue {
-public:
-    int m_value;
-};
 struct AnimVariableCacheInfo {
     BSFixedString VariableName;
     hkbVariableValue* pVariable;

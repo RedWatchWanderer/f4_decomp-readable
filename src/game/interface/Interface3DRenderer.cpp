@@ -13,6 +13,11 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <new>
+#include "shared/CountedList.h"
+#include "shared/NiColorA.h"
+#include "shared/NiFrustum.h"
+#include "shared/RefBase.h"
+#include "shared/Texture.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -2442,15 +2447,6 @@ public:
     T fBottom;
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 struct UIShaderColors
 {
     NiRect<float> kMaskRect;   // part of the quad, relative to it (guess)
@@ -3066,11 +3062,6 @@ template <class T> struct NiRect {
   T left, right, top, bottom;
   NiRect() {}
   NiRect(T fLeft, T fRight, T fTop, T fBottom) : left(fLeft), right(fRight), top(fTop), bottom(fBottom) {}
-};
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
 };
 extern void NiFrustum_ctor(NiFrustum *self, bool bOrtho);
 
@@ -4589,13 +4580,6 @@ void BSFadeNode_ForEachGeometry_lambda_3f04edbc(Object* object, Target* target)
 
 // @f4 0x140aeb300
 namespace ns_QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -5053,19 +5037,6 @@ void BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(Hold
 
 // @f4 0x140aeb8c0
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -5657,19 +5628,6 @@ void BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(Scr
 
 // @f4 0x140aec010
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -5856,13 +5814,6 @@ void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, u
 
 // @f4 0x140aec4b0
 namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer {
-// A texture: the GPU resource first, its address mode byte at +0x3c.  src: reasoned name
-struct Texture {
-    void* resource;
-    char unknown008[0x34];
-    uint8_t addressMode;
-};
-
 // The renderer's cached pipeline state.  src: reasoned name
 struct RendererState {
     char unknown000[0x14];

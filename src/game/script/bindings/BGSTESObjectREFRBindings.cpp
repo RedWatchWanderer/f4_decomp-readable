@@ -31,6 +31,16 @@
 #include "BSScript_IVirtualMachine.h"
 #include <stdlib.h>
 #include "BSScrapArray.h"
+#include "shared/CFilter.h"
+#include "shared/Collector.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/InitializedOwner.h"
+#include "shared/LinkParentFunctor.h"
+#include "shared/ManagedObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/StreamBuffer.h"
+#include "shared/UniqueIDCompareFunctor.h"
 
 // @f4 0x1413fb5d0
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -47,13 +57,6 @@ bool BGSTESObjectREFRBindings_lambda_3917b636_operator_call(unsigned int* apValu
 
 // @f4 0x1413fb620
 namespace ns_BGSTESObjectREFRBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1768,12 +1771,6 @@ void GameScript_MoveToBaseFunctor_LogObjMoveError(char* arg0, char* arg1)
 
 // @f4 0x1413ff200
 namespace ns_GameScript_MoveToFunctor_SaveImpl {
-struct StreamBuffer {
-    char* begin;
-    char* end;
-    char* cursor;
-};
-
 struct BinaryOutput;
 extern int BSStorage_PrepareStreamBuffer(BinaryOutput*, unsigned);
 
@@ -3791,13 +3788,6 @@ namespace BSContainer
         FOR_EACH_CONTINUE = 0,
     };
 }
-
-// Collision filter info of a body (4 bytes).
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 // Havok hknpBodyId.
 struct hknpBodyId
@@ -8030,11 +8020,6 @@ uint32_t ValueGapFunctor::BGSTESObjectREFRBindings_lambda_e7061bee_operator_call
 
 // @f4 0x141407880
 namespace ns_GameScript_mem_ObjectReference_GetValue {
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
 void BSScript_ICachedErrorMessage_dtor(void* self) throw();
@@ -13365,12 +13350,6 @@ void GameScript_ClearTESObjectREFRBindingData()
 
 // @f4 0x141416930
 namespace ns_BGSTESObjectREFRBindings_lambda_452ccf4d_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -13661,13 +13640,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBind
 
 // @f4 0x141416d10
 namespace ns_BGSTESObjectREFRBindings_lambda_9e24cb7d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -13688,13 +13660,6 @@ bool BGSTESObjectREFRBindings_lambda_9e24cb7d_operator_call(void* context, Manag
 
 // @f4 0x141416d60
 namespace ns_BGSTESObjectREFRBindings_lambda_9e24cb7d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -13740,13 +13705,6 @@ bool BGSTESObjectREFRBindings_lambda_270e5ef0_helper_func_cdecl(void* entry)
 
 // @f4 0x141416e70
 namespace ns_BGSTESObjectREFRBindings_lambda_b62b0ff5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -13767,13 +13725,6 @@ bool BGSTESObjectREFRBindings_lambda_b62b0ff5_operator_call(void* context, Manag
 
 // @f4 0x141416ec0
 namespace ns_BGSTESObjectREFRBindings_lambda_b62b0ff5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -15730,11 +15681,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -17244,11 +17190,6 @@ VisitResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0
 
 // @f4 0x14141c760
 namespace ns_BGSInventoryList_ForEach_lambda_ca0d0b9c {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -17360,11 +17301,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef
 
 // @f4 0x14141c8b0
 namespace ns_BGSInventoryList_ForEach_lambda_e419f8ef {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -17596,11 +17532,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<GameScri
 
 // @f4 0x14141ca10
 namespace ns_BGSInventoryList_ForEach_lambda_4856fa62 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -17820,11 +17751,6 @@ namespace GameScript
 
 // @f4 0x14141cb60
 namespace ns_BGSInventoryList_ForEach_lambda_356215e0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -18125,11 +18051,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4
 
 // @f4 0x14141cd80
 namespace ns_BGSInventoryList_ForEach_lambda_ec1a0ce4 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -19818,7 +19739,6 @@ void SlotOwner::BGSBodyPartData_ForEachPart_lambda_e6c0786c(void* owner, SlotHan
 // @f4 0x14141e450
 namespace ns_GameScript_ForEachRefLinkedToMe_lambda_10580ac7 {
 extern const void* const GameScript_LinkParentFunctor_lambda_10580ac7_vftable[];
-struct LinkParentFunctor { const void* const* vtable; void* c; void* a; void* b; };
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(void* list, LinkParentFunctor* functor);
 struct LinkOwner { char pad[0x100]; void* list; void LinkParents(void* a, void* b, void* c); };
 void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.vtable = GameScript_LinkParentFunctor_lambda_10580ac7_vftable; f.a = a; f.c = c; f.b = b; ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(list, &f); }
@@ -19827,7 +19747,6 @@ void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.
 // @f4 0x14141e490
 namespace ns_GameScript_ForEachRefLinkedToMe_lambda_3bab0297 {
 extern const void* const GameScript_LinkParentFunctor_lambda_3bab0297_vftable[];
-struct LinkParentFunctor { const void* const* vtable; void* c; void* a; void* b; };
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(void* list, LinkParentFunctor* functor);
 struct LinkOwner { char pad[0x100]; void* list; void LinkParents(void* a, void* b, void* c); };
 void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.vtable = GameScript_LinkParentFunctor_lambda_3bab0297_vftable; f.a = a; f.c = c; f.b = b; ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(list, &f); }
@@ -19836,7 +19755,6 @@ void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.
 // @f4 0x14141e4d0
 namespace ns_GameScript_ForEachRefLinkedToMe_lambda_c273be97 {
 extern const void* const GameScript_LinkParentFunctor_lambda_c273be97_vftable[];
-struct LinkParentFunctor { const void* const* vtable; void* c; void* a; void* b; };
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(void* list, LinkParentFunctor* functor);
 struct LinkOwner { char pad[0x100]; void* list; void LinkParents(void* a, void* b, void* c); };
 void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.vtable = GameScript_LinkParentFunctor_lambda_c273be97_vftable; f.a = a; f.c = c; f.b = b; ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(list, &f); }
@@ -19845,7 +19763,6 @@ void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.
 // @f4 0x14141e510
 namespace ns_GameScript_ForEachRefLinkedToMe_lambda_e776a429 {
 extern const void* const GameScript_LinkParentFunctor_lambda_e776a429_vftable[];
-struct LinkParentFunctor { const void* const* vtable; void* c; void* a; void* b; };
 void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(void* list, LinkParentFunctor* functor);
 struct LinkOwner { char pad[0x100]; void* list; void LinkParents(void* a, void* b, void* c); };
 void LinkOwner::LinkParents(void* a, void* b, void* c) { LinkParentFunctor f; f.vtable = GameScript_LinkParentFunctor_lambda_e776a429_vftable; f.a = a; f.c = c; f.b = b; ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(list, &f); }
@@ -21410,12 +21327,6 @@ struct Function {
     }
 };
 
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
-};
-
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
 struct WriteStackWrapper {
     const void* vtable;
@@ -21471,12 +21382,6 @@ struct Function {
         if (impl)
             impl->DeleteThis(impl != (FunctionImpl*)storage);
     }
-};
-
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
 };
 
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
@@ -21536,12 +21441,6 @@ struct Function {
     }
 };
 
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
-};
-
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
 struct WriteStackWrapper {
     const void* vtable;
@@ -21597,12 +21496,6 @@ struct Function {
         if (impl)
             impl->DeleteThis(impl != (FunctionImpl*)storage);
     }
-};
-
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
 };
 
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
@@ -21662,12 +21555,6 @@ struct Function {
     }
 };
 
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
-};
-
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
 struct WriteStackWrapper {
     const void* vtable;
@@ -21725,12 +21612,6 @@ struct Function {
     }
 };
 
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
-};
-
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
 struct WriteStackWrapper {
     const void* vtable;
@@ -21786,12 +21667,6 @@ struct Function {
         if (impl)
             impl->DeleteThis(impl != (FunctionImpl*)storage);
     }
-};
-
-// Compares stack entries by unique ID; vtable set by hand.  src: RTTI (GameScript::UniqueIDCompareFunctor)
-struct UniqueIDCompareFunctor {
-    const void* vtable;
-    uint16_t id;
 };
 
 // Writes to a stack through a callable; vtable set by hand.  src: RTTI (GameScript::WriteStackWrapper)
@@ -22215,7 +22090,6 @@ BGSLocationRefTypePtrScrapArray* BGSLocationRefTypePtrScrapArray::BSScrapArray(u
 
 // @f4 0x1414218e0
 namespace ns_BSScrapArray_BGSComponent_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BGSComponent_ctor(InitializedOwner* self)

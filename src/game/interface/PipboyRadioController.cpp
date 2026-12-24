@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stddef.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140c3f210
 namespace ns_PipboyRadioController_lambda_3917b636_operator_call {
@@ -25,11 +27,6 @@ namespace ns_PipboyRadioController_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -131,11 +128,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -157,13 +149,6 @@ bool PipboyRadioController_lambda_c0234534_operator_call(void* context, Entry** 
 
 // @f4 0x140c3f720
 namespace ns_PipboyRadioController_lambda_c0234534_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

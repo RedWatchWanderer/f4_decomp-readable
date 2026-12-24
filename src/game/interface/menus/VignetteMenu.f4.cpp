@@ -4,6 +4,7 @@
 #include <memory>
 #include <new>
 #include <intrin.h>
+#include "shared/IMenu.h"
 
 // @f4 0x140be9f00
 namespace ns_TMenuFactory_VignetteMenu_g_pVignetteMenuNameA_CreateMenu {
@@ -49,10 +50,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class VignetteMenu : public IMenu {

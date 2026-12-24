@@ -7,6 +7,10 @@
 #include "TESForm.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefObject.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1401a5530
 namespace ns_BGSInventoryItem_lambda_3763db3e_ctor {
@@ -79,13 +83,6 @@ bool BGSInventoryItem_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1401a55f0
 namespace ns_BGSInventoryItem_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4700,13 +4697,6 @@ bool BGSInventoryItem_lambda_b047d18e_helper_func_cdecl(void** handle)
 
 // @f4 0x1401a9060
 namespace ns_BGSInventoryItem_lambda_508a807f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4727,13 +4717,6 @@ bool BGSInventoryItem_lambda_508a807f_operator_call(void* context, ManagedObject
 
 // @f4 0x1401a90b0
 namespace ns_BGSInventoryItem_lambda_508a807f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4754,13 +4737,6 @@ bool BGSInventoryItem_lambda_508a807f_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1401a9110
 namespace ns_BGSInventoryItem_lambda_c3acce02_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4781,13 +4757,6 @@ bool BGSInventoryItem_lambda_c3acce02_operator_call(void* context, ManagedObject
 
 // @f4 0x1401a9160
 namespace ns_BGSInventoryItem_lambda_c3acce02_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5767,12 +5736,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSInventoryItem(con
 
 // @f4 0x1401a9f70
 namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -6222,23 +6185,6 @@ struct Unknown1401aa620Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -6787,13 +6733,6 @@ void* BSTArray_begin_BGSInventoryItemEvent(Owner_1401aaf40* self, void** dst)
 
 // @f4 0x1401aaf90
 namespace ns_BSTArray_end_BGSInventoryItemEvent {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_BGSInventoryItemEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

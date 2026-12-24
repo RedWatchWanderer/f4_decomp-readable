@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x141ecbd30
 #pragma push_macro("HK_FORCE_INLINE")
@@ -209,9 +211,6 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
-// Whether Havok copies a type as plain memory.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <class T> struct hkIsPodType<T*> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<bool> { typedef hkTypeIsPod type; };

@@ -8,6 +8,19 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/BSStringT.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MessageObject.h"
+#include "shared/RefStub.h"
+#include "shared/SavedContext.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/StringHandle.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x14132fd00
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -24,13 +37,6 @@ bool BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call(unsigned int* ap
 
 // @f4 0x14132fd50
 namespace ns_BGSGameScriptLOSEventHandler_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -239,11 +245,6 @@ struct EntryArray
     uint32_t size;      // 10
 
     void BSTArray_ConditionalRemove_lambda_b33633b4(const EntryVisitor& visitor, bool arg2);
-};
-
-struct SavedContext
-{
-    uint32_t value;
 };
 
 struct SpinLockScope
@@ -1292,7 +1293,6 @@ struct BSStringT {
     ~BSStringT() { heapData = nullptr; }
     __declspec(nothrow) int SPrintF(const char* fmt, ...);
 };
-class FixedLengthMemoryManagementPol {};
 
 namespace BSScript {
 struct Object {
@@ -1585,12 +1585,6 @@ uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t arg
 
 // @f4 0x141332c10
 namespace ns_BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1632,11 +1626,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1658,13 +1647,6 @@ bool BGSGameScriptLOSEventHandler_lambda_00a70da8_operator_call(void* context, E
 
 // @f4 0x141332fa0
 namespace ns_BGSGameScriptLOSEventHandler_lambda_00a70da8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2608,10 +2590,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -2626,12 +2604,6 @@ struct ScriptArrayCallbackImpl_5016f41b {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_5016f41b4f1d50c8770fe9bb9903028b>, BSTThreadScrapSTLAllocator<void>,
@@ -2995,15 +2967,6 @@ void BSTArray_dtor_LOSEventData(RefCountedItemArray* array)
 
 // @f4 0x141334b30
 namespace ns_BSTThreadScrapFunction_dtor_bool_TESObjectREFR {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3138,15 +3101,6 @@ void std_Func_class_dtor_Object_TESObjectREFR(OwnerBlock239D* self)
 
 // @f4 0x141334cc0
 namespace ns_std_function_dtor_bool_TESObjectREFR {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -3976,19 +3930,6 @@ class FixedLengthMemoryManagementPol
 {
 };
 
-template <class T, unsigned int SIZE, class POLICY>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];        // 000
-    char* pString;             // 400
-    unsigned int uiLength;     // 408
-};
-
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 
 struct LineOfSightEventsMessageFunctor
@@ -4082,16 +4023,6 @@ void CachedLambdaErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_1
 
 // @f4 0x141335890
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -5442,19 +5373,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptLOSEventHandler()
 
 // @f4 0x142bf7660
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

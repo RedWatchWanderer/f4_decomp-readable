@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/ASStringNode.h"
+#include "shared/AllocInfo.h"
+#include "shared/FirstBase.h"
+#include "shared/SecondBase.h"
+#include "shared/TableType.h"
+#include "shared/WeakProxy.h"
 
 // @f4 0x1420edc40
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_subtract_i {
@@ -441,14 +447,6 @@ void EmitLookupSwitch(FixupTable* table, FixupTarget* target) {
 
 // @f4 0x1420edf90
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_sxi16 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -516,14 +514,6 @@ void Scaleform_GFx_AS3_TR_State_exec_sxi16(Object** self)
 
 // @f4 0x1420edff0
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_sxi1 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -591,14 +581,6 @@ void Scaleform_GFx_AS3_TR_State_exec_sxi1(Object** self)
 
 // @f4 0x1420ee050
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_sxi8 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
-
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
 struct ASString
@@ -790,11 +772,6 @@ void TR::State::exec_throw(Scaleform::UPInt bcp)
 
 // @f4 0x1420ee130
 namespace ns_Scaleform_GFx_AS3_VM_exec_throw {
-struct WeakProxy
-{
-    int32_t refCount;
-};
-
 struct MemoryHeap
 {
     virtual void Slot00();
@@ -2637,10 +2614,6 @@ void StringHashSet::Scaleform_HashSetBase_setRawCapacity_ulong_ASStringNodePtrHa
 
 // @f4 0x1420ef5c0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_MovieImpl {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 struct MemoryHeap {
     virtual void v0();
     virtual void v1();
@@ -2674,11 +2647,6 @@ struct Entry {
         ASStringNode* n = Value.First; if (--n->refCount == 0) { Scaleform_GFx_ASStringNode_ReleaseNode(n); }
         NextInChain = -2;
     }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -3804,12 +3772,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_All()
 
 // @f4 0x142b15090
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Class_prototypeGet();
@@ -3826,12 +3788,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1358()
 
 // @f4 0x142b150c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Method {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Class_lengthGet();
@@ -3848,12 +3804,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Scaleform_GFx_AS3_Class_1359_long_Method(
 
 // @f4 0x142b150f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Class_1360 {
-struct FirstBase {
-};
-
-struct SecondBase {
-};
-
 // A class with two bases: a pointer to one of its members is a function address plus a this adjustment.
 struct Handler : FirstBase, SecondBase {
     void Scaleform_GFx_AS3_Class_toString();

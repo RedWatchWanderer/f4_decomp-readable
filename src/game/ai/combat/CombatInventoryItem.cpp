@@ -16,6 +16,25 @@
 #include <atomic>
 #include <type_traits>
 #include "Setting.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/Collector.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/FunctorObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/Member28_Object.h"
+#include "shared/Member38_Object.h"
+#include "shared/Member40_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PointerList.h"
+#include "shared/RefCountedObject.h"
+#include "shared/Registrant.h"
+#include "shared/Shared.h"
 
 // @f4 0x14104d810
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
@@ -36,11 +55,6 @@ namespace ns_CombatInventoryItem_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -537,11 +551,6 @@ struct Member20_Object
 struct Member24_Object
 {
 	char data[0x4];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1330,12 +1339,6 @@ public:
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1947,12 +1950,6 @@ public:
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -2118,11 +2115,6 @@ void CombatInventoryItemRanged_SaveGame(Obj* self, GrowBuffer* buffer)
 // @f4 0x14104ece0
 namespace ns_CombatInventoryItemRanged_LoadGame {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Member48_Object
 {
@@ -2940,11 +2932,6 @@ struct Member24_Object
 struct Member28_Object
 {
 	char data[0x10];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -4389,13 +4376,6 @@ namespace ns_CombatInventoryItemMagic_SaveGame {
 // src: PC_PDB_2019 0x141050660 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other size
 // to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do (SaveData for
@@ -4741,12 +4721,6 @@ int32_t CombatInventoryItem_lambda_dd021312_operator_call(void** owner)
 
 // @f4 0x1410509f0
 namespace ns_CombatInventoryItem_lambda_22098a7e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4820,13 +4794,6 @@ bool CombatInventoryItem_lambda_0b068864_helper_func_cdecl(void* apArg)
 
 // @f4 0x141050bf0
 namespace ns_CombatInventoryItem_lambda_38fb29f9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4847,13 +4814,6 @@ bool CombatInventoryItem_lambda_38fb29f9_operator_call(void* context, ManagedObj
 
 // @f4 0x141050c40
 namespace ns_CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4874,13 +4834,6 @@ bool CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x141050cc0
 namespace ns_CombatInventoryItem_lambda_1954d151_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4901,13 +4854,6 @@ bool CombatInventoryItem_lambda_1954d151_operator_call(void* context, ManagedObj
 
 // @f4 0x141050d10
 namespace ns_CombatInventoryItem_lambda_1954d151_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4980,11 +4926,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -5010,20 +4951,6 @@ uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form**
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerList* list, MatchContext* context) {
@@ -5104,10 +5031,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatInventoryItemGrenade;
 extern char AutoRegisterCombatObject_CombatInventoryItemGrenade_vftable;
 extern unsigned int CombatInventoryItemGrenade_GetClassType_uiclassType;
@@ -5153,10 +5076,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatInventoryItemMelee;
@@ -5206,10 +5125,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatInventoryItemOneHandedBlock;
 extern char AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_vftable;
 extern unsigned int CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
@@ -5255,10 +5170,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatInventoryItemRanged;
@@ -5308,10 +5219,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatInventoryItemShield;
 extern char AutoRegisterCombatObject_CombatInventoryItemShield_vftable;
 extern unsigned int CombatInventoryItemShield_GetClassType_uiclassType;
@@ -5359,10 +5266,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatInventoryItemThrown;
 extern char AutoRegisterCombatObject_CombatInventoryItemThrown_vftable;
 extern unsigned int CombatInventoryItemThrown_GetClassType_uiclassType;
@@ -5408,10 +5311,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatInventoryItemTorch;
@@ -5658,10 +5557,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemRanged {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemRanged[];
 extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemRanged[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -7082,13 +6977,6 @@ namespace ns_CombatInventoryItemComposite_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemComposite_dtor();
@@ -7114,13 +7002,6 @@ namespace ns_CombatInventoryItemGrenade_dtor {
 // CombatInventoryItemGrenade_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -7148,13 +7029,6 @@ namespace ns_CombatInventoryItemMagic_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemMagic_dtor();
@@ -7180,13 +7054,6 @@ namespace ns_CombatInventoryItemMelee_dtor {
 // CombatInventoryItemMelee_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -7214,13 +7081,6 @@ namespace ns_CombatInventoryItemOneHandedBlock_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemOneHandedBlock_dtor();
@@ -7246,13 +7106,6 @@ namespace ns_CombatInventoryItemRanged_dtor {
 // CombatInventoryItemRanged_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -7280,13 +7133,6 @@ namespace ns_CombatInventoryItemShield_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemShield_dtor();
@@ -7313,13 +7159,6 @@ namespace ns_CombatInventoryItemThrown_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
-
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemThrown_dtor();
@@ -7345,13 +7184,6 @@ namespace ns_CombatInventoryItemTorch_dtor {
 // CombatInventoryItemTorch_dtor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
-
-class Shared {
-public:
-    virtual ~Shared();
-
-    volatile long refCount;  // 08
-};
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
@@ -9136,23 +8968,6 @@ namespace ns_CombatInventoryItemComposite_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -9186,23 +9001,6 @@ namespace ns_CombatInventoryItemGrenade_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -9278,23 +9076,6 @@ namespace ns_CombatInventoryItemMelee_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -9328,23 +9109,6 @@ namespace ns_CombatInventoryItemOneHandedBlock_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -9380,23 +9144,6 @@ namespace ns_CombatInventoryItemRanged_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -9430,23 +9177,6 @@ namespace ns_CombatInventoryItemShield_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -9482,23 +9212,6 @@ namespace ns_CombatInventoryItemThrown_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -9532,23 +9245,6 @@ namespace ns_CombatInventoryItemTorch_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -9837,10 +9533,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9857,10 +9549,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9877,10 +9565,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatObjectBase* product)
@@ -9897,10 +9581,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destro
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9917,10 +9597,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destro
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9937,10 +9613,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destro
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9957,10 +9629,6 @@ namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -10402,17 +10070,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem()
 
 // @f4 0x142bea5b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

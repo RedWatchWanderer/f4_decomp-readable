@@ -7,15 +7,11 @@
 #include <stdarg.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1420409b0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -30,11 +26,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destinat
 // @f4 0x142040a00
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSlot* destination, ObjectSlot* source)
 {

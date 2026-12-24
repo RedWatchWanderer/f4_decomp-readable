@@ -1,6 +1,9 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x141de8890
 namespace ns_finishLoadedObjecthkbTransformVectorModifierInternalState {
@@ -98,27 +101,6 @@ namespace ns_hkbTransformVectorModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbTransformVectorModifierInternalState_operator_delete(GameObject* object, uint64_t index)
 {

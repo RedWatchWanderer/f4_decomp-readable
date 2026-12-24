@@ -9,6 +9,12 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x14115e800
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -1342,10 +1348,6 @@ public:
 
 class CombatProjectileAimController;
 
-template <class T>
-class CombatBehaviorContext {
-};
-
 class CombatBehaviorContextMagic : public CombatBehaviorContext<CombatBehaviorContextMagic> {
 public:
     bool CheckStartCast() const;
@@ -2046,10 +2048,6 @@ class CombatMagicCaster : public NiRefObject {
 
 class CombatProjectileAimController;
 
-template <class T>
-class CombatBehaviorContext {
-};
-
 class CombatBehaviorContextMagic : public CombatBehaviorContext<CombatBehaviorContextMagic> {
 public:
     bool CheckDualCastCost() const;
@@ -2429,7 +2427,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -2450,8 +2447,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2994,7 +2989,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -3015,8 +3009,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -4059,18 +4051,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
-
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

@@ -1,6 +1,8 @@
 // Functions of shared/pathfinding/movement/MovementHandlerAgentPlayerControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
 
 // @f4 0x1429bed50
 namespace ns_init_autoRegisterMovementHandlerAgentPlayerControls {
@@ -21,16 +23,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

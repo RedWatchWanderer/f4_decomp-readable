@@ -7,6 +7,11 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/DispatchView.h"
+#include "shared/ManagedObject.h"
+#include "shared/Resource.h"
+#include "shared/ResourceSlot.h"
 
 // @f4 0x140166730
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
@@ -26,13 +31,6 @@ bool TESSpellList_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x140166780
 namespace ns_TESSpellList_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -652,13 +650,6 @@ bool TESSpellList_lambda_9899621b_helper_func_cdecl(void** handle)
 
 // @f4 0x140168410
 namespace ns_TESSpellList_lambda_8ee254ca_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -679,13 +670,6 @@ bool TESSpellList_lambda_8ee254ca_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140168460
 namespace ns_TESSpellList_lambda_8ee254ca_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -706,13 +690,6 @@ bool TESSpellList_lambda_8ee254ca_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1401684e0
 namespace ns_TESSpellList_lambda_9b9f2dcd_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -733,13 +710,6 @@ bool TESSpellList_lambda_9b9f2dcd_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140168530
 namespace ns_TESSpellList_lambda_9b9f2dcd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1136,11 +1106,6 @@ void TESShoutPtrArrayScrap::BSScrapArray_TESShout_dtor()
 
 // @f4 0x140168a90
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1167,11 +1132,6 @@ void AllocatorArray::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140168ac0
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1198,11 +1158,6 @@ void AllocatorArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140168af0
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1541,7 +1496,6 @@ void NiCamera::BSTArray_TESShout_BSScrapArrayAllocator_Clear(bool enable)
 
 // @f4 0x140168f60
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1575,7 +1529,6 @@ bool ScrapPointerArray::BSTArray_TESLevSpell_BSScrapArrayAllocator_InitialReserv
 
 // @f4 0x140168fe0
 namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1761,20 +1714,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESSpellList()
 
 // @f4 0x142b58420
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList {
-struct Resource
-{
-    virtual void Detach() = 0;
-    virtual void DeleteThis() = 0;
-
-    long referenceFlags;
-};
-
-struct ResourceSlot
-{
-    Resource* resource;
-    uint64_t key;
-};
-
 extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESSpellList()

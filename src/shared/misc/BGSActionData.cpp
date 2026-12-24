@@ -4,15 +4,11 @@
 #include <stdint.h>
 #include <atomic>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCount.h"
 
 // @f4 0x14016a880
 namespace ns_ActionInput_dtor {
-struct RefCount {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long count;
-};
-
 struct PackedReference {
     char fields[0x20];
     RefCount handle;
@@ -263,13 +259,6 @@ bool BGSActionData_lambda_0634ee8a_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x14016abb0
 namespace ns_BGSActionData_lambda_4e72473c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -290,13 +279,6 @@ bool BGSActionData_lambda_4e72473c_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14016ac00
 namespace ns_BGSActionData_lambda_4e72473c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

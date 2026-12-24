@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141045770
 namespace ns_CombatInventory_lambda_26edd084_operator_call {
@@ -87,7 +88,6 @@ public:
 
 struct ScatterEntry;
 struct AlwaysMatchFunctor {};
-struct NoOpPreviousValueFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
@@ -209,7 +209,6 @@ struct AddStacksFunctor
     BGSInventoryItem* pItem;
     AddItemFunctor* pAddItem;
 };
-
 
 // src: PC_PDB_2019 0x141045770
 BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const
@@ -540,7 +539,6 @@ public:
 
 struct ScatterEntry;
 struct AlwaysMatchFunctor {};
-struct NoOpPreviousValueFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
@@ -767,7 +765,6 @@ public:
 
 struct ScatterEntry;
 struct AlwaysMatchFunctor {};
-struct NoOpPreviousValueFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);

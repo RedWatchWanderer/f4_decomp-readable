@@ -11,6 +11,9 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <new>
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/CombatPathT.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -1661,8 +1664,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -2197,7 +2198,6 @@ public:
     CombatSharedPathT() { CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this); }
     virtual ~CombatSharedPathT();
 };
-class CombatPathingRequest;
 class CombatCoverSearch;
 class CombatPathingGoalPolicyFindCover {
     CombatPathingRequest* pRequest;
@@ -2215,21 +2215,8 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-template<class Goal, class Search>
-class CombatPathRequestGeneric {
-    CombatPathingRequest* pRequest;
-    Goal GoalData;
-    Search SearchData;
-public:
-    CombatPathRequestGeneric() : pRequest(nullptr) {}
-};
 class CombatPathDestinationNone {};
 
-template<class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-};
 typedef CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
 template<class Base>

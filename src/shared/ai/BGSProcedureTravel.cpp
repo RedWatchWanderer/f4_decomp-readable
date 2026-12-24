@@ -6,6 +6,17 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/BSTDerivedCreator.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PointerList.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140702040
 namespace ns_BGSProcedureTravel_lambda_3763db3e_ctor {
@@ -62,12 +73,6 @@ unsigned int* BGSProcedureTravel_lambda_3917b636_ctor(unsigned int* self, const 
 
 // @f4 0x1407020b0
 namespace ns_BGSProcedureTravel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -206,12 +211,6 @@ public:
     virtual bool IsValid() const;
 };
 
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 class BGSPackageDataBool : public IPackageData
 {
 public:
@@ -227,12 +226,6 @@ public:
     BGSPackageDataList* pDataList;
 
     BGSPackageDataList* GetDataList() const { return pDataList; }
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcessContext
@@ -401,13 +394,6 @@ public:
     virtual bool UsesRadius() const;                // 17
     virtual void Unk18();
     virtual bool IsValid() const;                   // 19
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // Reasoned: the execution state of a travel procedure (its destination and how to place the actor there).
@@ -604,9 +590,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -1076,13 +1059,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
 class IPackageDataAIWorldLocationHandleBase
 {
@@ -1214,13 +1190,6 @@ public:
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-};
-
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
@@ -1771,12 +1740,6 @@ void DestroyNamedEntry() {
 
 // @f4 0x140704a20
 namespace ns_BGSProcedureTravel_lambda_83c4c547_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1791,12 +1754,6 @@ bool BGSProcedureTravel_lambda_83c4c547_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x140704aa0
 namespace ns_BGSProcedureTravel_lambda_b127f499_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1844,11 +1801,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1870,13 +1822,6 @@ bool BGSProcedureTravel_lambda_1127fe56_operator_call(void* context, Entry** ite
 
 // @f4 0x140704c10
 namespace ns_BGSProcedureTravel_lambda_1127fe56_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1897,12 +1842,6 @@ bool BGSProcedureTravel_lambda_1127fe56_helper_func_cdecl(ManagedObject* const& 
 
 // @f4 0x140704c90
 namespace ns_BGSProcedureTravel_lambda_621980e0_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1936,12 +1875,6 @@ int BGSProcedureTravel_lambda_6dc1d655_operator_call(void* apArg1)
 
 // @f4 0x140704d60
 namespace ns_BGSProcedureTravel_lambda_3b1bb199_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2029,20 +1962,6 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_621980e0(ElementA
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_ab7e3d17 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_ab7e3d17(PointerList* list, MatchContext* context) {
@@ -2396,10 +2315,6 @@ extern char IBSTCreator_IProcedure_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTravel(PolymorphicObject* object, uint32_t flags)
 {
@@ -2428,10 +2343,6 @@ extern char IBSTCreator_IProcedure_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTravel(PolymorphicObject* object, uint32_t flags)
@@ -2484,10 +2395,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTravelExecState(PolymorphicObject* object, uint32_t flags)
@@ -2634,10 +2541,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy {
 
 #ifndef IProcedure_DESTRUCTOR_DECLARED
 #define IProcedure_DESTRUCTOR_DECLARED
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* product)

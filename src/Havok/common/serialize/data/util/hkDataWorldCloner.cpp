@@ -7,6 +7,9 @@
 #include <new>
 #include "havok_base.h"
 #include <cstdint>
+#include "shared/AllocatorVtable.h"
+#include "shared/HashSlot.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x14193cd40
 namespace ns_hkDataWorldCloner_ctor {
@@ -871,13 +874,6 @@ struct ThreadData
     void* heapAllocator;
 };
 
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
-};
-
 void hkDataClass_Cinfo_operator_delete(void* object)
 {
     if (object != 0)
@@ -1252,11 +1248,6 @@ template hkDataClass::Cinfo& hkArrayBase<hkDataClass::Cinfo>::_expandOne(hkMemor
 
 // @f4 0x14193e950
 namespace ns_hkArrayBase_hkDataClass_Cinfo_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1592,13 +1583,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -1693,12 +1677,6 @@ namespace hkMath
         return (x > y) ? x : y;
     }
 }
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -1810,12 +1788,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;   // 0x00
-    void* p1;   // 0x08
-};
-
 template <class K>
 struct hkMapOperations
 {
@@ -1863,12 +1835,6 @@ hkResult hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_Handle
 // @f4 0x14193edf0
 namespace ns_hkMapBase_hasKey_int {
 class Dummy;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template <typename K> struct hkMapOperations {};
 
@@ -1980,12 +1946,6 @@ namespace hkMath
     }
 }
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 template<typename KEY>
 struct hkMapOperations;
 
@@ -2071,7 +2031,6 @@ template hkBool hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject
 namespace ns_hkMapBase_remove_hkDataObject_Handle_int_hkMapOperations {
 struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 class Dummy;
-struct hkDataObject_Handle { void* p0; void* p1; };
 template <class K> struct hkMapOperations {};
 template <class KEY, class VAL, class OPS>
 class hkMapBase {
@@ -2155,11 +2114,6 @@ struct hkResult {
     int m_enum;
 };
 
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 template <class K>
 struct hkMapOperations {
 };
@@ -2210,12 +2164,6 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 template<typename KEY>

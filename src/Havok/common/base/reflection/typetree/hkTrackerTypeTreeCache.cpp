@@ -4,6 +4,11 @@
 #include <cstdint>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141abc570
 namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree {
@@ -252,11 +257,6 @@ void hkTrackerTypeTreeCache_getNamedNode(Object* apArg1, void* apArg2)
 
 // @f4 0x141abc8c0
 namespace ns_hkTrackerTypeTreeCache_newText {
-// Havok 2014.1 hkStringMap.h
-struct hkStringMapOperations
-{
-};
-
 // Havok 2014.1 hkCachedHashMap.h
 template <typename Operations, typename Allocator>
 class hkCachedHashMap
@@ -503,23 +503,12 @@ hkTrackerTypeTreeCache::hkTrackerTypeTreeCache()
 namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abcae0
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
 
 class hkTrackerTypeTreeNode
 {
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -577,27 +566,6 @@ namespace ns_hkTrackerTypeTreeCache_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t index)
 {

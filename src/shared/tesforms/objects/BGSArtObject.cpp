@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <type_traits>
+#include "shared/EntryBase.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402e5200
 namespace ns_BGSArtObject_lambda_3917b636_ctor {
@@ -33,13 +36,6 @@ bool BGSArtObject_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1402e5260
 namespace ns_BGSArtObject_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -191,11 +187,6 @@ namespace ns_BGSArtObjectCloneTask_DoRequestHandles {
 // addr: 0x1402e5890
 // src: public symbol name BGSArtObjectCloneTask::DoRequestHandles, PC_PDB_2019 0x1402e5890
 
-struct EntryBase {
-    char unknown000[1];
-};
-
-struct EntryBase;
 struct EntryQueue {
     char unknown000[0x18];
     void BSResource_EntryQueue_Push_NiNode(EntryBase* entry);
@@ -473,13 +464,6 @@ bool BGSArtObject_lambda_949c7b0e_operator_call(const uint32_t& key, void* const
 
 // @f4 0x1402e5bf0
 namespace ns_BGSArtObject_lambda_9fb19220_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -500,13 +484,6 @@ bool BGSArtObject_lambda_9fb19220_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402e5c40
 namespace ns_BGSArtObject_lambda_9fb19220_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -527,13 +504,6 @@ bool BGSArtObject_lambda_9fb19220_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1402e5cc0
 namespace ns_BGSArtObject_lambda_1be21d53_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -554,13 +524,6 @@ bool BGSArtObject_lambda_1be21d53_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402e5d10
 namespace ns_BGSArtObject_lambda_1be21d53_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -904,26 +867,7 @@ void* BSTSmallArray_ctor_BSModelDB_1(void* apArg1)
 
 // @f4 0x1402e6170
 namespace ns_ConcreteFormFactory_BGSArtObject_129_ctor {
-class TESForm;
 class BGSArtObject;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1060,26 +1004,7 @@ void BSTSmallArray_dtor_BSModelDB_1(void* apArg1)
 
 // @f4 0x1402e6300
 namespace ns_ConcreteFormFactory_BGSArtObject_129_dtor {
-class TESForm;
 class BGSArtObject;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1107,10 +1032,6 @@ namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1 {
 // addr: 0x1402e6360
 // src: PC_PDB_2019 0x1402e6360
 // src: reasoned layout
-
-struct EntryBase {
-    char unknown000[1];
-};
 
 // One ring queue of pending entries.
 struct EntryQueue {

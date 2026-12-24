@@ -20,6 +20,13 @@
 #include <stdio.h>
 #include "MemoryManager.h"
 #include <vector>
+#include "shared/ArrayCount.h"
+#include "shared/DispatchObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefStub.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x1402991b0
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -39,13 +46,6 @@ bool BSDismemberUtils_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x140299200
 namespace ns_BSDismemberUtils_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2307,13 +2307,6 @@ bool BSDismemberUtils_lambda_a509bc0d_helper_func_cdecl(void** handle)
 
 // @f4 0x14029e1f0
 namespace ns_BSDismemberUtils_lambda_388f7aff_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2334,13 +2327,6 @@ bool BSDismemberUtils_lambda_388f7aff_operator_call(void* context, ManagedObject
 
 // @f4 0x14029e240
 namespace ns_BSDismemberUtils_lambda_388f7aff_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2457,11 +2443,6 @@ template unsigned int ArrayPartitionRecursive<BSDismember::SortedBoneData, BoneW
 
 // @f4 0x14029e590
 namespace ns_ArrayQuickSortRecursive_BSDismember {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSDismember(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -3173,12 +3154,6 @@ void BGSBodyPartData::ForEachPart(DismembermentFunctor* arFunctor)
 
 // @f4 0x14029ef10
 namespace ns_QuickSort_BSDismember {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSDismember(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BSDismember(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -3977,7 +3952,6 @@ Copy3* std_Callable_obj_lambda_df3f751e_0_ctor_BSDismemberUtils_2(Copy3* self, C
 
 // @f4 0x14029f980
 namespace ns_std_Func_base_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char std_Func_base_vftable_BSFlattenedBoneTree[];
 
 DispatchObject* std_Func_base_ctor(DispatchObject* self)
@@ -4519,11 +4493,6 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_dtor(int64_t argume
 
 // @f4 0x1402a0010
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4768,15 +4737,6 @@ void std_Func_class_dtor_BSFlattenedBoneTree(OwnerBlock239D* self)
 
 // @f4 0x1402a0370
 namespace ns_std_function_dtor_BSFlattenedBoneTree {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -5245,10 +5205,6 @@ extern char std_Func_base_vftable_BSFlattenedBoneTree;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)
 {
@@ -5277,10 +5233,6 @@ extern char std_Func_base_vftable_BSFlattenedBoneTree;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)

@@ -14,6 +14,9 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBlackboardKey.h"
 
 // @f4 0x141054cc0
 namespace ns_CombatMagicCaster_CheckCost {
@@ -430,7 +433,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -452,8 +454,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -483,8 +483,6 @@ public:
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
 };
-
-template <class T> class CombatBlackboardKey {};
 
 extern CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey;  // the blackboard key of a summon cast timer (guess)
 
@@ -708,7 +706,6 @@ private:
     T* m_pObject;
 };
 
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 class TESForm
@@ -764,7 +761,6 @@ public:
     }
 };
 
-
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;  // a null actor handle
 
 // A cached pointer, or the handle to look it up by when there is no cached pointer.
@@ -817,7 +813,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -838,8 +833,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>, BSTScatterTableH
 {
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -870,8 +863,6 @@ public:
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
 };
-
-template <class T> class CombatBlackboardKey {};
 
 extern CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey;  // the blackboard key of a summon cast timer (guess)
 
@@ -1194,7 +1185,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1216,8 +1206,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>

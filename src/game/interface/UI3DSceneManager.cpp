@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <new>
 #include <stdint.h>
+#include "shared/RefBase.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1579,19 +1580,6 @@ void MenuLightPtrArray::BSTArray_MenuLight_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1412b7980
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1742,19 +1730,6 @@ void MenuLightPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1412b7d70
 namespace ns_BSTArray_Clear_ImageSpaceModifierInstance {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

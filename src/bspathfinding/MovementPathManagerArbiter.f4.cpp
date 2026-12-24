@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/IMovementQueryPathingState.h"
 
 // @f4 0x1424ff5d0
 namespace ns_MovementPathManagerArbiter_SetGoal {
@@ -89,7 +90,6 @@ public:
     virtual bool SetGoal(const RequestPtr&) = 0;
     virtual void SetCurrentRequest(const RequestPtr&) = 0;
 };
-class IMovementQueryPathingState { public: virtual ~IMovementQueryPathingState(); };
 class IMovementPathManagerDataTracker {
 public:
     virtual ~IMovementPathManagerDataTracker();
@@ -359,12 +359,6 @@ public:
     virtual bool SetGoal(const BSTSmartPointer<BSPathingRequest>& request) = 0;
     virtual void SetRequestRestrictions(const BSTSmartPointer<BSPathingRequest>& request) = 0;
     virtual void ClearGoal() = 0;
-};
-
-class IMovementQueryPathingState
-{
-public:
-    virtual ~IMovementQueryPathingState();
 };
 
 class MovementPathManagerArbiter
@@ -731,12 +725,6 @@ public:
     virtual void v1();
     virtual void v2();
     virtual void SetPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspPath, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
-};
-
-class IMovementQueryPathingState
-{
-public:
-    virtual ~IMovementQueryPathingState();
 };
 
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState

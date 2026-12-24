@@ -27,6 +27,28 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "shared/ActorHandle.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Collector.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CombatMember.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Counts.h"
+#include "shared/DetectionLevels.h"
+#include "shared/EntryFilter.h"
+#include "shared/HandleOwner.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member28_Object.h"
+#include "shared/OwnedRef.h"
+#include "shared/RefBase.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/Registrant.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x141023eb0
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -43,13 +65,6 @@ bool CombatGroup_lambda_3917b636_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x141023f00
 namespace ns_CombatGroup_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -468,10 +483,6 @@ protected:
     CombatFlagsT<int> flags;
 };
 
-class DetectionLevels {
-    int16_t levels[2];
-};
-
 class BGSWorldLocation {
     NiPoint3 position;
     TESForm* space;
@@ -522,12 +533,6 @@ void CombatTarget::SetLost(bool lost)
 
 // @f4 0x141024640
 namespace ns_CombatTarget_SaveGame {
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -933,11 +938,6 @@ inline void LoadValue(LoadBuffer* buffer, Type& value)
     BGSLoadGameBuffer_LoadDataEndian(buffer, &value, sizeof(Type), sizeof(Type));
 }
 
-// A handle to a reference.
-struct ReferenceHandle {
-    uint32_t value;
-};
-
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(LoadBuffer* buffer, ReferenceHandle* handle);
 
 // A set of flags with its own way of loading.
@@ -1053,11 +1053,6 @@ struct Member20_Object
 struct Member24_Object
 {
 	char data[0x4];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1769,10 +1764,6 @@ public:
     float damagePerSecond;
     float combatStrength;
     int flags;
-};
-
-class DetectionLevels {
-    int16_t levels[2];
 };
 
 class BGSWorldLocation {
@@ -2866,10 +2857,6 @@ float CombatGroup::GetTargetLastSuspectedTime(Actor* apTarget) const
 // @f4 0x1410286a0
 namespace ns_CombatGroup_GetTargetStealthPoints {
 struct Reference;
-struct ReferenceHandle
-{
-    uint32_t value;
-};
 struct ReferenceSettings
 {
     ReferenceHandle handle;
@@ -3072,10 +3059,6 @@ class CombatActor {
     float damagePerSecond;
     float combatStrength;
     int flags;
-};
-
-class DetectionLevels {
-    int16_t levels[2];
 };
 
 class CombatTarget : public CombatActor {
@@ -5653,12 +5636,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: RTTI (Actor)
 class Actor : public TESObjectREFR
 {
-};
-
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -8431,12 +8408,6 @@ bool Lambda::CombatGroup_lambda_9bc4a40e_operator_call(const CombatSearchLocatio
 
 // @f4 0x141032680
 namespace ns_CombatGroup_lambda_5f4fc898_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -8497,13 +8468,6 @@ bool CombatGroup_lambda_85c2f696_helper_func_cdecl(void* entry)
 
 // @f4 0x141032820
 namespace ns_CombatGroup_lambda_c48bc45f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8524,13 +8488,6 @@ bool CombatGroup_lambda_c48bc45f_operator_call(void* context, ManagedObject* con
 
 // @f4 0x141032870
 namespace ns_CombatGroup_lambda_c48bc45f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8551,7 +8508,6 @@ bool CombatGroup_lambda_c48bc45f_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1410328f0
 namespace ns_CombatGroup_lambda_705eaaba_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatGroup_lambda_705eaaba_operator_call(const EntryFilter* self, const void* const* entry)
@@ -8636,11 +8592,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9140,11 +9091,6 @@ uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add_NiPoint3A(ScrapPointArray* 
 
 // @f4 0x141033610
 namespace ns_ArrayQuickSortRecursive_BGSWorldLocation {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BGSWorldLocation(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -13009,11 +12955,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -13027,12 +12968,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -13221,20 +13156,6 @@ struct BSAutoReadLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
-};
-
 // src: PC_PDB_2019
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
@@ -13328,11 +13249,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -13346,12 +13262,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -13524,20 +13434,6 @@ struct BSAutoWriteLock
             m_lock->UnlockWrite();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -14009,11 +13905,6 @@ void CombatEventSource_NotifyInternal_CombatActorKilledEvent(void* controller, c
 struct Actor;
 struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
-struct CombatMember {           // src: PDB 1.10.155
-    unsigned int handle;
-    char pad[20];
-};
-
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
     unsigned __int64 allocator;
@@ -14090,11 +13981,6 @@ void CombatEventSource_NotifyInternal_CombatGroupMergedEvent(void* controller, c
 struct Actor;
 struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
-struct CombatMember {           // src: PDB 1.10.155
-    unsigned int handle;
-    char pad[20];
-};
-
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
     unsigned __int64 allocator;
@@ -14159,12 +14045,6 @@ template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const Com
 
 // @f4 0x1410378f0
 namespace ns_QuickSort_BGSWorldLocation {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BGSWorldLocation(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BGSWorldLocation(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -14337,10 +14217,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatCluster;
@@ -14531,7 +14407,6 @@ FloatScrapArray* FloatScrapArray::BSScrapArray(uint32_t count)
 
 // @f4 0x141037e60
 namespace ns_BSScrapArray_BSTTuple_float_BGSWorldLocation_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSTTuple_float_BGSWorldLocation_ctor(InitializedOwner* self)
@@ -14546,7 +14421,6 @@ InitializedOwner* BSScrapArray_BSTTuple_float_BGSWorldLocation_ctor(InitializedO
 
 // @f4 0x141037e90
 namespace ns_BSScrapArray_BSTTuple_Actor_float_ctor_CombatGroup {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSTTuple_Actor_float_ctor(InitializedOwner* self)
@@ -14653,7 +14527,6 @@ ScrapArray* BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup_2(ScrapAr
 
 // @f4 0x141038010
 namespace ns_BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -14668,7 +14541,6 @@ InitializedOwner* BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator
 
 // @f4 0x141038040
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_ctor_CombatGroup {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -14990,12 +14862,6 @@ template class CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointe
 
 // @f4 0x141038550
 namespace ns_CombatBlackboardMember_ctor_Actor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBlackboardMemberBase_ctor(ConstructedObject* object);
 
@@ -15481,11 +15347,6 @@ void ConstructIBSTCreator_CombatObjectBase(IBSTCreator_CombatObjectBase* object)
 
 // @f4 0x141038e80
 namespace ns_BSScrapArray_BSTTuple_float_BGSWorldLocation_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15512,11 +15373,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_float_BGSWorldLocation_dtor()
 
 // @f4 0x141038eb0
 namespace ns_BSScrapArray_ClusterMember_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15543,11 +15399,6 @@ void AllocatorArray::BSScrapArray_ClusterMember_dtor()
 
 // @f4 0x141038ee0
 namespace ns_BSScrapArray_CombatStrengthActorData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15574,11 +15425,6 @@ void AllocatorArray::BSScrapArray_CombatStrengthActorData_dtor()
 
 // @f4 0x141038f10
 namespace ns_BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15605,11 +15451,6 @@ void AllocatorArray::BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAlloca
 
 // @f4 0x141038f40
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15661,11 +15502,6 @@ void CombatSearchDoorArray::BSTArray_CombatSearchDoor_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141038fb0
 namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -15692,19 +15528,6 @@ void AllocatorArray::BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_dtor
 
 // @f4 0x141038fe0
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -16020,11 +15843,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -16126,13 +15944,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
 
 // @f4 0x1410396c0
 namespace ns_NiPointer_CombatCluster_operator_assign_CombatGroup {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatCluster_operator_assign_CombatGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -18322,19 +18133,6 @@ void NiCamera::BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_Clear(bool
 
 // @f4 0x14103ac00
 namespace ns_BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -19087,10 +18885,6 @@ namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatCluster_CombatObjectBase_Destroy(void*, CombatObjectBase* product)

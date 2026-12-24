@@ -11,6 +11,20 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "NiExtraData.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/MapEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefBase.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x140171220
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -30,13 +44,6 @@ bool BGSAttachTechniques_lambda_3917b636_operator_call(const uint32_t& key, void
 
 // @f4 0x140171270
 namespace ns_BGSAttachTechniques_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -562,11 +569,6 @@ void RunDetachPolicy(void* self) { DetachPolicy p; p.vtable = BGSNamedNodeAttach
 
 // @f4 0x140172100
 namespace ns_BGSNamedNodeAttach_Instantiate {
-struct FixedString
-{
-    const char* data;
-};
-
 class BGSNamedNodeAttach
 {
 public:
@@ -839,13 +841,6 @@ bool BGSAttachTechniques_lambda_08eebf0a_operator_call(const uint32_t& key, void
 
 // @f4 0x140172660
 namespace ns_BGSAttachTechniques_lambda_337daa46_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -866,13 +861,6 @@ bool BGSAttachTechniques_lambda_337daa46_operator_call(void* context, ManagedObj
 
 // @f4 0x1401726b0
 namespace ns_BGSAttachTechniques_lambda_337daa46_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1204,14 +1192,6 @@ extern "C" void BGSKeywordForm_ForEachKeyword(Cls* self, Arg* arg)
 
 // @f4 0x140172b20
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques {
-// Hash map bucket: key, value, then the chain link.
-struct MapEntry
-{
-    uint64_t key;
-    uint64_t value;   // 0x08
-    MapEntry* next;   // 0x10
-};
-
 // Hash map header: bucket count and the end-of-chain sentinel.
 struct MapHeader
 {
@@ -1364,11 +1344,6 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_NiAVObject_BST
 
 // @f4 0x140172c60
 namespace ns_BSTScatterTableBase_KillTable_BSAttachTechniques {
-struct FixedString
-{
-    const char* data;
-};
-
 struct StringEntry
 {
     FixedString key;
@@ -1564,21 +1539,6 @@ bool BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTable
 
 // @f4 0x140173200
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BGSAttachTechniques_lambda_588fdbb5_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1609,21 +1569,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* node, Tra
 
 // @f4 0x1401732d0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1654,21 +1599,6 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* node, T
 
 // @f4 0x1401733a0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_EmitterVisitor {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1795,19 +1725,6 @@ void BSPSysArrayEmitterPtrArray::BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocat
 
 // @f4 0x140173900
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -2337,10 +2254,6 @@ extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2369,10 +2282,6 @@ extern char BGSMultiTechniqueAttach_ActionPolicy_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2403,10 +2312,6 @@ extern char BGSNamedNodeAttach_ActionPolicy_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2435,10 +2340,6 @@ extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2500,10 +2401,6 @@ extern char BGSNamedNodeAttach_ActionPolicy_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2701,10 +2598,6 @@ extern char BGSParticleArrayAttach_EmitterPolicy_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSParticleArrayAttach_ClearEmitterPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2764,10 +2657,6 @@ extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2796,10 +2685,6 @@ extern char BGSMultiTechniqueAttach_ActionPolicy_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2830,10 +2715,6 @@ extern char BGSNamedNodeAttach_ActionPolicy_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2862,10 +2743,6 @@ extern char BGSAttachTechniquesUtil_ProcessTechniquesFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2924,10 +2801,6 @@ extern char BGSAttachTechniquesUtil_ProcessTechniquesFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3272,19 +3145,6 @@ void BSPSysArrayEmitterPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140174c70
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -4187,23 +4047,10 @@ extern bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_BSTScatter
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(unsigned char* table)
@@ -4391,22 +4238,6 @@ void BSTHashMapBase_SetAt_NiPointer(Object* apArg1)
 
 // @f4 0x140175e90
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -4445,15 +4276,6 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_BSTScatterTableHe
 
 // @f4 0x140175fe0
 namespace ns_BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_BSTArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTArray(HashMap* map);
@@ -4630,7 +4452,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -4651,8 +4472,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>

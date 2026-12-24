@@ -26,6 +26,10 @@
 #include <bitset>
 #include <Windows.h>
 #include <chrono>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/Pointer.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1425f6880
 namespace ns_std_vector_Reallocate_BNetErrorResult {
@@ -966,10 +970,6 @@ void* std_bad_weak_ptr_what()
 
 // @f4 0x1425f89e0
 namespace ns_std_chrono_duration_int64_std_ratio_1_1000_zero {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* std_chrono_duration_int64_std_ratio_1_1000_zero(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -1052,10 +1052,6 @@ Object& Object::std_chrono_duration_double_std_ratio_1_1_ctor(const Object& othe
 
 // @f4 0x142606630
 namespace ns_BSPlatform_BSEntitlement_ctor {
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class Policy>
 class BSStringT
 {
@@ -1545,7 +1541,6 @@ char* ByteVector::std_vector_Ucopy_wchar_t(ByteIterator a_first, ByteIterator a_
 
 // @f4 0x142609bd0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Umove_wchar_t {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -1581,7 +1576,6 @@ void std_vector_Umove_NetString(void* apThis, void* apA, void* apB, void* apC)
 
 // @f4 0x142609c40
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Umove_wchar_t_2 {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_2(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -1681,8 +1675,6 @@ void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t(con
 
 // @f4 0x142609d50
 namespace ns_std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -1835,8 +1827,6 @@ unsigned short* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_w
 
 // @f4 0x142609e30
 namespace ns_std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_Scalar_ptr_iterator_tag_2 {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_2(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -1875,8 +1865,6 @@ void std_Uninitialized_default_fill_n_wchar_t(void* apA, void* apB, void* apC)
 
 // @f4 0x142609e90
 namespace ns_std_Uninitialized_move_wchar_t_bnet {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -1906,8 +1894,6 @@ void std_Uninitialized_move_NetString(void* a_arg1, void* a_arg2, void* a_arg3, 
 
 // @f4 0x142609ed0
 namespace ns_std_Uninitialized_move_wchar_t_bnet_2 {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_2(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -2265,13 +2251,6 @@ Buffer* std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_operator_assign(Buffer
 
 // @f4 0x14260f3f0
 namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Assign_rv {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Assign_rv(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -3324,7 +3303,6 @@ int std_vector_Ucopy_uchar(void* a_context, void* a_first, void* a_second, void*
 
 // @f4 0x14261a1b0
 namespace ns_std_vector_Umove_uchar {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_uchar(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -3430,8 +3408,6 @@ unsigned char* std_Uninit_move_uchar(const unsigned char* first, const unsigned 
 
 // @f4 0x14261a2b0
 namespace ns_std_Uninit_move_uchar_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_uchar(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -3469,8 +3445,6 @@ void std_Uninitialized_default_fill_n_uchar(void* apA, void* apB, void* apC)
 
 // @f4 0x14261a310
 namespace ns_std_Uninitialized_move_uchar_bnet {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_uchar(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -5616,8 +5590,6 @@ void* std_Uninit_move_ElementNode(const uint64_t* begin, const uint64_t* end, ui
 
 // @f4 0x1426254f0
 namespace ns_std_Uninit_move_ElementNode_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_ElementNode(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -8661,8 +8633,6 @@ void Vec::Reserve(size_t n) {
 
 // @f4 0x142636dd0
 namespace ns_std_vector_resize_FixedString_128 {
-struct NonscalarPtrIteratorTag {};
-
 struct AllocWrap {
     char unused;
 };

@@ -9,6 +9,9 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141cdfb40
 namespace ns_BSStream_ObjectRefRec {
@@ -1077,11 +1080,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -1730,12 +1728,6 @@ void BSTScatterTableKernel_ConstructEntry_NiObjectNET(PairHolder* holder, void* 
 
 // @f4 0x141ce17d0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1822,13 +1814,6 @@ bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t*
 // @f4 0x141ce18d0
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiObjectNET {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {

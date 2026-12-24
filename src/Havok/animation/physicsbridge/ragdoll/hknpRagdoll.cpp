@@ -8,6 +8,13 @@
 #include <new>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "shared/ConstructedObject.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
 
 // @f4 0x1418db200
 namespace ns_hknpRagdollData_ctor {
@@ -29,12 +36,6 @@ uint64_t * hknpRagdollData_ctor(uint64_t *argument1)
 
 // @f4 0x1418db250
 namespace ns_hknpRagdollData_ctor_hkFinishLoadedObjectFlag {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hknpPhysicsSystemData_ctor_hkFinishLoadedObjectFlag(ConstructedObject* object);
 
@@ -116,19 +117,9 @@ struct Object2
     virtual void vf4(void*, int);
 };
 
-
 extern unsigned char hknpRagdoll_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hknpPhysicsSystem_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -830,18 +821,8 @@ struct Object2
     virtual void vf4(void*, int);
 };
 
-
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hknpPhysicsSystemData_dtor(Object*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -887,27 +868,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpRagdoll_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -924,27 +884,6 @@ namespace ns_hknpRagdollData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hknpRagdollData_operator_delete(GameObject* object, uint64_t index)
 {
@@ -1537,15 +1476,6 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -1615,12 +1545,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hknpRagdoll_dtor(self);
     if (flags & 1) {
@@ -1648,12 +1572,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -1708,11 +1626,6 @@ namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1744,11 +1657,6 @@ HashSlot* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll(HashTable*
 namespace ns_hkArrayBase_hknpConstraintCinfo_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1402933e0
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
@@ -382,10 +383,6 @@ extern char TESRegionNoiseFunction_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionNoiseFunction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

@@ -10,15 +10,18 @@
 #include "MemoryManager.h"
 #include <new>
 #include <float.h>
+#include "shared/CombatObjectBase.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member20_Object.h"
+#include "shared/Member28_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Registrant.h"
 
 // @f4 0x1410a29e0
 namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -41,13 +44,6 @@ bool CombatTargetSelector_lambda_3917b636_operator_call(HandleOwner* owner, void
 
 // @f4 0x1410a2a30
 namespace ns_CombatTargetSelector_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -528,16 +524,6 @@ struct Member18_Object
 struct Member1c_Object
 {
 	char data[0x4];
-};
-
-struct Member20_Object
-{
-	char data[0x8];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1290,13 +1276,6 @@ bool CombatTargetSelector_lambda_92b5e963_helper_func_cdecl(void* entry)
 
 // @f4 0x1410a4800
 namespace ns_CombatTargetSelector_lambda_7c97d870_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1317,13 +1296,6 @@ bool CombatTargetSelector_lambda_7c97d870_operator_call(void* context, ManagedOb
 
 // @f4 0x1410a4850
 namespace ns_CombatTargetSelector_lambda_7c97d870_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1399,10 +1371,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatTargetSelectorFixed;
 extern char AutoRegisterCombatObject_CombatTargetSelectorFixed_vftable;
 extern unsigned int CombatTargetSelectorFixed_GetClassType_uiclassType;
@@ -1448,10 +1416,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatTargetSelectorPreferred;
@@ -1501,10 +1465,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatTargetSelectorRandom;
 extern char AutoRegisterCombatObject_CombatTargetSelectorRandom_vftable;
 extern unsigned int CombatTargetSelectorRandom_GetClassType_uiclassType;
@@ -1550,10 +1510,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatTargetSelectorStandard;
@@ -1668,10 +1624,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred {
 extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorPreferred[];
 extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorPreferred[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1775,10 +1727,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorStandard[];
 extern const void* const AutoRegisterCreator_vftable_CombatTargetSelectorStandard[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -3510,10 +3458,6 @@ namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destro
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -3530,10 +3474,6 @@ namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_De
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -3550,10 +3490,6 @@ namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destr
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -3570,10 +3506,6 @@ namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Des
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -3997,17 +3929,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector()
 
 // @f4 0x142beadf0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

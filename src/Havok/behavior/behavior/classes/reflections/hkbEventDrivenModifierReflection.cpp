@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de26e0
 namespace ns_finishLoadedObjecthkbEventDrivenModifier {
@@ -88,17 +89,6 @@ void init_hkbEventDrivenModifierClass()
 
 // @f4 0x142afbb40
 namespace ns_init_hkbEventDrivenModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbEventDrivenModifierTypeInfo;
 const void* getVtablehkbEventDrivenModifier();
 void finishLoadedObjecthkbEventDrivenModifier(void* object, int finishing);

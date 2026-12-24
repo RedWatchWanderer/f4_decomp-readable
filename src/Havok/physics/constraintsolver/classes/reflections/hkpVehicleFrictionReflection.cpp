@@ -1,5 +1,7 @@
 // Functions of Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141dfebf0
 namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription {
@@ -105,7 +107,6 @@ void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection(void
 
 // @f4 0x141dfeca0
 namespace ns_hkpVehicleFrictionDescription_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char hkpVehicleFrictionDescription_vftable[];
 
 DispatchObject* hkpVehicleFrictionDescription_ctor(DispatchObject* self)
@@ -259,12 +260,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

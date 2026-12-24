@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14253f100
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor {
@@ -478,16 +481,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoade
 extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentLoadedAreaMonitor;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentLoadedAreaMonitor;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -720,10 +713,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, MovementAgent* product)

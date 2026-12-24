@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
+#include "shared/DFALL.h"
+#include "shared/NiTMapItem.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x14012d740
 namespace ns_TESFile_ctor {
@@ -511,10 +514,6 @@ TESFile::~TESFile()
 
 // @f4 0x14012e8b0
 namespace ns_TESFile_CloseTES {
-struct TESDataHandler {
-    char state[0x100d];
-    bool bClearingData;
-};
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
@@ -598,10 +597,6 @@ bool TESFile::CloseTES(bool abForceClose) {
 
 // @f4 0x14012eaf0
 namespace ns_TESFile_DeleteTES {
-struct TESDataHandler {
-    char state[0x100d];
-    bool bClearingData;
-};
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
@@ -2589,17 +2584,6 @@ public:
         : NiTArray<T, NiTMallocInterface<T> >(auiMaxSize, auiGrowBy) {}
 
 };
-
-template <class TKEY, class TVAL>
-class NiTMapItem {
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
-
-template <class T>
-class DFALL {};
 
 typedef void* NiTMapIterator;
 

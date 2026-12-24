@@ -4,6 +4,7 @@
 #include <string.h>
 #include <dxgiformat.h>
 #include <wincodec.h>
+#include "shared/TexMetadata.h"
 
 // @f4 0x141d3b340
 namespace ns_DirectX_GetMetadataFromTGAFile {
@@ -63,18 +64,6 @@ public:
 
 private:
     HANDLE _handle;
-};
-
-struct TexMetadata
-{
-    size_t   width;
-    size_t   height;
-    size_t   depth;
-    size_t   arraySize;
-    size_t   mipLevels;
-    uint32_t miscFlags;
-    int32_t  format;
-    int32_t  dimension;
 };
 
 // TGA_HEADER is an 18-byte packed record; its 16-bit fields are read through ReadWord.
@@ -371,18 +360,6 @@ namespace ns_DirectX_DecodeTGAHeader {
 // in DirectXTexTGA.cpp: checks a TGA header and fills in the texture metadata.
 
 typedef long HRESULT;
-
-struct TexMetadata
-{
-    size_t   width;
-    size_t   height;
-    size_t   depth;
-    size_t   arraySize;
-    size_t   mipLevels;
-    uint32_t miscFlags;
-    int32_t  format;
-    int32_t  dimension;
-};
 
 // TGA_HEADER is an 18-byte packed record; its 16-bit fields are read through ReadWord.
 struct TGA_HEADER

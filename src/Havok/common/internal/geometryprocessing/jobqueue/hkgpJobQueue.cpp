@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <new>
 #include <cstdint>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1419edfb0
 namespace ns_hkgpJobQueue_ctor {
@@ -685,12 +686,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -717,12 +712,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkThread_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

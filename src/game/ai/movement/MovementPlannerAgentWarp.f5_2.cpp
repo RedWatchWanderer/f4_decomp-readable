@@ -14,6 +14,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <float.h>
+#include "shared/FindTriangleForLocationFilter.h"
 
 // @f4 0x140f3cf00
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -45,9 +46,6 @@ struct VPad<0, Tag> {};
 
 class NiCamera;
 class BSNavmeshInfo;
-struct FindTriangleForLocationFilter {
-    const void* const* vtable;
-};
 extern const void* FindTriangleForLocationFilter_vftable[];
 extern const void* FindTriangleForLocationFilterCheckDeltaZ_vftable[];
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {

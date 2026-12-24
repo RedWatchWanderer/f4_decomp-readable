@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140ce8940
 namespace ns_ListChildren {
@@ -89,13 +90,6 @@ bool BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call(const TriShapeHandle* a
 
 // @f4 0x140ce8b10
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -116,13 +110,6 @@ bool BGSSaveLoadGlobalFunc_lambda_f68f35c6_operator_call(void* context, ManagedO
 
 // @f4 0x140ce8b60
 namespace ns_BGSSaveLoadGlobalFunc_lambda_f68f35c6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

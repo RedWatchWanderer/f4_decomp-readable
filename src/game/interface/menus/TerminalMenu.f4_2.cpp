@@ -14,6 +14,10 @@
 #include "MemoryManager.h"
 #include <utility>
 #include "BSTArray_inst.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -1420,18 +1424,6 @@ public:
 // The movie loader singleton.  src: reasoned
 extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -1485,10 +1477,6 @@ TerminalMenuButtons::TerminalMenuButtons(const UIMessage&)
 
 // @f4 0x140bcb610
 namespace ns_TerminalMenuUtils_StripCarriageReturns {
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class Policy>
 class BSStringT
 {
@@ -3971,10 +3959,6 @@ struct MemoryContextScope {
 // src: RTTI (class key)
 class UIMessage;
 
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
-
 // src: RTTI (class key)
 class TerminalMenu : public IMenu {
 public:
@@ -4049,10 +4033,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class TerminalMenuButtons : public IMenu {

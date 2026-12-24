@@ -5,6 +5,10 @@
 #include <cstddef>
 #include <new>
 #include "BSTArray.h"
+#include "shared/ConstructedObject.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x1418976d0
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
@@ -52,12 +56,6 @@ Object2* hknpDecoratorShape_ctor_hknpShape(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141897710
 namespace ns_hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hknpShape_ctor(ConstructedObject* object);
 
@@ -1137,27 +1135,6 @@ namespace ns_hknpDecoratorShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t index)
 {

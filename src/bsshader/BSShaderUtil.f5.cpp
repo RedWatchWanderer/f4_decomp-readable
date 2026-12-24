@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "shared/NiColor.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -40,14 +41,6 @@ class __declspec(align(16)) NiBound
 public:
     NiPoint3 m_kCenter;
     float m_fRadius;
-};
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 class NiAVObject : public NiRefObject

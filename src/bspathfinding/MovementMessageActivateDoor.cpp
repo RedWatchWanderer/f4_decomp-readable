@@ -7,6 +7,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <cstdint>
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142534ac0
 namespace ns_MovementMessageDoor_dtor {
@@ -762,10 +764,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessageActivateDoor {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActivateDoor;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActivateDoor;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -1113,10 +1111,6 @@ namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destr
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Destroy(void*, MovementMessage* product)

@@ -7,6 +7,8 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407e71d0
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -1390,12 +1392,6 @@ HandleAndValue::HandleAndValue(TESObjectREFR* ref, uint32_t initialValue) :
 
 // @f4 0x1407e8070
 namespace ns_BGSMiscEvents_lambda_1e95a345_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1410,12 +1406,6 @@ bool BGSMiscEvents_lambda_1e95a345_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x1407e80f0
 namespace ns_BGSMiscEvents_lambda_8d088edb_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1430,13 +1420,6 @@ bool BGSMiscEvents_lambda_8d088edb_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x1407e8180
 namespace ns_BGSMiscEvents_lambda_a86265c2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1457,13 +1440,6 @@ bool BGSMiscEvents_lambda_a86265c2_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1407e81d0
 namespace ns_BGSMiscEvents_lambda_a86265c2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

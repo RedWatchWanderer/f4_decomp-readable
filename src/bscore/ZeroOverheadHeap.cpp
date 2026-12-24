@@ -7,6 +7,9 @@
 #include <Windows.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/ConstructedObject.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141b1aa10
 namespace ns_ZeroOverheadHeap_ctor {
@@ -403,12 +406,6 @@ extern "C" void UnitTestZeroOverheadHeap_dtor(void* self)
 
 // @f4 0x141b1ae30
 namespace ns_IMemoryHeap_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void IMemoryStore_ctor(ConstructedObject* object);
 
@@ -496,16 +493,6 @@ namespace ns_ZeroOverheadHeap_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* a_address, unsigned long long a_size,
                                                            unsigned long a_freeType);
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

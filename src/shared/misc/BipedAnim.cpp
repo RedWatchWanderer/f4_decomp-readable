@@ -18,6 +18,14 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/SourceStruct.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1401bd4e0
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -105,13 +113,6 @@ bool BipedAnim_lambda_3917b636_operator_call(const FormVisitor* visitor, Form* c
 
 // @f4 0x1401bd5a0
 namespace ns_BipedAnim_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3256,13 +3257,6 @@ bool BipedAnim_lambda_64070ba2_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1401c5970
 namespace ns_BipedAnim_lambda_c223a6b8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3283,13 +3277,6 @@ bool BipedAnim_lambda_c223a6b8_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1401c59c0
 namespace ns_BipedAnim_lambda_c223a6b8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3336,13 +3323,6 @@ bool BipedAnim_lambda_f7787319_helper_func_cdecl(void* const& item)
 
 // @f4 0x1401c5ad0
 namespace ns_BipedAnim_lambda_0e1d8e7b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3363,13 +3343,6 @@ bool BipedAnim_lambda_0e1d8e7b_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1401c5b20
 namespace ns_BipedAnim_lambda_0e1d8e7b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -3390,13 +3363,6 @@ bool BipedAnim_lambda_0e1d8e7b_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1401c5ba0
 namespace ns_BipedAnim_lambda_39cb396c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3417,13 +3383,6 @@ bool BipedAnim_lambda_39cb396c_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1401c5bf0
 namespace ns_BipedAnim_lambda_39cb396c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3444,18 +3403,6 @@ bool BipedAnim_lambda_39cb396c_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1401c5cb0
 namespace ns_BipedAnim_lambda_660359dd_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -3546,12 +3493,6 @@ int BipedAnim_lambda_e8e6ca59_operator_call(Outer* a0, Item* a1, Stack* a2)
 
 // @f4 0x1401c5dc0
 namespace ns_BipedAnim_lambda_2aef960e_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -4672,21 +4613,6 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg)
 
 // @f4 0x1401c69f0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_b5488091 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -4773,21 +4699,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(Object* apAVObject, cons
 
 // @f4 0x1401c6b80
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -5658,13 +5569,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BipedAnim_2(RefObject* other)
 
 // @f4 0x1401c78c0
 namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5721,13 +5625,6 @@ RefCell42a* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(RefCell42
 
 // @f4 0x1401c7940
 namespace ns_NiPointer_NiNode_operator_assign_BipedAnim {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5784,13 +5681,6 @@ RefCell42a* NiPointer_NiObject_operator_assign_BipedAnim(RefCell42a* self, RefCo
 
 // @f4 0x1401c79c0
 namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -7079,13 +6969,6 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim(Owner* self, voi
 
 // @f4 0x1401c8f40
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

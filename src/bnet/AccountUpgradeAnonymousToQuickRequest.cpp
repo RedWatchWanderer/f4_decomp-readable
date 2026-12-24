@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <type_traits>
 #include <new>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142667b20
 namespace ns_bnet_AccountUpgradeAnonymousToQuickRequest_ctor {
@@ -273,11 +274,6 @@ struct BNetJsonVal {
 struct BNetResponseData {
     uint8_t pad0[2056];
     uint64_t statusCode;
-};
-
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
 };
 
 struct BNetHandler {

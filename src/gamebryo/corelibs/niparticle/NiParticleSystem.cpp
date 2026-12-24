@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c56ec0
 namespace ns_NiParticleSystem_CreateClone {
@@ -1776,13 +1777,6 @@ void Object::NiParticleSystem_dtor()
 
 // @f4 0x141c583d0
 namespace ns_NiPointer_NiPSysModifier_operator_assign_NiParticleSystem {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -7,6 +7,11 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/EffectSettingData.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c4cfc0
 namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor {
@@ -76,13 +81,6 @@ bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int*
 
 // @f4 0x140c4d080
 namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -318,15 +316,6 @@ namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnStart {
 // Modifies on start when the base test says so, unless bit 30 of the base effect's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
-// Private stand-ins until include/ has the types; the effect data after CommonLibF4 TESForms.h.
-struct EffectSettingData
-{
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
-
-    uint32_t flags;
-};
-
 // src: RTTI (EffectSetting)
 class EffectSetting
 {
@@ -369,15 +358,6 @@ bool AccumulatingValueModifierEffect::ShouldModifyOnStart()
 namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnUpdate {
 // Modifies on update when the base test says so, or when bit 30 of the base effect's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types; the effect data after CommonLibF4 TESForms.h.
-struct EffectSettingData
-{
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
-
-    uint32_t flags;
-};
 
 // src: RTTI (EffectSetting)
 class EffectSetting
@@ -647,11 +627,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -673,13 +648,6 @@ bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context
 
 // @f4 0x140c4db20
 namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -706,11 +674,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -732,13 +695,6 @@ bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context
 
 // @f4 0x140c4dbd0
 namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1342,17 +1298,6 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 
 // @f4 0x142bd4710
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

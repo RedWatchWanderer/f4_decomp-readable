@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/Member10_Object.h"
 
 // @f4 0x140290900
 namespace ns_TESRegionDataWeather_ctor {
@@ -155,11 +156,6 @@ struct Result1
 	void** pVtable;
 	char pad08[0x8];
 	Member10_Result1 k10;
-};
-
-struct Member10_Object
-{
-	char data[0x8];
 };
 
 struct Object

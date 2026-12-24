@@ -15,6 +15,10 @@
 #include <DirectXMath.h>
 #include <xmmintrin.h>
 #include <xlocale>
+#include "shared/BSStream.h"
+#include "shared/Factory.h"
+#include "shared/FactoryCreator.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424c1f50
 namespace ns_BSPathingRequest_ctor {
@@ -1492,10 +1496,6 @@ namespace ns_AutoRegisterPathing_ctor_BSPathingRequest {
 extern const uint8_t AutoRegisterFactory_vftable_BSPathingRequest_BSTSmartPointerPathingFactoryManager;
 extern const uint8_t AutoRegisterPathing_vftable_BSPathingRequest;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -2156,13 +2156,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_IMovementParameters_64_Create 
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 FactoryCreator* BSTFactoryManager_GetFactory_IMovementParameters(FactoryManager* manager, const BSFixedString& name);
 
@@ -2410,10 +2403,6 @@ void BSPathingAvoidNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, u
 namespace ns_BSTSingletonImplicit_NullPathBuilderTracker_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct StaticObject {
-    void* vtable;
-};
-
 extern int BSTSingletonImplicit_NullPathBuilderTracker_QInstance_initBarrier;
 extern uint32_t BSTSingletonImplicit_NullPathBuilderTracker_QInstance_local_static_guard;
 extern StaticObject BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
@@ -2464,13 +2453,6 @@ StaticObject* BSTSingletonImplicit_NullPathBuilderTracker_QInstance()
 
 // @f4 0x1424c3e00
 namespace ns_BSTPathingFactoryManager_Read_IMovementParameters {
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
-
 struct PathingObj {
     void (**vtbl)(void);
     volatile long refCount;

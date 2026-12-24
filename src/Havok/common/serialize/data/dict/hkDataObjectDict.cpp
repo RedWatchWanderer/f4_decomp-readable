@@ -10,6 +10,11 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <limits.h>
+#include "shared/HkReferencedObject.h"
+#include "shared/Pointer.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/SharedObject.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417ca660
 namespace ns_hkDataWorldDict_ctor_hkMemoryAllocator {
@@ -325,10 +330,6 @@ namespace ns_hkDataWorldDict_findClass {
 // src: PC_PDB_2019 0x1417caaf0
 
 class hkDataClassImpl;
-
-struct hkStringMapOperations
-{
-};
 
 struct hkContainerHeapAllocator
 {
@@ -1935,10 +1936,6 @@ void* InternedString_ctor_char(void** self, void* value) { *self = value; return
 
 // @f4 0x1417cd5b0
 namespace ns_InternedString_ctor_hkDataObjectDict {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* InternedString_ctor_hkDataObjectDict(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -2629,17 +2626,6 @@ void hkRefPtr_hkDataClassDict_dtor_hkDataObjectDict(ObjectHolder* holder)
 
 // @f4 0x1417ce390
 namespace ns_hkRefPtr_InternedStringRefCounted_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_InternedStringRefCounted_dtor(SharedObject** slot)
@@ -3032,17 +3018,6 @@ void CstringArrayImplementation_dtor(CStringArray* array)
 
 // @f4 0x1417ce7e0
 namespace ns_InternedStringHandle_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void InternedStringHandle_dtor(SharedObject** slot)
@@ -3567,19 +3542,9 @@ struct Object2
     int mc; // +0xc
 };
 
-
 extern unsigned char hkDataRefCounted_vftable[];
 extern unsigned char hkDataClassDict_vftable[];
 void hkDataClassDict_selfDestruct(Object*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -4609,17 +4574,6 @@ void hkDataWorldDict_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x1417cefc0
 namespace ns_hkRefPtr_InternedStringRefCounted_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_InternedStringRefCounted_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -12462,10 +12416,6 @@ protected:
     MapOps m_ops;
 };
 
-struct hkStringMapOperations
-{
-};
-
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
 class hkStringMap
 {
@@ -13018,10 +12968,6 @@ protected:
     int m_numElems;
     int m_hashMod;
     MapOps m_ops;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
@@ -14102,16 +14048,6 @@ uint64_t ArrayOfTuplesImplementation_View_getClass(int64_t *argument1)
 
 // @f4 0x1417d4030
 namespace ns_hkDataObjectDict_getClass {
-// hkDataObjectDict_getClass: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkDataObjectDict_getClass(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -14153,10 +14089,6 @@ protected:
     int m_numElems;
     int m_hashMod;
     MapOps m_ops;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
@@ -15953,10 +15885,6 @@ protected:
     int m_numElems;
     int m_hashMod;
     MapOps m_ops;
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>

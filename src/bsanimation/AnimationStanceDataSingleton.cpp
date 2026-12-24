@@ -14,6 +14,18 @@
 #include <locale.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/FactoryCreator.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/HashMap.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1416ab540
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -135,13 +147,6 @@ bool AnimationStanceDataSingleton_lambda_b422edfd_operator_call(unsigned int* ap
 
 // @f4 0x1416ab740
 namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -162,13 +167,6 @@ bool AnimationStanceDataSingleton_lambda_3b9aff89_operator_call(void* context, M
 
 // @f4 0x1416ab790
 namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -675,14 +673,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x1416abe30
 namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -705,10 +695,6 @@ namespace ns_AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_AnimationStanceDataSingletonDBData[];
 extern const void* const AutoRegisterCreator_vftable_AnimationStanceDataSingletonDBData[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -800,7 +786,6 @@ public:
     T* pPtr;
 };
 
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class A, unsigned N> class BSTObjectArena : public A {
 public:
     struct Page {
@@ -1397,13 +1382,6 @@ namespace ns_BSTCreateFactoryManager_BSFixedString_IAnimationStanceData_4_Create
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_IAnimationStanceData();
 FactoryCreator* BSTFactoryManager_GetFactory_IAnimationStanceData(FactoryManager* manager, const BSFixedString& name);
 
@@ -1482,10 +1460,6 @@ namespace ns_BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData {
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData(void*, BSAnimationDBData* product)
@@ -1544,12 +1518,6 @@ bool BSTHashMapBase_GetAt_SubgraphIdentifier(TableOwner* owner, void* const& key
 
 // @f4 0x1416ace10
 namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1580,12 +1548,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_
 
 // @f4 0x1416ace70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1785,13 +1747,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 // @f4 0x1416ad070
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -2349,28 +2304,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IAnimationStanceData {
 // src: PC_PDB_2019 0x1416ad630
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IAnimationStanceData>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IAnimationStanceData;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IAnimationStanceData_4;
@@ -2611,13 +2548,6 @@ void* BSTScatterTableBase_RemoveAtImpl_SubgraphIdentifier(BSTScatterTableBase_Re
 
 // @f4 0x1416ada80
 namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2668,15 +2598,6 @@ bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton_2(ScatterTable* ta
 
 // @f4 0x1416adbd0
 namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(HashMap* map);

@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x141c11d00
 namespace ns_NiControllerSequence_CreateClone {
@@ -24,10 +25,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext {
-    uint32_t value;
-};
 
 class NiCloningProcess;
 

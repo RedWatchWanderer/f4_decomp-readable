@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
+#include "shared/IMemoryStoreBase.h"
 
 // @f4 0x141b17060
 namespace ns_CompactingStore_Store_AllocateAlign {
@@ -10,11 +11,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 class IMemoryTracker;
-
-class IMemoryStoreBase {
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore {
     class MoveCallback;

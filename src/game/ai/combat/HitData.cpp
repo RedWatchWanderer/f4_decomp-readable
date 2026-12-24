@@ -10,6 +10,14 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPoint3A.h"
 #include <stdint.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/Collector.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/TESEnchantableForm.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -26,13 +34,6 @@ bool HitData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x140fbddd0
 namespace ns_HitData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -785,13 +786,6 @@ public:
     unsigned char unknown068[0x198 - 0x68];
     Data WeaponData;
     unsigned char unknown2d0[0x300 - 0x2d0];
-};
-
-// src: PDB 1.10.155 (class, the member, the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PDB 1.10.155 (class, members, the assignment, the size, 0x10)
@@ -1806,12 +1800,6 @@ uint32_t HitData_lambda_591cfa57_operator_call(uint64_t arg1, uint64_t arg2, uin
 
 // @f4 0x140fc2530
 namespace ns_HitData_lambda_a0a3f5ed_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1860,13 +1848,6 @@ bool HitData_lambda_9544e600_operator_call(unsigned int* apValue, void** appObje
 
 // @f4 0x140fc26c0
 namespace ns_HitData_lambda_3dbcd7a6_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1887,13 +1868,6 @@ bool HitData_lambda_3dbcd7a6_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x140fc2710
 namespace ns_HitData_lambda_3dbcd7a6_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1939,13 +1913,6 @@ bool HitData_lambda_f0a9df85_helper_func_cdecl(void* entry)
 
 // @f4 0x140fc2800
 namespace ns_HitData_lambda_2916f4c0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1966,13 +1933,6 @@ bool HitData_lambda_2916f4c0_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x140fc2850
 namespace ns_HitData_lambda_2916f4c0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1993,12 +1953,6 @@ bool HitData_lambda_2916f4c0_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140fc28d0
 namespace ns_HitData_lambda_6e2fd0db_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2039,11 +1993,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2133,11 +2082,6 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(
 
 // @f4 0x140fc2ab0
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
-
 struct Node {
     virtual void* slot_00();
     virtual void* slot_01();
@@ -2671,17 +2615,6 @@ void init_bhkConvert_vHk2BSScaleSC_HitData()
 
 // @f4 0x142be8990
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HitData {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

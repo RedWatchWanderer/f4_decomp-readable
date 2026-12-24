@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140785810
 namespace ns_NavMeshSearchFitSphere_ctor {
@@ -1862,7 +1863,6 @@ void TimedBuckets::AStarQueue_BSFastNavmeshTriLocation_void_AddNode(TimedNode* a
 
 // @f4 0x140787d50
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode {
-
 class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
@@ -1897,10 +1897,8 @@ public:
         : fCost(0.0f), fHeuristic(0.0f), NodeData(data), iKey(0),
           pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
 
-
 };
 
-struct BSTObjectArenaHeapAlloc {};
 template<class Item, class Alloc, int Capacity>
 class BSTObjectArena : public Alloc
 {

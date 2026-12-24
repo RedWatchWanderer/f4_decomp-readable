@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1402c6f60
 namespace ns_BGSSceneActionRadio_lambda_3917b636_operator_call {
@@ -25,13 +29,6 @@ bool BGSSceneActionRadio_lambda_3917b636_operator_call(const uint32_t& key, void
 
 // @f4 0x1402c6fb0
 namespace ns_BGSSceneActionRadio_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -799,13 +796,6 @@ bool BGSSceneActionRadio_lambda_ff1885d8_operator_call(const uint32_t& key, void
 
 // @f4 0x1402c7f50
 namespace ns_BGSSceneActionRadio_lambda_f43d2f02_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -826,13 +816,6 @@ bool BGSSceneActionRadio_lambda_f43d2f02_operator_call(void* context, ManagedObj
 
 // @f4 0x1402c7fa0
 namespace ns_BGSSceneActionRadio_lambda_f43d2f02_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -919,12 +902,6 @@ int BGSSceneActionRadio_lambda_9caa8441_operator_call(void* apArg1)
 
 // @f4 0x1402c8130
 namespace ns_BGSSceneActionRadio_lambda_f0e7c03e_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1215,17 +1192,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionRadio()
 
 // @f4 0x142b622c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionRadio {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -11,6 +11,11 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/FixedString.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140282b10
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor {
@@ -205,12 +210,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController(Obj
 
 // @f4 0x140282cb0
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentType {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S2_MovementHandlerAgentGraphDrivenAnimation;
 extern FixedString typeString_MovementHandlerAgentGraphDrivenAnimation;
 
@@ -312,16 +311,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* sourc
 
 // @f4 0x140282ed0
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_LoadGame {
-// A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
-class BSPathingStreamRead {
-public:
-    virtual ~BSPathingStreamRead();
-    virtual bool ReadFloat(float& arValue);
-    virtual bool Unknown10();
-    virtual bool Unknown18();
-    virtual bool ReadUInt32(uint32_t& arValue);
-};
-
 // The key of the movement interface the handler switches.
 class Unknown_InterfaceID;
 extern const Unknown_InterfaceID IMovementMotionDrivenControl_TypeString;
@@ -364,12 +353,6 @@ public:
     virtual ~MovementAgent();
 
     const IMovementState* pMovementState;
-};
-
-// The interface of a movement handler.  src: RTTI (IMovementHandlerAgent)
-class IMovementHandlerAgent {
-public:
-    virtual ~IMovementHandlerAgent();
 };
 
 // A movement agent that handles movement.  src: PC_PDB_2019 MovementHandlerAgent
@@ -455,13 +438,6 @@ bool MovementHandlerAgentGraphDrivenAnimation_lambda_a654efd8_operator_call(cons
 
 // @f4 0x140283050
 namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -482,13 +458,6 @@ bool MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_operator_call(void
 
 // @f4 0x1402830a0
 namespace ns_MovementHandlerAgentGraphDrivenAnimation_lambda_f54a845f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -751,10 +720,6 @@ extern char IBSTCreator_MovementAgent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven(PolymorphicObject* object, uint32_t flags)

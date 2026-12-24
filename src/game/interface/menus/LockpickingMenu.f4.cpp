@@ -13,17 +13,18 @@
 #include "NiTransform.h"
 #include <math.h>
 #include "Setting.h"
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/IMenu.h"
 
 // @f4 0x14129c0b0
 namespace ns_LockpickingMenu_ctor {
 class BGSReverbParameters;
 class BGSSoundDescriptorForm;
-class BSAudio;
-class BSAudioManager;
 class BSFixedString;
 class BSGFxShaderFXTarget;
 class BSISoundDescriptor;
-class BSISoundOutputModel;
 class BSScaleformManager;
 class BSSoundHandle;
 
@@ -203,10 +204,6 @@ public:
   }
 };
 class BSISoundDescriptor {};
-class BSISoundOutputModel {
-public:
-  virtual ~BSISoundOutputModel();
-};
 struct SoundForm {
   virtual ~SoundForm();
   char data[24];
@@ -217,8 +214,6 @@ public:
   BSISoundDescriptor sound;
 };
 class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 struct NiNodePtr {
   NiNode *ptr;
   NiNodePtr() : ptr(0) {}
@@ -1126,10 +1121,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class LockpickingMenu : public IMenu {

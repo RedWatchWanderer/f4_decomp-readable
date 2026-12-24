@@ -11,6 +11,12 @@
 #include <intrin.h>
 #include <atomic>
 #include "BSFixedString.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PoolState.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -656,13 +662,6 @@ bool BGSConveyorBelt_lambda_9d2ebbad_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140057b40
 namespace ns_BGSConveyorBelt_lambda_d1f26e28_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -683,13 +682,6 @@ bool BGSConveyorBelt_lambda_d1f26e28_operator_call(void* context, ManagedObject*
 
 // @f4 0x140057b90
 namespace ns_BGSConveyorBelt_lambda_d1f26e28_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1315,18 +1307,8 @@ struct Object2
     virtual void vf0(int);
 };
 
-
 extern unsigned char InitActionI_vftable[];
 void* BSFixedString_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1647,16 +1629,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor(void* apArg1, int apArg2
 namespace ns_InitActionI_scalar_deleting_dtor {
 // InitActionI_scalar_deleting_dtor: InitActionI, virtual function slot 0 (the deleting destructor). Deletes the
 // owned action, then returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -2525,7 +2497,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreato
 
 struct RawMessageHandlerElem;
 struct BSTScatterTableEntry;
-struct NoOpPreviousValueFunctor {};
 
 class LocalBSTScatterTableBase;
 
@@ -3043,11 +3014,6 @@ void hknpWorld_checkNotInSimulation(char* self)
 
 // @f4 0x140059840
 namespace ns_hknpWorld_getMaterialLibrary {
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
-
 struct ReadAccessGuard {
   hknpThreadSafetyCheck* check;
 
@@ -3177,8 +3143,6 @@ struct LocalBSTFactoryManager {
     uint64_t pad;
     BSTScatterTable table;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 extern "C" {
     extern void* BGSConveyorBelt_registerConveyorBelt;

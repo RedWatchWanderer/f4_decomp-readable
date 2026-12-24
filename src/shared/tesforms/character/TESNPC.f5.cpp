@@ -23,6 +23,8 @@
 #include "NiExtraData.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "shared/BSIntToType.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1405b1900
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -450,15 +452,6 @@ namespace BSContainer
     };
 }
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 template<class T> class NiPointer
 {
 public:
@@ -788,11 +781,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
-
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash and its parameter)
 template <class TLookup>

@@ -11,6 +11,13 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x140074fe0
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -639,9 +646,6 @@ public:
     static void LoadSharedData(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-struct BSTSetKeyValuePolicy {
-};
-
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
     bool IsEmpty() const { return !next; }
@@ -840,12 +844,6 @@ struct BSTScatterTableEntry
 {
     Key key;                        // 00
     BSTScatterTableEntry* pNext;    // 08 null: the slot is free
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key, Value, Policy, HashPolicy, Allocator, N>)
@@ -1312,13 +1310,6 @@ bool IngredientItem_lambda_b2e6bb4f_helper_func_cdecl(void** handle)
 
 // @f4 0x140076170
 namespace ns_IngredientItem_lambda_e72fb014_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1339,13 +1330,6 @@ bool IngredientItem_lambda_e72fb014_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1400761c0
 namespace ns_IngredientItem_lambda_e72fb014_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1677,14 +1661,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
 
 // @f4 0x140076590
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2886,23 +2862,10 @@ extern bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTa
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table)
@@ -3017,15 +2980,6 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeap
 
 // @f4 0x140077510
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(HashMap* map);

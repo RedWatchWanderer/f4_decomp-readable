@@ -6,6 +6,11 @@
 #include <algorithm>
 #include <string.h>
 #include <new>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x1417c5600
 namespace ns_hkOArchive_ctor_hkStreamWriter {
@@ -52,20 +57,10 @@ struct Object3
     virtual void* vf1(int);
 };
 
-
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkOArchive_vftable[];
 void* hkArrayStreamWriter_ctor(void*, void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, void*, unsigned char);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -538,16 +533,6 @@ void* hkOArchive_isOk(Object* apArg1, void* apArg2)
 
 // @f4 0x1417c5f10
 namespace ns_hkOArchive_getStreamWriter {
-// hkOArchive_getStreamWriter: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t hkOArchive_getStreamWriter(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -653,27 +638,6 @@ namespace ns_hkOArchive_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkOArchive_operator_delete(GameObject* object, uint64_t index)
 {

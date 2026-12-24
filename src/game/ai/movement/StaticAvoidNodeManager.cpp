@@ -13,6 +13,13 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/HashMap.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140f4d2e0
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -806,21 +813,6 @@ bool Map::BSTScatterTableKernel_GetAt_StaticAvoidNodeManager(Node* buckets, uint
 
 // @f4 0x140f4e750
 namespace ns_BSTScatterTableBase_KillTable_StaticAvoidNodeArray {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -861,19 +853,6 @@ void BSTScatterTableBase_KillTable_StaticAvoidNodeArray(PoolOwner* owner, void (
 
 // @f4 0x140f4e810
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_StaticAvoidNodeArray(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -949,14 +928,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeA
 
 // @f4 0x140f4e980
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1470,12 +1441,6 @@ void BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray(void*, void* b
 
 // @f4 0x140f4f5e0
 namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1692,13 +1657,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -1894,13 +1852,6 @@ void Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize(uint32_t
 
 // @f4 0x140f4fb40
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1951,15 +1902,6 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTa
 
 // @f4 0x140f4fc90
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(HashMap* map);

@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c7d2b0
 namespace ns_OwnedController_SaveGame {
@@ -160,13 +162,6 @@ private:
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID and the SaveFormID
@@ -473,7 +468,6 @@ public:
     void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -589,12 +583,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 class ActiveEffect;
-
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
 
 // Drives a reference effect for an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {

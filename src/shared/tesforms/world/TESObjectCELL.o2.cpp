@@ -18,6 +18,46 @@
 #include "BSSimpleList.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ArrayCount.h"
+#include "shared/BlockPool.h"
+#include "shared/BucketNode.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/DispatchView.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashTable.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/IFormFactory.h"
+#include "shared/InitObject.h"
+#include "shared/InstancePool.h"
+#include "shared/NodeQueue.h"
+#include "shared/OwnedRef.h"
+#include "shared/Page.h"
+#include "shared/Point3.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PointerEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolBlock.h"
+#include "shared/PoolState.h"
+#include "shared/Position.h"
+#include "shared/QueryFilterData.h"
+#include "shared/QueueNode.h"
+#include "shared/RefBase.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SourceStruct.h"
+#include "shared/TableEntry.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x1403cefd0
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -1327,20 +1367,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR
 
 // @f4 0x1403d0390
 namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_TESObjectCELL(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -2209,11 +2235,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSMultiBoundNode_BSPointerHandle(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2758,19 +2779,6 @@ bool BTreeNode::BSTBTreePolicy_Search_BSPointerHandle(const uint32_t* key)
 
 // @f4 0x1403d1760
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -2846,19 +2854,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_T
 
 // @f4 0x1403d18d0
 namespace ns_BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -3053,14 +3048,6 @@ void BSTBTreePolicy_SetAtImpl_TESObjectCELL(Arg* a, Arg* b, Arg* c, Arg* d)
 
 // @f4 0x1403d1be0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiNode_TESObjectREFR(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3079,14 +3066,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiNode_TESObjectREFR_TE
 
 // @f4 0x1403d1c70
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkPhysicsSystem_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_bhkPhysicsSystem_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3105,14 +3084,6 @@ void BSTScatterTableBase_SetAtImpl_bhkPhysicsSystem_BSTScatterTableScrapAllocato
 
 // @f4 0x1403d1d00
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3131,21 +3102,6 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL(ScatterTable* table, const uint
 
 // @f4 0x1403d1d90
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c8770e55 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESObjectCELL_lambda_c8770e55_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -3633,23 +3589,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -3678,14 +3617,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -4071,12 +4002,6 @@ Obj* BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1403d27f0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -4897,26 +4822,6 @@ void* BSTScrapHashMap_NiNode_TESObjectREFR_ctor(void* apArg1)
 
 // @f4 0x1403d3560
 namespace ns_BSTScrapHashMap_bhkPhysicsSystem_bhkPhysicsSystem_ctor {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_bhkPhysicsSystem_BSTScatterTableScrapAllocator;
@@ -4981,26 +4886,7 @@ Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object)
 
 // @f4 0x1403d36c0
 namespace ns_ConcreteFormFactory_TESObjectCELL_63_ctor {
-class TESForm;
 class TESObjectCELL;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -5130,11 +5016,6 @@ void TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArrayScrap:
 
 // @f4 0x1403d4010
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5257,19 +5138,6 @@ template BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, uint32_t>, BSScr
 
 // @f4 0x1403d40b0
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; uint64_t unk08; uint64_t unk10; };
 
 struct ScrapArr {
@@ -5333,11 +5201,6 @@ void LOADED_CELL_DATA_AnimatedRefObjectArray::BSTArray_LOADED_CELL_DATA_Animated
 
 // @f4 0x1403d4160
 namespace ns_BSTArray_dtor_TESObjectCELL {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5364,19 +5227,6 @@ void AllocatorArray::BSTArray_dtor_TESObjectCELL()
 
 // @f4 0x1403d4190
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -6177,16 +6027,6 @@ ChunkQueue::~ChunkQueue() {
 namespace ns_BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle {
 // BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle: clears a hash map. Every occupied entry is destroyed and unlinked, the entry
 // block goes back to the pool, and the map is left empty.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -7350,12 +7190,6 @@ void hkSlot_operator_delete(void* p)
 
 // @f4 0x1403d5e20
 namespace ns_BSTSmartPointer_operator_assign_AutoWater {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7416,13 +7250,6 @@ Handle* BSTSmartPointer_operator_assign_TESObjectCELL(Handle* handle, Handle* ot
 
 // @f4 0x1403d5ee0
 namespace ns_NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -7910,10 +7737,6 @@ extern char BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -8185,13 +8008,6 @@ extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
-
-// Reference-counted object released by the holder (deleting destructor in slot 0).
-struct RefCountedObject {
-    virtual ~RefCountedObject();
-
-    long refCount;
-};
 
 // Holder of one counted reference and a second pointer that is cleared on destruction.
 struct RefHolder {
@@ -8622,10 +8438,6 @@ extern char TESObjectCELL_IDecalRefFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -9107,12 +8919,6 @@ uint32_t NiPoint3ArrayScrap::Add(const NiPoint3& item)
 
 // @f4 0x1403d7ce0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -9127,12 +8933,6 @@ uint32_t BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Add(PointerBlo
 
 // @f4 0x1403d7d10
 namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -9703,24 +9503,6 @@ StreamIterator ChunkStream::BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAl
 
 // @f4 0x1403d8560
 namespace ns_BSTObjectArena_Begin_BSLeafAnimNode {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9752,24 +9534,6 @@ Cursor* BSTObjectArena_Begin_BSLeafAnimNode(Container* container, Cursor* result
 
 // @f4 0x1403d85d0
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9801,24 +9565,6 @@ Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Co
 
 // @f4 0x1403d8640
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9956,13 +9702,6 @@ CursorPair CursorRange::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScr
 namespace ns_bhkWorldM_CheckForMove_NiPoint3 {
 struct PhysicsObject;
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct PhysicsVector
 {
     float x;
@@ -10068,19 +9807,6 @@ void BSTArray_Clear_bhkNPCollisionObjectBase(BSTArray_Tuple* this_, bool abFreeM
 
 // @f4 0x1403d8a70
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem24 {
     RefBase* obj;
     uint64_t unk08;
@@ -10167,19 +9893,6 @@ void NiCamera::BSTArray_Clear_TESObjectCELL(bool enable)
 
 // @f4 0x1403d8b50
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -11004,18 +10717,8 @@ struct Object3
     unsigned char mc00; // +0xc00
 };
 
-
 void* BSTObjectArena_RemoveHeadPage_hknpBodyCinfo(Object*, int);
 void* hkStringPtr_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -11903,12 +11606,6 @@ IDHashEntry* IDHashTableFind(IDHashTable* table, IDHashEntry* entries, uint32_t 
 
 // @f4 0x1403da860
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESObjectCELL_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11939,12 +11636,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeome
 
 // @f4 0x1403da8c0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -12233,13 +11924,6 @@ bool BSTScatterTableBase_GetAtImpl_NiNode_TESObjectREFR(HashTable *table, const 
 // @f4 0x1403dac00
 namespace ns_BSTScatterTableBase_GetAtImpl_bhkPhysicsSystem_BSTScatterTableScrapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -13066,7 +12750,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_BGSWaterCollisionManager(Context*
 
 // @f4 0x1403db5d0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -13653,23 +13336,10 @@ extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_2(unsigned char* table, vo
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(unsigned char* table)
@@ -14589,23 +14259,6 @@ void BSTObjectArena_RemoveHeadPage_Actor_64(Object* object, bool flag)
 
 // @f4 0x1403dd090
 namespace ns_BSTObjectArena_RemoveHeadPage_BSLeafAnimNode {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -14641,23 +14294,6 @@ void BSTObjectArena_RemoveHeadPage_BSLeafAnimNode(NodeQueue* queue, bool release
 
 // @f4 0x1403dd110
 namespace ns_BSTObjectArena_RemoveHeadPage_BSTriShape {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -14821,24 +14457,6 @@ void InsertHashedName(HashedNameTable* table, const char** name)
 
 // @f4 0x1403dd2e0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -15331,22 +14949,6 @@ void Array::BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_SetAllocSize(
 
 // @f4 0x1403dd940
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiNode_TESObjectREFR(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -15385,22 +14987,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESO
 
 // @f4 0x1403dda90
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bhkPhysicsSystem {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_bhkPhysicsSystem_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -15741,15 +15327,6 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
 
 // @f4 0x1403de000
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiNode_TESObjectREFR_TESObjectCELL(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiNode_TESObjectREFR(HashMap* map);
@@ -15767,15 +15344,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiNode_TESObjectREFR_TE
 
 // @f4 0x1403de090
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bhkPhysicsSystem {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkPhysicsSystem_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkPhysicsSystem_BSTScatterTableScrapAllocator(HashMap* map);
@@ -15793,15 +15361,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bhkPhysicsSystem(HashMa
 
 // @f4 0x1403de120
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectCELL(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSWaterCollisionManager(HashMap* map);
@@ -16186,24 +15745,6 @@ CursorPair CursorRange::BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_
 
 // @f4 0x1403ded30
 namespace ns_BSTObjectArena_begin_BSLeafAnimNode {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -16235,24 +15776,6 @@ Cursor* BSTObjectArena_begin_BSLeafAnimNode(Container* container, Cursor* result
 
 // @f4 0x1403deda0
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -16284,24 +15807,6 @@ Cursor* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_begin(Co
 
 // @f4 0x1403dee10
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -16333,24 +15838,6 @@ Cursor* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_begin(Co
 
 // @f4 0x1403dee80
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -16447,13 +15934,6 @@ void hkSignal2_MemberSlot_call_FOCollisionListener(BoundCallback* callback)
 
 // @f4 0x1403def70
 namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -16612,20 +16092,6 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr
 
 // @f4 0x1403df120
 namespace ns_BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_end {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];

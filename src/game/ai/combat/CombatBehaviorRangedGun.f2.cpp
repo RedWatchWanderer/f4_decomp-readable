@@ -7,6 +7,9 @@
 #include <type_traits>
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x14088e990
 namespace ns_CombatBehaviorContextGun_Update {
@@ -601,14 +604,6 @@ public:
 };
 
 class TESObjectWEAP;
-
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-    T* pObject;
-    void* pInstanceData;
-};
 
 typedef unsigned int BGSEquipIndex;
 
@@ -1275,13 +1270,6 @@ public:
     uint64_t unk030;
 };
 
-// The index of an equipped item: which hand or slot a weapon is held in.
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 // src: PC_PDB_2019 0x140d89f00
 class Actor : public TESObjectREFR
 {
@@ -1534,14 +1522,6 @@ public:
 
 class TESObjectWEAP;
 
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-    T* pObject;
-    void* pInstanceData;
-};
-
 // src: PC_PDB_2019 CombatProjectileAimController  (game/ai/combat/combataimcontroller.h)
 class CombatProjectileAimController
 {
@@ -1571,11 +1551,6 @@ public:
     CombatProjectileAimController* pCurrentAimController;           // +0x20
     BGSObjectInstanceT<TESObjectWEAP> Weapon;                       // +0x28
     BGSEquipIndex EquipIndex;                                       // +0x38
-};
-
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
 };
 
 template <class TContext, class TParent>

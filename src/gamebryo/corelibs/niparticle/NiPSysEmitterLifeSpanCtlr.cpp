@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c70d90
 namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
@@ -132,7 +133,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterLifeSpanCtlr_ctor_char()
 
 // @f4 0x141c70fa0
 namespace ns_NiPSysEmitterLifeSpanCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterLifeSpanCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

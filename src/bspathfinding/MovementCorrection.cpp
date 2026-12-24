@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/Point3.h"
 
 // @f4 0x142536d20
 namespace ns_MovementCorrection_ctor {
@@ -132,14 +133,6 @@ void MovementCorrection::SetupCorrectionTargetPosVelAndIdle(const IdleResultMove
 
 // @f4 0x142536f60
 namespace ns_MovementCorrection_SetupCorrectionFixedDelta {
-// Three-component float vector (NiPoint3).
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 // Rotation stored as a quaternion.
 struct Quaternion
 {

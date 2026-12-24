@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <new>
+#include "shared/Input.h"
 
 // @f4 0x1426974e0
 namespace ns_bnet_UgcCancelUploadRequest_ctor {
@@ -71,12 +72,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142697690
 namespace ns_bnet_UgcCancelUploadRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

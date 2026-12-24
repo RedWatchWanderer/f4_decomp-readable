@@ -10,6 +10,13 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PipboyDataGroup.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RegisteredObject.h"
 
 // @f4 0x140c3ada0
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
@@ -30,11 +37,6 @@ namespace ns_PipboyPlayerInfoData_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -58,16 +60,6 @@ bool PipboyPlayerInfoData_lambda_4b841932_operator_call(void* context, Entry** i
 
 // @f4 0x140c3ae40
 namespace ns_PipboyPlayerInfoData_ctor {
-struct PipboyObject;
-struct PipboyDataGroupArg_PipboyDataGroup_ctor;
-
-class PipboyDataGroup {
-public:
-    PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
-    virtual ~PipboyDataGroup();
-    char groupData[0x90];
-};
-
 template <class Event> struct BSTEventSource;
 template <class Event> class BSTEventSink {
 public:
@@ -1972,11 +1964,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1998,13 +1985,6 @@ bool PipboyPlayerInfoData_lambda_ff2012ea_operator_call(void* context, Entry** i
 
 // @f4 0x140c3daf0
 namespace ns_PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2240,11 +2220,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(Elem
 
 // @f4 0x140c3df90
 namespace ns_BGSInventoryList_ForEach_lambda_091428da {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2399,11 +2374,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x140c3e0a0
 namespace ns_BGSInventoryList_ForEach_lambda_b416b61a {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2931,7 +2901,6 @@ void BSTEventSource_PerkPointIncreaseEvent_dtor(Object* object) {
 
 // @f4 0x140c3e8e0
 namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_PerkPointIncreaseEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
@@ -4457,17 +4426,6 @@ void atexit_PipboyPlayerInfoData_GoldKeySC() { BSFixedString_dtor(&PipboyPlayerI
 
 // @f4 0x142bd3e20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoData {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

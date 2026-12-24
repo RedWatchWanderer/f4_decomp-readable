@@ -18,6 +18,8 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "BSExtraData.h"
+#include "shared/IMenu.h"
+#include "shared/MemberValue.h"
 
 // @f4 0x140baad50
 namespace ns_RobotModMenu_FillModSlotList {
@@ -5146,7 +5148,6 @@ BSContainer::ForEachResult lambda_5eb303462f2007a2af374d606f1108ad::operator()(c
 
 // @f4 0x140baf800
 namespace ns_RobotModMenu_lambda_b2d2a9ef_operator_call {
-
 // Builds a Scaleform object (slotName, enabled, filterFlag, text) for one
 // equipment slot entry unless a visitor already handled it, and appends it
 // to a Scaleform array.
@@ -5157,12 +5158,6 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 struct FixedText
 {
     const char* data;
-};
-
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
 };
 
 struct MemberEntry
@@ -6085,10 +6080,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class RobotModMenu : public IMenu {

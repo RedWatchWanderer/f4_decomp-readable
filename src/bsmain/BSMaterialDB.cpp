@@ -13,6 +13,16 @@
 #include <windows.h>
 #include <cstring>
 #include "BSTEventSource.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/Bucket.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/EntryNode.h"
+#include "shared/Group.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/SlotBlock.h"
+#include "shared/VolInt.h"
 
 // @f4 0x141c9cb60
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -1099,18 +1109,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1403,16 +1401,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(Group* self, uint32_t* value)
@@ -2784,25 +2772,16 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 
 // @f4 0x141c9f5c0
 namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2831,7 +2810,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2874,25 +2852,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x141c9f6f0
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2921,7 +2890,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2964,25 +2932,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x141c9f820
 namespace ns_BSResource_REntryCache_AcquireIfExist_BSShaderData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -3011,7 +2970,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -3124,16 +3082,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireWriteCtrl_BSShaderData(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
@@ -3221,12 +3169,6 @@ uint32_t Unknown::BSTArray_Add_BSMaterialDB_48(Unknown_Item& item)
 
 // @f4 0x141c9fc10
 namespace ns_BSTObjectArena_Add_BSShaderData {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_BSShaderData(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -3268,24 +3210,6 @@ uint32_t Array::BSTArray_AddUninitialized_BSMaterialDB_2()
 
 // @f4 0x141c9fcd0
 namespace ns_BSTObjectArena_Begin_BSShaderData {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3388,10 +3312,6 @@ bool TableOwner::BSResource_EntryDBBase_CachedGetAt_BSMaterialDB(void* key, Foun
 
 // @f4 0x141c9fe00
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSMaterialDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSShaderData(void* apQueue, EntryNode* apEntry);
 
@@ -3524,11 +3444,6 @@ void BSTObjectArena_Clear_BSShaderData(ObjectArena* arena, bool release)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData();
@@ -5229,11 +5144,6 @@ void BSResource_Streamer_Reschedule_BSShaderData(Streamer* queue, unsigned fromP
 
 // @f4 0x141ca1d50
 namespace ns_BSTObjectArena_Reserve_BSShaderData {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

@@ -10,6 +10,20 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RefBase.h"
+#include "shared/ReferenceEffectController.h"
+#include "shared/ValueChainNode.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x14064c340
 namespace ns_Sky_ctor {
@@ -51,10 +65,6 @@ struct RoomHandle {
   }
   unsigned value;
   RoomHandle() : value(0) {}
-};
-class ReferenceEffectController {
-public:
-  virtual ~ReferenceEffectController();
 };
 class SkyEffectController : public ReferenceEffectController {
 public:
@@ -1471,23 +1481,6 @@ class Clouds;
 class Moon;
 class Precipitation;
 class TESImageSpace;
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class TESObjectCELL
 {
@@ -4097,12 +4090,6 @@ void Sky::UpdateSkyStaticReferences()
 
 // @f4 0x140656550
 namespace ns_Sky_lambda_d5c65057_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -4143,15 +4130,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -4170,13 +4148,6 @@ bool Sky_lambda_ffb074e8_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x1406566b0
 namespace ns_Sky_lambda_ffb074e8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4588,10 +4559,6 @@ Data::Data() : weather(0), music(0), count(0), changed(false), interior(false)
 namespace ns_TempLoadGameBuffer_ctor {
 extern char TempLoadGameBuffer_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void BGSLoadGameBuffer_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -4605,11 +4572,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
 
 // @f4 0x140656d60
 namespace ns_BSSimpleList_ReferenceEffect_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -4636,11 +4598,6 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
 
 // @f4 0x140656e00
 namespace ns_BSSimpleList_SkySound_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -4692,19 +4649,6 @@ void TESRegionPtrArray::BSTArray_TESRegion_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140656ee0
 namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -4802,13 +4746,6 @@ void PlayerRegionState_Data_dtor(PlayerRegionState_Data_dtor_ArrayPair* pair)
 
 // @f4 0x140657030
 namespace ns_NiPointer_ReferenceEffect_operator_assign_Sky {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ReferenceEffect_operator_assign_Sky(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5043,17 +4980,6 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1406574b0
 namespace ns_BSSimpleList_SkySound_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -5224,19 +5150,6 @@ void TESRegionPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140657730
 namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -6425,17 +6338,6 @@ void Globals_InitDefaultVector()
 
 // @f4 0x142b70ac0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

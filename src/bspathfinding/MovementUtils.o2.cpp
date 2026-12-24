@@ -8,6 +8,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "shared/Vector3.h"
 
 // @f4 0x1424e9ac0
 namespace ns_MovementUtils_ComputeRotationFromDelta_2 {
@@ -241,13 +242,6 @@ float MovementUtils_InterpolateValue(float start, float end, float t)
 
 // @f4 0x1424ec2c0
 namespace ns_MovementUtils_InterpolateVector {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 void MovementUtils_InterpolateVector(const Vector3& start, const Vector3& end, float weight, Vector3* result)
 {
     result->x = (end.x - start.x) * weight + start.x;

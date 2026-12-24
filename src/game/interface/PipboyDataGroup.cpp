@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Part.h"
 
 // @f4 0x140c05010
 namespace ns_PipboyDataGroup_ctor {
@@ -145,10 +147,6 @@ namespace ns_PipboyDataGroup_DispatchChanges {
 struct Settings {
     char unknown000[0xc];
     bool enabled;
-};
-
-struct Part {
-    char unknown000[1];
 };
 
 struct Tag {};
@@ -537,23 +535,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

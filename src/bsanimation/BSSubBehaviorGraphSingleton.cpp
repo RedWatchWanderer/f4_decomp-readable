@@ -14,6 +14,15 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Group.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141710800
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -851,13 +860,6 @@ bool BSSubBehaviorGraphSingleton_lambda_506b6764_operator_call(unsigned int* apV
 
 // @f4 0x141711780
 namespace ns_BSSubBehaviorGraphSingleton_lambda_696994dc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -878,13 +880,6 @@ bool BSSubBehaviorGraphSingleton_lambda_696994dc_operator_call(void* context, Ma
 
 // @f4 0x1417117d0
 namespace ns_BSSubBehaviorGraphSingleton_lambda_696994dc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1133,8 +1128,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1403,12 +1396,6 @@ struct BSTScatterTableDefaultHashPolicy
 };
 
 // src: PC_PDB_2019
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
-// src: PC_PDB_2019
 template <class Key, class T, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -1640,16 +1627,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764(Group* self, uint32_t* value)
@@ -1899,14 +1876,6 @@ void ResourceTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_Subgraph
 
 // @f4 0x141712910
 namespace ns_BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4422,12 +4391,6 @@ extern "C" void BSTHashMapBase_GetAt_hkbAnimationBindingWithTriggers(void* self,
 
 // @f4 0x141715a00
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -4511,13 +4474,6 @@ const char* GetDeferredDeleterBSSubBehaviorGraphSingletonDataName()
 // @f4 0x141715b20
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphHandle {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -5502,13 +5458,6 @@ void BSSubBehaviorGraphSingletonData::Run()
 
 // @f4 0x141717390
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5559,13 +5508,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_
 
 // @f4 0x1417174e0
 namespace ns_BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -5616,15 +5558,6 @@ bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton_2(ScatterTable* tab
 
 // @f4 0x141717630
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_SubgraphHandle(HashMap* map);
@@ -5642,15 +5575,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphHandle_NiPointe
 
 // @f4 0x1417176c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSSubBehaviorGraphSingleton_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(HashMap* map);

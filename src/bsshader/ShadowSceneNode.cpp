@@ -19,6 +19,13 @@
 #include <math.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/HandleOwner.h"
+#include "shared/NiColor.h"
+#include "shared/NiFrustum.h"
+#include "shared/OwnedRef.h"
+#include "shared/PointerEntry.h"
+#include "shared/RefBase.h"
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -1435,14 +1442,6 @@ class NiNode : public NiAVObject {
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
 static_assert(sizeof(NiNode) == 0x140, "NiNode layout");
 
-// src: PDB 1.10.155 (light colors)
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
-
 // src: PDB 1.10.155 (NiColor::BLACK)
 extern const NiColor NiColor_BLACK;
 
@@ -2356,13 +2355,6 @@ void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, 
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape {
 // src: PC_PDB_2019 0x142812a50
 
-class NiFrustum
-{
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-};
-
 class NiCullingProcess
 {
 public:
@@ -3269,12 +3261,6 @@ int CompareLightLum(const void* left, const void* right)
 
 // @f4 0x142814180
 namespace ns_ShadowSceneNode_lambda_59a0ba7f_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4014,12 +4000,6 @@ void* BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor(vo
 
 // @f4 0x142816930
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -4060,11 +4040,6 @@ void* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode(void
 
 // @f4 0x142816a30
 namespace ns_BSScrapArray_BSMultiBoundRoom_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4091,11 +4066,6 @@ void AllocatorArray::BSScrapArray_BSMultiBoundRoom_dtor()
 
 // @f4 0x142816a60
 namespace ns_BSScrapArray_BSPortal_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4122,11 +4092,6 @@ void AllocatorArray::BSScrapArray_BSPortal_dtor()
 
 // @f4 0x142816a90
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4153,11 +4118,6 @@ void AllocatorArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor()
 
 // @f4 0x142816ac0
 namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4260,19 +4220,6 @@ void Array::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_d
 
 // @f4 0x142816ba0
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -4368,13 +4315,6 @@ void BSDeferredDecal_BSDFDecal_operator_delete(void* block)
 
 // @f4 0x142816d60
 namespace ns_NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4879,19 +4819,6 @@ void BSShadowLightPtrArray::Clear(bool freeMemory)
 
 // @f4 0x142817560
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -4933,19 +4860,6 @@ void ScrapArr::BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocato
 
 // @f4 0x1428175e0
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

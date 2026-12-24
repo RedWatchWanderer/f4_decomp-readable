@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/hkRefObj.h"
+#include "shared/hkbClipTrigger.h"
 
 // @f4 0x141a82270
 namespace ns_hkLoadUtil_ctor_char {
@@ -121,40 +123,6 @@ void* hkLoadUtil_ctor_hkIstream(Holder* self, void* source)
 // @f4 0x141a82330
 namespace ns_hkLoadUtil_dtor {
 // src: PC_PDB_2019 0x141a82330
-
-struct hkRefObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-    union {
-        struct {
-            uint16_t refCount;
-            uint16_t memSizeAndFlags;
-        };
-        long combined;
-    };
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            for (;;) {
-                long oldVal = combined;
-                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
-                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
-                    if (static_cast<uint16_t>(newVal) == 0) {
-                        destroy();
-                    }
-                    break;
-                }
-            }
-        }
-    }
-};
-
-struct hkbClipTrigger {
-    uint8_t unk00[0x8];
-    hkRefObj* m_pntr;
-};
 
 void target(hkbClipTrigger* self) {
     if (self->m_pntr) {

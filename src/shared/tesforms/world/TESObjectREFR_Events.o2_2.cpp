@@ -6,6 +6,12 @@
 #include <stdint.h>
 #include <type_traits>
 #include <new>
+#include "shared/EventSourceSpinLock.h"
+#include "shared/FixedString.h"
+#include "shared/InstancePool.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolState.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140446e00
 namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor {
@@ -134,13 +140,6 @@ LockedLists140446EE0::LockedLists140446EE0() : flag(false)
 namespace ns_BSTEventSource_TESFurnitureEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -330,13 +329,6 @@ BSTEventSource::BSTEventSource() {
 namespace ns_BSTEventSource_TESLocationClearedEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -570,13 +562,6 @@ namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
     EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -728,13 +713,6 @@ LockedLists::LockedLists() : flag(false)
 namespace ns_BSTEventSource_TESPickNewIdleEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -946,13 +924,6 @@ BSTEventSource::BSTEventSource() {
 namespace ns_BSTEventSource_TESQuestStartStopEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
 struct EventSinkArray {
@@ -9302,12 +9273,6 @@ void TESHitEventSource::BSTEventSource_TESHitEvent_dtor()
 
 // @f4 0x14044e600
 namespace ns_HolotapeChatterEvent_dtor {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_dtor(FixedString* string);
 
 // Reference count embedded in a script object; the low ten bits count references.
@@ -10105,12 +10070,6 @@ void TESTriggerLeaveEvent_dtor(Pair* p) {
 
 // @f4 0x14044f400
 namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -10137,16 +10096,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* ot
 namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor {
 // REFREventCallbacks_IEventCallback_scalar_deleting_dtor: REFREventCallbacks::IEventCallback, virtual function slot 0 (the deleting
 // destructor). Returns the object to its pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -10187,10 +10136,6 @@ extern char REFREventCallbacks_IEventCallbackFactory_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* REFREventCallbacks_IEventCallbackFactory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

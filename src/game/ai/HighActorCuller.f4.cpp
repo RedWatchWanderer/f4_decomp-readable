@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140e92c00
 namespace ns_HighActorCuller_dtor {
@@ -485,11 +487,6 @@ struct lambda_264b37429086d0a338e9691c1c4c186c
     }
 };
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -504,12 +501,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 04
     BSTScatterTableEntry* pNext;    // 08
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,KVStorage,HashPolicy,Allocator,8>)

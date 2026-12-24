@@ -4,6 +4,9 @@
 #include <math.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryActorAvoidance.h"
 
 // @f4 0x1425451f0
 namespace ns_MovementAgentActorAvoider_IsActorOverlappingPath {
@@ -87,9 +90,6 @@ public:
     void* pAgentName;
     IMovementState* pMovementState;
 };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
-class IMovementQueryActorAvoidance { public: virtual ~IMovementQueryActorAvoidance(); };
 
 class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance {
 public:

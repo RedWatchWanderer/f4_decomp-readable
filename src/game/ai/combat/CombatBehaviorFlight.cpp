@@ -18,6 +18,24 @@
 #include "MemoryManager.h"
 #include <atomic>
 #include <string.h>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Collector.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/ConstructedObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryFilter.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/InitializedOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
+#include "shared/PopStackObject.h"
+#include "shared/RefCounted.h"
+#include "shared/Registrant.h"
 
 // @f4 0x14114e930
 namespace ns_CombatBehaviorFlight_lambda_3763db3e_ctor {
@@ -74,12 +92,6 @@ unsigned int* CombatBehaviorFlight_lambda_3917b636_ctor(unsigned int* self, cons
 
 // @f4 0x14114e9a0
 namespace ns_CombatBehaviorFlight_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -106,11 +118,6 @@ namespace ns_CombatBehaviorFlight_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -734,10 +741,6 @@ public:
 class CombatDisableActionController : public CombatObject {
 };
 
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
-};
-
 // A flight action that counts how many of its kind are running.  src: PC_PDB_2019 CombatBehaviorTrackedFlightAction
 template <class T>
 class CombatBehaviorTrackedFlightAction : public CombatBehaviorAction {
@@ -1351,11 +1354,6 @@ public:
     CombatHandlePtrProxy<Actor>* pspattacker;           // +0x18
 };
 
-// src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction
-{
-};
-
 // src: PC_PDB_2019 CombatBehaviorPerchAttack
 class CombatBehaviorPerchAttack : public CombatBehaviorAction
 {
@@ -1510,10 +1508,6 @@ public:
 
 // src: PC_PDB_2019 (CombatDisableActionController)
 class CombatDisableActionController : public CombatObject {
-};
-
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
 };
 
 // A timer of the combat AI.  src: PC_PDB_2019 AITimer
@@ -2196,12 +2190,6 @@ done:
 
 // @f4 0x141154690
 namespace ns_CombatBehaviorFlight_lambda_46eda8fe_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2262,13 +2250,6 @@ bool CombatBehaviorFlight_lambda_245dccc9_helper_func_cdecl(void* arg)
 
 // @f4 0x141154810
 namespace ns_CombatBehaviorFlight_lambda_ec2cd596_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2289,13 +2270,6 @@ bool CombatBehaviorFlight_lambda_ec2cd596_operator_call(void* context, ManagedOb
 
 // @f4 0x141154860
 namespace ns_CombatBehaviorFlight_lambda_ec2cd596_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2316,7 +2290,6 @@ bool CombatBehaviorFlight_lambda_ec2cd596_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x141154940
 namespace ns_CombatBehaviorFlight_lambda_aff1d933_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int CombatBehaviorFlight_lambda_aff1d933_operator_call(const EntryFilter* self, const void* const* entry)
@@ -2352,11 +2325,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2811,10 +2779,6 @@ void* CombatBehaviorTree_AddValueNode_Actor_ActorState(void* apThis)
 namespace ns_CombatBehaviorTree_AddValueNodeT_Actor_ActorState {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -4305,16 +4269,6 @@ namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorLandNearby_float {
 // CombatBehaviorTree_CreateObject_CombatBehaviorLandNearby_float: creates a CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby, float> from
 // the small-block pool holding the given float argument.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -4864,15 +4818,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorLandNearby(EntryStack* stack)
 
 // @f4 0x141156650
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -4905,15 +4850,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorOrbit(PopStack16* stack)
 
 // @f4 0x141156680
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbitDistant {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -5220,10 +5156,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_DiveBombPathController;
 extern char AutoRegisterCombatObject_DiveBombPathController_vftable;
 extern unsigned int DiveBombPathController_GetClassType_uiclassType;
@@ -5383,7 +5315,6 @@ AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObjectBase >
 
 // @f4 0x141156e20
 namespace ns_BSScrapArray_BSPathingGoal_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSPathingGoal_ctor(InitializedOwner* self)
@@ -5617,12 +5548,6 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_CombatBehaviorRepeatFLAGS* Co
 
 // @f4 0x1411571a0
 namespace ns_CombatBehaviorTreeNodeObject_ctor_WeightedRandomChildSelector {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBehaviorTreeNode_ctor(ConstructedObject* object);
 
@@ -5727,7 +5652,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x141157290
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLand_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorLand_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5763,7 +5687,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411572f0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorOrbitDistant_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorOrbitDistant_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5822,7 +5745,6 @@ CombatBehaviorTakeoffNode* CombatBehaviorTakeoffNode::CombatBehaviorTreeNodeObje
 
 // @f4 0x141157380
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_WeightedRandomChildSelector {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_vftable_WeightedRandomChildSelector[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5836,7 +5758,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_ctor_WeightedRandomChildSelecto
 
 // @f4 0x1411573b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5894,7 +5815,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x141157440
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5908,7 +5828,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_ctor(Dispat
 
 // @f4 0x141157470
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -5922,7 +5841,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_ctor(Dispatc
 
 // @f4 0x1411574a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -6002,7 +5920,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x141157560
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -6162,7 +6079,6 @@ Object* FindLandingAvoidActorsFunctor_ctor(Object* apThis)
 
 // @f4 0x141157900
 namespace ns_FindPerchFunctor_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* FindPerchFunctor_ctor(InitializedOwner* self)
@@ -8961,10 +8877,6 @@ namespace ns_BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -9916,15 +9828,6 @@ void CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_Exit_Wei
 
 // @f4 0x141159f70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -10175,15 +10078,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_Exit(void* self, 
 
 // @f4 0x14115a150
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -10477,12 +10371,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_GetClassType()
 
 // @f4 0x14115a4a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_GetClassType {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGroundAttack;
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGroundAttack;
 
@@ -11417,11 +11305,6 @@ struct Cls {
     uint32_t unk120;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_LoadGame(Cls* self, void* a2, void* a3)
 {
     uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a2) + 0xc);
@@ -11878,10 +11761,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_SaveGame(void* 
 
 // @f4 0x14115b6d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_SaveGame {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
@@ -12086,12 +11965,6 @@ void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_WeightedRandomChildS
 
 // @f4 0x14115b850
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorDiveBomb_Update(void* object);
 
@@ -12110,12 +11983,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_U
 
 // @f4 0x14115b860
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorFlyingAttack_Update(void* object);
 
@@ -12134,12 +12001,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAtta
 
 // @f4 0x14115b870
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGroundAttack_Update(void* object);
 
@@ -12158,12 +12019,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAtta
 
 // @f4 0x14115b880
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorHover_Update(void* object);
 
@@ -12182,12 +12037,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorHover_Upda
 
 // @f4 0x14115b890
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorLand_Update(void* object);
 
@@ -12206,12 +12055,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_Updat
 
 // @f4 0x14115b8a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorLand_Update(void* object);
 
@@ -12230,12 +12073,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorLandNearby
 
 // @f4 0x14115b8b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorOrbit_Update(void* object);
 
@@ -12296,12 +12133,6 @@ void CombatBehaviorPursueTargetNode::UpdateObject(CombatBehaviorThread* thread)
 
 // @f4 0x14115b920
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorPerchAttack_Update(void* object);
 
@@ -12320,12 +12151,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttac
 
 // @f4 0x14115b930
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorTakeoff_Update(void* object);
 

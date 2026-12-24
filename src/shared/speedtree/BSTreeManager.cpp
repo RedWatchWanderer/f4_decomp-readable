@@ -11,6 +11,14 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/CountedList.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RefBase.h"
+#include "shared/SortedRange.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140694e90
 namespace ns_BSTreeManager_ctor {
@@ -403,12 +411,6 @@ void BSTreeManager::SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue,
 
 // @f4 0x140696fd0
 namespace ns_BSTreeManager_lambda_e669d7a9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -423,12 +425,6 @@ bool BSTreeManager_lambda_e669d7a9_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x140697050
 namespace ns_BSTreeManager_lambda_14de41dc_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -453,15 +449,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -480,13 +467,6 @@ bool BSTreeManager_lambda_b986e69e_operator_call(void* unused, Record** recordSl
 
 // @f4 0x140697130
 namespace ns_BSTreeManager_lambda_b986e69e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -650,11 +630,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x140697560
 namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -674,11 +649,6 @@ void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(Sorted
 
 // @f4 0x1406975f0
 namespace ns_ArrayQuickSortRecursive_NiAVObject_int {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -811,13 +781,6 @@ void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateContext& a_context)
 
 // @f4 0x140697a20
 namespace ns_QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -840,13 +803,6 @@ void QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, v
 
 // @f4 0x140697aa0
 namespace ns_QuickSort_NiAVObject_int {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -964,10 +920,6 @@ Obj* BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BSFadeNodeCuller_ctor {
 extern char BSFadeNodeCuller_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void NiCullingProcess_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -1048,19 +1000,6 @@ void BSTreeNodePtrArray::BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140697da0
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1099,19 +1038,6 @@ void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x140697e10
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1409,19 +1335,6 @@ void BSTreeNodePtrArray::Clear(bool freeMemory)
 
 // @f4 0x140698460
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -1463,19 +1376,6 @@ void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(boo
 
 // @f4 0x1406984e0
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

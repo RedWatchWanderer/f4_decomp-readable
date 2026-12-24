@@ -7,15 +7,17 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x140717500
 namespace ns_Package_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -30,13 +32,6 @@ bool Package_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140717550
 namespace ns_Package_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -832,11 +827,6 @@ struct PACKAGE_DATA {
     uint8_t unk05[0xb];
 };
 
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
-};
-
 class TESPackageDataLocation : public TESPackageData {
 public:
     PackageLocation* pLocation;     // 0x08
@@ -962,7 +952,6 @@ namespace ns_TESPackage_GetDialogueTopic {
 // The dialogue package data's pointer at +0x10, for package types 0xF and 0x1C only; null otherwise or without data.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESPackages.h
@@ -983,13 +972,6 @@ public:
     virtual ~TESForm();
 
     unsigned char unknown008[0x18];
-};
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
@@ -1070,7 +1052,6 @@ namespace ns_TESPackage_GetDialogueDoNotControlTarget {
 // The dialogue package data's byte at +0x21, for package types 0xF and 0x1C only; zero otherwise or without data.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESPackages.h
@@ -1091,13 +1072,6 @@ public:
     virtual ~TESForm();
 
     unsigned char unknown008[0x18];
-};
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
@@ -1458,13 +1432,6 @@ struct PACKAGE_DATA
     uint8_t pad0c[0x10 - 0x0c];
 };
 
-// src: PC_PDB_2019 (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation : public IAIWorldLocationHandle
 {
@@ -1475,13 +1442,6 @@ public:
     void Copy(const PackageLocation* apLoc, bool abCopyAll);
 
     uint8_t pad08[0x20 - 0x08];
-};
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: symbol map (TESEatPackageData)
@@ -1853,13 +1813,6 @@ struct PACKAGE_DATA
 
 class TESTopic;
 
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
-
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
 {
@@ -1939,13 +1892,6 @@ struct PACKAGE_DATA
 };
 
 class TESTopic;
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
@@ -2029,13 +1975,6 @@ struct PACKAGE_DATA
 };
 
 class TESTopic;
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
@@ -2383,13 +2322,6 @@ public:
     void Copy(PackageSchedule* apSched);
 
     uint8_t pad00[0x10];
-};
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: symbol map (TESCustomPackageData)
@@ -2863,13 +2795,6 @@ struct PACKAGE_DATA
     uint16_t wFOBehaviorFlags;      // 08
     uint16_t wPackageSpecificFlags; // 0a
     uint8_t pad0c[0x10 - 0x0c];
-};
-
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: symbol map (TESUseWeaponPackageData)
@@ -5156,7 +5081,6 @@ namespace ns_TESPackage_GetEscortFollowDistance {
 // The escort package's value at +0x10 of its data, or 256 for a package of another type (type 2 is escort).
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESPackages.h
@@ -5177,13 +5101,6 @@ public:
     virtual ~TESForm();
 
     unsigned char unknown008[0x18];
-};
-
-// src: RTTI (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // src: RTTI (TESEscortPackageData)
@@ -7205,12 +7122,6 @@ unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned in
 
 // @f4 0x14071ec90
 namespace ns_Package_lambda_9ca21981_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -7225,12 +7136,6 @@ bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x14071ed10
 namespace ns_Package_lambda_1659cfbd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -7245,12 +7150,6 @@ bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x14071ed90
 namespace ns_Package_lambda_978cb94d_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -7292,13 +7191,6 @@ bool Package_lambda_71833390_helper_func_cdecl(void* const& item)
 
 // @f4 0x14071ee90
 namespace ns_Package_lambda_ad61be8c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7319,13 +7211,6 @@ bool Package_lambda_ad61be8c_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x14071eee0
 namespace ns_Package_lambda_ad61be8c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -7352,11 +7237,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -7378,13 +7258,6 @@ bool Package_lambda_a6d31c02_operator_call(void* context, Entry** item)
 
 // @f4 0x14071eff0
 namespace ns_Package_lambda_a6d31c02_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -7455,11 +7328,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9263,17 +9131,6 @@ void init_bhkConvert_vHk2BSScaleSC_Package()
 
 // @f4 0x142bbc7b0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Package {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

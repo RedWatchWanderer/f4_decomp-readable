@@ -14,6 +14,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/IFormFactory.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolState.h"
 
 // @f4 0x140335c80
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -33,13 +39,6 @@ bool TESObjectBOOK_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x140335cd0
 namespace ns_TESObjectBOOK_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -290,7 +289,6 @@ struct BGSFeaturedItemMessage;
 struct BGSKeyword;
 struct BGSKeywordForm;
 struct BGSLocalizedString;
-struct BGSLocalizedStringDL;
 struct BGSMaterialSwap;
 struct BGSMessage;
 struct BGSMessageIcon;
@@ -354,9 +352,6 @@ struct BGSLocalizedString {
 };
 static_assert(sizeof(BGSLocalizedString) == 8, "size of BGSLocalizedString");
 static_assert(offsetof(BGSLocalizedString, StringData) == 0, "StringData offset");
-struct BGSLocalizedStringDL {
-    uint32_t uiID;
-};
 static_assert(sizeof(BGSLocalizedStringDL) == 4, "size of BGSLocalizedStringDL");
 static_assert(offsetof(BGSLocalizedStringDL, uiID) == 0, "uiID offset");
 struct BSFixedString {
@@ -1939,13 +1934,6 @@ bool TESObjectBOOK_lambda_9b236f73_helper_func_cdecl(void** handle)
 
 // @f4 0x140337500
 namespace ns_TESObjectBOOK_lambda_386c627b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1966,13 +1954,6 @@ bool TESObjectBOOK_lambda_386c627b_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140337550
 namespace ns_TESObjectBOOK_lambda_386c627b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1993,13 +1974,6 @@ bool TESObjectBOOK_lambda_386c627b_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x1403375d0
 namespace ns_TESObjectBOOK_lambda_e5f42288_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2020,13 +1994,6 @@ bool TESObjectBOOK_lambda_e5f42288_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140337620
 namespace ns_TESObjectBOOK_lambda_e5f42288_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2431,26 +2398,7 @@ EventSourceState* BSTEventSource_BooksRead_Event_ctor(EventSourceState* source)
 
 // @f4 0x140337b10
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_ctor {
-class TESForm;
 class TESObjectBOOK;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2560,26 +2508,7 @@ void BooksRead_EventSource::BSTEventSource_BooksRead_Event_dtor()
 
 // @f4 0x140337c90
 namespace ns_ConcreteFormFactory_TESObjectBOOK_30_dtor {
-class TESForm;
 class TESObjectBOOK;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2662,16 +2591,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_scalar_deleting_dtor
 // (the deleting destructor). Unwinds to ConcreteFormFactory, which unregisters the factory for
 // form type 0x1e and runs the factory base teardown, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -3105,23 +3024,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

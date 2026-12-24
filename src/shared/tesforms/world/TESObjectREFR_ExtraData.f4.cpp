@@ -12,6 +12,8 @@
 #include "BSSimpleList.h"
 #include <stddef.h>
 #include "Setting.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x14047bbd0
 namespace ns_TESObjectREFR_HasUsedMarker {
@@ -1458,10 +1460,6 @@ public:
     float fColorRemappingIndex;       // +38 guess
 };
 
-class TESMagicTargetForm
-{
-};
-
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
@@ -2099,12 +2097,6 @@ class ExtraDataList
 public:
     __declspec(noalias) void SetRank(int aiRank) throw();
     DoorTeleportData* GetTeleport() const throw();
-};
-
-// src: PC_PDB_2019 (BSPointerHandleManagerInterface)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
 };
 
 // A smart pointer looked up from a handle.  src: PC_PDB_2019 (BSPointerHandleSmartPointer)

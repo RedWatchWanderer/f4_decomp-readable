@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/DetectionFormulaData.h"
 
 // @f4 0x14065c080
 namespace ns_AiFormulas_RandomHour {
@@ -46,47 +47,6 @@ extern SettingT<GameSettingCollection> fSneakLightExteriorMult;
 extern SettingT<GameSettingCollection> fSneakLightMult;
 extern SettingT<GameSettingCollection> fDetectionSneakLightMod;
 extern SettingT<GameSettingCollection> fSneakSkillMult;
-struct DetectionFormulaData {
-  int eLOSLocation;
-  float fTimeStamp;
-  int iAmbush;
-  int iTargetRaceSize;
-  int iTargetActionSound;
-  float fLightLevel;
-  float fModifiedLightLevel;
-  float fVisualDetectionDistance;
-  float fSoundDetectionDistance;
-  float fPerception;
-  float fBasePerception;
-  float fBlindness;
-  float fDeafness;
-  float fTargetDistance;
-  float fTargetAngle;
-  float fTargetVerticalAngle;
-  float fTargetAgility;
-  float fTargetSneakSkill;
-  float fTargetBaseStealth;
-  float fTargetEquippedWeight;
-  float fTargetMovementNoiseMult;
-  float fTargetStealth;
-  float fTargetVisibility;
-  float fVisualDetectionLevel;
-  float fSoundDetectionLevel;
-  bool bLOS;
-  bool b360LOS;
-  bool bExterior;
-  bool bAlert;
-  bool bSleeping;
-  bool bNightEye;
-  bool bTargetMoving;
-  bool bTargetRunning;
-  bool bTargetSneaking;
-  bool bTargetInvisible;
-  bool bTargetInCover;
-  bool bTargetObserved;
-  bool bCombatTarget;
-  bool bFlying;
-};
 class AiFormulas {
 public:
   static void CalculateDetectionEventFormula(DetectionFormulaData &arDetectionData);
@@ -175,47 +135,6 @@ extern SettingT<GameSettingCollection> fSneakDetectionSizeNormal;
 extern SettingT<GameSettingCollection> fSneakDetectionSizeLarge;
 extern SettingT<GameSettingCollection> fSneakDetectionSizeVeryLarge;
 extern SettingT<GameSettingCollection> fSneakCombatMod;
-struct DetectionFormulaData {
-  int eLOSLocation;
-  float fTimeStamp;
-  int iAmbush;
-  int iTargetRaceSize;
-  int iTargetActionSound;
-  float fLightLevel;
-  float fModifiedLightLevel;
-  float fVisualDetectionDistance;
-  float fSoundDetectionDistance;
-  float fPerception;
-  float fBasePerception;
-  float fBlindness;
-  float fDeafness;
-  float fTargetDistance;
-  float fTargetAngle;
-  float fTargetVerticalAngle;
-  float fTargetAgility;
-  float fTargetSneakSkill;
-  float fTargetBaseStealth;
-  float fTargetEquippedWeight;
-  float fTargetMovementNoiseMult;
-  float fTargetStealth;
-  float fTargetVisibility;
-  float fVisualDetectionLevel;
-  float fSoundDetectionLevel;
-  bool bLOS;
-  bool b360LOS;
-  bool bExterior;
-  bool bAlert;
-  bool bSleeping;
-  bool bNightEye;
-  bool bTargetMoving;
-  bool bTargetRunning;
-  bool bTargetSneaking;
-  bool bTargetInvisible;
-  bool bTargetInCover;
-  bool bTargetObserved;
-  bool bCombatTarget;
-  bool bFlying;
-};
 class Actor : public TESForm {};
 class TBO_InstanceData {
 public:

@@ -9,6 +9,8 @@
 #include <cstdint>
 #include <new>
 #include <intrin.h>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1419ef240
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -1700,13 +1702,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_float_128_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
@@ -2277,11 +2272,6 @@ void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* 
 
 // @f4 0x1419f5d90
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

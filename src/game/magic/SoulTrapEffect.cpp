@@ -7,6 +7,11 @@
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
+#include "shared/ConstructedObject.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c839d0
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
@@ -27,11 +32,6 @@ namespace ns_SoulTrapEffect_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -764,13 +764,6 @@ bool SoulTrapEffect_lambda_e96c2e6e_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140c83eb0
 namespace ns_SoulTrapEffect_lambda_22611a03_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -791,13 +784,6 @@ bool SoulTrapEffect_lambda_22611a03_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140c83f00
 namespace ns_SoulTrapEffect_lambda_22611a03_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -847,12 +833,6 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c83fd0
 namespace ns_SoulTrapEffect_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void ActiveEffect_ctor(ConstructedObject* object);
 
@@ -1082,17 +1062,6 @@ void init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect()
 
 // @f4 0x142bd6080
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

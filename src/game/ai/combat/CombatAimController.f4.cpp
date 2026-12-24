@@ -21,6 +21,11 @@
 #include "BSFixedString.h"
 #include "AITimer.h"
 #include "TESObjectREFR.h"
+#include "shared/ActorStance.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatAimControllerBase.h"
+#include "shared/CombatTargetPtrProxy.h"
 
 // @f4 0x140fef110
 namespace ns_CombatAimController_ctor {
@@ -610,16 +615,6 @@ public:
     BGSWorldLocation GetWorldLocation() const;
 };
 
-// Built by CombatAimController::GetTarget; CombatTargetPtr's constructor reads it.
-class CombatTargetPtrProxy
-{
-public:
-    void* pUnknown00;      // 0x00 meaning unknown
-    uint32_t uiHandle;     // 0x08 target handle (name is a guess)
-    void* pUnknown10;      // 0x10 meaning unknown
-    uint32_t uiUnknown18;  // 0x18 meaning unknown
-};
-
 // Field names are guesses: the constructor sets both raw pointers from the resolved target.
 class CombatTargetPtr
 {
@@ -664,14 +659,6 @@ public:
     uint64_t uiUnknown60;                           // 0x60 meaning unknown
     uint32_t uiUnknown68;                           // 0x68 meaning unknown
     BSPointerHandle<TESObjectREFR> hTarget;         // 0x6C (name is a guess)
-};
-
-class CombatAimControllerBase
-{
-public:
-    virtual ~CombatAimControllerBase();
-
-    uint32_t uiUnknown08;                           // 0x08 meaning unknown
 };
 
 class CombatAimController : public CombatAimControllerBase
@@ -791,16 +778,6 @@ public:
     BGSWorldLocation GetWorldLocation() const;
 };
 
-// Built by CombatAimController::GetTarget; CombatTargetPtr's constructor reads it.
-class CombatTargetPtrProxy
-{
-public:
-    void* pUnknown00;      // 0x00 meaning unknown
-    uint32_t uiHandle;     // 0x08 target handle (name is a guess)
-    void* pUnknown10;      // 0x10 meaning unknown
-    uint32_t uiUnknown18;  // 0x18 meaning unknown
-};
-
 // Field names are guesses: the constructor sets both raw pointers from the resolved target.
 class CombatTargetPtr
 {
@@ -845,14 +822,6 @@ public:
     uint64_t uiUnknown60;                           // 0x60 meaning unknown
     uint32_t uiUnknown68;                           // 0x68 meaning unknown
     BSPointerHandle<TESObjectREFR> hTarget;         // 0x6C (name is a guess)
-};
-
-class CombatAimControllerBase
-{
-public:
-    virtual ~CombatAimControllerBase();
-
-    uint32_t uiUnknown08;                           // 0x08 meaning unknown
 };
 
 class CombatAimController : public CombatAimControllerBase
@@ -1235,7 +1204,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1256,8 +1224,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1324,16 +1290,6 @@ public:
     T Flags;
 };
 
-// Built by CombatAimController::GetTarget; CombatTargetPtr's constructor reads it.
-class CombatTargetPtrProxy
-{
-public:
-    void* pUnknown00;      // 0x00 meaning unknown
-    uint32_t uiHandle;     // 0x08 target handle (name is a guess)
-    void* pUnknown10;      // 0x10 meaning unknown
-    uint32_t uiUnknown18;  // 0x18 meaning unknown
-};
-
 // Field names are guesses: the constructor sets both raw pointers from the resolved target.
 class CombatTargetPtr
 {
@@ -1349,14 +1305,6 @@ class CombatUtilities
 {
 public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef1, const TESObjectREFR* apRef2);
-};
-
-class CombatAimControllerBase
-{
-public:
-    virtual ~CombatAimControllerBase();
-
-    uint32_t uiUnknown08;  // meaning unknown
 };
 
 class CombatAimController : public CombatAimControllerBase
@@ -2175,14 +2123,6 @@ public:
     OBJ_REFR data;               // +C0
 };
 
-class ActorStance
-{
-public:
-    unsigned char ucStance;          // +00
-    unsigned char ucStanceModifier;  // +01
-    bool bMirrored;                  // +02
-};
-
 class Actor : public TESObjectREFR
 {
 public:
@@ -2333,7 +2273,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -2354,8 +2293,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2421,8 +2358,6 @@ class CombatFlagsT
 public:
     T Flags;
 };
-
-class ActorStance;
 
 class CombatAimControllerBase
 {
@@ -2577,15 +2512,6 @@ public:
         }
         return spSmartPointerOut.m_pObject != 0;
     }
-};
-
-// src: PC_PDB_2019 ActorStance (3 bytes)
-class ActorStance
-{
-public:
-    unsigned char ucStance;          // 0x0
-    unsigned char ucStanceModifier;  // 0x1
-    bool bMirrored;                  // 0x2
 };
 
 // Private Actor (Q5 debt: Actor.h has no member functions; only the one this unit calls is declared)
@@ -3255,7 +3181,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -3276,8 +3201,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>,
 {
     BSTScatterTableEntry<Key, Value>* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -3344,16 +3267,6 @@ public:
     T Flags;
 };
 
-// Built by CombatAimController::GetTarget; CombatTargetPtr's constructor reads it.
-class CombatTargetPtrProxy
-{
-public:
-    void* pUnknown00;      // 0x00 meaning unknown
-    uint32_t uiHandle;     // 0x08 target handle (name is a guess)
-    void* pUnknown10;      // 0x10 meaning unknown
-    uint32_t uiUnknown18;  // 0x18 meaning unknown
-};
-
 // Field names are guesses: the constructor sets both raw pointers from the resolved target.
 class CombatTargetPtr
 {
@@ -3363,14 +3276,6 @@ public:
     NiPointer<TESObjectREFR> spTargetRef;  // 0x00
     TESObjectREFR* pTargetRef;             // 0x08
     Actor* pTargetActor;                   // 0x10
-};
-
-class CombatAimControllerBase
-{
-public:
-    virtual ~CombatAimControllerBase();
-
-    uint32_t uiUnknown08;  // meaning unknown
 };
 
 class CombatAimController : public CombatAimControllerBase
@@ -3394,14 +3299,6 @@ public:
     unsigned int uiOwnerID;                  // +0x30
     CombatFlagsT<int> Flags;                 // +0x34
     AITimer UpdateTimer;                     // +0x38
-};
-
-class ActorStance
-{
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
 };
 
 // Only the members this function needs.
@@ -3774,13 +3671,6 @@ class CombatFlagsT
 {
 public:
     T Flags;
-};
-
-class CombatAimControllerBase
-{
-public:
-    virtual ~CombatAimControllerBase();
-    uint32_t uiUnknown08;  // meaning unknown
 };
 
 class CombatAimController : public CombatAimControllerBase

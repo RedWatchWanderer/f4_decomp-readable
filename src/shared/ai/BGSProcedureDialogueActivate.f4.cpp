@@ -7,6 +7,10 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406c9800
 namespace ns_BGSProcedureDialogueActivate_Process {
@@ -142,10 +146,6 @@ public:
 };
 
 class BGSProcessContext;
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
-};
 class BGSProcedureDialogueActivateExecState : public IProcedureTreeExecState {
 public:
   const IAIWorldLocation *pLocation;
@@ -371,12 +371,6 @@ public:
 };
 class BGSProcedureDialogueExecState;
 
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-};
-
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation
 {
 public:
@@ -384,12 +378,6 @@ public:
 };
 
 extern float real_43000000;
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 class BGSProcedureDialogueActivateExecState : public IProcedureTreeExecState
 {
@@ -773,24 +761,12 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
 };
 
-// src: PC_PDB_2019 (BGSTypedItem<T, Base>)
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
-};
-
 // type name of BGSProcedureDialogueExecState (the factory key it registers under); not bound in the symbol map
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueExecState;
 
 // src: PC_PDB_2019 (BGSProcedureDialogueExecState)
 class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueExecState, IProcedureTreeExecState>
 {
-};
-
-template <class T> struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
 };
 
 template <class T> class BSTSingletonImplicit
@@ -1451,8 +1427,6 @@ public:
     Actor* pActor;
 };
 
-class IProcedureTreeExecState;
-
 // src: PC_PDB_2019 BGSProcessContext
 class BGSProcessContext {
 public:
@@ -1464,17 +1438,6 @@ public:
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
-};
-
-// src: PC_PDB_2019 IProcedureTreeExecState
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-// src: PC_PDB_2019 BGSTypedItem<T,Base>
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 // A story manager event for an actor talking to another.  src: PC_PDB_2019 BGSDialogueEvent

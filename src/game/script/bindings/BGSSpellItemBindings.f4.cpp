@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413e73d0
 #pragma push_macro("VSLOT")
@@ -1168,7 +1169,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -1177,12 +1177,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -1548,7 +1542,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2, class P3>
 class NativeFunction3 {
 public:
@@ -1584,7 +1577,6 @@ public:
 };
 
 template bool NativeFunction3<SpellItem, bool, TESObjectREFR *, Actor *, TESObjectREFR *>::StubHandler<bool, TESObjectREFR *, Actor *, TESObjectREFR *, false, NativeFunction3<SpellItem, bool, TESObjectREFR *, Actor *, TESObjectREFR *>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, SpellItem*, TESObjectREFR *, Actor *, TESObjectREFR *), TESObjectREFR *, Actor *, TESObjectREFR *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem

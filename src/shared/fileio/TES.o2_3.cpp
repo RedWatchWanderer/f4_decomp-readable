@@ -9,6 +9,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/ArrayCount.h"
+#include "shared/OwnedRef.h"
 
 // @f4 0x1400f70a0
 namespace ns_TES_PurgeBufferedCells {
@@ -772,11 +774,6 @@ void BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_d
 
 // @f4 0x1401062f0
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1375,13 +1372,6 @@ RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, RefCounte
 
 // @f4 0x140106a20
 namespace ns_NiPointer_ImageSpaceModifierInstance_operator_assign_TES {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1438,13 +1428,6 @@ RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, RefCount
 
 // @f4 0x140106aa0
 namespace ns_NiPointer_NiAVObject_operator_assign_TES {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

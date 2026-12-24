@@ -3,6 +3,10 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
+#include "shared/hknpSparseCompactMap.h"
 
 // @f4 0x141f92990
 #pragma push_macro("HK_FORCE_INLINE")
@@ -226,11 +230,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -390,7 +389,6 @@ public:
 
 };
 
-
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
 public:
@@ -446,14 +444,6 @@ public:
 template <class P0>
 class hkSignal1 : public hkSignal {
 };
-// A map from keys to small values, stored compactly.  src: PC_PDB_2019 (class name)
-template <class T>
-class hknpSparseCompactMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hknpSparseCompactMap();
-    unsigned char pad00[0x28];
-};
 // The base of every physics shape.  src: modding community (Buffout 4 PDB)
 class hknpShapeKeyMask;
 struct hknpShapeSignals;
@@ -474,11 +464,6 @@ struct hkGeometry;
 namespace hkcdGsk { struct Cache; }
 struct hknpShapeType { enum Enum {}; };
 template <class T> class hkBlockStream { public: class Writer; };
-// A shape's diagonal mass, inertia and the frame they are in.  src: modding community (Buffout 4 PDB); fields not
-// needed here
-struct __declspec(align(16)) hkDiagonalizedMassProperties {
-    unsigned char pad00[0x40];
-};
 // Mass properties packed into fewer bits.  src: modding community (Buffout 4 PDB); fields not needed here
 class hkCompressedMassProperties {
 public:

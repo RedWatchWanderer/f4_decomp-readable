@@ -11,21 +11,20 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x140843ce0
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -49,11 +48,6 @@ namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -151,13 +145,6 @@ AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : owner(owner)
 // @f4 0x1408447b0
 namespace ns_AimModelPlayerComponent_ApplyAimAdjust {
 extern uint64_t NiPoint2_ZERO;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct TransformState
 {
@@ -329,17 +316,6 @@ void GetPlayerAimPos(Position* out, void* unused1)
 namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -359,17 +335,6 @@ bool AimModelPlayerComponent_lambda_e5abba99_operator_call(const RegistryKey* ke
 // @f4 0x1408450e0
 namespace ns_AimModelPlayerComponent_lambda_eb5dec8d_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -415,13 +380,6 @@ bool AimModelPlayerComponent_lambda_391b65b3_helper_func_cdecl(void* const& item
 
 // @f4 0x140845200
 namespace ns_AimModelPlayerComponent_lambda_71fb27bf_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -442,13 +400,6 @@ bool AimModelPlayerComponent_lambda_71fb27bf_operator_call(void* context, Manage
 
 // @f4 0x140845250
 namespace ns_AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -469,12 +420,6 @@ bool AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x140845310
 namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -955,10 +900,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_96(PolymorphicObject* object, uint32_t flags)
 {
@@ -1103,11 +1044,6 @@ void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* apArg2, void* ap
 // @f4 0x140845ac0
 namespace ns_BSTArray_Clear_AimModelPlayerComponent {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     uint32_t flags;
@@ -1671,17 +1607,6 @@ void init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent()
 
 // @f4 0x142bc4b10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

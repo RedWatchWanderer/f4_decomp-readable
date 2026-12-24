@@ -15,6 +15,8 @@
 #include <atomic>
 #include <ctype.h>
 #include <string.h>
+#include "shared/ManagedObject.h"
+#include "shared/Vector3.h"
 
 // @f4 0x14014e1a0
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -87,13 +89,6 @@ bool TESContainer_lambda_3917b636_operator_call(const uint32_t& key, void* const
 
 // @f4 0x14014e260
 namespace ns_TESContainer_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1060,13 +1055,6 @@ bool TESContainer_lambda_84d1e04d_helper_func_cdecl(void* const& item)
 
 // @f4 0x14014f6a0
 namespace ns_TESContainer_lambda_dd1f5248_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1087,13 +1075,6 @@ bool TESContainer_lambda_dd1f5248_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14014f6f0
 namespace ns_TESContainer_lambda_dd1f5248_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1448,13 +1429,6 @@ void init_bhkConvert_vBS2HkScaleSC_TESContainer()
 
 // @f4 0x1429abd70
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESContainer {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern float fHk2BSScaleSC_TESContainer;
 extern Vector3 vHk2BSScaleSC_TESContainer;
 

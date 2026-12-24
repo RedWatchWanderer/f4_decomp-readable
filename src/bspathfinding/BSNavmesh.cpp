@@ -23,6 +23,18 @@
 #include <atomic>
 #include <utility>
 #include <xlocale>
+#include "shared/AngleSinCos.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/BSNavmeshTriangleEdgePortal.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Counts.h"
+#include "shared/RefBase.h"
+#include "shared/SearchValue.h"
+#include "shared/SlotBlock.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1424ac700
 namespace ns_BSNavmeshWaypoint_Write {
@@ -1646,16 +1658,6 @@ struct BSNavmeshTriangle {
   signed char traversalFlags;
 };
 
-struct BSNavmeshTriangleEdgePortal {
-  unsigned otherMeshID;
-  unsigned short triangle;
-  unsigned char edgeIndex;
-};
-struct BSNavmeshEdgeExtraInfo {
-  unsigned type;
-  BSNavmeshTriangleEdgePortal portal;
-};
-
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   T *begin() const { return static_cast<T *>(data); }
   T &operator[](unsigned index) const { return begin()[index]; }
@@ -2449,15 +2451,6 @@ struct BSNavmeshTriangle {
     float fHeight;
     unsigned TriangleFlags;
     unsigned char ucTraversalFlags;
-};
-struct BSNavmeshTriangleEdgePortal {
-    unsigned otherMeshID;
-    unsigned short triangle;
-    unsigned char edgeIndex;
-};
-struct BSNavmeshEdgeExtraInfo {
-    unsigned type;
-    BSNavmeshTriangleEdgePortal portal;
 };
 struct BSNavmeshVertex;
 extern unsigned NAVMESH_COVER_HAS_COVER_MASK_BSNavmesh;
@@ -3343,11 +3336,6 @@ static inline float AbsFloat(float afVal) {
     return afVal < 0.0f ? -afVal : afVal;
 }
 
-struct AngleSinCos {
-    float fCos;
-    float fSin;
-};
-
 struct Sphere {
     NiPoint3 Center;
     float fRadius;
@@ -3835,11 +3823,6 @@ struct SearchList
     Entry** entries;
     uint8_t unknown108[0x8];
     uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
 };
 
 int BSNavmesh_GetUndoDataIndexForObstacle(SearchList* list, SearchValue* target)
@@ -6909,10 +6892,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int BSNavmesh_lambda_7d0a68da_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -7053,10 +7032,6 @@ struct EntryTable {
     uint64_t field_10;
     uint64_t field_18;
     Entry* entries;
-};
-
-struct Visitor {
-    uint64_t field_00;
 };
 
 int BSNavmesh_lambda_a8f557d9_operator_call(Visitor* visitor, int key, void* value);
@@ -7356,10 +7331,6 @@ struct EntryTable {
     uint64_t field_10;
     uint64_t field_18;
     Entry* entries;
-};
-
-struct Visitor {
-    uint64_t field_00;
 };
 
 int BSNavmesh_lambda_ea94318d_operator_call(Visitor* visitor, int key, void* value);
@@ -9612,19 +9583,6 @@ void BSNavmesh_DisabledLinkArray::BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAl
 
 // @f4 0x1424bde90
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -9829,11 +9787,6 @@ namespace ns_BSTScatterTableBase_dtor_ushort_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -10109,11 +10062,6 @@ void ScatterTable::BSTScatterTableBase_dtor_BSTArray_ushort()
 
 // @f4 0x1424be780
 namespace ns_OrphanVertexArray_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12987,11 +12935,6 @@ void* BSTScatterTableBase_RemoveImpl_BSTArray_ushort(UnkMap* map, const uint32_t
 
 // @f4 0x1424c1110
 namespace ns_BSTObjectArena_Reserve_BSNavmeshObstacleData {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;
@@ -13789,10 +13732,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -13802,19 +13741,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>

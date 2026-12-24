@@ -17,15 +17,29 @@
 #include <string.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/AllocatorStub.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ChainTarget.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
 
 // @f4 0x140af96f0
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -44,11 +58,6 @@ namespace ns_BarterMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -73,11 +82,6 @@ bool BarterMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 // @f4 0x140af9790
 namespace ns_OpenBarterMenuMessage_ctor {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1961,7 +1965,6 @@ struct CountEntry {
   int value;
   CountEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct CountKernel;
 extern bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(CountKernel *self, CountEntry *apTable,
                           unsigned auiHashValue, unsigned const &aKey,
@@ -2789,12 +2792,6 @@ unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, uns
 
 // @f4 0x140afee20
 namespace ns_BarterMenu_lambda_dfb6d433_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2809,12 +2806,6 @@ bool BarterMenu_lambda_dfb6d433_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140afeea0
 namespace ns_BarterMenu_lambda_a29e8bdc_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2829,12 +2820,6 @@ bool BarterMenu_lambda_a29e8bdc_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140afef20
 namespace ns_BarterMenu_lambda_878d8d55_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -2849,12 +2834,6 @@ bool BarterMenu_lambda_878d8d55_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140afefa0
 namespace ns_BarterMenu_lambda_4a8b385c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -2869,12 +2848,6 @@ bool BarterMenu_lambda_4a8b385c_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x140aff020
 namespace ns_BarterMenu_lambda_150f0d16_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -2914,13 +2887,6 @@ bool BarterMenu_lambda_c6a3e0ec_helper_func_cdecl(void* object) {
 
 // @f4 0x140aff120
 namespace ns_BarterMenu_lambda_aaee641b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2941,13 +2907,6 @@ bool BarterMenu_lambda_aaee641b_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140aff170
 namespace ns_BarterMenu_lambda_aaee641b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2968,13 +2927,6 @@ bool BarterMenu_lambda_aaee641b_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140aff1d0
 namespace ns_BarterMenu_lambda_405c0ee1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2995,13 +2947,6 @@ bool BarterMenu_lambda_405c0ee1_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140aff220
 namespace ns_BarterMenu_lambda_405c0ee1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3076,12 +3021,6 @@ bool BarterMenu_lambda_d1f34817_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140aff360
 namespace ns_BarterMenu_lambda_020d4074_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3372,12 +3311,6 @@ uint32_t BarterMenu_lambda_398977dd_operator_call(IndexListVisitor* visitor, voi
 
 // @f4 0x140aff830
 namespace ns_BarterMenu_lambda_7384b7c5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3659,10 +3592,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -3702,7 +3631,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     arbFoundExact = false;
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-
 
 class TESBoundObject;
 typedef const TESBoundObject* SearchKey;
@@ -3984,11 +3912,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60
 
 // @f4 0x140b00390
 namespace ns_BGSInventoryList_ForEach_lambda_6c362d60 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -7205,23 +7128,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_int_BSTScatterTableDefaultKVStor
 namespace ns_BarterMenu_scalar_deleting_dtor {
 extern "C" void BarterMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -7594,16 +7500,6 @@ void* BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage(
 
 // @f4 0x140b034f0
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void InventoryInterface_Handle_ctor_BGSInventoryInterface(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -7695,14 +7591,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Invento
 // @f4 0x140b037f0
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryInterface {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -7801,10 +7689,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -7814,19 +7698,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -8034,13 +7905,6 @@ int BGSInventoryItem_GetInventoryValue_ushort(int a, int b) {
 // @f4 0x140b039b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryInterface {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -8940,21 +8804,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle
 
 // @f4 0x140b04800
 namespace ns_BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -9009,16 +8858,6 @@ bool BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(SetTable* tabl
 
 // @f4 0x140b04990
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_InventoryInterface(HashMap* map);
@@ -9043,16 +8882,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Hand
 
 // @f4 0x140b04a20
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_int(HashMap* map);
@@ -9339,17 +9168,6 @@ void init_bhkConvert_vHk2BSScaleSC_BarterMenu()
 
 // @f4 0x142bcb920
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

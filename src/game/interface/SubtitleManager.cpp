@@ -9,6 +9,13 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "shared/Collector.h"
+#include "shared/CountedList.h"
+#include "shared/EntryFilter.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x1412b2ed0
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
@@ -25,13 +32,6 @@ bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x1412b2f20
 namespace ns_SubtitleManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -340,13 +340,6 @@ bool SubtitleManager_lambda_a765fed2_operator_call(BSResource_RHandleType *aHand
 
 // @f4 0x1412b3c10
 namespace ns_SubtitleManager_lambda_f6db2dd7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -367,13 +360,6 @@ bool SubtitleManager_lambda_f6db2dd7_operator_call(void* context, ManagedObject*
 
 // @f4 0x1412b3c60
 namespace ns_SubtitleManager_lambda_f6db2dd7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -419,7 +405,6 @@ bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* entry)
 
 // @f4 0x1412b3d70
 namespace ns_SubtitleManager_lambda_f03a75bb_operator_call {
-struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
 int SubtitleManager_lambda_f03a75bb_operator_call(const EntryFilter* self, const void* const* entry)
@@ -457,11 +442,6 @@ struct Form
     uint8_t formType;
 };
 
-struct Collector
-{
-    void* unk00;
-};
-
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
 struct Functor
@@ -485,11 +465,6 @@ uint32_t SubtitleManager_lambda_4b61fa80_operator_call(Functor* self, Form** for
 
 // @f4 0x1412b3f90
 namespace ns_ArrayQuickSortRecursive_SubtitleInfo {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -568,13 +543,6 @@ template BSContainer::ForEachResult Array<unsigned int>::ForEach<Lambda>(const L
 
 // @f4 0x1412b4430
 namespace ns_QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1163,19 +1131,6 @@ void init_bhkConvert_vHk2BSScaleSC_SubtitleManager()
 
 // @f4 0x142bf5540
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SubtitleManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

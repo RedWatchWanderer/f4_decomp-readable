@@ -6,14 +6,14 @@
 #include <string.h>
 #include <windows.h>
 #include <cstdint>
+#include "shared/DispatchObject.h"
+#include "shared/Factory.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x14077b570
 namespace ns_PathingRequest_ctor {
 extern char PathingRequest_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void BSPathingRequest_ctor(VtableObject* object);
 
@@ -28,7 +28,6 @@ VtableObject* PathingRequest_ctor(VtableObject* object)
 
 // @f4 0x14077b5a0
 namespace ns_PathingRequest_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char PathingRequest_vftable[];
 void BSPathingRequest_dtor(DispatchObject* self);
 
@@ -231,10 +230,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequest;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequest;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -281,10 +276,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
@@ -352,10 +343,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)

@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141720f10
 namespace ns_BSIAlignBoneModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSIAlignBoneModifierSingleton_vftable[];
 
 DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)

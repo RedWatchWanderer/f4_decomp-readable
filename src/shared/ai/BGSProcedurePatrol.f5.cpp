@@ -16,6 +16,10 @@
 #include "OBJ_REFR.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406ec010
 namespace ns_BGSProcedurePatrol_InitExecState {
@@ -287,12 +291,6 @@ public:
     const TESQuest* pQuest;
 };
 
-// One piece of a package's data.  src: PC_PDB_2019 IPackageData
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 // A piece of package data that resolves to a world location.  src: PC_PDB_2019 IAIWorldLocationHandle
 class IAIWorldLocationHandle {
 public:
@@ -373,17 +371,6 @@ public:
     bool bLoadIntoFurniture;
 };
 
-// The state one node of a procedure tree keeps.  src: PC_PDB_2019 IProcedureTreeExecState
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
-// One procedure tree item's own state.  src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
-
 // Package data pointing at a target.  src: PC_PDB_2019 BGSPackageDataPointerTemplate
 template <class T, class Pointed>
 class BGSPackageDataPointerTemplate : public BGSNamedPackageData<T> {
@@ -426,12 +413,6 @@ public:
     bool bNodeDone;
     bool bNodeSucceeded;
     bool bSuccessCompletesPackage;
-};
-
-// The interface every procedure implements.  src: PC_PDB_2019 IProcedure
-class IProcedure {
-public:
-    virtual ~IProcedure();
 };
 
 // The shared part of every procedure.  src: PC_PDB_2019 BGSProcedureBase
@@ -1106,8 +1087,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 };
 
-class IProcedureTreeExecState;
-
 // src: PDB 1.10.155 (member)
 class BGSProcessParams
 {
@@ -1368,13 +1347,6 @@ class PatrolActorPackageData
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentReference();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFutureReference(unsigned int, bool);
-};
-
-// src: PDB 1.10.155 (the virtual destructor)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedurePatrol;

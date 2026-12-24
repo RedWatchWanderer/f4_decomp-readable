@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <memory>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1413bed90
 namespace ns_GameScript_BindEffectSettingTypeToScript {
@@ -77,13 +78,6 @@ bool BGSEffectSettingBindings_lambda_30637fa6_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413bf040
 namespace ns_BGSEffectSettingBindings_lambda_f82799ea_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -104,13 +98,6 @@ bool BGSEffectSettingBindings_lambda_f82799ea_operator_call(void* context, Manag
 
 // @f4 0x1413bf090
 namespace ns_BGSEffectSettingBindings_lambda_f82799ea_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

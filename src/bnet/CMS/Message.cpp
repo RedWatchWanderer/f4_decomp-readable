@@ -3,6 +3,7 @@
 #include <new>
 #include <memory>
 #include <vector>
+#include "shared/Quad.h"
 
 // @f4 0x142693360
 namespace ns_bnet_CMS_Message_ctor {
@@ -105,8 +106,6 @@ struct RangeBuf {
 };
 // src: reasoned
 struct Small { uint64_t v; uint8_t f; void Init() { v = 0; f = 0; } };
-// src: reasoned
-struct Quad { uint64_t a, b, c, d; void Init() { a = 0; b = 0; c = 0; d = 0; } };
 // src: reasoned
 struct Triple { uint64_t a, b, c; void Init() { a = 0; b = 0; c = 0; } };
 // src: reasoned

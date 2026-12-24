@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x1409c4890
 namespace ns_RetrieveInternalHandle_uint {
@@ -267,13 +268,6 @@ public:
     }
 
     T* pPtr;
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

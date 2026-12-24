@@ -25,6 +25,10 @@
 #include "OBJ_REFR.h"
 #include "ENUM_FORM_ID.h"
 #include "TESObjectREFR.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/DisableHeavyItemsFunc.h"
+#include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x141263750
 namespace ns_ContainerMenu_ctor {
@@ -92,18 +96,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class UIMessage;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -1519,16 +1511,6 @@ namespace InventoryUserUIUtils {
         Scaleform::GFx::Value& menuObject);
     void PopulateItemCardInfo(const InventoryUserUIInterfaceEntry& entry, Scaleform::GFx::Value& menuObject);
 }
-
-// Tells whether an item is too heavy for the side it would go to.  src: PC_PDB_2019 (class name); layout src:
-// reasoned (the weights and capacities of the container and the player)
-class DisableHeavyItemsFunc {
-public:
-    float containerWeight;                   // +00
-    float containerCapacity;                 // +04
-    float playerWeight;                      // +08
-    float playerCapacity;                    // +0C
-};
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -5368,10 +5350,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class ContainerMenu : public IMenu {

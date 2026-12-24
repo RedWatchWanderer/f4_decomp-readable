@@ -23,6 +23,17 @@
 #include <atomic>
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/InstancePool.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PoolState.h"
+#include "shared/Registrant.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -39,13 +50,6 @@ bool CombatAimController_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x140fef0a0
 namespace ns_CombatAimController_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1780,11 +1784,6 @@ public:
 	float fMinDistance;	// +48
 
 	bool CheckAim(const NiPoint3 &arLocation, const NiPoint3 &arTargetLocation);
-};
-
-// src: PDB 1.10.155
-class HandleManager
-{
 };
 
 // src: PDB 1.10.155
@@ -3714,12 +3713,6 @@ extern "C" bool GetWorldLocation(void* self, Out* out)
 
 // @f4 0x140ff5fa0
 namespace ns_CombatAimController_lambda_ae9ef768_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -3785,11 +3778,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -3811,13 +3799,6 @@ bool CombatAimController_lambda_a11ccb61_operator_call(void* context, Entry** it
 
 // @f4 0x140ff6180
 namespace ns_CombatAimController_lambda_a11ccb61_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3869,11 +3850,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -3895,13 +3871,6 @@ bool CombatAimController_lambda_f2ad5247_operator_call(void* context, Entry** it
 
 // @f4 0x140ff62c0
 namespace ns_CombatAimController_lambda_f2ad5247_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3922,12 +3891,6 @@ bool CombatAimController_lambda_f2ad5247_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140ff6340
 namespace ns_CombatAimController_lambda_9467d1e5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3968,11 +3931,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4109,10 +4067,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatAimController;
 extern char AutoRegisterCombatObject_CombatAimController_vftable;
 extern unsigned int CombatAimController_GetClassType_uiclassType;
@@ -4158,10 +4112,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatDisableAimController;
@@ -4211,10 +4161,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatMatchTargetAimController;
 extern char AutoRegisterCombatObject_CombatMatchTargetAimController_vftable;
 extern unsigned int CombatMatchTargetAimController_GetClassType_uiclassType;
@@ -4260,10 +4206,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatMeleeAimController;
@@ -4313,10 +4255,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatProjectileAimController;
 extern char AutoRegisterCombatObject_CombatProjectileAimController_vftable;
 extern unsigned int CombatProjectileAimController_GetClassType_uiclassType;
@@ -4362,10 +4300,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatProjectileDebugData;
@@ -6750,16 +6684,6 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController
 // AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController: deleting destructor of the auto-registered creator for CombatDisableAimController
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -9475,17 +9399,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAimController()
 
 // @f4 0x142be9ce0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

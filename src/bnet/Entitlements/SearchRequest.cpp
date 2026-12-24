@@ -1,6 +1,7 @@
 // Functions of bnet/Entitlements/SearchRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <vector>
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142674510
 namespace ns_bnet_Entitlements_SearchRequest_ctor {
@@ -71,7 +72,6 @@ SearchRequest::SearchRequest(const void* options, const void* service, const voi
 namespace ns_bnet_Entitlements_SearchRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -85,7 +85,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetEntitlementTmp {
     uint8_t raw[0x518];
@@ -132,11 +131,6 @@ struct BNetResponseData {
     uint64_t statusCode;
 };
 
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
-};
-
 struct BNetJsonItem {
     uint8_t raw[0x48];
 };
@@ -181,7 +175,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_Vector_Entitlements_Item(this, (BNetResponseData**)&other);
 }
-
 
 __forceinline BNetEntitlementTmp::BNetEntitlementTmp(BNetEntitlementTmp*& out) {
     out = bnet_Entitlements_Item_ctor_2(this);

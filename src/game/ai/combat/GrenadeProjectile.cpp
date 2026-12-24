@@ -14,6 +14,10 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <new>
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/Point3.h"
 
 // @f4 0x140fb86c0
 namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
@@ -30,13 +34,6 @@ bool GrenadeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void
 
 // @f4 0x140fb8710
 namespace ns_GrenadeProjectile_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1260,12 +1257,6 @@ bool GrenadeProjectile::GrenadeProjectile_TurnOff(Actor* actionActor, bool silen
 
 // @f4 0x140fb98f0
 namespace ns_GrenadeProjectile_HitBackToShooter {
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-
 // The zero point.
 extern const Point3 NiPoint3_ZERO;
 
@@ -2119,13 +2110,6 @@ bool GrenadeProjectile_lambda_e486b28e_operator_call(unsigned int* apValue, void
 
 // @f4 0x140fba630
 namespace ns_GrenadeProjectile_lambda_e536666a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2146,13 +2130,6 @@ bool GrenadeProjectile_lambda_e536666a_operator_call(void* context, ManagedObjec
 
 // @f4 0x140fba680
 namespace ns_GrenadeProjectile_lambda_e536666a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2928,19 +2905,6 @@ void init_bhkConvert_vHk2BSScaleSC_GrenadeProjectile()
 
 // @f4 0x142be87e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GrenadeProjectile {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

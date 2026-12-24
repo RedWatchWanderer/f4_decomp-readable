@@ -4,6 +4,9 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "shared/CheckResult.h"
+#include "shared/MemberFnPtr.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1422ab9c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_4 {
@@ -13162,16 +13165,6 @@ struct LocalVM {
     bool ExceptionThrown;
 };
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
-};
-
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17;
 
 struct UnboxResult {
@@ -13225,16 +13218,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15;
@@ -13904,16 +13887,6 @@ struct LocalVM {
     bool ExceptionThrown;
 };
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
-};
-
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17;
 
 struct UnboxResult {
@@ -13967,16 +13940,6 @@ struct Value {
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
-struct MemberFnPtr {
-    void (*fn)(void*, uint32_t&);
-    int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15;
@@ -14085,11 +14048,6 @@ struct LocalVM {
     bool ExceptionThrown;
 
     ASStringManager* GetStringManager() const { return holder->mgr; }
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
 };
 
 struct MemberFnPtr {
@@ -14267,11 +14225,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -14415,11 +14368,6 @@ struct LocalVM {
     bool ExceptionThrown;
 
     ASStringManager* GetStringManager() const { return holder->mgr; }
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
 };
 
 struct MemberFnPtr {
@@ -14597,11 +14545,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -14745,11 +14688,6 @@ struct LocalVM {
     bool ExceptionThrown;
 
     ASStringManager* GetStringManager() const { return holder->mgr; }
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
 };
 
 struct MemberFnPtr {
@@ -14927,11 +14865,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -15075,11 +15008,6 @@ struct LocalVM {
     bool ExceptionThrown;
 
     ASStringManager* GetStringManager() const { return holder->mgr; }
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
 };
 
 struct MemberFnPtr {
@@ -15257,11 +15185,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -15405,11 +15328,6 @@ struct LocalVM {
     bool ExceptionThrown;
 
     ASStringManager* GetStringManager() const { return holder->mgr; }
-};
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
 };
 
 struct MemberFnPtr {
@@ -15587,11 +15505,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -15725,11 +15638,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -15908,11 +15816,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -15990,7 +15893,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_9(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_21 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
@@ -16143,7 +16045,6 @@ void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Valu
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_String_22 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
@@ -16362,11 +16263,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -16544,11 +16440,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -16691,11 +16582,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -17043,11 +16929,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -17301,10 +17182,6 @@ void ThunkFunc2<Instances::fl_vec::Vector_double, 21, long, double, long>::Func(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_double_22 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 
-struct CheckResult {
-    bool result;
-};
-
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* outRes, double& out);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* outRes, int32_t& out);
@@ -17470,11 +17347,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -17653,11 +17525,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -17800,11 +17667,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -17982,11 +17844,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -18383,11 +18240,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -18565,11 +18417,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -18712,11 +18559,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -18895,11 +18737,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -18976,7 +18813,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_9(
 // @f4 0x1422c6ea0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_21 {
 struct Value;
-struct CheckResult { bool result; };
 
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
@@ -19079,7 +18915,6 @@ void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Valu
 // @f4 0x1422c7070
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_22 {
 struct Value;
-struct CheckResult { bool result; };
 
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
@@ -19248,11 +19083,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -19431,11 +19261,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -19578,11 +19403,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -19760,11 +19580,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -20163,11 +19978,6 @@ Scaleform::GFx::AS3::Value::~Value() {
     }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -20344,11 +20154,6 @@ Scaleform::GFx::AS3::Value::~Value() {
         }
     }
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];

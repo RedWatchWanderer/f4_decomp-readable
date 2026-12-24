@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <new>
 #include <cstdint>
+#include "shared/LuaState.h"
 
 // @f4 0x141a39940
 namespace ns_hkbInternal_hks_debug_getmetatable {
@@ -5377,10 +5378,6 @@ int hkbInternal_hks_profile_stats()
 
 // @f4 0x141a3eca0
 namespace ns_hkbInternal_hks_profile_memorystats {
-struct LuaState {
-    unsigned long long opaque;
-};
-
 extern void* hkbInternal_luaL_checklstring(LuaState* L, int one, int zero);
 extern void hkbInternal_hks_memorystats(LuaState* L, void* result);
 
@@ -5395,10 +5392,6 @@ int hkbInternal_hks_profile_memorystats(LuaState* L)
 
 // @f4 0x141a3ecd0
 namespace ns_hkbInternal_hks_profile_graphheap {
-struct LuaState {
-    unsigned long long opaque;
-};
-
 extern void* hkbInternal_luaL_checklstring(LuaState* L, int one, int zero);
 extern void hkbInternal_hks_graphheap(LuaState* L, void* result);
 

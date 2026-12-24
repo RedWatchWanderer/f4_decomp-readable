@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <emmintrin.h>
+#include "shared/Vector3.h"
 
 // @f4 0x1428a3030
 namespace ns_Umbra_TomeCollection_ctor {
@@ -194,13 +195,6 @@ TomeCollection::~TomeCollection()
 
 // @f4 0x1428a3520
 namespace ns_Umbra_TomeCollection_build_Vector3 {
-// A 3-component float vector.  src: reasoned name
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 int Umbra_ImpTomeCollection_build(uint64_t a, void* b, void* c, float* values, void* d, uint64_t e);
 
 // Compares two boxes and forwards the segment test with the aligned sizes.  src: reasoned name

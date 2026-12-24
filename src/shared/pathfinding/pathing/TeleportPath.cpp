@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x14077ff40
 namespace ns_TeleportPath_ctor {
@@ -186,12 +188,6 @@ void Object::TeleportPath_Clear()
 
 // @f4 0x140780300
 namespace ns_TeleportPath_lambda_c140cca9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -206,12 +202,6 @@ bool TeleportPath_lambda_c140cca9_operator_call(uint32_t* key, uint64_t* value) 
 
 // @f4 0x140780380
 namespace ns_TeleportPath_lambda_41ef18d4_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -226,13 +216,6 @@ bool TeleportPath_lambda_41ef18d4_operator_call(uint32_t* key, uint64_t* value) 
 
 // @f4 0x140780410
 namespace ns_TeleportPath_lambda_ad5c88d4_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -253,13 +236,6 @@ bool TeleportPath_lambda_ad5c88d4_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140780460
 namespace ns_TeleportPath_lambda_ad5c88d4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

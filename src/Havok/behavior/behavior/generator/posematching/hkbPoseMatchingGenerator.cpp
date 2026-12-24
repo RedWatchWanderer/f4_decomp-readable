@@ -5,6 +5,8 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <cstdint>
+#include "shared/Vector4.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x1419bc110
 namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
@@ -19,11 +21,6 @@ __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
 
 // @f4 0x1419bc130
 namespace ns_hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* vector)
 {
@@ -317,14 +314,6 @@ public:
 };
 
 class hkbCharacter;
-
-class hkbVariableBindingSet
-{
-public:
-    struct Binding;
-
-    const Binding* findBindingByMemberPath(const char* memberPath) const;  // src: PC_PDB_2019 0x1419b65e0
-};
 
 class hkbBlenderGenerator
 {

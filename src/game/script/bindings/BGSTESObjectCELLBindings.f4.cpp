@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
+#include "shared/VarType.h"
 
 // @f4 0x1413f8740
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectCELLBindings {
@@ -21,13 +22,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -167,13 +161,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

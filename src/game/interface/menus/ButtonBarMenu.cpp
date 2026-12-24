@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <memory>
 #include <new>
+#include "shared/ManagedObject.h"
+#include "shared/Member40_Object.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Part.h"
 
 // @f4 0x140b04c70
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -238,11 +242,6 @@ void ButtonHintData_ImportValues(ButtonInfo* dest, ButtonInfo* source)
 // @f4 0x140b05080
 namespace ns_ButtonHintData_SetButtonText {
 struct Object;
-
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1002,12 +1001,6 @@ int Sink::ButtonBarMenu_ProcessEvent(const Event* event)
 
 // @f4 0x140b06320
 namespace ns_ButtonBarMenu_lambda_3224a76e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1055,13 +1048,6 @@ bool TrackObjectVisitor::ButtonBarMenu_lambda_77af5f3f_operator_call(TrackedObje
 
 // @f4 0x140b06430
 namespace ns_ButtonBarMenu_lambda_73d131a8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1082,13 +1068,6 @@ bool ButtonBarMenu_lambda_73d131a8_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140b06480
 namespace ns_ButtonBarMenu_lambda_73d131a8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1496,10 +1475,6 @@ namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_SaveLoadMessageStringEve
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -1525,10 +1500,6 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_SaveLoadMessageStringEvent(Item*
 namespace ns_BSTGlobalEvent_Notify_ButtonBarMenuUpdateEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {

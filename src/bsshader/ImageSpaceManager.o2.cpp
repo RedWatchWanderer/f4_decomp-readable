@@ -11,6 +11,8 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <cstring>
+#include "shared/RenderTargetManager.h"
+#include "shared/ShaderMacro.h"
 
 // @f4 0x142803280
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -700,13 +702,6 @@ Descriptor* BSImagespaceShaderSAORawAOCS_GetImagespaceFXMacros(Describer* descri
 
 // @f4 0x1428037c0
 namespace ns_BSImagespaceShaderSAORawAOEditor_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[3];
 };
@@ -2234,9 +2229,6 @@ inline RenderPassState& CurrentPassState()
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderTargetManager {
-    unsigned char managerData[0xc80];
-};
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(void* self, unsigned int aStage, int aRenderTarget, bool aCopy);
 extern void BSGraphics_RenderTargetManager_SetTextureStencil(void* self, unsigned int aStage, int aStencilTarget);
@@ -5322,9 +5314,6 @@ inline RenderPassState& CurrentPassState()
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderTargetManager {
-    unsigned char managerData[0xc80];
-};
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 
 class BSShader;
@@ -5456,9 +5445,6 @@ inline RenderPassState& CurrentPassState()
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderTargetManager {
-    unsigned char managerData[0xc80];
-};
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 
 class BSShader;

@@ -11,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x1413b9130
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -677,13 +678,6 @@ public:
     }
 
     BSReadWriteLock* pLock;
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>

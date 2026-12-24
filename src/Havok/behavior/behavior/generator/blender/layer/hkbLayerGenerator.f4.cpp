@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141ee9fa0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -250,13 +251,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
-class hkbGeneratorPartitionInfo {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbGeneratorPartitionInfo();
-    uint8_t pad00[0x28];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {
@@ -588,13 +582,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
-class hkbGeneratorPartitionInfo {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbGeneratorPartitionInfo();
-    uint8_t pad00[0x28];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {

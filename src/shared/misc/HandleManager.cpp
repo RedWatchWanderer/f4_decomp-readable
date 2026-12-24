@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1401d4bf0
 namespace ns_HandleManager_KillSDM {
@@ -167,13 +168,6 @@ bool HandleManager_lambda_e741fc29_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x1401d4d90
 namespace ns_HandleManager_lambda_cacb699c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -194,13 +188,6 @@ bool HandleManager_lambda_cacb699c_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1401d4de0
 namespace ns_HandleManager_lambda_cacb699c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

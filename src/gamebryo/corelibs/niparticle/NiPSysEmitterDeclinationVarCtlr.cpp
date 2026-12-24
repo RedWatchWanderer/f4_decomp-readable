@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c70640
 namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone {
@@ -110,7 +111,6 @@ void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
 
 // @f4 0x141c70820
 namespace ns_NiPSysEmitterDeclinationVarCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterDeclinationVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -124,7 +124,6 @@ DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c70850
 namespace ns_NiPSysEmitterDeclinationVarCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterDeclinationVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

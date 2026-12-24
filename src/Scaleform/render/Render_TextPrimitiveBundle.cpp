@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <xlocale>
 #include "BSTArray.h"
+#include "shared/ArrayData.h"
+#include "shared/Matrix3x4.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142477900
 namespace ns_Scaleform_ConstructAlt_Ptr {
@@ -53,11 +56,6 @@ void Scaleform_DestructArray(void** items, uint64_t count)
 // @f4 0x1424779b0
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -700,11 +698,6 @@ void Scaleform_Render_ArrayReserveLH_Mov_Clear(InlineRefHandle* container)
 // @f4 0x142477fe0
 namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear {
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 void Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear(ObjectSlot* slot)
 {
@@ -1356,13 +1349,6 @@ void Scaleform_ArrayData_PushBack_BundleEntry(GrowableArray* array, void** value
 
 // @f4 0x142478510
 namespace ns_Scaleform_ArrayBase_RemoveAt_BundleEntry {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -2558,11 +2544,6 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
 
 // @f4 0x142b380b0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextPrimitiveBundle {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

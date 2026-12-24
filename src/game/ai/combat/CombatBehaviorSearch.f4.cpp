@@ -12,6 +12,17 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x1411960d0
 namespace ns_CombatBehaviorContextSearch_FindSearchLocation {
@@ -1212,7 +1223,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1233,8 +1243,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1361,7 +1369,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
 extern SettingT<GameSettingCollection> fCombatSearchCenterRadius;
 
 class BGSWorldLocation
@@ -1382,7 +1389,6 @@ class BSTSmartPointer
 public:
     T* pPtr;
 };
-
 
 class CombatTarget;
 class CombatMember;
@@ -1518,10 +1524,6 @@ public:
 void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>* apThis, CombatPath* apPath);  // NiPointer<CombatPath>::operator=
 bool CombatController_CheckMovement_BGSWorldLocation(CombatController* apController, const BGSWorldLocation& arLocation, float afUnknown);  // CombatController::CheckMovement
 int CalculateSearchMovementSpeed();  // `anonymous namespace'::CalculateSearchMovementSpeed
-
-class CombatBehaviorAction
-{
-};
 
 class CombatBehaviorSearchAction : public CombatBehaviorAction
 {
@@ -2544,13 +2546,6 @@ public:
     float z;
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overload used here and SaveSimpleData, with their parameters);
 // SaveData writes a value of its own size directly and hands any other size to SaveDataEndian, and SaveSimpleData grows
@@ -3006,8 +3001,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -3088,8 +3081,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -3169,8 +3160,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingGoalPolicyStandard {};
 // src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
@@ -3290,10 +3279,6 @@ public:
     CombatPathRequestPtr spObject;
     G GoalPolicy;
     S SearchPolicy;
-};
-
-class CombatPathDestinationNone
-{
 };
 
 class CombatPathUtilities
@@ -3472,7 +3457,6 @@ extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -3481,7 +3465,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class AStarSearch : public AStarSearchBase {
 public:
@@ -3599,7 +3582,6 @@ extern NiPoint3 NiPoint3_ZERO;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -3608,7 +3590,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class AStarSearch : public AStarSearchBase {
 public:
@@ -3717,10 +3698,6 @@ public:
 class CombatPathingGoalPolicySearch;
 class CombatPathingSearchPolicyStandard;
 
-class CombatPathDestinationNone
-{
-};
-
 struct BSNavmeshLocation;
 
 class CombatPathingGoalPolicySearchData
@@ -3828,10 +3805,6 @@ public:
 class CombatPathingGoalPolicySearch;
 class CombatPathingSearchPolicyStandard;
 
-class CombatPathDestinationNone
-{
-};
-
 struct BSNavmeshLocation;
 
 class CombatPathingGoalPolicySearchData
@@ -3935,10 +3908,6 @@ public:
 
 class CombatPathingGoalPolicySearch;
 class CombatPathingSearchPolicyStandard;
-
-class CombatPathDestinationNone
-{
-};
 
 struct BSNavmeshLocation;
 
@@ -4699,18 +4668,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
-
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {

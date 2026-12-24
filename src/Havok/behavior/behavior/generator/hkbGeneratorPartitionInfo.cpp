@@ -3,6 +3,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141872490
 namespace ns_hkbGeneratorPartitionInfo_ctor {
@@ -256,7 +257,6 @@ namespace ns_hkbGeneratorPartitionInfo_mirror {
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkLocalFrame;
-struct hkStringMapOperations;
 class hkaBone;
 class hkaMirroredSkeleton;
 class hkaSkeleton;
@@ -284,9 +284,6 @@ public:
 	hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;
 	hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;
 	hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;
-};
-struct hkStringMapOperations
-{
 };
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {

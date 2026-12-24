@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142538500
 namespace ns_MovementMessageSetStaticPath_ctor {
@@ -43,7 +46,6 @@ Object* MovementMessageSetStaticPath_ctor_bool(Object* apThis, unsigned char aui
 
 // @f4 0x142538540
 namespace ns_MovementMessageSetStaticPath_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char MovementMessageSetStaticPath_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
 
@@ -271,10 +273,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageSetStaticPath, MovementMess
 namespace ns_AutoRegisterPathing_ctor_MovementMessageSetStaticPath {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageSetStaticPath;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageSetStaticPath;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -531,10 +529,6 @@ namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Dest
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void*, MovementMessage* product)

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
+#include "shared/BSISoundDescriptor.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
 // @f4 0x140c60aa0
@@ -121,7 +122,6 @@ public:
     void JetpackStart();
 };
 
-
 class bhkCharacterController {
 public:
     char characterState[0x160];
@@ -147,7 +147,6 @@ public:
     bhkCharacterController* GetCharController() const;
     bool IsFalling();
 };
-class BSISoundDescriptor { public: virtual ~BSISoundDescriptor(); };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor { class BGSSoundDescriptor* pImpl; };
 namespace JetpackUtils {
     BGSSoundDescriptorForm* GetJetpackThrustSound();

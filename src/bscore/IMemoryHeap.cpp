@@ -5,10 +5,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141b1e0b0
 namespace ns_IMemoryHeap_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMemoryHeap_vftable[];
 void IMemoryStore_dtor(DispatchObject* self);
 

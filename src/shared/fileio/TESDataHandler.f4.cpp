@@ -25,6 +25,10 @@
 #include "NiPoint3.h"
 #include <windows.h>
 #include <cstdint>
+#include "shared/BSIntToType.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x14010e140
 namespace ns_TESDataHandler_ctor {
@@ -4935,9 +4939,6 @@ public:
     T* pPointer;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 template <class K>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -5146,12 +5147,6 @@ public:
 
 // src: PDB 1.10.155 (the function GenerateCRC and its parameters)
 namespace BSCRC32 { void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiInit); }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 // src: PDB 1.10.155 (function templates CRC: the eight-byte form and the one that picks it by size)
 namespace BSCRC32
@@ -6044,7 +6039,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 
 // src: reasoned names for the starts-enabled quest table and its insertion arguments.
 struct QuestEntry;
-struct NoOpPreviousValueFunctor {};
 
 struct StartsEnabledQuestTable : ScatterTableStorage<QuestEntry> {
     void SetAt(const unsigned int& formID, const bool& enabled)
@@ -7056,11 +7050,6 @@ void InitJL_Init(void* owner) {
 
 // @f4 0x140129a20
 namespace ns_BSLensFlareRenderData_LoadTextures {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -7113,7 +7102,6 @@ public:
 class BSLensFlareRenderData {
 public:
     void LoadTextures();
-
 
     uint64_t unk00;
     PtrArray<BSLensFlareSpriteRenderData*> sprites;   // +0x08

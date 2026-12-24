@@ -16,6 +16,7 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
 #include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141cb0360
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
@@ -2254,14 +2255,6 @@ void Manager::Refresh() {
 
 // @f4 0x141cb99e0
 namespace ns_BSTextureStreamer_Manager_RequestPrefetch_NativeDesc {
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
 // src: PC_PDB_2019 (BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>; the policy's Acquire and
 // Release go through the stream's own reference count)
 template <class T>

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140216f00
 namespace ns_Workshop_lambda_e30d1162_operator_call {
@@ -1432,7 +1433,6 @@ class BSFixedString {
 public:
     ~BSFixedString();
 };
-struct NiQuaternion { float w, x, y, z; };
 struct BSIntrusiveRefCounted { long refCount; };
 
 namespace BSConnectPoint {

@@ -18,6 +18,24 @@
 #include <stdarg.h>
 #include "havok_base.h"
 #include "NiObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/Bucket.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/Counts.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedStr.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/Part.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x140cec3b0
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -34,13 +52,6 @@ bool BGSSaveLoadManager_lambda_3917b636_operator_call(unsigned int* apValue, voi
 
 // @f4 0x140cec400
 namespace ns_BGSSaveLoadManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2564,15 +2575,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, Value, Storage>)
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
 // src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
 template <class Entry>
 struct BSTScatterTableHeapAllocator
@@ -3774,11 +3776,6 @@ unsigned __int64 nsBGSSaveLoadManager__GetPlayerIDFromFileName(const char* apFil
 // @f4 0x140cf3920
 namespace ns_OnSaveGameToDiskCompleted {
 // src: reasoned name
-struct Part {
-    char unknown000[1];
-};
-
-// src: reasoned name
 struct Manager {
     char unknown000[0x10];
     Part part;
@@ -4126,12 +4123,6 @@ int SaveFileSort(TimeHolder* object, TimeHolder* other)
 
 // @f4 0x140cf4900
 namespace ns_BGSSaveLoadManager_lambda_269d1226_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4231,13 +4222,6 @@ bool BGSSaveLoadManager_lambda_e17b6006_helper_func_cdecl(void* apArg)
 
 // @f4 0x140cf4c00
 namespace ns_BGSSaveLoadManager_lambda_9f01363e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4258,13 +4242,6 @@ bool BGSSaveLoadManager_lambda_9f01363e_operator_call(void* context, ManagedObje
 
 // @f4 0x140cf4c50
 namespace ns_BGSSaveLoadManager_lambda_9f01363e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4291,11 +4268,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -4317,13 +4289,6 @@ bool BGSSaveLoadManager_lambda_8a94cc13_operator_call(void* context, Entry** ite
 
 // @f4 0x140cf4d00
 namespace ns_BGSSaveLoadManager_lambda_8a94cc13_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5099,10 +5064,6 @@ class lambda_50a8b7ee28d5089266454c6919cbed2f;
 typedef lambda_50a8b7ee28d5089266454c6919cbed2f LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -5253,19 +5214,6 @@ bool BSTScatterTableKernel_GetAt_BGSSaveLoadManager(Table* t, Entry* entries, ui
 
 // @f4 0x140cf5a50
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSFixedString_BGSSaveLoadManager {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSFixedString_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -5634,10 +5582,6 @@ namespace ns_BSTGlobalEvent_Notify_SaveLoadMessageTypeEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -5725,7 +5669,6 @@ bool RemoveFirstEqual_BGSSaveLoadFileEntry(PointerArray* array, void** target)
 
 // @f4 0x140cf6000
 namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadManager {
-struct FixedStr { void* pData; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
@@ -5958,7 +5901,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x140cf6410
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager {
-struct FixedStr { void* pData; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
@@ -6088,14 +6030,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableKernel(Obje
 
 // @f4 0x140cf66a0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSLocation_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSLocation_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -6114,14 +6048,6 @@ void BSTScatterTableBase_SetAtImpl_BGSLocation_BSTSetKeyValuePolicy_BSTScatterTa
 
 // @f4 0x140cf6730
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSFixedString_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_uint64_BSFixedString(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -6762,11 +6688,6 @@ namespace ns_BSTScatterTableBase_dtor_BGSLocation_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -8219,11 +8140,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSSaveLoadThread {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSSaveLoadThread: clears the object's 0x80-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BGSSaveLoadThread();
 
@@ -8514,14 +8430,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSaveLoadManager_2(Entry* ent
 
 // @f4 0x140cfa200
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSFixedString_BGSSaveLoadManager_2 {
-// One 24-byte slot of a scatter table: key, value, then the chain link.
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;      // 0x08
-    ScatterEntry* next;  // 0x10, null while the slot is free
-};
-
 // Scatter table bookkeeping (BSTScatterTable layout, public modding-community facts).
 struct ScatterTable
 {
@@ -8607,12 +8515,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSFixedString(HashTable* table, const ui
 
 // @f4 0x140cfa300
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSFixedString {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -9181,23 +9083,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9339,23 +9224,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -9871,13 +9739,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -10236,13 +10097,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_BSTSetKeyValuePolicy_BSTScatterTabl
 
 // @f4 0x140cfc000
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSFixedString_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -10319,16 +10173,6 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_uint_BSFixedString_BSTScatterTabl
 
 // @f4 0x140cfc200
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSaveLoadManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BSFixedString(HashMap* map);
@@ -10353,15 +10197,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocat
 
 // @f4 0x140cfc290
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSLocation_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSLocation_BSTSetKeyValuePolicy(HashMap* map);
@@ -10379,15 +10214,6 @@ void BSTScatterTableBase_SetAtImpl_BGSLocation_BSTSetKeyValuePolicy_BSTScatterTa
 
 // @f4 0x140cfc320
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSFixedString_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_uint64_BSFixedString(HashMap* map);
@@ -10862,19 +10688,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadManager()
 
 // @f4 0x142bd83d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

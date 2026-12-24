@@ -16,6 +16,9 @@
 #include <math.h>
 #include <cstdint>
 #include <emmintrin.h>
+#include "shared/RefBase.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
 
 // @f4 0x14005b720
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -1988,19 +1991,6 @@ Object* hknpPhysicsSystemData_ctor_CellHfCollision(Object* apThis)
 
 // @f4 0x14005df10
 namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct ScrapArr {
     RefBase** data;
     uint64_t cap;
@@ -2748,13 +2738,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hknpMinMaxQuadTree_MinMaxLevel_dtor(ValueBuffer* buffer)
@@ -3650,12 +3633,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 // src: PC_PDB_2019 0x14005f280
@@ -5031,13 +5008,6 @@ public:
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
-
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate(ValueBuffer* buffer)

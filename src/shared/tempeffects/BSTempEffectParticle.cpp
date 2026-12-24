@@ -18,15 +18,14 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/BlockTree.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/TreeBlock.h"
+#include "shared/XMMATRIX.h"
 
 // @f4 0x140734370
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,13 +40,6 @@ bool BSTempEffectParticle_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x1407343c0
 namespace ns_BSTempEffectParticle_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1344,9 +1336,6 @@ struct ScopedMemoryContext {
   unsigned int saved;
 };
 
-struct XMMATRIX {
-  __m128 r[4];
-};
 static __forceinline XMMATRIX XMMatrixRotationY(float Angle) {
   float SinAngle, CosAngle;
   DirectX_XMScalarSinCos(&SinAngle, &CosAngle, Angle);
@@ -1823,12 +1812,6 @@ void ResetGravityRecursive(NiAVObject* apObject, BSTScrapSet<NiAVObject*>& arSet
 
 // @f4 0x140735b00
 namespace ns_BSTempEffectParticle_lambda_a1a55597_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1843,12 +1826,6 @@ bool BSTempEffectParticle_lambda_a1a55597_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140735b80
 namespace ns_BSTempEffectParticle_lambda_12f2ec80_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1863,13 +1840,6 @@ bool BSTempEffectParticle_lambda_12f2ec80_operator_call(uint32_t* key, uint64_t*
 
 // @f4 0x140735c10
 namespace ns_BSTempEffectParticle_lambda_459409f5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1890,13 +1860,6 @@ bool BSTempEffectParticle_lambda_459409f5_operator_call(void* context, ManagedOb
 
 // @f4 0x140735c60
 namespace ns_BSTempEffectParticle_lambda_459409f5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2371,23 +2334,6 @@ void BSTBTreePolicy_SetAtImpl_NiAVObject_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
 
 // @f4 0x140736570
 namespace ns_BSTBTree_ctor_NiAVObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2409,23 +2355,6 @@ BlockTree* BSTBTree_ctor_NiAVObject(BlockTree* tree)
 
 // @f4 0x1407365c0
 namespace ns_BSTBTreePolicy_ctor_NiAVObject {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2447,23 +2376,6 @@ BlockTree* BSTBTreePolicy_ctor_NiAVObject(BlockTree* tree)
 
 // @f4 0x140736610
 namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2485,23 +2397,6 @@ BlockTree* BSTHashMapBase_ctor_NiAVObject_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x140736660
 namespace ns_BSTScrapSet_NiAVObject_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 

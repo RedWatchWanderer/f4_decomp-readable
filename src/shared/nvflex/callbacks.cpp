@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140255110
 namespace ns_callbacks_lambda_7cdf9bbe_operator_call {
@@ -38,13 +39,6 @@ bool callbacks_lambda_db680ba2_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x140255220
 namespace ns_callbacks_lambda_5ebbf27c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -65,13 +59,6 @@ bool callbacks_lambda_5ebbf27c_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140255270
 namespace ns_callbacks_lambda_5ebbf27c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

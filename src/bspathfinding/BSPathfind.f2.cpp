@@ -14,6 +14,7 @@
 #include "BSPathingLocation.h"
 #include <float.h>
 #include "BSScrapArray.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x14248c560
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri {
@@ -403,10 +404,6 @@ struct HeightSourcePointer {
 
 bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
 bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const NiPoint3& point, HeightSourcePointer& source, uint16_t& index);
-
-struct SavedContext {
-    uint32_t value;
-};
 
 struct HeightQuery {
     bool BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height);

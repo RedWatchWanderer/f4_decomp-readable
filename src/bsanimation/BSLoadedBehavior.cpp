@@ -2,13 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/Pointer.h"
 
 // @f4 0x141884360
 namespace ns_LoadedBehavior_ctor_BSLoadedBehavior {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* LoadedBehavior_ctor_BSLoadedBehavior(Pointer* ptr)
 {
     ptr->ptr = nullptr;

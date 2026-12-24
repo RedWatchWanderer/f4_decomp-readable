@@ -26,6 +26,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -177,13 +178,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-// src: PDB 1.10.155 (NiFrustum, NiCamera, their members)
-class NiFrustum
-{
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-};
 class NiCamera : public NiAVObject
 {
 public:

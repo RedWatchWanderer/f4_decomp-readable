@@ -10,6 +10,12 @@
 #include <cstdint>
 #include <Windows.h>
 #include "MemoryManager.h"
+#include "shared/Bucket.h"
+#include "shared/ConstructedObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/RefCounted.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x140d24120
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -1205,13 +1211,6 @@ bool DeferredDeleter_lambda_e8cc98c1_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140d250c0
 namespace ns_DeferredDeleter_lambda_97444ade_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1232,13 +1231,6 @@ bool DeferredDeleter_lambda_97444ade_operator_call(void* context, ManagedObject*
 
 // @f4 0x140d25110
 namespace ns_DeferredDeleter_lambda_97444ade_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4258,12 +4250,6 @@ Cls::Cls() : Base(), lock_(), sub_() {}
 
 // @f4 0x140d28a80
 namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void ProcessQueuePolicyBase_ReferenceQueuePolicy_ctor(ConstructedObject* object);
 
@@ -7050,13 +7036,6 @@ IDDQueueCollection::~IDDQueueCollection() throw()
 
 // @f4 0x140d2af90
 namespace ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -9418,11 +9397,6 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_NiAVObject {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Next(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_128_0_Add(void* self, void* item);
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     uint8_t unk00[0x200];
     uint8_t unk200[0x600];
@@ -9976,12 +9950,6 @@ public:
     void* pProjectile;        // 0x28
     void* pWeaponSource;      // 0x30
     uint32_t hParentReference;   // 0x38
-};
-
-// The memory context id of the calling thread, saved and restored around the cleanup.
-struct SavedContext
-{
-    uint32_t value;
 };
 
 class MuzzleFlashCleanupQueue
@@ -10985,11 +10953,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectRE
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096();
 
@@ -11068,11 +11031,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Cle
 // BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Clear: clears the object's 0x8000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Clear();
 
@@ -11094,11 +11052,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Cle
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Clear: clears the object's 0x100-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_32_0_Clear();

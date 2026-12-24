@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <string.h>
+#include "shared/Pointer.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1422fd370
 namespace ns_Scaleform_Render_Math2D_Distance {
@@ -64,13 +66,6 @@ int Scaleform_Render_RoundTwips_float(float value)
 
 // @f4 0x1422fd430
 namespace ns_Scaleform_ArrayBase_ctor_StaticTextRecord_258 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -83,13 +78,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextRecord_258(TargetStr
 
 // @f4 0x1422fd450
 namespace ns_Scaleform_ArrayBase_ctor_StaticTextSnapshotData {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -102,13 +90,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextSnapshotData(TargetS
 
 // @f4 0x1422fd470
 namespace ns_Scaleform_ArrayBase_ctor_GlyphEntry {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -121,13 +102,6 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_GlyphEntry(TargetStruct* self)
 
 // @f4 0x1422fd490
 namespace ns_Scaleform_ArrayData_ctor_StaticTextRecord_258 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -140,13 +114,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextRecord_258(TargetStr
 
 // @f4 0x1422fd4b0
 namespace ns_Scaleform_ArrayData_ctor_StaticTextSnapshotData {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -159,13 +126,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextSnapshotData(TargetS
 
 // @f4 0x1422fd4d0
 namespace ns_Scaleform_ArrayData_ctor_GlyphEntry {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -178,13 +138,6 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_GlyphEntry(TargetStruct* self)
 
 // @f4 0x1422fd4f0
 namespace ns_Scaleform_ArrayDataBase_ctor_StaticTextRecord_258 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -197,13 +150,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextRecord_258(Targe
 
 // @f4 0x1422fd510
 namespace ns_Scaleform_ArrayDataBase_ctor_StaticTextSnapshotData {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -216,13 +162,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextSnapshotData(Tar
 
 // @f4 0x1422fd530
 namespace ns_Scaleform_ArrayDataBase_ctor_GlyphEntry {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -235,13 +174,6 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_GlyphEntry(TargetStruct* s
 
 // @f4 0x1422fd550
 namespace ns_Scaleform_ArrayLH_ctor_StaticTextRecord_258 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -254,13 +186,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextRecord_258(TargetStruc
 
 // @f4 0x1422fd570
 namespace ns_Scaleform_ArrayLH_ctor_StaticTextSnapshotData {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -273,13 +198,6 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextSnapshotData(TargetStr
 
 // @f4 0x1422fd590
 namespace ns_Scaleform_ArrayLH_ctor_GlyphEntry {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -316,10 +234,6 @@ Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scalefor
 
 // @f4 0x1422fd5d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_2 {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_2(Pointer* ptr)
 {
     ptr->ptr = nullptr;

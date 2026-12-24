@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/Pointer.h"
 
 // @f4 0x141caa600
 namespace ns_BSMultiBound_CopyMembers {
@@ -443,10 +444,6 @@ void CreateNS_BSMultiBound_Create(void)
 
 // @f4 0x141caa960
 namespace ns_NiPointer_BSMultiBoundShape_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;

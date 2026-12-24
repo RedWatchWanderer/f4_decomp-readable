@@ -6,6 +6,20 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueEvent.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OptionalSourceValue.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ShowingLongSubtitleEvent.h"
+#include "shared/ShowingWideSubtitleEvent.h"
+#include "shared/SinkFlag.h"
+#include "shared/SinkLock.h"
 
 // @f4 0x140ad5aa0
 namespace ns_HUDSubtitleText_SetColor {
@@ -90,12 +104,6 @@ int GetDefaultFontSize(Host* host)
 
 // @f4 0x140ad5be0
 namespace ns_HUDSubtitleText_lambda_163d97e3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -110,12 +118,6 @@ bool HUDSubtitleText_lambda_163d97e3_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x140ad5c60
 namespace ns_HUDSubtitleText_lambda_d050b252_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -130,13 +132,6 @@ bool HUDSubtitleText_lambda_d050b252_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x140ad5cf0
 namespace ns_HUDSubtitleText_lambda_d75a3172_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -157,13 +152,6 @@ bool HUDSubtitleText_lambda_d75a3172_operator_call(void* context, ManagedObject*
 
 // @f4 0x140ad5d40
 namespace ns_HUDSubtitleText_lambda_d75a3172_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -796,19 +784,6 @@ struct SinkVtableSlot {
     SinkVtableSlot() : vtable(BSTValueEventSink_HUDSubtitleDisplayEvent_vftable) {}
 };
 
-// A false-initialised flag byte.  src: reasoned
-struct SinkFlag {
-    bool value;
-    SinkFlag() : value(false) {}
-};
-
-// Spin lock of the sink: two words zeroed by its constructor.  src: shared BSSpinLock layout
-struct SinkLock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    SinkLock() : owningThread(0), lockCount(0) {}
-};
-
 // BSTValueEventSink<HUDSubtitleDisplayEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 class BSTValueEventSink_HUDSubtitleDisplayEvent {
 public: // members
@@ -1233,37 +1208,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -1275,12 +1219,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingLongSubtitleEvent): the event; its value is one byte.
-class ShowingLongSubtitleEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingLongSubtitleEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent;  // where requests come from
@@ -1345,37 +1283,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -1387,12 +1294,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingWideSubtitleEvent): the event; its value is one byte.
-class ShowingWideSubtitleEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingWideSubtitleEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;  // where requests come from
@@ -2185,9 +2086,6 @@ void BSTValueEventSource_ShowingWideSubtitleEvent_ClearValue(ValueSourceFieldsF9
 
 // @f4 0x140ad7d40
 namespace ns_BSTOptional_HUDSubtitleDisplayData_Create {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString copy constructor.
 void BSFixedStringCS_ctor_2(FixedString* string, const FixedString* source);
 
@@ -2389,23 +2287,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2548,23 +2429,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2706,23 +2570,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -2944,37 +2791,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -2986,23 +2802,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingLongSubtitleEvent): the event; its value is one byte.
-class ShowingLongSubtitleEvent {
-public:
-    uint8_t value;
-};
-
-// src: RTTI (BSTValueEvent<Event>): a value event, carrying the value or saying there is none.
-template <class Event>
-class BSTValueEvent {
-public:
-    BSTValueEvent() : present(false) {}
-    explicit BSTValueEvent(const Event& value) : value(value), present(true) {}
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. The sink that asked for the value, seen through its first two virtual slots (it is a
@@ -3072,37 +2871,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
-// src: reasoned name. An optional value of an event: the value and whether there is one; destroying or resetting
-// it clears the flag.
-template <class Event>
-struct OptionalSourceValue {
-    ~OptionalSourceValue() { Reset(); }
-    void Reset()
-    {
-        if (present) {
-            present = false;
-        }
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
-// src: RTTI (BSTValueRequestEvent<Event>): a request for the current value of an event.
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    void* requester;  // 00
-};
-
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
 template <class Event>
@@ -3114,23 +2882,6 @@ public:
     OptionalSourceValue<Event> value;  // 08
     char pad0A[2];                     // 0A
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingWideSubtitleEvent): the event; its value is one byte.
-class ShowingWideSubtitleEvent {
-public:
-    uint8_t value;
-};
-
-// src: RTTI (BSTValueEvent<Event>): a value event, carrying the value or saying there is none.
-template <class Event>
-class BSTValueEvent {
-public:
-    BSTValueEvent() : present(false) {}
-    explicit BSTValueEvent(const Event& value) : value(value), present(true) {}
-
-    Event value;   // 00
-    bool present;  // 01
 };
 
 // src: reasoned name. The sink that asked for the value, seen through its first two virtual slots (it is a
@@ -4014,17 +3765,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDSubtitleText()
 
 // @f4 0x142bcb0e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDSubtitleText {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

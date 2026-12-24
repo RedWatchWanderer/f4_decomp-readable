@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c709e0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
@@ -110,7 +111,6 @@ void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
 
 // @f4 0x141c70bc0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -124,7 +124,6 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c70bf0
 namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

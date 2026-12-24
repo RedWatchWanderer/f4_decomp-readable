@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/MethodIGNORE.h"
+#include "shared/MethodINVERT.h"
 
 // @f4 0x141eb20a0
 namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu {
@@ -580,7 +582,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodIGNORE {};
 class hclMeshMeshDeformOperator : public hclOperator {
     hkArray<unsigned short> m_inputTrianglesSubset;
     template <class Method>
@@ -683,7 +684,6 @@ class hclOperator : public hkReferencedObject {
     const char *m_name;
     unsigned m_type;
 };
-struct MethodINVERT {};
 class hclMeshMeshDeformOperator : public hclOperator {
     hkArray<unsigned short> m_inputTrianglesSubset;
     template <class Method>

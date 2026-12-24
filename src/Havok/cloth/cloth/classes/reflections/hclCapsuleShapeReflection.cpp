@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141df81d0
 namespace ns_finishLoadedObjecthclCapsuleShape {
@@ -89,7 +90,6 @@ Object* hclCapsuleShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
 
 // @f4 0x141df8240
 namespace ns_hclShape_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hclShape_vftable[];
 
 DispatchObject* hclShape_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)

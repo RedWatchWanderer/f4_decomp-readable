@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "shared/BSIMusicTrack.h"
 
 // @f4 0x1404b88d0
 namespace ns_BGSMusicSilenceTrack_GetTrackTypeS {
@@ -480,10 +481,6 @@ namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy {
 
 #ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
 #define BSIMusicTrack_DESTRUCTOR_DECLARED
-class BSIMusicTrack {
-public:
-    virtual ~BSIMusicTrack();
-};
 #endif
 
 void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)

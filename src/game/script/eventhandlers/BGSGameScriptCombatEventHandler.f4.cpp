@@ -13,6 +13,12 @@
 #include <new>
 #include "BSTArray.h"
 #include <functional>
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/VarType.h"
 
 // @f4 0x1412ea6e0
 namespace ns_GameScript_CombatEventHandler_DropAllRunningData {
@@ -831,7 +837,6 @@ void __fastcall GameScript_CombatEventHandler_ForceReleaseObject(Obj* self, void
 
 // @f4 0x1412ebfa0
 namespace ns_GameScript_CombatEventHandler_HandleChanged {
-
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -884,14 +889,6 @@ BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(const 
     return *this;
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -912,11 +909,6 @@ struct BSTScatterTableEntry<Key, Key, Storage>
 {
     Key key;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class EntryAllocator, unsigned int BucketCount>
@@ -2580,13 +2572,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -2726,13 +2711,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -2870,13 +2848,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -3653,10 +3624,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -4382,10 +4349,6 @@ struct BSTScatterTableEntry
 	Key key;
 	Value value;
 	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>
@@ -5511,12 +5474,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -5553,15 +5510,6 @@ public:
     unsigned int uiFree;        // 0x08
     unsigned int uiGood;        // 0x0c
     Entry* pSentinel;           // 0x10
-};
-
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor keeps the iterator in its home slot through the optimizer, as the game's code does (the remove
-// path keeps its null test of the current entry)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class Traits>
@@ -5795,7 +5743,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -5809,10 +5756,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -5822,19 +5765,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -5933,7 +5863,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 struct BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -5969,7 +5898,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -6095,7 +6023,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -6109,10 +6036,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -6122,19 +6045,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -6233,7 +6143,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 struct BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -6269,7 +6178,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -6526,7 +6434,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -6540,10 +6447,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -6553,19 +6456,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -6664,7 +6554,6 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 struct BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -6700,7 +6589,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                     8> >
 {
 };
-
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -6884,10 +6772,6 @@ public:
 
 }
 }
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -7221,7 +7105,6 @@ void HandleChangedMap<RegListPtr>(unsigned __int64 aOldHandle, unsigned __int64 
     }
 }
 
-
 }
 }   // namespace ns_GameScript_HandleChangedMap_HitRegistrationList
 
@@ -7306,10 +7189,6 @@ public:
 
 }
 }
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -9204,10 +9083,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -9504,10 +9379,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -9802,10 +9673,6 @@ struct BSTScatterTableEntry
 	Key key;
 	Value value;
 	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>

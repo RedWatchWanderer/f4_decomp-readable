@@ -2,14 +2,11 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/VtableObject.h"
 
 // @f4 0x14015aed0
 namespace ns_TESIcon_ctor {
 extern char TESIcon_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void TESTexture_ctor(VtableObject* object);
 

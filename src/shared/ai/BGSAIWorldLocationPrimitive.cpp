@@ -10,6 +10,11 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/HandleManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1400089f0
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -186,11 +191,6 @@ struct Cls {
     uint8_t unk00[8];
     uint8_t unk08[0xb0];
     void* unk_b8;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void* BGSAIWorldLocationPrimitive_GetParentCell(Cls* self)
@@ -551,13 +551,6 @@ bool BGSAIWorldLocationPrimitive_lambda_79b9f86e_operator_call(const uint32_t& k
 
 // @f4 0x140009d90
 namespace ns_BGSAIWorldLocationPrimitive_lambda_903e78be_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -578,13 +571,6 @@ bool BGSAIWorldLocationPrimitive_lambda_903e78be_operator_call(void* context, Ma
 
 // @f4 0x140009de0
 namespace ns_BGSAIWorldLocationPrimitive_lambda_903e78be_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -930,11 +916,6 @@ FindTriangleForLocationFilter::~FindTriangleForLocationFilter()
 
 // @f4 0x14000a340
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_dtor {
-// Object whose vtable is installed here (src: RTTI FindTriangleForLocationFilter).
-struct FindTriangleForLocationFilter {
-    const void* const* vtable;
-};
-
 // vtable of FindTriangleForLocationFilter (src: RTTI .?AUFindTriangleForLocationFilter@@)
 extern const void* const FindTriangleForLocationFilter_vftable[];
 
@@ -1172,10 +1153,6 @@ extern char FindTriangleForLocationFilter_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* FindTriangleForLocationFilter_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -1204,10 +1181,6 @@ extern char FindTriangleForLocationFilter_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1477,11 +1450,6 @@ struct HandleEntry
 };
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[];
-
-// Owns the slot table BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address; the lookup is done in the interface below.
-class HandleManager
-{
-};
 
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface

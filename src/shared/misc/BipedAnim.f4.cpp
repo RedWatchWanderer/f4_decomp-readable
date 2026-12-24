@@ -33,6 +33,11 @@
 #include "TESObjectREFR.h"
 #include <cstdint>
 #include "Setting.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NiColorA.h"
+#include "shared/ReferenceEffectController.h"
+#include "shared/TESModel.h"
 
 // @f4 0x1401bd700
 namespace ns_BIPOBJECT_dtor {
@@ -1113,12 +1118,6 @@ enum SEX
     SEX_FEMALE = 1
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 class NiCloningProcess;
 
 class NiObject : public NiRefObject
@@ -1188,7 +1187,6 @@ class NiObjectNET : public NiObject
 {
 public:
 
-
     BSFixedString m_kName;   // 0x10
     NiObject* m_spControllers;   // 0x18
     void* pExtra;   // 0x20
@@ -1208,10 +1206,6 @@ public:
 };
 
 extern const NiTransform NiTransform_IDENTITY;
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2994,7 +2988,6 @@ void BipedAnim::LoadBipedParts()
         Actor_ScaleSkinBones(pActor, 0, 0);
     }
 
-
 }
 }   // namespace ns_BipedAnim_LoadBipedParts
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -3607,13 +3600,6 @@ public:
     virtual ~TESFullName();
 
     void* fullName;             // 08  BSFixedString
-};
-
-// src: PC_PDB_2019 (TESModel)
-class TESModel
-{
-public:
-    virtual ~TESModel();
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP: TESBoundObject at 0, TESFullName at 68, BGSModelMaterialSwap at 78)
@@ -4629,7 +4615,6 @@ class BSPointerHandle : public Handle
 };
 class HandleManager;
 
-
 class NiRefObject
 {
 public:
@@ -4701,12 +4686,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 class NiNode;
@@ -8254,12 +8233,6 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* apPtr);
 };
 
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-};
-
 class OwnedController : public ReferenceEffectController
 {
 public:
@@ -8444,15 +8417,6 @@ class BSGeometry : public NiAVObject
 public:
     NiPoint4 kModelBound;                           // +0x120
     NiProperty* spProperties[2];                    // +0x130
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class BSLightingShaderMaterialBase

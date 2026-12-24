@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141946560
 namespace ns_hkMath_quadReciprocal_hkcdWingedEdge {
@@ -21,11 +22,6 @@ __m128 hkMath_quadReciprocal_hkcdWingedEdge(const __m128* values)
 
 // @f4 0x141946580
 namespace ns_hkMath_quadReciprocalSquareRoot_hkcdWingedEdge {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkcdWingedEdge(const Vector4* vector)
 {

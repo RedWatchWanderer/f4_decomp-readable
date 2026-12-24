@@ -11,6 +11,11 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x14048bd70
 namespace ns_WeatherUtils_AverageColors {
@@ -990,15 +995,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -1377,26 +1373,7 @@ Obj* BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14048e840
 namespace ns_ConcreteFormFactory_TESWeather_57_ctor {
-class TESForm;
 class TESWeather;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1463,10 +1440,6 @@ Obj* ImageSpaceLUTData_ctor(Obj* self)
 namespace ns_TESTexture1024_ctor {
 extern char TESTexture1024_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void TESTexture_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -1480,11 +1453,6 @@ VtableObject* TESTexture1024_ctor(VtableObject* object)
 
 // @f4 0x14048e9a0
 namespace ns_BSSimpleList_TESWeather_WeatherSound_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1536,26 +1504,7 @@ void TESObjectSTATPtrArray::BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14048eaa0
 namespace ns_ConcreteFormFactory_TESWeather_57_dtor {
-class TESForm;
 class TESWeather;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

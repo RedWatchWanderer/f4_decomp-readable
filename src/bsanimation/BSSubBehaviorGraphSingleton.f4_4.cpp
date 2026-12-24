@@ -5,12 +5,12 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x141713200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSSubBehaviorGraphSingletonData_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS   // the game's own BSTArrayBase and BSTArrayHeapAllocator constructors
-
 
 // src: PDB 1.10.155
 enum IO_TASK_PRIORITY
@@ -22,12 +22,6 @@ enum IO_TASK_PRIORITY
 enum BS_TASK_STATE
 {
     BS_TASK_STATE_NONE = 0
-};
-
-// src: PDB 1.10.155
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
 };
 
 // The pool's copy constructor, out of line: it counts the entry the source holds.  src: PDB 1.10.155

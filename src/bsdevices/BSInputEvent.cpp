@@ -5,16 +5,13 @@
 #include <type_traits>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/FixedString.h"
+#include "shared/Member28_Object.h"
 
 // @f4 0x141b2cfe0
 namespace ns_ButtonEvent_ctor_BSInputEvent {
 struct Object;
 struct Arg1;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -220,12 +217,6 @@ void CursorMoveEvent_Init(CursorMoveEvent* event, int aDeviceID, int aiPosX, int
 
 // @f4 0x141b2d1e0
 namespace ns_ThumbstickEvent_Init {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];

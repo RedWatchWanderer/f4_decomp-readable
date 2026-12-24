@@ -5,15 +5,11 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407fe4e0
 namespace ns_BGSLOSGenHavok_lambda_76aa98d8_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -28,12 +24,6 @@ bool BGSLOSGenHavok_lambda_76aa98d8_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x1407fe560
 namespace ns_BGSLOSGenHavok_lambda_e65883e1_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -48,13 +38,6 @@ bool BGSLOSGenHavok_lambda_e65883e1_operator_call(uint32_t* key, uint64_t* value
 
 // @f4 0x1407fe5f0
 namespace ns_BGSLOSGenHavok_lambda_6ececf4b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -75,13 +58,6 @@ bool BGSLOSGenHavok_lambda_6ececf4b_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1407fe640
 namespace ns_BGSLOSGenHavok_lambda_6ececf4b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

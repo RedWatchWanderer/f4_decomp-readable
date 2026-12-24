@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/character/BGSSceneActionDialogue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14059b6d0
 namespace ns_BGSSceneActionDialogue_SetMaxDialogueFOV {
@@ -8,11 +10,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 // src: symbol map
 template <class Key>
@@ -27,12 +24,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)

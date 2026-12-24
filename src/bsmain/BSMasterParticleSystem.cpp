@@ -10,6 +10,10 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/CountedList.h"
+#include "shared/SortedRange.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x141cf9d80
 namespace ns_BSMasterParticleSystem_CopyMembers {
@@ -1166,11 +1170,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x141cfac30
 namespace ns_ArrayQuickSortRecursive_NiPointer_SortFunctor {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1327,13 +1326,6 @@ void BSTArray_ConditionalRemove_NiAVObject(NiAVObjectArray* apArray, const Unuse
 
 // @f4 0x141cfae20
 namespace ns_QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1356,21 +1348,6 @@ void QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator(CountedLis
 
 // @f4 0x141cfaea0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int FindNiParticlesFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);

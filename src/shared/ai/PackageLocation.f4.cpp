@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x140727110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,7 +23,6 @@ class BGSKeyword;
 class BGSLocation;
 class BGSPackageDataList;
 class BGSPrimitive;
-class IPackageData;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -34,7 +36,6 @@ public:
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-class IAIWorldLocation { public: virtual ~IAIWorldLocation(); };
 class BGSAIWorldLocationPrimitive : public IAIWorldLocation {};
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {};
 class BGSAIWorldLocationPointRadius : public IAIWorldLocation {};
@@ -53,7 +54,6 @@ public:
     Handle worldMarkerHandle;
 };
 
-class IPackageData { public: virtual ~IPackageData(); };
 class PackageDataHolder {
 public:
     virtual ~PackageDataHolder();
@@ -284,7 +284,6 @@ namespace ns_PackageLocation_IsRefAtLocation {
 
 class BGSPackageDataList;
 class HandleManager;
-class IPackageData;
 
 // src: PC_PDB_2019 (the thread's current memory context, TLS offset 0x9c0)
 extern __declspec(thread) uint32_t etMemContextS;
@@ -476,13 +475,6 @@ class BGSPackageDataList
 {
 public:
     IPackageData* GetByUID(unsigned char aucUID) const;   // 0x1406a7120
-};
-
-// src: PC_PDB_2019 (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 class IAIWorldLocation;
@@ -853,11 +845,6 @@ class TESCustomPackageData {
 public:
     char pad00[8];
     char dataList[8];
-};
-
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 class PackageLocation : public IAIWorldLocationHandle {

@@ -6,14 +6,10 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141e14dd0
 namespace ns_hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vector)
 {

@@ -7,6 +7,10 @@
 #include <limits.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x141e253d0
 namespace ns_hkMath_min2_int_int_hknpExternMeshShape {
@@ -108,21 +112,11 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-
 extern unsigned char hknpExternMeshShape_vftable[];
 void hknpSparseCompactMap_unsigned_short_dtor(void*);
 void hknpShape_dtor(void*);
 void hkSignal0_fire_hknpCompoundShape_2(void*);
 Object2* hknpExternMeshShape_getMutationSignals(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -554,27 +548,6 @@ namespace ns_hknpExternMeshShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hknpExternMeshShape_operator_delete(GameObject* object, uint64_t index)
 {

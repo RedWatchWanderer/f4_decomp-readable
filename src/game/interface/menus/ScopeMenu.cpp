@@ -8,6 +8,12 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "shared/AllocatorStub.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -28,11 +34,6 @@ namespace ns_ScopeMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -794,13 +795,6 @@ bool ScopeMenu_lambda_ec016271_operator_call(unsigned int* apValue, void** appOb
 
 // @f4 0x140bb7c80
 namespace ns_ScopeMenu_lambda_58a4c6b5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -821,13 +815,6 @@ bool ScopeMenu_lambda_58a4c6b5_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140bb7cd0
 namespace ns_ScopeMenu_lambda_58a4c6b5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -976,12 +963,6 @@ void ScopeMenuUtil_FadeCallback_dtor(char* arg0)
 
 // @f4 0x140bb7f10
 namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1097,23 +1078,6 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
 // @f4 0x140bb8060
 namespace ns_ScopeMenu_scalar_deleting_dtor {
 extern "C" void ScopeMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -1588,17 +1552,6 @@ void init_bhkConvert_vHk2BSScaleSC_ScopeMenu()
 
 // @f4 0x142bcfe10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScopeMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

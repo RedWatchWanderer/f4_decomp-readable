@@ -10,6 +10,15 @@
 #include <emmintrin.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/FACTION_RANK.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefBase.h"
+#include "shared/RefCountedObject.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -552,10 +561,6 @@ extern char BSTArrayBase_IAllocatorFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_16(PolymorphicObject* object, uint32_t flags)
@@ -2130,10 +2135,6 @@ extern char BSExtraData_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraHorse_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2492,10 +2493,6 @@ extern char BSExtraData_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraMaterialSwap_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2576,10 +2573,6 @@ extern char BSExtraData_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraModRank_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -2608,10 +2601,6 @@ extern char BSExtraData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraModelSwap_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2726,10 +2715,6 @@ extern char BSExtraData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraObjectHealth_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2904,10 +2889,6 @@ extern char BSExtraData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ExtraOutfitItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3913,10 +3894,6 @@ extern char TESObjectREFRDef_IAliasFunctor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESObjectREFRDef_IAliasFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3945,10 +3922,6 @@ extern char TESObjectREFRDef_ILinkedReferenceFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESObjectREFRDef_ILinkedReferenceFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4166,10 +4139,6 @@ extern char TESObjectREFRDef_IAliasFunctor_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* VoiceTypeFinder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4471,17 +4440,6 @@ uint32_t BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Add(S* self, vo
 
 // @f4 0x1400b0cd0
 namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4518,17 +4476,6 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_AddHead(ValueChainNode* head, void
 
 // @f4 0x1400b0d70
 namespace ns_BSSimpleList_REF_ACTIVATE_DATA_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4565,17 +4512,6 @@ void BSSimpleList_REF_ACTIVATE_DATA_AddHead(ValueChainNode* head, void** source,
 
 // @f4 0x1400b0e10
 namespace ns_BSSimpleList_RunOncePackage_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4658,17 +4594,6 @@ void BSSimpleList_Crime_AddHead(ListNode* head, ListValue* const& value, CreateN
 
 // @f4 0x1400b0f50
 namespace ns_BSSimpleList_SayOnceTopicInfos_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4705,17 +4630,6 @@ void BSSimpleList_SayOnceTopicInfos_AddHead(ValueChainNode* head, void** source,
 
 // @f4 0x1400b0ff0
 namespace ns_BSSimpleList_TESObjectREFR_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -5250,24 +5164,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTSetKeyValuePolicy(void*, uint32_t
 
 // @f4 0x1400b1740
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5972,19 +5868,6 @@ void BSFixedStringArray::Clear(bool freeMemory)
 
 // @f4 0x1400b1df0
 namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem24 {
     RefBase* obj;
     uint64_t unk08;
@@ -6921,12 +6804,6 @@ void BSTArray_DestructItems_RefrInteraction(RefObjectPtrArray* a_array, uint32_t
 
 // @f4 0x1400b2bd0
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_DestructItems {
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
 struct Entry
 {
     uint64_t key;
@@ -8512,23 +8389,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeap
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(unsigned char* table)
@@ -9314,13 +9178,6 @@ Iterator PointerArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Re
 
 // @f4 0x1400b4da0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-struct FACTION_RANK
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTArrayIterator

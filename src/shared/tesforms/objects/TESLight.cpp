@@ -8,6 +8,16 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/Color.h"
+#include "shared/IFormFactory.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Point3.h"
+#include "shared/PointerList.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14031f9d0
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -27,13 +37,6 @@ bool TESLight_lambda_3917b636_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x14031fa20
 namespace ns_TESLight_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -544,13 +547,6 @@ struct NiObject
     virtual Geometry* AsGeometry();
 };
 
-struct Color
-{
-    float red;
-    float green;
-    float blue;
-};
-
 struct ShaderProperty : NiObject
 {
     uint8_t propertyState[0xb0];
@@ -799,12 +795,6 @@ public:
     uint64_t unk08;
 };
 
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm();
-};
-
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
@@ -989,13 +979,6 @@ bool TESLight_lambda_34742e90_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x1403226c0
 namespace ns_TESLight_lambda_8fc70e00_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1016,13 +999,6 @@ bool TESLight_lambda_8fc70e00_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140322710
 namespace ns_TESLight_lambda_8fc70e00_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1068,13 +1044,6 @@ bool TESLight_lambda_b6687659_helper_func_cdecl(void** handle)
 
 // @f4 0x140322800
 namespace ns_TESLight_lambda_36399d6b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1095,13 +1064,6 @@ bool TESLight_lambda_36399d6b_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140322850
 namespace ns_TESLight_lambda_36399d6b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1124,20 +1086,6 @@ bool TESLight_lambda_36399d6b_helper_func_cdecl(ManagedObject* const& object)
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562(PointerList* list, MatchContext* context) {
@@ -1307,26 +1255,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* object, Vis
 
 // @f4 0x140322be0
 namespace ns_ConcreteFormFactory_TESObjectLIGH_34_ctor {
-class TESForm;
 class TESObjectLIGH;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1351,26 +1280,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>::ConcreteFormFactory(const char* name)
 
 // @f4 0x140322cf0
 namespace ns_ConcreteFormFactory_TESObjectLIGH_34_dtor {
-class TESForm;
 class TESObjectLIGH;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1573,10 +1483,6 @@ extern char BGSOpenCloseForm_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSOpenCloseForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1982,14 +1888,6 @@ void* FixedStrings_QTorchFire()
 
 // @f4 0x1403233d0
 namespace ns_NiLight_SetAmbientColor {
-// NiLight_SetAmbientColor: copies the given three floats (a point) into +0x120.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2076,14 +1974,6 @@ void Object::NiPointLight_SetConstantAttenuation(float v)
 
 // @f4 0x140323420
 namespace ns_NiLight_SetDiffuseColor {
-// NiLight_SetDiffuseColor: copies the given three floats (a point) into +0x12C.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2349,14 +2239,6 @@ void TESObjectLIGH_SetSound(Obj* self, void* v) { self->m_value = v; }
 
 // @f4 0x1403234a0
 namespace ns_NiLight_SetSpecularColor {
-// NiLight_SetSpecularColor: copies the given three floats (a point) into +0x138.
-// src: reasoned (name unknown)
-struct Point3 {
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2980,17 +2862,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESLight()
 
 // @f4 0x142b64310
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

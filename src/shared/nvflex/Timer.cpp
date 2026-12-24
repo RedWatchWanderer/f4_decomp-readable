@@ -13,6 +13,8 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/Less.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402714c0
 namespace ns_NVFlex_setupTimer {
@@ -95,13 +97,6 @@ bool Timer_lambda_77986f5c_operator_call(const uint32_t& key, void* const& item)
 
 // @f4 0x1402716f0
 namespace ns_Timer_lambda_6a5ec10b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -122,13 +117,6 @@ bool Timer_lambda_6a5ec10b_operator_call(void* context, ManagedObject* const& ob
 
 // @f4 0x140271740
 namespace ns_Timer_lambda_6a5ec10b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -560,9 +548,6 @@ namespace ns_std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 // std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* a_first, void* a_last, Less a_pred);
 

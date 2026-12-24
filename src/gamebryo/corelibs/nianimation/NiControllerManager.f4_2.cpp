@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141c0c3c0
 namespace ns_NiControllerManager_RegisterStreamables {
@@ -78,20 +79,6 @@ public:
     }
 };
 
-// src: RTTI and observed array access.
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
 // src: PC_PDB_2019 type names. Members describe the stored elements and bounds.
 template <class T>
 struct NiTSet
@@ -129,7 +116,6 @@ class BSTHashMap
     Entry* sentinel;
     uint64_t unknown20;
     Entry* entries;
-
 
 };
 

@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "shared/AllocInfo.h"
 
 // @f4 0x1422e7f60
 namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry {
@@ -1843,10 +1844,6 @@ template class HashsetCachedNodeEntry<NodeType, NodeType::NodeHashF>;
 
 // @f4 0x1422e9900
 namespace ns_Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "shared/Pointer.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1416a3c70
 #pragma push_macro("HK_FORCE_INLINE")
@@ -476,10 +478,6 @@ void* hkRefPtr_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(void* value)
 
 // @f4 0x1416a46a0
 namespace ns_hkRefPtr_hknpBroadPhaseConfig_ctor_hknpWorldCinfo {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkRefPtr_hknpBroadPhaseConfig_ctor_hknpWorldCinfo(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -497,10 +495,6 @@ void* hkRefPtr_hknpCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* value)
 
 // @f4 0x1416a46c0
 namespace ns_hkRefPtr_hknpCollisionFilter_ctor_hknpWorldCinfo {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* hkRefPtr_hknpCollisionFilter_ctor_hknpWorldCinfo(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -620,17 +614,6 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x1416a47e0
 namespace ns_hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpBodyQualityLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -832,17 +815,6 @@ void PackedRefPointer::hkRefPtr_hknpCollisionFilter_operator_assign_hknpWorldCin
 
 // @f4 0x1416a4a40
 namespace ns_hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -870,17 +842,6 @@ void hkRefPtr_hknpMaterialLibrary_operator_assign_hknpWorldCinfo(SharedObject** 
 
 // @f4 0x1416a4ad0
 namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpMotionPropertiesLibrary_operator_assign_hknpWorldCinfo(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {

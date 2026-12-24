@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141f739c0
 namespace ns_hkMath_sqrt_BSReverseSpineTwistModifier {
@@ -179,14 +180,6 @@ void BSReverseSpineTwistModifier_deactivate(void* self)
 // @f4 0x141f73f30
 namespace ns_BSReverseSpineTwistModifier_isValid {
 class hkbCharacter;
-
-// src: PC_PDB_2019 (class name)
-class hkbVariableBindingSet {
-public:
-    struct Binding;
-
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
-};
 
 // src: PC_PDB_2019 (class name and the bone index fields)
 class BSReverseSpineTwistModifier {

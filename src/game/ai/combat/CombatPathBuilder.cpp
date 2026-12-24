@@ -16,6 +16,17 @@
 #include <float.h>
 #include <stddef.h>
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/IPathBuilder.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x1411e2870
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -66,12 +77,6 @@ unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const u
 
 // @f4 0x1411e28e0
 namespace ns_CombatPathBuilder_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -98,11 +103,6 @@ namespace ns_CombatPathBuilder_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1030,9 +1030,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct BSPathingSolution {
-    volatile long refCount;
-};
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
@@ -2143,11 +2140,6 @@ public:
     T* operator->() const { return pObject; }
 
     T* pObject;
-};
-
-class IPathBuilder {
-public:
-    virtual ~IPathBuilder();
 };
 
 class CombatPathingRequest;
@@ -3814,13 +3806,6 @@ bool CombatPathBuilder_lambda_b23e4202_helper_func_cdecl(void* item)
 
 // @f4 0x1411e7c50
 namespace ns_CombatPathBuilder_lambda_2a56639c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3841,13 +3826,6 @@ bool CombatPathBuilder_lambda_2a56639c_operator_call(void* context, ManagedObjec
 
 // @f4 0x1411e7ca0
 namespace ns_CombatPathBuilder_lambda_2a56639c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4471,11 +4449,6 @@ unsigned int ArrayPartitionRecursive<BSTSmartPointer<BSNavmesh, BSTSmartPointerI
 
 // @f4 0x1411e8520
 namespace ns_ArrayQuickSortRecursive_BSNavmesh {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSNavmesh(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -5471,10 +5444,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->m_pData)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -5514,7 +5483,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     arbFoundExact = false;
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-
 
 class BSNavmesh;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -5830,12 +5798,6 @@ rest:
 
 // @f4 0x1411ea020
 namespace ns_QuickSort_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayQuickSortFunctor {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSNavmesh(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BSNavmesh(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -6289,11 +6251,6 @@ void* BSTArray_ctor_AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(vo
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBuilder {
 struct Object;
 struct Localm18;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -9244,17 +9201,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathBuilder()
 
 // @f4 0x142bed840
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

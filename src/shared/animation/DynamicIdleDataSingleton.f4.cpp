@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x1400382a0
 namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper {
@@ -147,14 +149,6 @@ namespace BSResource
 
 class BSFixedString;
 struct BSTObjectArenaScrapAlloc;
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena;
@@ -497,8 +491,6 @@ public:
     uint16_t sMaxLen;
 };
 
-class FixedLengthMemoryManagementPol {};
-
 template <unsigned int N>
 class __declspec(align(16)) BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {
 };
@@ -717,7 +709,6 @@ public:
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

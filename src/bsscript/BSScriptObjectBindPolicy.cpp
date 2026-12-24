@@ -27,6 +27,8 @@
 #include <type_traits>
 #include <stddef.h>
 #include <iterator>
+#include "shared/Details.h"
+#include "shared/NonscalarPtrIteratorTag.h"
 
 // @f4 0x142674990
 namespace ns_std_vector_Umove_JsonBuilder {
@@ -1752,8 +1754,6 @@ void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(const uint64_t*
 
 // @f4 0x142687b30
 namespace ns_std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -1818,8 +1818,6 @@ void std_Uninitialized_copy_32_0(void* apA, void* apB, void* apC, void* apD)
 
 // @f4 0x142687bd0
 namespace ns_std_Uninitialized_move_char {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -2519,14 +2517,7 @@ void DestroyRange(Elem* first, Elem* last) {
 
 // @f4 0x14268b010
 namespace ns_std_Destroy_range_Fulfillment {
-
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
-
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2748,14 +2739,7 @@ extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_Exte
 
 // @f4 0x14268b240
 namespace ns_std_Wrap_alloc_destroy_Fulfillment {
-
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
-
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2800,14 +2784,7 @@ void std_Wrap_alloc_destroy_Fulfillment(void* unused, Element* object, uint64_t 
 
 // @f4 0x14268b2a0
 namespace ns_std_allocator_traits_destroy_Fulfillment {
-
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
-
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()

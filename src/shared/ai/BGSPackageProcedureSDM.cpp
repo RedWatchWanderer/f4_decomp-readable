@@ -8,6 +8,19 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/AutoRegisterFactory.h"
+#include "shared/ChainTarget.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/FactoryBase.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1406b2da0
 namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_ctor {
@@ -64,12 +77,6 @@ unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, co
 
 // @f4 0x1406b2e10
 namespace ns_BGSPackageProcedureSDM_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -92,15 +99,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1084,12 +1082,6 @@ int BGSPackageProcedureSDM_lambda_180ca4f8_operator_call(Target** slot)
 
 // @f4 0x1406b5530
 namespace ns_BGSPackageProcedureSDM_lambda_0e0dce73_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1104,12 +1096,6 @@ bool BGSPackageProcedureSDM_lambda_0e0dce73_operator_call(uint32_t* key, uint64_
 
 // @f4 0x1406b55b0
 namespace ns_BGSPackageProcedureSDM_lambda_84f669c3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1161,15 +1147,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1188,13 +1165,6 @@ bool BGSPackageProcedureSDM_lambda_cc5fa404_operator_call(void* unused, Record**
 
 // @f4 0x1406b5720
 namespace ns_BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1215,18 +1185,6 @@ bool BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl(ManagedObject* con
 
 // @f4 0x1406b57a0
 namespace ns_BGSPackageProcedureSDM_lambda_d1c87def_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1255,12 +1213,6 @@ int BGSPackageProcedureSDM_lambda_b823099a_operator_call(void* apArg1)
 
 // @f4 0x1406b5820
 namespace ns_BGSPackageProcedureSDM_lambda_ed48c094_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3133,15 +3085,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureDialogueExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3161,15 +3104,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureDoneExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureDoneExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3191,15 +3125,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureEatExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureEatExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3219,15 +3144,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscortExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureEscortExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3249,15 +3165,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFindExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFindExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3277,15 +3184,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFleeExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFleeExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3307,15 +3205,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFlightGrabExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3335,15 +3224,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureFollowExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3365,15 +3245,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureGuardExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3393,15 +3264,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureHeadtrackExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3423,15 +3285,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureHoldPositionExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3451,15 +3304,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoverExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureHoverExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3570,15 +3414,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureOrbitExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureOrbitExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3598,15 +3433,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedurePatrolExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedurePatrolExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3628,15 +3454,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedurePlayIdleExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3656,15 +3473,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureRangeExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureRangeExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3724,15 +3532,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureSayExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureSayExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3752,15 +3551,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureSitSleepExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3782,15 +3572,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureStayAwayExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3810,15 +3591,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTravelExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTravelExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3840,15 +3612,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeProcedure {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeProcedure;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3868,15 +3631,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandom {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeRandom;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3898,15 +3652,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeRandomExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3926,15 +3671,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequence {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSequence;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -3956,15 +3692,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSequenceExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -3984,15 +3711,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneous;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -4014,15 +3732,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneousExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -4042,15 +3751,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStacked {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeStacked;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeItem(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -4072,15 +3772,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureTreeStackedExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -4100,15 +3791,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureUseIdleMarkerExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -4130,15 +3812,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureUseMagicExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -4158,15 +3831,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureUseWeaponExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -4188,15 +3852,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureWaitExecState {
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureWaitExecState;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
 
@@ -4216,15 +3871,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSProcedureWanderExecState {
 // Returns the object.
 
 extern void* AutoRegisterFactory_vftable_BGSProcedureWanderExecState;
-
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-struct AutoRegisterFactory {
-    void* vtable;
-};
 
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedureTreeExecState(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(void* subobject, void* manager, AutoRegisterFactory** owner);
@@ -6070,10 +5716,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRangeExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7162,10 +6804,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7331,10 +6969,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPositionExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7363,10 +6997,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicObject* object, uint32_t flags)
@@ -7397,10 +7027,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7429,10 +7055,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureLockUnlockExecState(PolymorphicObject* object, uint32_t flags)
@@ -7463,10 +7085,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureOrbitExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7495,10 +7113,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePatrolExecState(PolymorphicObject* object, uint32_t flags)
@@ -7529,10 +7143,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7561,10 +7171,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRangeExecState(PolymorphicObject* object, uint32_t flags)
@@ -7595,10 +7201,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSandboxExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7627,10 +7229,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSayExecState(PolymorphicObject* object, uint32_t flags)
@@ -7662,10 +7260,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSitSleepExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7695,10 +7289,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAwayExecState(PolymorphicObject* object, uint32_t flags)
@@ -7730,10 +7320,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTravelExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7763,10 +7349,6 @@ extern char IBSTCreator_IProcedureTreeItem_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeProcedure(PolymorphicObject* object, uint32_t flags)
@@ -7798,10 +7380,6 @@ extern char IBSTCreator_IProcedureTreeItem_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeRandom(PolymorphicObject* object, uint32_t flags)
 {
@@ -7831,10 +7409,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeRandomExecState(PolymorphicObject* object, uint32_t flags)
@@ -7894,10 +7468,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSequenceExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -7927,10 +7497,6 @@ extern char IBSTCreator_IProcedureTreeItem_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSimultaneous(PolymorphicObject* object, uint32_t flags)
 {
@@ -7959,10 +7525,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecState(PolymorphicObject* object, uint32_t flags)
@@ -8023,10 +7585,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTreeStackedExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8055,10 +7613,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(PolymorphicObject* object, uint32_t flags)
@@ -8089,10 +7643,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagicExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8121,10 +7671,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(PolymorphicObject* object, uint32_t flags)
@@ -8155,10 +7701,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWaitExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8188,10 +7730,6 @@ extern char IBSTCreator_IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWanderExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8220,10 +7758,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDialogueExecState(PolymorphicObject* object, uint32_t flags)
@@ -8255,10 +7789,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDoneExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8288,10 +7818,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureEatExecState(PolymorphicObject* object, uint32_t flags)
@@ -8323,10 +7849,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFindExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8356,10 +7878,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoldPositionExecState(PolymorphicObject* object, uint32_t flags)
@@ -8391,10 +7909,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8424,10 +7938,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSayExecState(PolymorphicObject* object, uint32_t flags)
@@ -8589,10 +8099,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecState(PolymorphicObject* object, uint32_t flags)
 {
@@ -8670,10 +8176,6 @@ extern char IProcedureTreeExecState_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWaitExecState(PolymorphicObject* object, uint32_t flags)
@@ -10360,10 +9862,6 @@ extern char IProcedureTreeExecState_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSProcedureDoneExecState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -10869,10 +10367,6 @@ extern char IProcedureTreeItem_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -11123,16 +10617,6 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool freeMemory
 
 // @f4 0x1406bd2f0
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -11462,10 +10946,6 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *manager, uint32_t *state);
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
-};
 class BGSProcedureDoneExecState : public IProcedureTreeExecState {
 public:
   BGSProcedureDoneExecState() {}
@@ -11490,11 +10970,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 class TESBoundObject;
 template<class T, class Base> class BGSTypedItem : public Base {};
@@ -11944,12 +11419,6 @@ struct BSTArray {
 template <class T, class Base>
 struct BSTDerivedCreator {
     Base* Create();
-};
-
-// The interface the creator returns.  src: modding community (Buffout 4 PDB, name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // What the keep-an-eye-on procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
@@ -12511,12 +11980,6 @@ struct BSTDerivedCreator {
     Base* Create();
 };
 
-// The interface the creator returns.  src: modding community (Buffout 4 PDB, name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 // Runs the procedures of a sequence one after another.  src: RTTI (vtable name); layout src: reasoned
 class BGSProcedureTreeSequenceExecState : public IProcedureTreeExecState {
 public:
@@ -12886,10 +12349,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell {
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLocation* product)
@@ -12906,10 +12365,6 @@ namespace ns_BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_De
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
 #endif
 
 void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
@@ -12926,10 +12381,6 @@ namespace ns_BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Dest
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
 #endif
 
 void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
@@ -12946,10 +12397,6 @@ namespace ns_BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Dest
 
 #ifndef IAIWorldLocation_DESTRUCTOR_DECLARED
 #define IAIWorldLocation_DESTRUCTOR_DECLARED
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-};
 #endif
 
 void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void*, IAIWorldLocation* product)
@@ -12966,10 +12413,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTreeExecState* product)
@@ -12986,10 +12429,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureActivateExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTreeExecState* product)
@@ -13006,10 +12445,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IProcedureTreeExecState* product)
@@ -13026,10 +12461,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTreeExecState* product)
@@ -13046,10 +12477,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureDoneExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeExecState* product)
@@ -13066,10 +12493,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEatExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExecState* product)
@@ -13086,10 +12509,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureEscortExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTreeExecState* product)
@@ -13106,10 +12525,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFindExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeExecState* product)
@@ -13126,10 +12541,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFleeExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeExecState* product)
@@ -13146,10 +12557,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedureTreeExecState* product)
@@ -13166,10 +12573,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureFollowExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTreeExecState* product)
@@ -13186,10 +12589,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureGuardExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeExecState* product)
@@ -13206,10 +12605,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureTreeExecState* product)
@@ -13226,10 +12621,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedureTreeExecState* product)
@@ -13246,10 +12637,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureHoverExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeExecState* product)
@@ -13266,10 +12653,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedureTreeExecState* product)
@@ -13286,10 +12669,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedureTreeExecState* product)
@@ -13306,10 +12685,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeExecState* product)
@@ -13326,10 +12701,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTreeExecState* product)
@@ -13346,10 +12717,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTreeExecState* product)
@@ -13366,10 +12733,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureRangeExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeExecState* product)
@@ -13386,10 +12749,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTreeExecState* product)
@@ -13406,10 +12765,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSayExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExecState* product)
@@ -13426,10 +12781,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTreeExecState* product)
@@ -13446,10 +12797,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureStayAwayExecState(void*, IProcedureTreeExecState* product)

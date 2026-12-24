@@ -6,6 +6,11 @@
 #include <new>
 #include <xmmintrin.h>
 #include <windows.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141eec710
 #pragma push_macro("HK_FORCE_INLINE")
@@ -256,13 +261,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
-class hkbGeneratorPartitionInfo {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbGeneratorPartitionInfo();
-    uint8_t pad00[0x28];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {
@@ -756,27 +754,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbLookAtModifier_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -803,12 +780,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -11,6 +11,26 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <float.h>
+#include "shared/AStarNode.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/ConstructedObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/Factory.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefObject.h"
+#include "shared/Registrant.h"
 
 // @f4 0x1411ed3e0
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -27,13 +47,6 @@ bool CombatPathingRequest_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x1411ed430
 namespace ns_CombatPathingRequest_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2138,13 +2151,6 @@ bool CombatPathingRequest_lambda_ff6b1945_operator_call(void*, Object* const& en
 
 // @f4 0x1411f0060
 namespace ns_CombatPathingRequest_lambda_ff6b1945_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3070,10 +3076,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatPathingDebugData;
 extern char AutoRegisterCombatObject_CombatPathingDebugData_vftable;
 extern unsigned int CombatPathingDebugData_GetClassType_uiclassType;
@@ -3119,10 +3121,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatPathingSearchArea;
@@ -3306,10 +3304,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestMultiGoal {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_CombatPathingRequestMultiGoal[];
 extern const void* const AutoRegisterCreator_vftable_CombatPathingRequestMultiGoal[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -3825,10 +3819,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestAda
 extern const uint8_t AutoRegisterFactory_vftable_CombatPathingRequestAdapter;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingRequestAdapter;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -3870,10 +3860,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestAdapter
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestMultiGoal {
 extern const uint8_t AutoRegisterFactory_vftable_CombatPathingRequestMultiGoal;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingRequestMultiGoal;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -4312,12 +4298,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicy
 
 // @f4 0x1411f2100
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGoal {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
 
@@ -4334,7 +4314,6 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGo
 
 // @f4 0x1411f2130
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal[];
 void CombatPathBuilderOpen_ctor(DispatchObject* self);
 
@@ -4735,12 +4714,6 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x168.  src: reasoned name
 struct Holder {
     char unknown000[0x168];
@@ -4834,9 +4807,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct BSPathingSolution {
-    volatile long refCount;
-};
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
@@ -6571,10 +6541,6 @@ BSPathingRequest* BSTDerivedCreator<CombatPathingRequestStandard, BSPathingReque
 
 // @f4 0x1411f4b00
 namespace ns_CombatPathingRequestStandard_CreateBuilder {
-class CombatPathingGoalPolicyCharge
-{
-};
-
 class CombatPathingSearchPolicyCharge
 {
 };
@@ -6673,10 +6639,6 @@ namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -6753,10 +6715,6 @@ namespace ns_BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Destroy 
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -7342,13 +7300,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -7374,12 +7325,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7468,14 +7413,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -7524,26 +7461,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
 public:
     uint8_t unk00[0x20];
 };
@@ -7634,13 +7551,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -7666,12 +7576,6 @@ public:
     uint16_t usUserData;   // +0x24
     uint8_t ucGoalIndex;   // +0x26
     int8_t Flags;          // +0x27
-};
-
-template <class Node, class Edge>
-class AStarNode {
-public:
-    uint8_t unk00[8];
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7760,14 +7664,6 @@ public:
     }
 };
 
-class CombatPathBuilder {
-public:
-    virtual ~CombatPathBuilder();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual float GetActorRadius();             // +0x18
-};
-
 template <class Node, class Edge, uint32_t MaxConnected>
 class AStarSearch {
 public:
@@ -7816,32 +7712,6 @@ public:
 };
 
 class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyDistract {
-public:
-    uint8_t unk00[0x20];
-};
-
-class CombatPathingSearchPolicyFlank {
-public:
-    uint8_t unk00[0x20];
-};
-
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
 public:
     uint8_t unk00[0x20];
 };
@@ -8685,17 +8555,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest()
 
 // @f4 0x142bed9a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingRequest {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

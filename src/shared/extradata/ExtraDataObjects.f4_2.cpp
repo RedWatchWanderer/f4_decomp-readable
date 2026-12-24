@@ -16,6 +16,7 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1400b72e0
 namespace ns_ExtraDismemberedLimbs_ctor {
@@ -1881,7 +1882,6 @@ struct Entry {
     BSTSmallArrayParticles* value;
     Entry* next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects(Kernel* self, Entry* apTable, unsigned auiHashValue, const BGSMaterialType* const& aKey, BSTSmallArrayParticles* const& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
 extern void BSTScatterTableBase_Rehash_BSMagicShaderParticles(Kernel* self);

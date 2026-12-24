@@ -6,6 +6,15 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <new>
+#include "shared/BlockPool.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/NodeQueue.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
+#include "shared/RefCounted.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1424a6aa0
 namespace ns_PathManagerMessage_ctor {
@@ -306,12 +315,6 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems(Owner* owne
 
 // @f4 0x1424ab1c0
 namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -342,12 +345,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskD
 
 // @f4 0x1424ab220
 namespace ns_BSTScatterTableBase_GetAtImpl_PathingTaskData {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -1067,23 +1064,6 @@ uintptr_t BSTScatterTableKernel_Remove_PathingTaskData(void* self, void* a, void
 
 // @f4 0x1424abc90
 namespace ns_BSTObjectArena_RemoveHeadPage_PathingTaskData {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -1119,15 +1099,6 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 
 // @f4 0x1424abd10
 namespace ns_BSTScatterTableBase_RemoveImpl_PathingTaskData {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_PathingTaskData(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1142,24 +1113,6 @@ bool BSTScatterTableBase_RemoveImpl_PathingTaskData(HashMap* a_map, void** a_key
 
 // @f4 0x1424abd60
 namespace ns_BSTObjectArena_Reserve_PathingTaskData {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
@@ -1219,13 +1172,6 @@ void Array::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t c
 
 // @f4 0x1424abe40
 namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1276,15 +1222,6 @@ bool BSTScatterTableKernel_SetAt_BSPathManager_2(ScatterTable* table, ScatterEnt
 
 // @f4 0x1424abf90
 namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSPathManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_PathingTaskData(HashMap* map);
@@ -1474,11 +1411,6 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add
 struct Cls {
     uint8_t unk00[0x2c80];
     void* unk_2c80;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls* self, void** src)

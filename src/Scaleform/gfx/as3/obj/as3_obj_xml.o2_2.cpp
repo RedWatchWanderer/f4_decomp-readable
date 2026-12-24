@@ -6,6 +6,8 @@
 #include <stdarg.h>
 #include <intrin.h>
 #include <atomic>
+#include "shared/CreatedObject.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x142183030
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -6896,10 +6898,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6959,10 +6957,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7022,10 +7016,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7085,10 +7075,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7148,10 +7134,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7211,10 +7193,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7274,10 +7252,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7337,10 +7311,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7400,10 +7370,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7463,10 +7429,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7526,10 +7488,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7589,10 +7547,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7652,10 +7606,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7715,10 +7665,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -7778,10 +7724,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -21873,11 +21815,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_MakeObject() {
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_Catch_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -22112,11 +22049,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObject_MakeObject() {
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Interface_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_Object_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -22161,11 +22093,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Number_MakeObject() {
 // @f4 0x142198600
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_Object_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(CreatedObject* object, void* source);

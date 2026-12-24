@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatEventT.h"
 
 // @f4 0x1411bb010
 namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance {
@@ -237,11 +239,6 @@ struct AITimer
 struct AITimeStamp
 {
     float fTimeStamp;
-};
-
-template <class T>
-class CombatBehaviorContext
-{
 };
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover>
@@ -1046,11 +1043,6 @@ public:
     static float Approach(float afFrom, float afTo, float afAmount);
 };
 
-template <class T>
-class CombatBehaviorContext
-{
-};
-
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover>
 {
 public:
@@ -1361,10 +1353,6 @@ public:
 class CombatAIFormulas {
 public:
     static float CalcCoverWaitTime(Actor* apActor);
-};
-
-template <class T>
-class CombatBehaviorContext {
 };
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {
@@ -2224,10 +2212,6 @@ public:
     T Flags;
 };
 
-template <class T>
-class CombatEventT {
-};
-
 class CombatSuppressiveFireBehavior : public NiRefObject {
 public:
     enum TYPE {
@@ -2268,10 +2252,6 @@ public:
 class AITimeStamp {
 public:
     float fTime;
-};
-
-template <class T>
-class CombatBehaviorContext {
 };
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {

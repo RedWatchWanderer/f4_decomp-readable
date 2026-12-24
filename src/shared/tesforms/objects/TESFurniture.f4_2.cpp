@@ -1,6 +1,10 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/TESMagicTargetForm.h"
 
 // @f4 0x140314270
 namespace ns_TESFurniture_ctor {
@@ -32,14 +36,6 @@ class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
 };
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -54,9 +50,6 @@ public:
     virtual ~BGSModelMaterialSwap();
     uint8_t pad08[0x38];
 };
-// A form that spells can target.  src: PC_PDB_2019 (class name)
-class TESMagicTargetForm {
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -64,11 +57,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// A form that opens and closes.  src: PC_PDB_2019 (class name)
-class BGSOpenCloseForm {
-public:
-    virtual ~BGSOpenCloseForm();
 };
 // The keyword lookups of a form.  src: PC_PDB_2019 (class name)
 class IKeywordFormBase {
@@ -105,13 +93,6 @@ public:
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
     void* terminal;
-};
-
-// A form the navmesh can be cut by.  src: PC_PDB_2019 (class name); layout src: reasoned (one pointer, cleared)
-class BGSNavmeshableObject {
-public:
-    BGSNavmeshableObject() : data(0) {}
-    void* data;
 };
 
 class BGSSoundDescriptorForm;

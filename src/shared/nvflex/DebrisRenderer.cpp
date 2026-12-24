@@ -6,6 +6,14 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x140266160
 namespace ns_DebrisRenderer_lambda_3763db3e_ctor {
@@ -353,13 +361,6 @@ bool DebrisRenderer_lambda_94c1c25f_operator_call(const uint32_t& key, void* con
 
 // @f4 0x140266990
 namespace ns_DebrisRenderer_lambda_39a0dd81_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -380,13 +381,6 @@ bool DebrisRenderer_lambda_39a0dd81_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1402669e0
 namespace ns_DebrisRenderer_lambda_39a0dd81_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -790,14 +784,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCE
 
 // @f4 0x140266f70
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_DebrisNode(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -936,13 +922,6 @@ void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
 
 // @f4 0x140267390
 namespace ns_NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1389,23 +1368,10 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPo
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
@@ -1451,22 +1417,6 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
 
 // @f4 0x140267a00
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1505,15 +1455,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_D
 
 // @f4 0x140267b50
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_DebrisNode(HashMap* map);

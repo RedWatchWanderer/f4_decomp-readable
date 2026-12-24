@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c2fba0
 namespace ns_NiPosData_LoadBinary {
@@ -515,13 +516,6 @@ void CreateNS_NiPosData_Create(void)
 
 // @f4 0x141c30150
 namespace ns_NiPointer_NiPosData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPosData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

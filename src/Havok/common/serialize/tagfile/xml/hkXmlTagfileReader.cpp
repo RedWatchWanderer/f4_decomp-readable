@@ -7,6 +7,13 @@
 #include <windows.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/AllocatorVtable.h"
+#include "shared/ByteBuffer.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkSubString.h"
 
 // @f4 0x1417ecdb0
 namespace ns_hkXmlTagfileReader_load {
@@ -104,16 +111,8 @@ extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elementSize);
 int hkString_strLen(const char* text);
-struct hkStringMapOperations
-{
-};
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* map, hkStringMapOperations operations);
 
-struct hkSubString
-{
-    const char* m_start;
-    const char* m_end;
-};
 const char* Reader_getString(void* reader, const hkSubString* text);
 void hkXmlStreamParser_ctor(void* parser, hkStreamReader* reader);
 
@@ -891,14 +890,8 @@ template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkParserBuffer;
 class hkStreamReader;
-struct hkStringMapOperations;
 class hkXmlLexAnalyzer;
 class hkXmlStreamParser;
-
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>
@@ -1009,12 +1002,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObjectImpl.h
@@ -1779,11 +1766,6 @@ void hkArrayUtil_destruct_hkDataObject(RefCounted** items, uint32_t count)
 
 // @f4 0x1417ef9f0
 namespace ns_hkXmlStreamParser_getIntListAttribute_unsigned_short {
-struct hkSubString {
-    const char* m_start;
-    const char* m_end;
-};
-
 class hkXmlStreamParser {
 public:
     hkResult getValue(const char* name, hkSubString& out) const;
@@ -1829,23 +1811,12 @@ namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_ctor {
 // src: REASONED - default constructor of hkStringMap<ReferenceInfo*, hkContainerHeapAllocator>,
 // whose element type lives in an anonymous namespace and therefore has no shareable name.
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
 
 class hkReferenceInfo
 {
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
 };
 
 template<class T, class Alloc>
@@ -2060,12 +2031,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_char_128_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {
@@ -2292,11 +2257,6 @@ public:
     hkParserBuffer m_buffer;  // 10
 };
 
-// src: Havok SDK
-struct hkStringMapOperations
-{
-};
-
 // src: PC_PDB_2019 (callee name)
 template <class Operations, class Allocator>
 class hkCachedHashMap
@@ -2373,13 +2333,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void ReferenceInfo_operator_delete(void* object)
@@ -2538,12 +2491,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

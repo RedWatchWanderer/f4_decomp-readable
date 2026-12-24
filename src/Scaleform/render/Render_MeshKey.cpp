@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <atomic>
 #include <string.h>
+#include "shared/Matrix3x4.h"
 
 // @f4 0x14236d700
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Constant_2147483647 {
@@ -2565,11 +2566,6 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t arg1)
 
 // @f4 0x142b31850
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshKey {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

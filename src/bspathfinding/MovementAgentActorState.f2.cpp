@@ -3,6 +3,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "shared/IMovementSetState.h"
 
 // @f4 0x142502ca0
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
@@ -12,7 +13,6 @@ class NiPoint3 { public: float x,y,z; float GetZAngleFromVector() const; };
 struct IMovementState { bool CanStrafe() const; bool CanMoveBackwards() const; };
 class BSPathingFaceTarget { public: char target[28]; void ComputeTargetAngle(const IMovementState&,NiPoint3&) const; bool HasFaceTarget() const; };
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
-class IMovementSetState { public: virtual ~IMovementSetState(); };
 class IMovementQueryState { public: virtual ~IMovementQueryState(); virtual const BSPathingFaceTarget& GetFaceTarget() const=0; virtual bool CanIgnoreFaceTarget() const=0; };
 class PathQuery;
 struct PathMethods { void* queryMethods[26]; bool (*GetPathTangent)(PathQuery*,NiPoint3&); };

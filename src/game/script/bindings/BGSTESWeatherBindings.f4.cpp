@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x141450840
 namespace ns_BSScript_NativeFunction1_ctor_TESWeather {
@@ -333,7 +334,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -342,12 +342,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -713,7 +707,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -749,7 +742,6 @@ public:
 };
 
 template bool NativeFunction0<TESWeather, int>::StubHandler<int, false, NativeFunction0<TESWeather, int>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, TESWeather*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int

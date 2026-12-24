@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1416fd500
 namespace ns_BSiStateTaggingListenerSingleton_ctor {
@@ -163,13 +164,6 @@ bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int
 
 // @f4 0x1416fd6a0
 namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -190,13 +184,6 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call(void* contex
 
 // @f4 0x1416fd6f0
 namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

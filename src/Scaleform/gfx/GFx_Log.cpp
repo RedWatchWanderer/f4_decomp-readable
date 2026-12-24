@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdarg.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142129a50
 namespace ns_Scaleform_MsgFormat_FormatD1_float {
@@ -93,11 +94,6 @@ void MsgFormat::FormatD1(const float& v) {
 // @f4 0x142129b60
 namespace ns_Scaleform_Ptr_Scaleform_Log_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement)
 {

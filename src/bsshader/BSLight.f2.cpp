@@ -16,6 +16,8 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <algorithm>
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14285acb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -230,14 +232,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 class NiObject : public NiRefObject
@@ -634,15 +628,6 @@ protected:
     }
 
     T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members, the size, 0xc)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 // src: PDB 1.10.155 (members, the size, 0x10)
@@ -1106,25 +1091,6 @@ protected:
     }
 
     T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members, the size, 0xc)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
-
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 // src: PDB 1.10.155 (members, the size, 0x10)

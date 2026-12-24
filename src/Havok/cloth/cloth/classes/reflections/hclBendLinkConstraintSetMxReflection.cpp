@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/Alloc.h"
 
 // @f4 0x141df4790
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMxBatch {
@@ -104,14 +105,6 @@ hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx()
 
 // @f4 0x141df48d0
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {
@@ -374,14 +367,6 @@ void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemo
 
 // @f4 0x141df4c00
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {
-struct Alloc {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Free(void* p, int32_t bytes) = 0;
-};
-
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 struct Array {

@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142535720
 namespace ns_MovementMessageWarpToLocation_ctor {
@@ -335,10 +337,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToLocation {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToLocation;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToLocation;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -592,10 +590,6 @@ namespace ns_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Des
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_Destroy(void*, MovementMessage* product)

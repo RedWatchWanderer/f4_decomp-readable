@@ -10,6 +10,9 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x141dbacf0
 namespace ns_BSHavok_InitSDM {
@@ -539,16 +542,6 @@ namespace ns_BSTScatterTableEntry_dtor_BSThread {
 // BSTScatterTableEntry_dtor_BSThread: clears the cached pointer and drops the shared block's reference; the last
 // reference tears down the block and returns the block to the small-block pool.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -664,12 +657,6 @@ namespace ns_BSTTuple_dtor_bhkThreadMemoryRouter {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
 
 void bhkThreadMemoryRouter_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);

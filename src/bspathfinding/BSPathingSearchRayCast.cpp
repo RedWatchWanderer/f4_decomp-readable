@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <locale>
+#include "shared/RefCounted.h"
 
 // @f4 0x142555620
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -408,11 +409,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Obj {
     uint8_t unk00[0x28];

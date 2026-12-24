@@ -8,6 +8,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "shared/hkObj.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f8c690
 namespace ns_hknpGunProjectile_dtor {
@@ -146,10 +148,6 @@ struct hknpBodyId {
 };
 struct hknpActivationBehavior {
   enum Enum { ACTIVATE, DO_NOT_ACTIVATE };
-};
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
 };
 struct hknpBody {
   hkTransformf m_transform;
@@ -1640,12 +1638,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hknpGunProjectile_dtor(self);
     if (flags & 1) {
@@ -1673,12 +1665,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

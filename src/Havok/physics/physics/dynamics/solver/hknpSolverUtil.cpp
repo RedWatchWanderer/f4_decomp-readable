@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ByteBuffer.h"
 
 // @f4 0x141894b90
 namespace ns_hknpSolverUtil_initSolverJacGrids {
@@ -513,12 +514,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_unsigned_char_3_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {

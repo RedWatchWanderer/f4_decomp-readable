@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c52c60
 namespace ns_ActorMagicCaster_Update {
@@ -387,12 +388,6 @@ public:
 };
 
 extern const NiRTTI ReferenceEffect_ms_RTTI;   // ReferenceEffect::ms_RTTI (no map name; ReferenceEffect::GetRTTI 0x140c7cdc0 returns it)
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-};
 
 class WeaponEnchantmentController : public ReferenceEffectController
 {

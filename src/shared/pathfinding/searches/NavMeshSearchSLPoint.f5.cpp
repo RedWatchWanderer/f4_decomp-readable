@@ -12,6 +12,8 @@
 #include "NiPoint3.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
+#include "shared/NavmeshSearchEdgeLengthFilter.h"
+#include "shared/NavmeshSearchLedgeFilter.h"
 
 // @f4 0x14078d480
 namespace ns_NavMeshSearchSLPoint_FindStraightLinePath {
@@ -135,9 +137,6 @@ struct NavmeshSearchHighLevelSolutionFilter {
         ~NavmeshArray() { BSTArray_dtor_BSNavmesh_256(this); }
     } LockMeshes;
 };
-struct NavmeshSearchLedgeFilter {
-    char pad;
-};
 struct NavmeshSearchDistFromCenterFilter {
     const NiPoint3 *rCenter;
     float fSqrRadius;
@@ -176,10 +175,6 @@ struct NavmeshSearchAvoidNodeFilter {
             BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(spAvoidNodes);
     }
 };
-struct NavmeshSearchEdgeLengthFilter {
-    float fMaxEdgeLength;
-};
-
 
 class BSPathingRequest {
   public:

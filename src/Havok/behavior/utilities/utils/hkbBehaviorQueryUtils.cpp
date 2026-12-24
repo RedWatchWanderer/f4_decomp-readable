@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include <cstdint>
+#include "shared/HashSlot.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a7f5f0
 namespace ns_hkbBehaviorQueryUtils_getLoadedAnimations {
@@ -688,10 +690,6 @@ namespace ns_hkStringMap_bool_hkContainerHeapAllocator_ctor {
 
 class hkClass;
 
-struct hkStringMapOperations
-{
-};
-
 struct hkContainerHeapAllocator
 {
 };
@@ -996,11 +994,6 @@ template void hkArrayBase<const hkbAssetBundle*>::_pushBack(hkMemoryAllocator& a
 
 // @f4 0x141a81810
 namespace ns_hkArrayBase_hkbAssetBundleStringData_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/Point3.h"
 
 // @f4 0x141cabb20
 namespace ns_BSMultiBoundAABB_IsEqual {
@@ -270,13 +271,6 @@ bool BSMultiBoundAABB_IntersectPlane(const AABBShape* self, const NiPlane& aPlan
 
 // @f4 0x141cac700
 namespace ns_BSMultiBoundAABB_GetPointWithin {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Box
 {
     Point3 axes[2];

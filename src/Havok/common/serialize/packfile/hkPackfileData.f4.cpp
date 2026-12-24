@@ -3,6 +3,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x14193f120
 #pragma push_macro("HK_FORCE_INLINE")
@@ -228,11 +231,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -416,7 +414,6 @@ public:
 
 };
 
-
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
 public:
@@ -466,9 +463,6 @@ public:
     void* m_elem;      // +00
     int m_numElems;    // +08
     int m_hashMod;     // +0C
-};
-// How a string map hashes and compares its keys.  src: PC_PDB_2019 (type name)
-struct hkStringMapOperations {
 };
 // A hash map that keeps each key's hash.  src: PC_PDB_2019 (type name); fields not needed here
 template <class OPS, class Allocator>

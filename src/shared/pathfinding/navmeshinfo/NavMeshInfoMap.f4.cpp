@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x14074ee50
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
@@ -772,10 +773,6 @@ class TESForm {
 public:
   virtual ~TESForm();
   char data[0x18];
-};
-class TESChildCell {
-public:
-  virtual ~TESChildCell();
 };
 class BSNavmesh {
 public:

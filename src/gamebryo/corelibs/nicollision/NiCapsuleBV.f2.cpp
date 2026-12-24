@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141becf90
 namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect {
@@ -148,14 +149,6 @@ namespace ns_NiCapsuleBV_CapsuleTriTestIntersect {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
-
-// src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiBoundingVolume.h)
-// src: PC_PDB_2019 (NiBoundingVolume)
-class NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
-};
 
 // src: Gamebryo 2.6 source (CoreLibs/NiCollision/NiSegment.h)
 // src: PC_PDB_2019 (NiSegment)

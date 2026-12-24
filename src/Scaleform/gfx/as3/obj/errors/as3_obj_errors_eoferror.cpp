@@ -5,6 +5,10 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/ConstructedObject.h"
+#include "shared/InstTraits.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1422cfc30
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits {
@@ -32,11 +36,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -98,11 +97,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -160,11 +154,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -226,11 +215,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -288,11 +272,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -354,11 +333,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -418,11 +392,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -456,12 +425,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits
 
 // @f4 0x1422d0250
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(ConstructedObject* object);
 
@@ -948,18 +911,6 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x1422d0640
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -989,18 +940,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d06b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -1030,18 +969,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d0720
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -1071,18 +998,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d0790
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -1112,18 +1027,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d0800
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -1153,18 +1056,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d0870
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -1194,18 +1085,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x1422d08e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);

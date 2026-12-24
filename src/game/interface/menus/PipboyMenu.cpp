@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140b92f20
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -27,13 +28,6 @@ bool PipboyMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x140b92f70
 namespace ns_PipboyMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2490,13 +2484,6 @@ bool PipboyMenu_lambda_74acd47f_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x140b96e20
 namespace ns_PipboyMenu_lambda_adf36b61_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2517,13 +2504,6 @@ bool PipboyMenu_lambda_adf36b61_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140b96e70
 namespace ns_PipboyMenu_lambda_adf36b61_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2573,13 +2553,6 @@ bool PipboyMenu_lambda_ee9bf4be_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b96f40
 namespace ns_PipboyMenu_lambda_75c29e4f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2600,13 +2573,6 @@ bool PipboyMenu_lambda_75c29e4f_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140b96f90
 namespace ns_PipboyMenu_lambda_75c29e4f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

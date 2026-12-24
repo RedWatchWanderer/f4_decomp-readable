@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "ENUM_FORM_ID.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c0f980
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -86,10 +87,6 @@ template <class Key, class Value> struct ScatterTable {
   }
 };
 
-struct PipboyValue {
-  void *methods;
-  char valueState[16];
-};
 struct PipboyUInt : PipboyValue {
   unsigned value;
 };

@@ -4,6 +4,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x141655e70
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -15,15 +16,6 @@ namespace ns_hknpConvexPolytopeShape_createFromVerticesInternal {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
-
-// src: PC_PDB_2019 0x141655e70
-// Havok geometry and physics declarations used by this shape builder.
-struct hkStridedVertices
-{
-	const float* m_vertices;
-	int m_numVertices;
-	int m_striding;
-};
 
 struct hkDiagonalizedMassProperties
 {

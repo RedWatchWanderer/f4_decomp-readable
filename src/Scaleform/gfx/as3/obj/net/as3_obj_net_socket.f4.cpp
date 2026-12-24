@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <cstring>
+#include "shared/CheckResult.h"
 
 // @f4 0x1421ba750
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits {
@@ -1553,7 +1554,6 @@ void ThunkFunc0<Instances::fl_net::URLRequest, 18, ASString>::Func(const ThunkIn
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 struct ASString;
@@ -6826,7 +6826,6 @@ void ThunkFunc0<Instances::fl_net::NetConnection, 9, ASString>::Func(const Thunk
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_Socket {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, uint32_t& out);
@@ -9336,7 +9335,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22 {
 struct ASStringNode;
 struct ASString;
 struct Value;
-struct CheckResult { bool result; };
 
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);

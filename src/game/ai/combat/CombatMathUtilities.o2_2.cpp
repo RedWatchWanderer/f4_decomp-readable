@@ -10,6 +10,12 @@
 #include <xmmintrin.h>
 #include <new>
 #include <type_traits>
+#include "shared/BoundFlags.h"
+#include "shared/Point3.h"
+#include "shared/QueryFlags.h"
+#include "shared/Segment.h"
+#include "shared/SegmentSource.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140987140
 namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_Box {
@@ -1609,12 +1615,6 @@ void SetShapePosition<SweptShape<SweptShape<Box> >>(Shape& shape, const NiPoint3
 namespace ns_CombatMathUtilities_SetShapeLocation_Capsule {
 // Same code as 0x1400e0220 (matched). Original name unknown.
 
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Object {
     uint64_t unk00;
     uint32_t unk08;
@@ -1632,12 +1632,6 @@ void Object::CombatMathUtilities_SetShapeLocation_Capsule(const Point3& a_point)
 // @f4 0x1409884f0
 namespace ns_CombatMathUtilities_SetShapeLocation_Cone {
 // Same code as 0x1400e0220 (matched). Original name unknown.
-
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Object {
     uint64_t unk00;
@@ -1712,12 +1706,6 @@ void SetShapePosition<SweptShape<SweptShape<HalfSpace> >>(Shape& shape, const Ni
 namespace ns_CombatMathUtilities_SetShapeLocation_Point {
 // Same code as 0x1400e0220 (matched). Original name unknown.
 
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Object {
     uint64_t unk00;
     uint32_t unk08;
@@ -1735,12 +1723,6 @@ void Object::CombatMathUtilities_SetShapeLocation_Point(const Point3& a_point)
 // @f4 0x140988570
 namespace ns_CombatMathUtilities_SetShapeLocation_Sphere {
 // Same code as 0x1400e0220 (matched). Original name unknown.
-
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Object {
     uint64_t unk00;
@@ -4521,29 +4503,6 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<HalfSpace> >::CalculateDis
 
 // @f4 0x14098d410
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_AABB_Sphere {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3(void* context, Segment* segment);
 
@@ -4576,30 +4535,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098d5f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Box_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3(void* context, Segment* segment);
 
@@ -4632,30 +4567,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098d7d0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4(void* context, Segment* segment);
 
@@ -4688,30 +4599,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098d9b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3(void* context, Segment* segment);
 
@@ -4744,30 +4631,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098db90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_HalfSpace_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3(void* context, Segment* segment);
 
@@ -4800,30 +4663,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098dd70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3(void* context, Segment* segment);
 
@@ -4856,30 +4695,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098df50
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere {
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3(void* context, Segment* segment);
 
@@ -4912,29 +4727,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098e130
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_AABB_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6(void* context, Segment* segment);
 
@@ -4967,29 +4759,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098e310
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Box_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6(void* context, Segment* segment);
 
@@ -5022,29 +4791,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098e4f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Capsule_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Capsule(void* context, Segment* segment);
 
@@ -5077,29 +4823,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098e6d0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Cone_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6(void* context, Segment* segment);
 
@@ -5132,29 +4855,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098e8b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_HalfSpace_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6(void* context, Segment* segment);
 
@@ -5187,29 +4887,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098ea90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Point_Sphere_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6(void* context, Segment* segment);
 
@@ -5242,29 +4919,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Swep
 
 // @f4 0x14098ed10
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB(Segment* segment);
 
@@ -5297,29 +4951,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098edc0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box(Segment* segment);
 
@@ -5352,29 +4983,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098ee70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape(Segment* segment);
 
@@ -5466,29 +5074,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSh
 
 // @f4 0x14098efd0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace(Segment* segment);
 
@@ -5521,29 +5106,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f080
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point(Segment* segment);
 
@@ -5576,29 +5138,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f130
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Sphere(Segment* segment);
 
@@ -5631,29 +5170,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f1e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_AABB_2(Segment* segment);
 
@@ -5686,29 +5202,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f290
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Box_2(Segment* segment);
 
@@ -5814,29 +5307,6 @@ float CalculateDistanceDispatcher3<SweptShape<Sphere>, SweptShape<Capsule> >::Ca
 
 // @f4 0x14098f3f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Cone_2(Segment* segment);
 
@@ -5869,29 +5339,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f4a0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_HalfSpace_2(Segment* segment);
 
@@ -5924,29 +5371,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f550
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2(Segment* segment);
 
@@ -5979,29 +5403,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f600
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_AABB_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_AABB(Segment* segment);
 
@@ -6034,29 +5435,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f6b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Box_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_Box(Segment* segment);
 
@@ -6089,29 +5467,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f850
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Cone_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_Cone(Segment* segment);
 
@@ -6144,29 +5499,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098f900
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_HalfSpace_3 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 void CombatMathUtilities_CalculateDistance_Capsule_HalfSpace(Segment* segment);
 
@@ -6199,29 +5531,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSha
 
 // @f4 0x14098fb90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_AABB_Capsule(void* context, Segment* segment);
 
@@ -6254,29 +5563,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB
 
 // @f4 0x14098fdd0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_Box_Capsule(void* context, Segment* segment);
 
@@ -6309,29 +5595,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_
 
 // @f4 0x140990310
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_Cone_Capsule(void* context, Segment* segment);
 
@@ -6364,29 +5627,6 @@ uint64_t CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone
 
 // @f4 0x140990550
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_HalfSpace_SweptShape {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
-struct Segment {
-    uint16_t flags;
-    uint8_t flag2;
-    uint8_t flag3;
-    Vector3 start;
-    Vector3 delta;
-    float lengthSquared;
-    float extra;
-};
-
-struct SegmentSource {
-    char header[8];
-    Vector3 origin;
-    float extra;
-    Vector3 extent;
-};
-
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 uint64_t CombatMathUtilities_CalculateDistance_HalfSpace_Capsule(void* context, Segment* segment);
 
@@ -8041,40 +7281,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -8207,40 +7413,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -8377,40 +7549,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -8546,40 +7684,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -8813,40 +7917,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -8978,40 +8048,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -9140,40 +8176,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -9324,40 +8326,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -9488,40 +8456,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -9655,40 +8589,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -9819,40 +8719,6 @@ struct NiPoint3
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
 struct QueryHeader90
@@ -9978,40 +8844,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape with its position at +0x90: kind, a flag from its global setting and the flag bits
 // (all clear when made).
@@ -10210,14 +9042,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10287,14 +9111,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10363,14 +9179,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140992f70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -10442,14 +9250,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10518,14 +9318,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x1409931a0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -10596,14 +9388,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10672,14 +9456,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x1409933c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -10750,14 +9526,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10826,14 +9594,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x1409935e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -10905,14 +9665,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -10982,14 +9734,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11058,14 +9802,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140993910
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -11227,14 +9963,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11388,14 +10116,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11466,14 +10186,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11543,14 +10255,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140993ef0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -11623,14 +10327,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11700,14 +10396,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140994130
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -11779,14 +10467,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -11856,14 +10536,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140994370
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -11935,14 +10607,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12012,14 +10676,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x1409945b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12092,14 +10748,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12169,14 +10817,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x1409947f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12248,14 +10888,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12326,14 +10958,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
-
 struct BoundHeader
 {
     uint16_t type;
@@ -12403,14 +11027,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 // @f4 0x140994b50
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_2 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -12761,14 +11377,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptSha
 // @f4 0x140994ee0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
-
-struct BoundFlags
-{
-    char bits;
-
-    BoundFlags() : bits(0) {}
-    bool IsActive() const { return (bool)(((uint32_t)bits >> 1) & 1); }
-};
 
 struct BoundHeader
 {
@@ -13257,13 +11865,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 
 // @f4 0x1409953f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_2 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct VolumeBasis
 {
     float radius;
@@ -18195,40 +16796,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -18362,40 +16929,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -18512,40 +17045,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -18665,40 +17164,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -18820,40 +17285,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -18972,40 +17403,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -19119,40 +17516,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -19269,40 +17632,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -19415,40 +17744,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -19564,40 +17859,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -19715,40 +17976,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -19863,40 +18090,6 @@ struct NiPoint3
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
 
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
-
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
 {
@@ -20006,40 +18199,6 @@ struct NiPoint3
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-
-// The flag bits of a query shape (bit 1: active).
-struct QueryFlags
-{
-	union
-	{
-		char m_bits;
-		struct
-		{
-			bool m_bit0 : 1;
-			bool m_active : 1;
-			bool m_bit2 : 1;
-			bool m_bit3 : 1;
-			bool m_bit4 : 1;
-			bool m_bit5 : 1;
-			bool m_bit6 : 1;
-			bool m_bit7 : 1;
-		};
-	};
-
-	QueryFlags()
-	{
-		m_bit0 = false;
-		m_active = false;
-		m_bit2 = false;
-		m_bit3 = false;
-		m_bit4 = false;
-		m_bit5 = false;
-		m_bit6 = false;
-		m_bit7 = false;
-	}
-
-	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
-};
 
 // The header of a query shape: kind, a flag from the global setting and the flag bits (all clear when made).
 struct QueryHeader
@@ -24610,13 +22769,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 
 // @f4 0x14099b940
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_4 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct ExtentVolume
 {
     uint16_t categoryAndLayer;

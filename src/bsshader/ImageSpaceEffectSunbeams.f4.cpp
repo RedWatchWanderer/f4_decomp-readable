@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSShader.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142870f10
 namespace ns_ImageSpaceEffectSunbeams_Setup {
@@ -26,7 +28,6 @@ public:
     }
 };
 
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
     char constantsAndTextures[0x90];
 public:
@@ -65,7 +66,6 @@ public:
     NiTPrimitiveArray<ImageSpaceTexture*> pTextures;
     char textureAndOutputState[0x58];
 };
-class BSShader { public: virtual ~BSShader(); char shaderState[0x110]; };
 struct ConstantNames : BSTArrayHeapAllocator, BSTArrayBase {};
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:

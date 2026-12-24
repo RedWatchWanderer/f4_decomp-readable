@@ -16,6 +16,7 @@
 #include "TESObjectREFR.h"
 #include "hkAabb16.h"
 #include "BSTArray_inst.h"
+#include "shared/hkaNpRagdollRaycastInterface.h"
 
 // @f4 0x1406372c0
 namespace ns_LoadedAreaBound_KillSDM {
@@ -732,11 +733,6 @@ extern const __m128 vHk2BSScaleSC_LoadedAreaBound;
 extern const hkVector4f activateVelC;
 extern const float fBS2HkScaleSC_LoadedAreaBound;
 extern const float xmm_7fffffff7fffffff7fffffff7fffffff;
-
-class hkaNpRagdollRaycastInterface {
-public:
-    virtual ~hkaNpRagdollRaycastInterface();
-};
 
 class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface, public BSIntrusiveRefCounted {
     unsigned char m_state[60];

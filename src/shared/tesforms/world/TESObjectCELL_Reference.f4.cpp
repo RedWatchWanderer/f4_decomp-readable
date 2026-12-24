@@ -26,6 +26,9 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "OBJ_REFR.h"
 #include "NiTransform.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1403e1000
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -869,7 +872,6 @@ public:
 };
 extern void BSShaderManager_SetExternalEmittanceRecurse(NiNode* apObject, NiColor* apColor);
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned); }
-struct NoOpPreviousValueFunctor {};
 template<class V> struct RefMap {
     char tableState[0x20];
     void* table;
@@ -3385,11 +3387,6 @@ struct BSTScatterTableEntry
 {
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Traits>
 class BSTScatterTableKernel : public Traits
 {
@@ -3556,11 +3553,6 @@ struct BSTScatterTableDefaultHashPolicy
 
 template <class KeyType, class T, class KVSPolicy>
 struct BSTScatterTableEntry
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 
@@ -3879,8 +3871,6 @@ public:
 
 extern BSFixedString NodeChildLockTag;
 
-struct BSTObjectArenaHeapAlloc {};
-
 // src: PC_PDB_2019 (arena member names from its other instantiations)
 template <class T, class Allocator, unsigned int Count>
 class BSTObjectArena : private Allocator
@@ -3971,7 +3961,6 @@ class QueuedAttachData
 public:
     mutable BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hUnknown00; // meaning unknown
     bool bUnknown04; // meaning unknown
-
 
     // src: PC_PDB_2019 0x1403e9220
     void PerformAttach(const NiPointer<NiNode>& aspParent,

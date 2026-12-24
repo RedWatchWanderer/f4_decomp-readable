@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x14289c7e0
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill {
@@ -315,11 +316,6 @@ void* BSDFCompositeShaderEnvmapAccumulator_GetTextureArray()
 
 // @f4 0x14289cc90
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;

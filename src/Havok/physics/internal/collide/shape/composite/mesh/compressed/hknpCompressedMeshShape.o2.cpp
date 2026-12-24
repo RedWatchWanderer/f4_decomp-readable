@@ -12,6 +12,9 @@
 #include "hkcdRay.h"
 #include <new>
 #include <atomic>
+#include "shared/HashSlot.h"
+#include "shared/SlotPair.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 
 // @f4 0x1415df270
 namespace ns_hkcdSimdTree_clear {
@@ -4329,7 +4332,6 @@ struct hknpCompressedMeshShapeData;
 struct hknpCompressedMeshShapeInternals;
 struct hknpCompressedMeshShapeTree;
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;
 struct hknpMaterialId;
@@ -4401,10 +4403,6 @@ namespace hkcdStaticTree {
 		hkAabb m_domain;
 	};
 }
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-	unsigned short m_data;
-};
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
 	struct CodecParameters;
@@ -6918,11 +6916,6 @@ public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-struct SlotPair
-{
-	char m_pad[96];
-};
-
 template <typename T, typename A>
 class hkArray
 {
@@ -6967,11 +6960,6 @@ class hkArrayUtil
 {
 public:
 	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-struct SlotPair
-{
-	char m_pad[96];
 };
 
 template <typename T, typename A>
@@ -7357,11 +7345,6 @@ namespace ns_hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_reserve 
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -7395,11 +7378,6 @@ namespace ns_hkArray_reserve_hkcdStaticMeshTreeBase {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -7432,11 +7410,6 @@ HashSlot* hkArray_reserve_hkcdStaticMeshTreeBase(HashTable* table, HashSlot* slo
 namespace ns_hkArray_reserve_Quad {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

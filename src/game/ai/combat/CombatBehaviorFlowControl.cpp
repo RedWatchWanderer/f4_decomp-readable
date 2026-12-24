@@ -13,6 +13,11 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "shared/CombatBehaviorNode.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member20_Object.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x1410c35e0
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -33,11 +38,6 @@ namespace ns_CombatBehaviorFlowControl_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -98,10 +98,6 @@ struct CombatBehaviorThread {
     CombatBehaviorNodeInfo* currentNode;
     char unk140[0x8];
     int32_t status;
-};
-
-// src: PC_PDB_2019 class CombatBehaviorNode
-class CombatBehaviorNode {
 };
 
 // src: PC_PDB_2019 class CombatBehaviorSequence
@@ -1218,11 +1214,6 @@ extern "C" void CombatBehaviorSpawnParallel_SaveGame(Cls* self, Buf* buf)
 namespace ns_CombatBehaviorSpawnParallel_LoadGame {
 struct Object;
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x20];
@@ -1480,11 +1471,6 @@ void CombatBehaviorDynamicConditionalNode_SaveGame(void* param_rcx, void* param_
 namespace ns_CombatBehaviorDynamicConditionalNode_LoadGame {
 struct Object;
 struct Type;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1840,13 +1826,6 @@ bool CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl(void* entry)
 
 // @f4 0x1410c52b0
 namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1867,13 +1846,6 @@ bool CombatBehaviorFlowControl_lambda_502f50f1_operator_call(void* context, Mana
 
 // @f4 0x1410c5300
 namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

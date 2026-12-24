@@ -17,6 +17,7 @@
 #include "BSSimpleList.h"
 #include <windows.h>
 #include <intrin.h>
+#include "shared/IMenu.h"
 
 // @f4 0x140b46840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -8701,10 +8702,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class CreationClubMenu : public IMenu {

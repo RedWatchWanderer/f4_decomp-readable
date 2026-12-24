@@ -17,6 +17,9 @@
 #include "BSScrapArray.h"
 #include <atomic>
 #include <string.h>
+#include "shared/BSIntToType.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/BSNavmeshTriangleEdgePortal.h"
 
 // @f4 0x1424ace00
 namespace ns_BSNavmesh_DoClearNavMesh {
@@ -740,15 +743,6 @@ struct BSNavmeshTriangle {
 struct BSNavmeshVertex;
 
 class BSNavmesh;
-struct BSNavmeshTriangleEdgePortal {
-    unsigned otherMeshID;
-    unsigned short triangle;
-    unsigned char edgeIndex;
-};
-struct BSNavmeshEdgeExtraInfo {
-    unsigned type;
-    BSNavmeshTriangleEdgePortal portal;
-};
 class BSNavmeshInfo {
   public:
     bool GetNavMesh(BSNavmesh *&aReturnNavMeshPtr) const;
@@ -2320,12 +2314,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <wchar.h>
 #include <stdlib.h>
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b544c0
 namespace ns_BSFile_PageCache_dtor {
@@ -701,13 +702,6 @@ public:
     T* pString;               // 0x00
     unsigned short sLen;      // 0x08
     unsigned short sMaxLen;   // 0x0a
-};
-
-// src: PC_PDB_2019 BSSystemFile (bssystem/bssystemfile.h:42, 16 bytes)
-class BSSystemFile {
-public:
-    unsigned int uiFlags;   // 0x00
-    void* hFile;            // 0x08
 };
 
 // src: PC_PDB_2019 NiBinaryStream (16 bytes, vtable from ??_7NiBinaryStream@@6B@)

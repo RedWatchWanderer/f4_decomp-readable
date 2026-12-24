@@ -12,6 +12,10 @@
 #include <string.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x141659f80
 namespace ns_hknpCompoundShapeCinfo_ctor {
@@ -1323,27 +1327,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpCompoundShape_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1679,11 +1662,6 @@ void hkSignal0_fire_hknpCompoundShape(uint64_t* head)
 
 // @f4 0x14165bc00
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/ArrData.h"
 
 // @f4 0x14203af50
 namespace ns_Scaleform_Array_ctor_Waitable {
@@ -2586,12 +2587,6 @@ void Scaleform_ArrayData_Resize_Waitable(Object* array, uint64_t newSize)
 
 // @f4 0x14203df80
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Waitable {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Waitable(ArrData* self, void* heap, uint64_t newCap);
 
 // src: PC_PDB_2019 0x14203df80

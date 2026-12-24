@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <intrin.h>
+#include "shared/FactoryCreator.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404ba6a0
 namespace ns_BGSMusicTrackFormWrapper_ctor {
@@ -879,26 +881,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 
 // @f4 0x1404bac80
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor {
-class TESForm;
 class BGSMusicTrackFormWrapper;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -923,26 +906,7 @@ ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteFormFactory(const ch
 
 // @f4 0x1404bacf0
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_dtor {
-class TESForm;
 class BGSMusicTrackFormWrapper;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1081,13 +1045,6 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackForm
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Create {
 class BSFixedString;
 class FactoryManager;
-
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
 
 FactoryManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 FactoryCreator* BSTFactoryManager_GetFactory_BSIMusicTrack(FactoryManager* manager, const BSFixedString& name);

@@ -15,6 +15,7 @@
 #include "TESObjectREFR.h"
 #include "havok_base.h"
 #include "Actor.h"
+#include "shared/TESCameraState.h"
 
 // @f4 0x141248a50
 namespace ns_PlayerCamera_ctor {
@@ -1270,25 +1271,6 @@ public:
     {
         return BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arHandle, arSmartPointer);
     }
-};
-
-class TESCameraState {
-public:
-    virtual ~TESCameraState();
-
-    uint64_t uiUnk08;    // 0x8
-    uint64_t uiUnk10;    // 0x10
-    uint64_t uiUnk18;    // 0x18
-    unsigned int uiId;   // 0x20
-    unsigned int uiUnk24;   // 0x24
-    uint64_t uiUnk28;    // 0x28
-    uint64_t uiUnk30;    // 0x30
-    uint64_t uiUnk38;    // 0x38
-    uint64_t uiUnk40;    // 0x40
-    uint64_t uiUnk48;    // 0x48
-    uint64_t uiUnk50;    // 0x50
-    uint64_t uiUnk58;    // 0x58
-    float fUnk60;        // 0x60
 };
 
 class ThirdPersonState : public TESCameraState {

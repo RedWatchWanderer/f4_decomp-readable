@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417dbb30
 namespace ns_hkDataObjectUtil_toObjectWithRegistry {
@@ -204,12 +205,6 @@ class hkClassNameRegistry : public hkReferencedObject
 
 class hkPackfileData : public hkReferencedObject
 {
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 template <class K, class V>

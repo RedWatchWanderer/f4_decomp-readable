@@ -6,6 +6,9 @@
 #include <new>
 #include <cstdint>
 #include <string.h>
+#include "shared/AlwaysMatch.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14133fb80
 namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent {
@@ -849,10 +852,6 @@ namespace GameScript
     }
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -864,11 +863,6 @@ struct BSTScatterTableEntry
     Key key;
     Value value;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1086,8 +1080,6 @@ struct ScatterEntry {
     __forceinline ~ScatterEntry() { next = 0; }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -1205,10 +1197,6 @@ public:
 
 }  // namespace Internal
 }  // namespace GameScript
-
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class Key>

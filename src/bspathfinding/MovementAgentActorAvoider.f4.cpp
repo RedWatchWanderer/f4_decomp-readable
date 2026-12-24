@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementQueryActorAvoidance.h"
 
 // @f4 0x142543b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -83,13 +86,6 @@ struct IMovementPlannerAgent
 struct IMovementPathManagerAgent
 {
     virtual ~IMovementPathManagerAgent();
-};
-
-// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
-class IMovementQueryActorAvoidance
-{
-public:
-    virtual ~IMovementQueryActorAvoidance();
 };
 
 // src: PDB 1.10.155 (bases, members, states, the default constructor and the virtual destructor); a private stand-in
@@ -376,12 +372,6 @@ public:
     const IMovementState* pMovementState;
 };
 
-class IMovementPlannerAgent
-{
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
 class IMovementPathManagerAgent
 {
 public:
@@ -390,12 +380,6 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
-};
-
-class IMovementQueryActorAvoidance
-{
-public:
-    virtual ~IMovementQueryActorAvoidance();
 };
 
 // src: PDB 1.10.155 (bases and members)
@@ -581,7 +565,6 @@ bool BuildVOForMovingSphere(float fRadius, const NiPoint3& rkPosition, float fOt
 }
 }
 
-
 class MovementAvoidancePriority {
 public:
     uint32_t uiPriority;
@@ -644,16 +627,6 @@ public:
     virtual ~MovementAgent();
     uint32_t uiRefCount;
     IMovementAgentState* pMovementController;
-};
-
-class IMovementPlannerAgent {
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
-class IMovementPathManagerAgent {
-public:
-    virtual ~IMovementPathManagerAgent();
 };
 
 class IMovementQueryActorAvoidance {

@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include <windows.h>
 #include <atomic>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140267cd0
 namespace ns_NVFlex_lambda_3917b636_operator_call {
@@ -31,13 +32,6 @@ bool NVFlex_lambda_3917b636_operator_call(const uint32_t& key, void* const& item
 
 // @f4 0x140267d20
 namespace ns_NVFlex_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -486,13 +480,6 @@ bool NVFlex_lambda_987ced20_operator_call(const uint32_t& key, void* const& item
 
 // @f4 0x1402696b0
 namespace ns_NVFlex_lambda_f8156feb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -513,13 +500,6 @@ bool NVFlex_lambda_f8156feb_operator_call(void* context, ManagedObject* const& o
 
 // @f4 0x140269700
 namespace ns_NVFlex_lambda_f8156feb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <atomic>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140169a30
 namespace ns_TESValueForm_ctor {
@@ -432,13 +433,6 @@ bool TESValueForm_lambda_63bf4ea8_helper_func_cdecl(void** handle)
 
 // @f4 0x140169f10
 namespace ns_TESValueForm_lambda_4257305c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -459,13 +453,6 @@ bool TESValueForm_lambda_4257305c_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140169f60
 namespace ns_TESValueForm_lambda_4257305c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

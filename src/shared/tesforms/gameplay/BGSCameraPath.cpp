@@ -8,6 +8,14 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/BucketNode.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/IFormFactory.h"
+#include "shared/KeyReference.h"
+#include "shared/ListNode.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14049f320
 namespace ns_BGSCameraPath_ctor {
@@ -319,14 +327,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -1257,13 +1257,6 @@ public:
 
 class BGSCameraShot;
 
-// src: PC_PDB_2019 (TESCondition)
-class TESCondition
-{
-public:
-    void* pHead;                 // 00
-};
-
 // src: PC_PDB_2019 (PATH_DATA)
 struct PATH_DATA
 {
@@ -1729,20 +1722,6 @@ bool BGSCameraPath_lambda_7a185656_helper_func_cdecl(void* const& item)
 
 // @f4 0x1404a1020
 namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1772,26 +1751,7 @@ bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** tab
 
 // @f4 0x1404a10c0
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_ctor {
-class TESForm;
 class BGSCameraPath;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1881,11 +1841,6 @@ extern "C" NiTLargePrimitiveArray* NiTLargePrimitiveArray_TESForm_ctor(NiTLargeP
 
 // @f4 0x1404a11d0
 namespace ns_BSSimpleList_BGSCameraShot_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1912,26 +1867,7 @@ void BSSimpleList_BGSCameraShot_dtor(ListNode* list)
 
 // @f4 0x1404a1270
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_dtor {
-class TESForm;
 class BGSCameraPath;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2300,24 +2236,12 @@ BGSCameraPath* ConcreteFormFactory_BGSCameraPath_100_Create()
 
 // @f4 0x1404a1790
 namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BGSCameraPath_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)

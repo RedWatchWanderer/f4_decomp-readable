@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "shared/BGSAIWorldLocation.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BGSTypedItem.h"
 
 // @f4 0x14000b930
 namespace ns_BGSAIWorldLocationRefRadius_GetWorldSpace {
@@ -34,7 +37,6 @@ public:
     // src: f4decomp_symbols.json (TESObjectREFR::CanBeMoved)
     bool CanBeMoved();
 };
-
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -149,17 +151,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
-// A location the AI can be sent to.  src: PC_PDB_2019 BGSAIWorldLocation
-class BGSAIWorldLocation {
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
 
 // A location within a radius of a reference.  src: PC_PDB_2019 BGSAIWorldLocationRefRadius
 class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation> {
@@ -217,7 +208,6 @@ public:
     bool CanBeMoved();
 };
 
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer {
@@ -331,17 +321,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
-// A location the AI can be sent to.  src: PC_PDB_2019 BGSAIWorldLocation
-class BGSAIWorldLocation {
-public:
-    virtual ~BGSAIWorldLocation();
-};
-
-// src: PC_PDB_2019 BGSTypedItem
-template <class T, class Base>
-class BGSTypedItem : public Base {
-};
 
 // A location within a radius of a reference.  src: PC_PDB_2019 BGSAIWorldLocationRefRadius
 class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation> {
@@ -693,13 +672,6 @@ private:
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template

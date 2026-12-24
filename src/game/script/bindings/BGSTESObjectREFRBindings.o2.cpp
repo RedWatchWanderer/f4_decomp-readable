@@ -8,6 +8,15 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include <utility>
+#include "shared/ArrayCount.h"
+#include "shared/FunctorObject.h"
+#include "shared/InstancePool.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/PoolState.h"
+#include "shared/RefCounted.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefObject.h"
+#include "shared/RefStub.h"
 
 // @f4 0x141421910
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -5309,11 +5318,6 @@ WaitForResourceRecalcFunctor::WaitForResourceRecalcFunctor(void* source, RecalcR
 
 // @f4 0x14142b5f0
 namespace ns_BSScrapArray_BGSLocationRefType_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5340,11 +5344,6 @@ void AllocatorArray::BSScrapArray_BGSLocationRefType_dtor()
 
 // @f4 0x14142b620
 namespace ns_BSScrapArray_BGSComponent_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5371,11 +5370,6 @@ void AllocatorArray::BSScrapArray_BGSComponent_dtor()
 
 // @f4 0x14142b650
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5402,11 +5396,6 @@ void AllocatorArray::BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14142b680
 namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5458,15 +5447,6 @@ void GameScript_Anonymous_namespace_FadeStatusArray::BSTArray_GameScript_FadeSta
 
 // @f4 0x14142b7f0
 namespace ns_BSTThreadScrapFunction_void_cdecl_ExtraDataList_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -6106,15 +6086,6 @@ void std_Func_impl_dtor_ExtraDataList(FuncImplStandIn* object) {
 
 // @f4 0x14142c720
 namespace ns_std_function_void_cdecl_ExtraDataList_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -6144,12 +6115,6 @@ void ObjectStub::std_function_void_cdecl_ExtraDataList_dtor()
 
 // @f4 0x14142c770
 namespace ns_GameScript_AddItemFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x20.  src: reasoned name
 struct Holder {
     char unknown000[0x20];
@@ -6192,12 +6157,6 @@ void GameScript_AnimCallbackMgr_dtor(void* param_rcx)
 
 // @f4 0x14142c7d0
 namespace ns_GameScript_ApplyHavokImpulseFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x28.  src: reasoned name
 struct Holder {
     char unknown000[0x28];
@@ -6221,12 +6180,6 @@ void Holder::GameScript_ApplyHavokImpulseFunctor_dtor()
 
 // @f4 0x14142c800
 namespace ns_GameScript_ClearDestructionFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6250,12 +6203,6 @@ void Holder::GameScript_ClearDestructionFunctor_dtor()
 
 // @f4 0x14142c830
 namespace ns_GameScript_DamageObjectFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6279,12 +6226,6 @@ void Holder::GameScript_DamageObjectFunctor_dtor()
 
 // @f4 0x14142c860
 namespace ns_GameScript_DeleteFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6308,12 +6249,6 @@ void Holder::GameScript_DeleteFunctor_dtor()
 
 // @f4 0x14142c890
 namespace ns_GameScript_DisableFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x20.  src: reasoned name
 struct Holder {
     char unknown000[0x20];
@@ -6337,12 +6272,6 @@ void Holder::GameScript_DisableFunctor_dtor()
 
 // @f4 0x14142c8c0
 namespace ns_GameScript_DropObjectFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x20.  src: reasoned name
 struct Holder {
     char unknown000[0x20];
@@ -6393,12 +6322,6 @@ void GameScript_DropRefFunctor_dtor(Owner* object)
 
 // @f4 0x14142c920
 namespace ns_GameScript_EnableFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6422,12 +6345,6 @@ void Holder::GameScript_EnableFunctor_dtor()
 
 // @f4 0x14142c950
 namespace ns_GameScript_ForceAddRemoveRagdollFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6451,12 +6368,6 @@ void Holder::GameScript_ForceAddRemoveRagdollFunctor_dtor()
 
 // @f4 0x14142c980
 namespace ns_GameScript_MoveToBaseFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6514,12 +6425,6 @@ extern "C" void GameScript_MoveToFunctor_dtor(Cls* self)
 
 // @f4 0x14142ca10
 namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6543,12 +6448,6 @@ void Holder::GameScript_MoveToNearestNavmeshLocFunctor_dtor()
 
 // @f4 0x14142ca40
 namespace ns_GameScript_MoveToOwnEditorLocFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6572,12 +6471,6 @@ void Holder::GameScript_MoveToOwnEditorLocFunctor_dtor()
 
 // @f4 0x14142ca70
 namespace ns_GameScript_NonLatentDeleteFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6601,12 +6494,6 @@ void Holder::GameScript_NonLatentDeleteFunctor_dtor()
 
 // @f4 0x14142caa0
 namespace ns_GameScript_RemoveComponentFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6630,12 +6517,6 @@ void Holder::GameScript_RemoveComponentFunctor_dtor()
 
 // @f4 0x14142cad0
 namespace ns_GameScript_RemoveItemFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6659,12 +6540,6 @@ void Holder::GameScript_RemoveItemFunctor_dtor()
 
 // @f4 0x14142cb00
 namespace ns_GameScript_ResetFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6688,12 +6563,6 @@ void Holder::GameScript_ResetFunctor_dtor()
 
 // @f4 0x14142cb30
 namespace ns_GameScript_SetAngleFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6717,12 +6586,6 @@ void Holder::GameScript_SetAngleFunctor_dtor()
 
 // @f4 0x14142cb60
 namespace ns_GameScript_SetMotionTypeFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6746,12 +6609,6 @@ void Holder::GameScript_SetMotionTypeFunctor_dtor()
 
 // @f4 0x14142cb90
 namespace ns_GameScript_SetPositionFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x10.  src: reasoned name
 struct Holder {
     char unknown000[0x10];
@@ -6775,12 +6632,6 @@ void Holder::GameScript_SetPositionFunctor_dtor()
 
 // @f4 0x14142cbc0
 namespace ns_GameScript_SetScaleFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6804,12 +6655,6 @@ void Holder::GameScript_SetScaleFunctor_dtor()
 
 // @f4 0x14142cbf0
 namespace ns_GameScript_WaitFor3DFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -6833,12 +6678,6 @@ void Holder::GameScript_WaitFor3DFunctor_dtor()
 
 // @f4 0x14142cc20
 namespace ns_GameScript_WaitForResourceRecalcFunctor_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x18.  src: reasoned name
 struct Holder {
     char unknown000[0x18];
@@ -7097,11 +6936,6 @@ extern "C" void BSTArray_Add_TESObjectREFR(void* self, void** value);
 struct Cls {
     void* unk00;
     void* unk08;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Inc {
@@ -11693,23 +11527,6 @@ namespace ns_GameScript_DamageObjectFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -11743,23 +11560,6 @@ namespace ns_GameScript_DeleteFunctor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -11918,23 +11718,6 @@ namespace ns_GameScript_ForceAddRemoveRagdollFunctor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -12147,23 +11930,6 @@ namespace ns_GameScript_NonLatentDeleteFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -12260,23 +12026,6 @@ namespace ns_GameScript_ResetFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -12310,16 +12059,6 @@ namespace ns_GameScript_SetAngleFunctor_scalar_deleting_dtor {
 // GameScript_SetAngleFunctor_scalar_deleting_dtor: GameScript SetAngleFunctor, virtual function slot 0 (deleting destructor):
 // drops the held reference, runs the base functor teardown and returns the object to the
 // small-block pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -12365,23 +12104,6 @@ namespace ns_GameScript_SetMotionTypeFunctor_scalar_deleting_dtor {
 // Heap singleton and its initialisation state.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
 
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -12448,23 +12170,6 @@ namespace ns_GameScript_SetScaleFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -12499,23 +12204,6 @@ namespace ns_GameScript_WaitFor3DFunctor_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
 
-// Reference-counted objects keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
-// An object that holds one reference-counted resource.
-struct FunctorObject
-{
-    void* vtable;                // 0x00
-    void* owner;                 // 0x08
-    void* context;               // 0x10
-    RefCountedObject* resource;  // 0x18
-};
-
 void GameScript_DelayFunctor_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
@@ -12549,14 +12237,6 @@ namespace ns_GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor {
 // The state the engine's heap free consults.
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
-
-// Objects handed out by the resource system keep their reference count in the
-// word after the vtable pointer and are freed through their virtual destructor.
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
 
 // The pending-recalculation functor.  src: RTTI (class key)
 struct WaitForResourceRecalcFunctor
@@ -13540,23 +13220,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(Context* c
 
 // @f4 0x141435580
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings_2 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -13740,23 +13403,6 @@ bool InvokeEntryHandlerAndResetResult(void* owner, TypedValueHandler handler, fl
 
 // @f4 0x141435840
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_float {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -13927,23 +13573,6 @@ bool BSScript_NativeFunction9_StubHandler_CallStub_TESObjectREFR(
 
 // @f4 0x141435c20
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSSoundOutput {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -14343,23 +13972,6 @@ bool CallStub(
 
 // @f4 0x141436280
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_BGSKeyword {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();

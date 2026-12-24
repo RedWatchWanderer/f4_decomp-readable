@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140b64670
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
@@ -1088,10 +1089,6 @@ void ModManager::DoStandardLogin(bool gotoQuickAccount)
 
 // @f4 0x140b65510
 namespace ns_ModManager_AttemptLogin {
-class DynamicMemoryManagementPol
-{
-};
-
 template <class T, int N, class P>
 class BSStringT : public P
 {

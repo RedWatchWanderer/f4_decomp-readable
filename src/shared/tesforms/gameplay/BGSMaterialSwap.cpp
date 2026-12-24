@@ -10,6 +10,15 @@
 #include <stddef.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/HashMap.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1402d62f0
 namespace ns_BGSMaterialSwap_ctor {
@@ -39,7 +48,6 @@ protected:
 
 struct BSTScatterTableDefaultKVStorage;
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -66,7 +74,6 @@ protected:
         : BSTScatterTableKernel<Key, Value>(endEntry), entries(nullptr) {}
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap
     : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
@@ -200,14 +207,6 @@ class BGSObjectTemplate
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
-};
-
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -744,11 +743,6 @@ inline uint64_t GetHashValue(const BSFixedString& arKey)
     return (uint64_t)arKey.pData;
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -762,12 +756,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -1630,11 +1618,6 @@ void CharPtrArrayScrap::BSScrapArray_char_dtor_BGSMaterialSwap()
 
 // @f4 0x1402d7e50
 namespace ns_BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2567,23 +2550,10 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTS
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSMaterialSwap(unsigned char* table)
@@ -2775,15 +2745,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterT
 
 // @f4 0x1402d8cf0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSMaterialSwap(HashMap* map);

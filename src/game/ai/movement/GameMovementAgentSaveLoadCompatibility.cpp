@@ -6,6 +6,11 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "shared/CreatorObject.h"
+#include "shared/DeletableObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/FixedString.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1409c3110
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
@@ -13,10 +18,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrap
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -51,10 +52,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -155,16 +152,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseCont
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -189,16 +176,6 @@ namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffse
 extern void* AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -221,10 +198,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOff
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_ctor {
 extern char MovementPlannerAgentHorseControlsLoadScrapper_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void MovementAgent_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -239,10 +212,6 @@ VtableObject* MovementPlannerAgentHorseControlsLoadScrapper_ctor(VtableObject* o
 // @f4 0x1409c3390
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_ctor {
 extern char MovementPlannerAgentKeepOffsetLoadScrapper_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void MovementAgent_ctor(VtableObject* object);
 
@@ -637,12 +606,6 @@ extern "C" MovementPlannerAgentKeepOffsetLoadScrapper* BSTDerivedCreator_Create_
 
 // @f4 0x1409c3880
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper(DeletableObject* object) const;
@@ -656,12 +619,6 @@ void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsL
 
 // @f4 0x1409c38a0
 namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper(DeletableObject* object) const;

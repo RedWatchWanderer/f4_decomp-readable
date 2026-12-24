@@ -3,6 +3,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141dea060
 namespace ns_hknpCapsuleShape_staticClass {
@@ -84,17 +85,6 @@ void init_hknpCapsuleShapeClass()
 
 // @f4 0x142b01f70
 namespace ns_init_hknpCapsuleShapeTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hknpCapsuleShapeTypeInfo;
 const void* getVtablehknpCapsuleShape();
 void finishLoadedObjecthknpCapsuleShape(void* object, int finishing);

@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
+#include "shared/IPathBuilder.h"
 
 // @f4 0x1411e3880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -190,13 +191,6 @@ template<> class BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefC
 {
 public:
     BSPathingSolution* pPtr;
-};
-
-// src: PC_PDB_2019 CombatPathBuilder base and member layout.
-class IPathBuilder
-{
-public:
-    virtual ~IPathBuilder();
 };
 
 class CombatPathBuilder : public IPathBuilder

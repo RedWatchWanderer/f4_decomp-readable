@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/AllocatorStub.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x14126a380
 namespace ns_CreditsMenu_dtor {
@@ -321,13 +325,6 @@ bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** app
 
 // @f4 0x14126a7f0
 namespace ns_CreditsMenu_lambda_0cb85053_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -348,13 +345,6 @@ bool CreditsMenu_lambda_0cb85053_operator_call(void* context, ManagedObject* con
 
 // @f4 0x14126a840
 namespace ns_CreditsMenu_lambda_0cb85053_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -466,23 +456,6 @@ void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* userDa
 // @f4 0x14126aa50
 namespace ns_CreditsMenu_scalar_deleting_dtor {
 extern "C" void CreditsMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -606,17 +579,6 @@ uint64_t init_g_CreditsMenuFactory()
 
 // @f4 0x142bf1080
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

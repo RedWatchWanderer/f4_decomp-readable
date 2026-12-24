@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c3dfe0
 namespace ns_NiLookAtInterpolator_CreateClone {
@@ -194,7 +195,6 @@ struct NiPoint3 {
         x = rhs.x; y = rhs.y; z = rhs.z; return *this;
     }
 };
-struct NiQuaternion { float w, x, y, z; };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;

@@ -37,6 +37,8 @@
 #include "BSPathingLocation.h"
 #include "BSPointerHandle.h"
 #include "NiPoint3A.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/DetectionFormulaData.h"
 
 // @f4 0x140d6e4c0
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -6659,7 +6661,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -6720,11 +6721,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 enum BSEventNotifyControl { kContinue };
@@ -7078,7 +7074,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -7139,11 +7134,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -8520,48 +8510,6 @@ template <class T>
 class NiPointer {
 public:
     T *m_pObject;
-};
-
-struct DetectionFormulaData {
-    int eLOSLocation;
-    float fTimeStamp;
-    int iAmbush;
-    int iTargetRaceSize;
-    int iTargetActionSound;
-    float fLightLevel;
-    float fModifiedLightLevel;
-    float fVisualDetectionDistance;
-    float fSoundDetectionDistance;
-    float fPerception;
-    float fBasePerception;
-    float fBlindness;
-    float fDeafness;
-    float fTargetDistance;
-    float fTargetAngle;
-    float fTargetVerticalAngle;
-    float fTargetAgility;
-    float fTargetSneakSkill;
-    float fTargetBaseStealth;
-    float fTargetEquippedWeight;
-    float fTargetMovementNoiseMult;
-    float fTargetStealth;
-    float fTargetVisibility;
-    float fVisualDetectionLevel;
-    float fSoundDetectionLevel;
-    bool bLOS;
-    bool b360LOS;
-    bool bExterior;
-    bool bAlert;
-    bool bSleeping;
-    bool bNightEye;
-    bool bTargetMoving;
-    bool bTargetRunning;
-    bool bTargetSneaking;
-    bool bTargetInvisible;
-    bool bTargetInCover;
-    bool bTargetObserved;
-    bool bCombatTarget;
-    bool bFlying;
 };
 
 class DetectionLevels {

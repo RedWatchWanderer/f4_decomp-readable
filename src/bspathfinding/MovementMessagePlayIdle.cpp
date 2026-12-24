@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142537e30
 namespace ns_MovementMessagePlayIdle_ctor {
@@ -353,10 +355,6 @@ namespace ns_AutoRegisterPathing_ctor_MovementMessagePlayIdle {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessagePlayIdle;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessagePlayIdle;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -648,10 +646,6 @@ namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy {
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, MovementMessage* product)

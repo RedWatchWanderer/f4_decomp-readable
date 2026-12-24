@@ -101,6 +101,8 @@ The clone must have both commits. A large plan has more than one shard: run each
   builds and destroys a global. Overloads, template instances and per-file copies are told apart by parameters, by file, or by a number.
 - `vftable_X`, `typeinfo_X`, `str_...`, `flt_...`, `dbl_...`, `vec_...` and `imp_X` are compiler-made data. `X_part`, `X_helper`, `X_caller` and
   `X_data` are descriptions, not original names: the PDB has none for them.
+- `include/shared/` holds types that many functions had identical copies of, one per file. A function that keeps a type of the same name in its own
+  namespace needs a different version of it. Names there that the PDB does not have are descriptions.
 - The address of a function is in the `// @f4` comment above it and in `build/units/`.
 
 A comment `// src:` says where a name came from.

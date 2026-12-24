@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "shared/Factory.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140796cd0
 namespace ns_PathingRequestLOS_ctor_2 {
@@ -471,10 +473,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestLOS;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestLOS;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -634,10 +632,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
 {
@@ -667,10 +661,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
 {
@@ -699,10 +689,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)

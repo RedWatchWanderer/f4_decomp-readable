@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1424835a0
 namespace ns_png_do_write_transformations {
@@ -1327,23 +1328,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x14049e970
 namespace ns_BGSAcousticSpace_ctor {
@@ -644,26 +645,7 @@ bool TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(FormRe
 
 // @f4 0x14049ef90
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_ctor {
-class TESForm;
 class BGSAcousticSpace;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

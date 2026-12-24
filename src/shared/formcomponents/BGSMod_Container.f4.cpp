@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14004a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ public:
         }
     }
     T& operator[](uint32_t auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
-
 
     // Q14: stand-in for the array's inline remove at an index
     void RemoveFast(uint32_t auiIndex)
@@ -145,7 +145,6 @@ public:
         return pBuffer ? reinterpret_cast<BSDataBufferBlockHeader*>(pBuffer + uiSize) : 0;
     }
 
-
     // Q14: stand-in for the buffer's inline block lookup (data pointer and element count by reference)
     template <class T>
     void GetBlock(unsigned char aucID, T*& arpData, uint32_t& auiCount) const
@@ -171,7 +170,6 @@ public:
         auiCount = 0;
     }
 
-
     // Q14: public inline entry to the private block allocator the function calls
     template <class T>
     T* AllocateBlock(unsigned char aucID, uint32_t auiCount)
@@ -185,14 +183,6 @@ private:
 public:
     char* pBuffer;
     uint32_t uiSize;
-};
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -253,7 +243,6 @@ public:
         return Iterator(reinterpret_cast<T*>(pPos), 0);
     }
 
-
     // Q14: stand-in for the arena's inline add, written from the page handling the function shows
     Page* GetNewPage()
     {
@@ -288,7 +277,6 @@ public:
         pCurrAddPos += sizeof(T);
         return pItem;
     }
-
 
     Page* pHead;
     Page** ppTail;

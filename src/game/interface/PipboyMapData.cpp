@@ -14,6 +14,21 @@
 #include <xmmintrin.h>
 #include <xutility>
 #include "BSFixedString.h"
+#include "shared/Counts.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefStub.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -30,13 +45,6 @@ bool PipboyMapData_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 
 // @f4 0x140c23440
 namespace ns_PipboyMapData_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2474,11 +2482,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2500,13 +2503,6 @@ bool PipboyMapData_lambda_81f7546c_operator_call(void* context, Entry** item)
 
 // @f4 0x140c290d0
 namespace ns_PipboyMapData_lambda_81f7546c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2533,11 +2529,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -2559,13 +2550,6 @@ bool PipboyMapData_lambda_fee687d2_operator_call(void* context, Entry** item)
 
 // @f4 0x140c29180
 namespace ns_PipboyMapData_lambda_fee687d2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4324,19 +4308,6 @@ uint32_t BSBinarySerializer_Serialize_unsigned_char(void** holder, void* argumen
 
 // @f4 0x140c2acb0
 namespace ns_BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_MapMarkerData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -4555,14 +4526,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const HandleKey* 
 
 // @f4 0x140c2b0c0
 namespace ns_BSTScatterTableBase_SetAtImpl_MapMarkerData_PipboyObject_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MapMarkerData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5241,11 +5204,6 @@ struct Entry {
     void* resource;
 };
 
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
-};
-
 struct Container {
     uint32_t field_00;
     Counts counts;
@@ -5682,15 +5640,6 @@ void std_Func_class_dtor_bool(OwnerBlock239D* self)
 
 // @f4 0x140c2cfe0
 namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -5720,15 +5669,6 @@ void ObjectStub::std_function_bool_cdecl_unsigned_char_unsigned_char_dtor()
 
 // @f4 0x140c2d030
 namespace ns_std_function_bool_cdecl_float_float_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -5758,15 +5698,6 @@ void ObjectStub::std_function_bool_cdecl_float_float_dtor()
 
 // @f4 0x140c2d080
 namespace ns_std_function_bool_cdecl_bool_bool_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -6792,12 +6723,6 @@ extern "C" void BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_DestroyLis
 
 // @f4 0x140c2e2f0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MapMarkerData_PipboyObject_PipboyMapData_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -6902,13 +6827,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSPointerHandle(const void* table, const
 namespace ns_BSTScatterTableBase_GetAtImpl_MapMarkerData {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -6948,14 +6866,6 @@ bool BSTScatterTableBase_GetAtImpl_MapMarkerData(HashMap* map, const uint64_t* k
 // @f4 0x140c2e530
 namespace ns_BSTScatterTableBase_GetAtImpl_BSPointerHandle_PipboyObject {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -7751,13 +7661,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
@@ -8510,21 +8413,6 @@ bool BSTScatterTableKernel_SetAt_PipboyMapData_3(ScatterTable* table, ScatterEnt
 
 // @f4 0x140c2fc30
 namespace ns_BSTScatterTableKernel_SetAt_PipboyMapData_4 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -8579,15 +8467,6 @@ bool BSTScatterTableKernel_SetAt_PipboyMapData_4(SetTable* table, SetEntry* entr
 
 // @f4 0x140c2fdc0
 namespace ns_BSTScatterTableBase_SetAtImpl_MapMarkerData_PipboyObject_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_MapMarkerData(HashMap* map);
@@ -8605,16 +8484,6 @@ void BSTScatterTableBase_SetAtImpl_MapMarkerData_PipboyObject_BSTScatterTableHea
 
 // @f4 0x140c2fe50
 namespace ns_BSTScatterTableBase_SetAtImpl_PipboyMapData_3 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_PipboyMapData(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSPointerHandle_PipboyObject(HashMap* map);
@@ -8639,16 +8508,6 @@ void BSTScatterTableBase_SetAtImpl_PipboyMapData_3(HashMap* map, const uint32_t*
 
 // @f4 0x140c2fee0
 namespace ns_BSTScatterTableBase_SetAtImpl_PipboyMapData_4 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_PipboyMapData_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_PipboyMapData(HashMap* map);
@@ -10982,19 +10841,6 @@ void atexit_PipboyMapData_DungeonClearedStatusSC() { BSFixedString_dtor(&PipboyM
 
 // @f4 0x142bd3880
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapData {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

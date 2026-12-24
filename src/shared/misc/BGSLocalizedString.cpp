@@ -10,6 +10,18 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "shared/BucketNode.h"
+#include "shared/ChainTarget.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashTable.h"
+#include "shared/Member8_Object.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1401b2cf0
 namespace ns_BGSLocalizedString_ctor {
@@ -281,7 +293,6 @@ template <class T> struct Entry {
   T *value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor(void *, void *, unsigned, const BSFixedString &,
                           PersistentStringInfo *const &,
                           NoOpPreviousValueFunctor &) throw();
@@ -637,7 +648,6 @@ template<class T> struct Entry {
     T* value;
     Entry* next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor(void*, void*, unsigned, const BSFixedString&, PersistentStringInfo* const&, NoOpPreviousValueFunctor&) throw();
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(void*, void*, unsigned, const BSFixedString&, StringFileInfo* const&, NoOpPreviousValueFunctor&) throw();
 extern void BSTScatterTableBase_Rehash_PersistentStringInfo(void*) throw();
@@ -805,20 +815,6 @@ void GetStringsFilePath(char* buffer, uint32_t size, const char* fileName, const
 
 // @f4 0x1401b47c0
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSLocalizedString(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1576,14 +1572,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel(Ob
 
 // @f4 0x1401b5260
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_PersistentStringInfo(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1602,14 +1590,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatter
 
 // @f4 0x1401b52f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_StringFileInfo(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1680,11 +1660,6 @@ struct Object;
 struct Arg2
 {
 	unsigned int u0;
-};
-
-struct Member8_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -2525,16 +2500,6 @@ void BSTScatterTableKernel_ConstructEntry_PersistentStringInfo(Entry* entry, Ent
 
 // @f4 0x1401b6be0
 namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -2674,12 +2639,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSLocalizedString_4(TableEnt
 
 // @f4 0x1401b6e40
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2808,13 +2767,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(HashTable* table, const 
 namespace ns_BSTScatterTableBase_GetAtImpl_PersistentStringInfo {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashMap
 {
     uint32_t unk00;
@@ -2854,13 +2806,6 @@ bool BSTScatterTableBase_GetAtImpl_PersistentStringInfo(HashMap* map, const uint
 // @f4 0x1401b7040
 namespace ns_BSTScatterTableBase_GetAtImpl_StringFileInfo {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -3108,23 +3053,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSLocalizedString_2(unsigned char* tabl
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(unsigned char* table)
@@ -3182,23 +3114,10 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTSc
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
@@ -3256,23 +3175,10 @@ extern bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterT
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
@@ -3487,22 +3393,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocalizedString_2(ScatterTable* table, Scatt
 
 // @f4 0x1401b82f0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_PersistentStringInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3541,22 +3431,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTa
 
 // @f4 0x1401b8440
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_StringFileInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3595,16 +3469,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHea
 
 // @f4 0x1401b8590
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSLocalizedString(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(HashMap* map);
@@ -3629,15 +3493,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAlloc
 
 // @f4 0x1401b8620
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_PersistentStringInfo(HashMap* map);
@@ -3655,15 +3510,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatter
 
 // @f4 0x1401b86b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_StringFileInfo(HashMap* map);

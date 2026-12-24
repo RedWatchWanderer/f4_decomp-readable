@@ -4,10 +4,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x14171ea20
 namespace ns_BSLimbIKModifierCastInfo_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSLimbIKModifierCastInfo_vftable[];
 
 DispatchObject* BSLimbIKModifierCastInfo_ctor(DispatchObject* self)
@@ -34,7 +34,6 @@ void BSLimbIKModifierCastInfo_dtor(LocalC* self)
 
 // @f4 0x14171ea60
 namespace ns_BSILimbIKModifierSingleton_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSILimbIKModifierSingleton_vftable[];
 
 DispatchObject* BSILimbIKModifierSingleton_ctor(DispatchObject* self)

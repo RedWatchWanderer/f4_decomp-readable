@@ -15,6 +15,13 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/ChainTarget.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -800,9 +807,6 @@ public:
     T* m_pBase;
     unsigned int m_uiAlloced;
     unsigned int m_uiUsed;
-};
-
-struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class Key, class Value, class Storage>
@@ -4224,14 +4228,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequenc
 
 // @f4 0x141c0fe30
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiControllerSequence(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4580,13 +4576,6 @@ Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis
 
 // @f4 0x141c104c0
 namespace ns_NiPointer_NiControllerSequence_operator_assign_NiControllerManager {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -5116,16 +5105,6 @@ void NiBlendAccumTransformInterpolator::ClearAccumulatedTransform()
 
 // @f4 0x141c10e40
 namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -5908,22 +5887,6 @@ void BSTHashMapBase_SetAt_NiControllerSequence(Object* apArg1)
 
 // @f4 0x141c11790
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiControllerSequence(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -6069,15 +6032,6 @@ uint32_t NiTArray_SetAtGrow_NiControllerSequence(Object* object, uint32_t index,
 
 // @f4 0x141c11a00
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiControllerSequence(HashMap* map);

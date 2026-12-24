@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1417fa0a0
 namespace ns_hkStructureLayout_ctor {
@@ -212,12 +213,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffer, Allocator* allocator)

@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/OwnedRef.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c1d250
 namespace ns_NiFloatData_LoadBinary {
@@ -492,18 +494,6 @@ void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* apValue)
 
 // @f4 0x141c1d890
 namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -520,13 +510,6 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(Object* object, void* context)
 
 // @f4 0x141c1d900
 namespace ns_NiPointer_NiFloatData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

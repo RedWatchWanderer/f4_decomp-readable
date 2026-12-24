@@ -10,10 +10,17 @@
 #include <stdlib.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/DispatchObject.h"
+#include "shared/HashMap.h"
+#include "shared/Member10_Object.h"
+#include "shared/MessageObject.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x14270a120
 namespace ns_BSScript_ICachedErrorMessage_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSScript_ICachedErrorMessage_vftable[];
 
 DispatchObject* BSScript_ICachedErrorMessage_ctor(DispatchObject* self)
@@ -1010,10 +1017,6 @@ namespace BSContainer
 	};
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1289,10 +1292,6 @@ namespace BSContainer
 		kContinue = 1
 	};
 }
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1794,11 +1793,6 @@ Object* Object::BSTEventSource_BSScript_LogEvent_ctor()
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_ctor {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -1821,11 +1815,6 @@ Object* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_ctor(Object* ap
 // @f4 0x14270c040
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_ctor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -2405,16 +2394,6 @@ bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint
 
 // @f4 0x14270c9b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -2487,13 +2466,6 @@ InternedName& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936
 namespace ns_BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
-
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
     uint32_t pad00;
@@ -2560,23 +2532,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -2858,16 +2813,6 @@ bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTSc
 
 // @f4 0x14270d200
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSScript_BSScriptErrorLogger_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_PerThreadErrorCounts(HashMap* map);

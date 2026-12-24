@@ -10,6 +10,26 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BehaviorThread.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorBranch.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CountedRefHolder.h"
+#include "shared/CountedRefObject.h"
+#include "shared/DeletableObject.h"
+#include "shared/EntryManager.h"
+#include "shared/EventObjectHandle.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member28_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnedRef.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ThreadStateOwner.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -74,17 +94,6 @@ Handle32& Handle32::CombatBehaviorMovementRequest_lambda_3917b636_ctor(const Han
 // @f4 0x1408823f0
 namespace ns_CombatBehaviorMovementRequest_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -264,13 +273,6 @@ void CombatBehaviorContextMovementRequest_LoadGame(Owner* self, void* arg)
 
 // @f4 0x140882600
 namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent {
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -1503,17 +1505,6 @@ void CombatBehaviorTreeMovementRequest_Initialize(BehaviorTree* tree) {
 namespace ns_CombatBehaviorMovementRequest_lambda_c8cafc33_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -1533,17 +1524,6 @@ bool CombatBehaviorMovementRequest_lambda_c8cafc33_operator_call(const RegistryK
 // @f4 0x140883680
 namespace ns_CombatBehaviorMovementRequest_lambda_b173648e_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -1595,11 +1575,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1621,13 +1596,6 @@ bool CombatBehaviorMovementRequest_lambda_435c43ed_operator_call(void* context, 
 
 // @f4 0x1408837d0
 namespace ns_CombatBehaviorMovementRequest_lambda_435c43ed_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1937,13 +1905,6 @@ class CombatBehaviorMemberFunc1
 public:
     Function function;
     Argument argument;
-};
-
-template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
 };
 
 template <class Expression>
@@ -2372,21 +2333,6 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 
 // @f4 0x140884220
 namespace ns_CombatObjectT_Load_CombatMovementRequest {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 CountedRefObject* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* owner);  // the owner's object
 
 // src: reasoned name (one instance of a getter-into-NiPointer template). Stores the owner's object into the
@@ -2698,10 +2644,6 @@ CombatBehaviorTreeConditionalNodeView* CombatBehaviorTreeConditionalNode_ctor_Co
 namespace ns_CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextMovementRequest {
 extern char CombatBehaviorTreeCreateContextNode_vftable_CombatBehaviorContextMovementRequest;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -2754,10 +2696,6 @@ extern "C" Cls* CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorAcquireResource
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_ctor {
 extern char CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -2773,10 +2711,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorMovementRequest_ctor(Vt
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitForMovementRequest_ctor {
 extern char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorWaitForMovementRequest;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -2791,10 +2725,6 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorWaitForMovementRequest_
 // @f4 0x1408846e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_ctor {
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -2841,10 +2771,6 @@ template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementRequest>;
 // @f4 0x140884740
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorWaitForMovementRequest {
 extern char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorWaitForMovementRequest;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void CombatBehaviorTreeNode_ctor(VtableObject* object);
 
@@ -3093,14 +3019,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -3124,12 +3042,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3157,14 +3069,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -3183,12 +3087,6 @@ struct EventObjectBack {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct EventObject1 : public EventObjectFront1, public EventObjectBack {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3214,18 +3112,6 @@ namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMovementRe
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(void* object);
@@ -3265,14 +3151,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -3296,12 +3174,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3328,18 +3200,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextMovementRequest {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(void* object);
@@ -3439,14 +3299,6 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-class EventHandler;
-
-// src: reasoned name. What the state object leads to: the event handler at +0x68.
-struct ThreadStateOwner {
-    char unk00[0x68];
-    EventHandler* handler;  // 68
-};
-
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
     char unk000[0x158];
@@ -3470,12 +3322,6 @@ struct EventObjectHeldPart {
 
 // src: reasoned name. The object the event is about, reached from the part the caller holds.
 struct HeldEventObject1 : public EventObjectFront1, public EventObjectHeldPart {
-};
-
-// src: reasoned name. A handle to the object, built for the event.
-struct EventObjectHandle {
-    void* value;  // 00
-    void* unk08;  // 08
 };
 
 EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
@@ -3529,13 +3375,6 @@ void CombatMovementRequestFollowActor_dtor(RefHolder18* holder)
 
 // @f4 0x140884e80
 namespace ns_NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3562,10 +3401,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMovementRequestFollowActor(PolymorphicObject* object, uint32_t flags)
@@ -3596,10 +3431,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatMovementRequestFollowActor(PolymorphicObject* object, uint32_t flags)
 {
@@ -3628,10 +3459,6 @@ extern char IBSTCreator_CombatObjectBase_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatMovementRequestFollowActor(PolymorphicObject* object, uint32_t flags)
@@ -3971,21 +3798,6 @@ void* CombatBehaviorContextMovementRequest_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1408854c0
 namespace ns_CombatBehaviorMovementRequest_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct CountedRefHolder {
-    CountedRefObject* object;
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4119,16 +3931,6 @@ void* CombatMovementRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140885640
 namespace ns_CombatMovementRequestFollowActor_scalar_deleting_dtor {
-// src: modding community (an NiRefObject seen through its first two virtual slots: destructor, then DeleteThis;
-// reference count at +8). Named apart from the NiRefObject stand-ins already in these units.
-class CountedRefObject {
-public:
-    virtual ~CountedRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4227,12 +4029,6 @@ void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(CombatBeha
 
 // @f4 0x140885780
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextMovementRequest {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMovementRequest_Abort(void* object);
 
@@ -4251,12 +4047,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 
 // @f4 0x140885790
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireResource_Abort(void* object);
 
@@ -4537,12 +4327,6 @@ CombatObjectBase* BSTDerivedCreator<CombatMovementRequestFollowActor, CombatObje
 
 // @f4 0x140885960
 namespace ns_BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor {
-// src: reasoned name. Any object deleted through its virtual destructor.
-class DeletableObject {
-public:
-    virtual ~DeletableObject();
-};
-
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_Destroy_CombatMovementRequestFollowActor(DeletableObject* object) const;
@@ -4601,13 +4385,6 @@ public:
 };
 
 template <class Expression>
-class CombatBehaviorExpression
-{
-public:
-    Expression expression;
-};
-
-template <class Expression>
 class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
 {
 public:
@@ -4648,11 +4425,6 @@ struct Arg1
 	unsigned int uc;
 	char pad10[0x110];
 	unsigned int u120;
-};
-
-struct Member28_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -6044,12 +5816,6 @@ template class CombatBehaviorTreeNodeEvaluateFunction<
 
 // @f4 0x140886cb0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireResource_Update(void* object);
 
@@ -6068,12 +5834,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireRes
 
 // @f4 0x140886cc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorMovementRequest_Update(void* object);
 
@@ -6092,12 +5852,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRe
 
 // @f4 0x140886cd0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorWaitForMovementRequest {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorWaitForEventBase_Update_CombatBehaviorWaitForMovementRequest(void* object);
 
@@ -6140,11 +5894,6 @@ public:
     T flags;
     bool Get0() const { return (flags & 1) != 0; }
     bool Get1() const { return ((flags >> 1) & 1) != 0; }
-};
-
-class CombatBehaviorBranch {
-public:
-    uint32_t unk00;
 };
 
 template <class E>
@@ -6508,17 +6257,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest()
 
 // @f4 0x142bc50d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

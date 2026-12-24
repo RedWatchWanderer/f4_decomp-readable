@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x14288f6f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ class NiColorA {
 };
 class NiObjectNET : public NiRefObject {};
 class BSTriShape : public NiObjectNET {};
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {};
 class ImageSpaceTexture {
     bool bForceAniso;

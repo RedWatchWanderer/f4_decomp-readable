@@ -16,6 +16,16 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefCounted.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x140c4e190
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -36,11 +46,6 @@ namespace ns_ActiveEffect_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1265,13 +1270,6 @@ namespace ns_ActiveEffect_SaveActiveEffect {
 
 class TESForm;
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
 // other size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -1967,8 +1965,6 @@ public:
 };
 class EffectSetting { public: char base[0x70]; unsigned flags; };
 class EffectItem { public: char data[0x10]; EffectSetting *pEffectSetting; };
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 extern BGSSoundDescriptorForm *EffectSetting_GetSound(const EffectSetting *, int);
 extern Actor *MagicTarget_GetTargetAsActor(MagicTarget *);
 extern BSAudio &BSAudioManager_QInstance();
@@ -2117,11 +2113,6 @@ struct Cls {
     float unk80;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(Cls* self, float a, void* r8, void* r9)
 {
     float f = EffectItem_GetMagnitude(self->unk50);
@@ -2157,12 +2148,6 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
 
 // @f4 0x140c50e80
 namespace ns_ActiveEffect_lambda_7bad845e_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2211,13 +2196,6 @@ bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, void** ap
 
 // @f4 0x140c51010
 namespace ns_ActiveEffect_lambda_1f7cfdda_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2238,13 +2216,6 @@ bool ActiveEffect_lambda_1f7cfdda_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c51060
 namespace ns_ActiveEffect_lambda_1f7cfdda_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2296,11 +2267,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -2322,13 +2288,6 @@ bool ActiveEffect_lambda_45f838bf_operator_call(void* context, Entry** item)
 
 // @f4 0x140c51180
 namespace ns_ActiveEffect_lambda_45f838bf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3513,17 +3472,6 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 
 // @f4 0x140c51fd0
 namespace ns_BSSimpleList_ReferenceEffect_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3965,17 +3913,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 
 // @f4 0x142bd47a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

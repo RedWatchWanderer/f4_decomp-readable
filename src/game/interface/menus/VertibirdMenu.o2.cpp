@@ -5,6 +5,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x142a8d420
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VertibirdMenu {
@@ -251,17 +253,6 @@ void init_bhkConvert_vHk2BSScaleSC_VertibirdMenu()
 
 // @f4 0x142bd1ac0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VertibirdMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -14,6 +14,25 @@
 #include "NiObject.h"
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BehaviorThread.h"
+#include "shared/Blob.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/LocationPoint.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member28_Object.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Params.h"
+#include "shared/PathSource.h"
+#include "shared/PopStackObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14118b020
 namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_ctor {
@@ -87,11 +106,6 @@ namespace ns_CombatBehaviorRangedMovement_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -679,10 +693,6 @@ class CombatBehaviorContextRangedMovement
 {
 };
 
-class CombatBehaviorAction
-{
-};
-
 template <class Context, class Action>
 class CombatBehaviorContextChild
 {
@@ -1263,12 +1273,6 @@ int CombatBehaviorRangedMovement_lambda_3290223c_operator_call(unsigned char** o
 
 // @f4 0x141190170
 namespace ns_CombatBehaviorRangedMovement_lambda_9990e427_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1329,13 +1333,6 @@ bool CombatBehaviorRangedMovement_lambda_0625b9c9_helper_func_cdecl(void* entry)
 
 // @f4 0x1411902f0
 namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1356,13 +1353,6 @@ bool CombatBehaviorRangedMovement_lambda_36dc13d7_operator_call(void* context, M
 
 // @f4 0x141190340
 namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1401,13 +1391,6 @@ struct Object {
 struct LocalReference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
-};
-
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
 };
 
 struct Params {
@@ -1479,20 +1462,6 @@ struct Object {
 struct LocalReference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
-};
-
-struct PathSource {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    const void* points;
-    uint64_t unk98;
-    uint32_t pointCount;
-};
-
-struct Params {
-    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    PathSource* source;
-    uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
-    float radius;
 };
 
 struct Filter {
@@ -1783,10 +1752,6 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -2556,9 +2521,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -2684,9 +2646,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
 
 enum VisitAction { Stop, Continue };
 
-struct LocationPoint {
-  float x, y, z;
-};
 struct SearchRegion {
   char bounds[0x90];
   BSTArrayHeapAllocator points;
@@ -3310,15 +3269,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorStra
 
 // @f4 0x141191de0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -3351,15 +3301,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange(PopStack16
 
 // @f4 0x141191e10
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -3391,15 +3332,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange(PopStack8* stack)
 
 // @f4 0x141191e40
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -3504,15 +3436,6 @@ void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorMaintainOptimalRange()
 
 // @f4 0x141191ee0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -4095,7 +4018,6 @@ uint64_t CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorChangeResourcePriority
 
 // @f4 0x141192750
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorComposite {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorComposite[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4131,7 +4053,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411927b0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdjustRange_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorAdjustRange_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4145,7 +4066,6 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorAdjustRange_ctor(Disp
 
 // @f4 0x1411927e0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMaintainOptimalRange_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorMaintainOptimalRange_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4159,7 +4079,6 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorMaintainOptimalRange_
 
 // @f4 0x141192810
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4195,7 +4114,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x141192870
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4231,7 +4149,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411928d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4245,7 +4162,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_ctor(
 
 // @f4 0x141192900
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorChangeResourcePriority {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChangeResourcePriority[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4259,7 +4175,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorChangeResour
 
 // @f4 0x141192930
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorMaintainOptimalRange[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -4643,18 +4558,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextRangedMovement_dtor(void* object) {
@@ -4674,18 +4577,6 @@ namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextRangedMove
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(void* object);
@@ -4724,18 +4615,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextRangedMovement {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(void* object);
@@ -5623,12 +5502,6 @@ void CombatBehaviorContext<CombatBehaviorContextRangedMovement>::Abort()
 
 // @f4 0x141193c50
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextRangedMovement_Abort(void* object);
 
@@ -6249,11 +6122,6 @@ struct Arg1
 	unsigned int u120;
 };
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x28];
@@ -6707,13 +6575,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::E
 
 // @f4 0x141194650
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextRangedMovement {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 class CombatBehaviorStack
 {
 public:
@@ -6896,15 +6757,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorComposite_MovementIdle_Check
 
 // @f4 0x141194740
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
     PopStackObject* object;  // 00
@@ -7893,11 +7745,6 @@ struct Cls {
     uint32_t unk120;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireOptimalRange(Cls* self, void* a2, void* a3)
 {
     uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a2) + 0xc);
@@ -7945,11 +7792,6 @@ struct Cls {
     uint32_t unk0c;
     uint8_t unk10[0x110];
     uint32_t unk120;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadGame(Cls* self, Cls* obj, void* arg)
@@ -8099,11 +7941,6 @@ struct Cls {
     uint32_t unk0c;
     uint8_t unk10[0x110];
     uint32_t unk120;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame(Cls* self, Cls* obj, void* arg)
@@ -8364,10 +8201,6 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMovementIdle_Co
 
 // @f4 0x141195a20
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorAcquireOptimalRange {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
@@ -8512,13 +8345,6 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePrior
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange {
 struct Context;
 struct Arg;
-
-// A block with a base pointer and a stored offset at +0x120.  src: reasoned name
-struct Blob {
-    char* base;
-    char unknown008[0x118];
-    uint32_t offset;
-};
 
 void CombatBehaviorMaintainOptimalRange_SaveGame(char* data, Arg* arg);
 
@@ -8830,12 +8656,6 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBe
 
 // @f4 0x141195d50
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireOptimalRange_Update(void* object);
 
@@ -8982,12 +8802,6 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeResourcePriorit
 
 // @f4 0x141195df0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorMaintainOptimalRange_Update(void* object);
 
@@ -9686,17 +9500,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement()
 
 // @f4 0x142becf70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

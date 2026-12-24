@@ -22,6 +22,7 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "Setting.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x14033b140
 namespace ns_TESObjectDOOR_ClearData {
@@ -3427,15 +3428,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class TESObjectDOOR;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -3561,15 +3553,6 @@ namespace ns_atexit_sDoorFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectDOOR;  // src: RTTI
 

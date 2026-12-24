@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x142485000
 namespace ns_Movie_OpenBink {
@@ -553,10 +554,6 @@ extern "C" void MoviePlayer_WaitForSequenceToEnd(MoviePlayer_WaitForSequenceToEn
 // @f4 0x1424856b0
 namespace ns_MoviePlayer_SetSequenceThreadPriority {
 class Movie;
-class BSSemaphore {
-public:
-    void* hSemaphore;
-};
 
 class MoviePlayer {
 public:

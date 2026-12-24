@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x14064c710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -124,10 +125,6 @@ struct ModelHandle {
                 db->ReleaseQueueData.Push(released, 511);
         }
     }
-};
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
 };
 class __declspec(novtable) SkyEffectController : public ReferenceEffectController {};
 template<class T, class A = BSTArrayHeapAllocator>

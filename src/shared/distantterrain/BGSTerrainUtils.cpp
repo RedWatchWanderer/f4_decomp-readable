@@ -5,6 +5,7 @@
 #include <type_traits>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407caaa0
 namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
@@ -225,12 +226,6 @@ void BGSTerrainUtils_BuildVisDataFileName(char* buffer, uint32_t bufferSize, con
 
 // @f4 0x1407cb050
 namespace ns_BGSTerrainUtils_lambda_9851a495_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 

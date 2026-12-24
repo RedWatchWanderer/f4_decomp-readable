@@ -4,6 +4,12 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/ActorHandle.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407ec4e0
 namespace ns_BGSStoryEvent_ctor {
@@ -206,12 +212,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -298,7 +298,6 @@ public:
     uint32_t m_capacity;    // 10
     uint32_t m_size;        // 14
 };
-
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -635,12 +634,6 @@ extern "C" bool BGSStoryEvent_CheckMemberType(Cls* self, uint32_t index, uint32_
 
 // @f4 0x1407ecc10
 namespace ns_BGSStoryEvent_lambda_28310e12_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -655,12 +648,6 @@ bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x1407ecc90
 namespace ns_BGSStoryEvent_lambda_6b3a5d69_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -679,11 +666,6 @@ namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -707,13 +689,6 @@ bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** item)
 
 // @f4 0x1407ecd70
 namespace ns_BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -772,19 +747,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEvent()
 
 // @f4 0x142bc1e40
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryEvent {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

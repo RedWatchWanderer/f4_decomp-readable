@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/InvInterfaceStateChangeEvent.h"
 
 // @f4 0x140a96230
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -105,12 +106,6 @@ class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
     void* spStackData;
-};
-
-struct InvInterfaceStateChangeEvent {
-    InvInterfaceStateChangeEvent(int aeChange, unsigned int auiIndex) : eChange(aeChange), uiIndex(auiIndex) {}
-    int eChange;
-    unsigned int uiIndex;
 };
 
 class InvInterfaceStateChangeEventSource {

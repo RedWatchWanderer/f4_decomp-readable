@@ -27,6 +27,8 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <vector>
+#include "shared/BSTIteratorBase.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x140687b90
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
@@ -1536,12 +1538,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -1616,7 +1612,6 @@ public:
 
     T* pObject;
 };
-
 
 extern BSFixedString HeadNodeNameC;
 
@@ -1730,7 +1725,6 @@ struct CopyOutHeadParts {
 
 void PrepareHeadPart(BSFaceGenNiNode* apNode, BGSHeadPart* apPart, const TESNPC* apNPC, bool abChargen);
 void PrepareHeadForShaders(const BSScrapArray<BGSHeadPart*>& arHeadParts, BSFaceGenNiNode* apNode, TESNPC* apNPC, BSFaceGenPendingHeadData* apPendingHeadData);
-
 
 struct ScaleFaceBonesFunctor {
     ScaleFaceBonesFunctor(TESNPC*& arpNPC) : rpNPC(arpNPC) {}
@@ -1895,19 +1889,6 @@ public:
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
     unsigned char ucPreviousMeshLODLevel;
-};
-
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
 };
 
 class NiNode : public NiAVObject

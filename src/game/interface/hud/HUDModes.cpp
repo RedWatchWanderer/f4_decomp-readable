@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "shared/FixedString.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x140a4ede0
 namespace ns_ContainsHUDMode {
@@ -1076,12 +1078,6 @@ void* HUDMode_QLooksMenu()
 
 // @f4 0x140a50320
 namespace ns_HUDMode_QMessageMode {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S20_HUDModes;
 extern FixedString MessageModeMode;
 
@@ -1444,12 +1440,6 @@ void* HUDMode_QInvalid()
 
 // @f4 0x140a509f0
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {

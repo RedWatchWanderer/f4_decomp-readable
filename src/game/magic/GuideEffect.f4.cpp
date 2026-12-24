@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c5daf0
 namespace ns_FindNearestObjective {
@@ -285,12 +286,6 @@ public:
 
 class ActiveEffect;
 
-// src: PC_PDB_2019 ReferenceEffectController
-class ReferenceEffectController {
-public:
-    virtual ~ReferenceEffectController();
-};
-
 // The hit effects of an active effect.  src: PC_PDB_2019 ActiveEffectReferenceEffectController
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public:
@@ -350,7 +345,6 @@ public:
     uint16_t usUniqueID;
     MagicSystem::CastingSource eCastingSource;
 };
-
 
 class TESQuest;
 class TESQuestTarget;

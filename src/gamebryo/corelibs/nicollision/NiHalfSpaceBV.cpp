@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/NiBoundingVolume.h"
+#include "shared/Point3.h"
 
 // @f4 0x141bee4c0
 namespace ns_NiHalfSpaceBV_CreateFromStream {
@@ -49,11 +51,6 @@ Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 // @f4 0x141bee540
 namespace ns_NiHalfSpaceBV_LoadBinary {
 struct Stream;
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
 struct Plane {
     Point3 normal;
     float constant;
@@ -233,11 +230,6 @@ struct NiPlane {
     NiPoint3 normal;
     float constant;
     float Distance(const NiPoint3& p) const { return normal * p - constant; }
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiHalfSpaceBV : public NiBoundingVolume {

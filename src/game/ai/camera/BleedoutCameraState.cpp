@@ -3,6 +3,11 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x1412423e0
 namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
@@ -23,11 +28,6 @@ namespace ns_BleedoutCameraState_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -74,9 +74,6 @@ struct __declspec(align(16)) NiMatrix3 {
   }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-struct NiQuaternion {
-  float w, x, y, z;
-};
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void DeleteThis();
@@ -570,13 +567,6 @@ char BleedoutCameraState_lambda_59ffb4d4_operator_call(void* aHandle, ResourceEn
 
 // @f4 0x141242f20
 namespace ns_BleedoutCameraState_lambda_59ffb4d4_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -785,17 +775,6 @@ void init_bhkConvert_vHk2BSScaleSC_BleedoutCameraState()
 
 // @f4 0x142bee5a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

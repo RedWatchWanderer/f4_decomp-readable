@@ -19,6 +19,20 @@
 #include <cstdint>
 #include <stdio.h>
 #include <xutility>
+#include "shared/CallbackBase.h"
+#include "shared/CallbackMove.h"
+#include "shared/CallbackSlot.h"
+#include "shared/CallbackStub.h"
+#include "shared/ConstructedObject.h"
+#include "shared/CountedList.h"
+#include "shared/DeleterPtrStub.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/Member10_Object.h"
+#include "shared/MovePair.h"
+#include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/RefStub.h"
+#include "shared/SortedRange.h"
+#include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1244,11 +1258,6 @@ FuncClass* std_function_ctor_lambda_fb41d256(FuncClass* self, Lambda&& func)
 namespace ns_bnet_ExternalAuthInfo_ctor_FixedString {
 struct Object;
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	void** pVtable;
@@ -1381,11 +1390,6 @@ unsigned int ArrayPartitionRecursive(BSTArray<BSPlatform::BSLegalDocument, BSTAr
 
 // @f4 0x1425b81c0
 namespace ns_ArrayQuickSortRecursive_BSPlatform {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BSPlatform(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSPlatform(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1408,9 +1412,6 @@ namespace ns_BSTArray_ConstructItems_BSEntitlement {
 // src: PC_PDB_2019 0x1425b8250
 // BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator>::ConstructItems<BSPlatform::BSEntitlement const&>
 // (BSPlatform/BSBNetAccountManager.cpp)
-
-class DynamicMemoryManagementPol {
-};
 
 template <class T, int N, class Policy>
 class BSStringT : public Policy {
@@ -2482,30 +2483,6 @@ UniquePtr<BoundAccountCallback> CallbackFactory::Create<BoundAccountCallback, Bo
 
 // @f4 0x1425b8ea0
 namespace ns_bnet_Callback_DefaultData_LegalDocument {
-// src: PC_PDB_2019 0x1425b8ea0
-// A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
-// deleter into a local, release the pointer through the deleter, and let the local's destructor run the
-// deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {
@@ -2513,11 +2490,6 @@ inline T Take(T &slot)
 	slot = 0;
 	return taken;
 }
-
-struct CallbackStub {
-	char pad[0x18];
-	DeleterPtrStub owned;
-};
 
 void bnet_Callback_DefaultData_LegalDocument(CallbackStub *self)
 {
@@ -3356,17 +3328,6 @@ extern "C" {
     extern void* bnet_CallbackBind_vftable_LegalDocument_5[];
 }
 
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
-
 struct Sub1 {
     uint64_t m00;
     Sub1() : m00((uint64_t)-1) {}
@@ -3588,17 +3549,6 @@ extern "C" {
     extern void* bnet_Callback_vftable_AccountLinkingResult[];
     extern void* bnet_CallbackBind_vftable_AccountLinkingResult[];
 }
-
-struct MovePair {
-    uint64_t p18;
-    uint64_t p20;
-    MovePair(MovePair& o)
-        : p18(o.p18), p20(o.p20)
-    {
-        o.p18 = 0;
-        o.p20 = 0;
-    }
-};
 
 struct Sub1 {
     uint64_t m00;
@@ -3953,13 +3903,6 @@ CallbackBind* CallbackBind::Clone() {
 
 // @f4 0x1425b9bd0
 namespace ns_QuickSort_BSPlatform {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSPlatform(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -5373,7 +5316,6 @@ void CallbackFunction::std_Func_class_Reset_alloc_Bind_BSBNetAccountManager(cons
 
 // @f4 0x1425ba960
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Umove_int {
-struct NonscalarPtrIteratorTag {};
 struct WrappedAllocator {};
 
 void* std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(void* first, void* last, void* dest, WrappedAllocator* allocator, void* category, NonscalarPtrIteratorTag tag);
@@ -5421,8 +5363,6 @@ template int* std::_Uninit_move<int*, int*, bnet::_impl::StdAllocator<int>, int>
 
 // @f4 0x1425ba9d0
 namespace ns_std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int_Scalar_ptr_iterator_tag {
-struct NonscalarPtrIteratorTag {};
-
 void* std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // src: reasoned name (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
@@ -7585,12 +7525,6 @@ ExternalAuthInfo::ExternalAuthInfo(const ExternalAuthInfo& other)
 
 // @f4 0x1425bd570
 namespace ns_bnet_SteamExternalAuthInfo_ctor_BSBNetAccountManager {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void bnet_ExternalAuthInfo_ctor_BSBNetAccountManager(ConstructedObject* object);
 
@@ -7886,14 +7820,6 @@ LegalCallback::~Callback() {
 
 // @f4 0x1425bd8b0
 namespace ns_bnet_Callback_dtor_Vector {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
-
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -8372,12 +8298,6 @@ void bnet_detail_Optional_bnet_Country_dtor(StandInStruct* obj)
 
 // @f4 0x1425bdc60
 namespace ns_bnet_UniquePtr_bnet_ExternalAuthInfo_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_ExternalAuthInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8389,12 +8309,6 @@ void bnet_UniquePtr_bnet_ExternalAuthInfo_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425bdca0
 namespace ns_bnet_UniquePtr_bnet_SteamExternalAuthInfo_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_SteamExternalAuthInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8406,12 +8320,6 @@ void bnet_UniquePtr_bnet_SteamExternalAuthInfo_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425bdce0
 namespace ns_bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8423,12 +8331,6 @@ void bnet_UniquePtr_dtor_Callback_FixedVector_LegalDocument(CallbackSlot* slot) 
 
 // @f4 0x1425bdd20
 namespace ns_bnet_UniquePtr_dtor_Vector_Entitlements_Item_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8440,12 +8342,6 @@ void bnet_UniquePtr_dtor_Vector_Entitlements_Item_HttpResponseInfo(CallbackSlot*
 
 // @f4 0x1425bdd60
 namespace ns_bnet_UniquePtr_dtor_AccountLinkingResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_AccountLinkingResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8457,12 +8353,6 @@ void bnet_UniquePtr_dtor_AccountLinkingResult_HttpResponseInfo(CallbackSlot* slo
 
 // @f4 0x1425bdda0
 namespace ns_bnet_UniquePtr_dtor_Callback_AccountResult_AccountAuthenticationStatus {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Callback_AccountResult_AccountAuthenticationStatus(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8474,12 +8364,6 @@ void bnet_UniquePtr_dtor_Callback_AccountResult_AccountAuthenticationStatus(Call
 
 // @f4 0x1425bdde0
 namespace ns_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8491,12 +8375,6 @@ void bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_dtor(CallbackSlot* 
 
 // @f4 0x1425bde20
 namespace ns_bnet_UniquePtr_dtor_bnet_std_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8508,12 +8386,6 @@ void bnet_UniquePtr_dtor_bnet_std_BSBNetAccountManager(CallbackSlot* slot) {
 
 // @f4 0x1425bde60
 namespace ns_bnet_UniquePtr_dtor_LegalDocument_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_LegalDocument_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8525,12 +8397,6 @@ void bnet_UniquePtr_dtor_LegalDocument_BSBNetAccountManager(CallbackSlot* slot) 
 
 // @f4 0x1425bdea0
 namespace ns_bnet_UniquePtr_dtor_Vector_Entitlements_Item_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_Vector_Entitlements_Item_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8542,12 +8408,6 @@ void bnet_UniquePtr_dtor_Vector_Entitlements_Item_BSBNetAccountManager(CallbackS
 
 // @f4 0x1425bdee0
 namespace ns_bnet_UniquePtr_dtor_AccountLinkingResult_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_AccountLinkingResult_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8559,12 +8419,6 @@ void bnet_UniquePtr_dtor_AccountLinkingResult_BSBNetAccountManager(CallbackSlot*
 
 // @f4 0x1425bdf20
 namespace ns_bnet_UniquePtr_dtor_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_AccountResult_AccountAuthenticationStatus_BSBNetAccountManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8576,12 +8430,6 @@ void bnet_UniquePtr_dtor_AccountResult_AccountAuthenticationStatus_BSBNetAccount
 
 // @f4 0x1425bdf60
 namespace ns_bnet_UniquePtr_dtor_bool {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_bool(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8593,12 +8441,6 @@ void bnet_UniquePtr_dtor_bool(CallbackSlot* slot) {
 
 // @f4 0x1425bdfa0
 namespace ns_bnet_UniquePtr_dtor_FixedVector_LegalDocument {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_dtor_FixedVector_LegalDocument(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8610,12 +8452,6 @@ void bnet_UniquePtr_dtor_FixedVector_LegalDocument(CallbackSlot* slot) {
 
 // @f4 0x1425bdfe0
 namespace ns_bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8627,12 +8463,6 @@ void bnet_UniquePtr_bnet_impl_Vector_bnet_Entitlements_Item_dtor(CallbackSlot* s
 
 // @f4 0x1425be020
 namespace ns_bnet_UniquePtr_bnet_AccountLinkingResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_AccountLinkingResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8644,12 +8474,6 @@ void bnet_UniquePtr_bnet_AccountLinkingResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425be060
 namespace ns_bnet_UniquePtr_bnet_AccountResult_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_AccountResult_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8661,12 +8485,6 @@ void bnet_UniquePtr_bnet_AccountResult_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425be0a0
 namespace ns_bnet_UniquePtr_bnet_User_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_User_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -8711,15 +8529,6 @@ void std_Func_class_dtor_BSBNetAccountManager(OwnerBlock239D* self)
 
 // @f4 0x1425be180
 namespace ns_std_function_dtor_BSPlatform_char {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -9433,14 +9242,6 @@ extern "C" {
     void MemoryManager_UpdateInitState(void* mgr, int* state);
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
-
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10935,26 +10736,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
-
 struct CallbackBind {
     void* vftable;
     long long m_id;
@@ -11257,16 +11038,6 @@ void BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_Clear(Arr* arr, boo
 // @f4 0x1425c05a0
 namespace ns_bnet_CallbackBind_Clone_bnet_std_BSBNetAccountManager {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -12717,30 +12488,6 @@ bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo_dtor LocalCallbackBind::
 
 // @f4 0x1425c1160
 namespace ns_bnet_Callback_MoveData_LegalDocument {
-// src: PC_PDB_2019 0x1425c1160
-// A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
-// (pointer and custom deleter moved into a local, released through the deleter, destructor runs it once more on
-// null), then returns a reference to the owned pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {

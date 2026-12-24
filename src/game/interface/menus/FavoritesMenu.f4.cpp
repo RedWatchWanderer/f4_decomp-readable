@@ -11,6 +11,10 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <memory>
+#include "shared/BSInputEventUser.h"
+#include "shared/IMenu.h"
+#include "shared/PipboyValue.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1831,18 +1835,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -2734,10 +2726,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-struct PipboyValue {
-  void *methods;
-  char valueState[16];
-};
 struct PipboyUInt : PipboyValue {
   unsigned value;
 };
@@ -2970,10 +2958,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class FavoritesMenu : public IMenu {

@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x141ef7c80
 namespace ns_hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag {
@@ -246,11 +250,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
 // A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
@@ -322,7 +321,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -990,18 +988,6 @@ public:
 	virtual void Unknown02();
 	virtual void Unknown03();
 	virtual void Free(void* p, int numBytes);
-};
-
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>

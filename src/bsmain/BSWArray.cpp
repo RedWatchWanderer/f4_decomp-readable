@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/NiIntegersExtraData.h"
 
 // @f4 0x141cfcd00
 namespace ns_BSWArray_CreateClone {
@@ -205,14 +206,6 @@ extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 
-struct NiIntegersExtraData {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
 extern "C" void BSWArray_dtor(NiIntegersExtraData* self)
 {
     self->vtable = &NiIntegersExtraData_vftable;
@@ -302,14 +295,6 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
-struct NiIntegersExtraData {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
 
 extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {

@@ -17,6 +17,10 @@
 #include "BSScrapArray.h"
 #include <DirectXMath.h>
 #include <stddef.h>
+#include "shared/BucketNode.h"
+#include "shared/HashMapCtl.h"
+#include "shared/ManagedObject.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -1745,13 +1749,6 @@ bool BGSDestructibleObjectForm_lambda_3917b636_operator_call(const uint32_t& key
 
 // @f4 0x14013d600
 namespace ns_BGSDestructibleObjectForm_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1968,13 +1965,6 @@ bool BGSDestructibleObjectForm_lambda_995df958_operator_call(const uint32_t& key
 
 // @f4 0x14013d9a0
 namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1995,13 +1985,6 @@ bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, Mana
 
 // @f4 0x14013d9f0
 namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2047,13 +2030,6 @@ bool BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl(void** handle)
 
 // @f4 0x14013dac0
 namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2074,13 +2050,6 @@ bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, Mana
 
 // @f4 0x14013db10
 namespace ns_BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2286,20 +2255,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
 
 // @f4 0x14013def0
 namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -3091,12 +3046,6 @@ void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1)
 
 // @f4 0x14013e980
 namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;

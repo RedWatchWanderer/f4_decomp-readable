@@ -16,6 +16,13 @@
 #include <cstdint>
 #include <new>
 #include <string.h>
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140c00a10
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -32,13 +39,6 @@ bool Workshop_CaravanMenu_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x140c00a60
 namespace ns_Workshop_CaravanMenu_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -563,12 +563,6 @@ populationChecked:
 
 // @f4 0x140c01c60
 namespace ns_Workshop_CaravanMenu_lambda_79b75940_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -834,13 +828,6 @@ bool Workshop_CaravanMenu_lambda_378a8eb0_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140c02090
 namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -861,13 +848,6 @@ bool Workshop_CaravanMenu_lambda_b3e6f338_operator_call(void* context, ManagedOb
 
 // @f4 0x140c020e0
 namespace ns_Workshop_CaravanMenu_lambda_b3e6f338_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -894,11 +874,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -920,13 +895,6 @@ bool Workshop_CaravanMenu_lambda_60e3b341_operator_call(void* context, Entry** i
 
 // @f4 0x140c02190
 namespace ns_Workshop_CaravanMenu_lambda_60e3b341_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1813,12 +1781,6 @@ extern "C" void nsWS_Caravan_MessageData_dtor(Cls* self)
 
 // @f4 0x140c03c00
 namespace ns_BSTSmartPointer_operator_assign_Workshop_CaravanMenu {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -2045,11 +2007,6 @@ struct Cls {
     uint8_t unk62;
     uint8_t unk63;
     uint8_t unk64;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void nsWS_Caravan_MessageData_CopyData(Cls* self, Cls* other)
@@ -2472,19 +2429,6 @@ void init_bhkConvert_vHk2BSScaleSC_Workshop_CaravanMenu()
 
 // @f4 0x142bd2310
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop_CaravanMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

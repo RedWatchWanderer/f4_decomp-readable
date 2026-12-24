@@ -3,6 +3,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x1419b3540
 namespace ns_hkbAssetBundle_ctor {
@@ -245,11 +247,6 @@ public:
     T* m_pntr;
 };
 
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// Type tags that choose plain copies or constructor calls.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
 // A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
@@ -321,7 +318,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {

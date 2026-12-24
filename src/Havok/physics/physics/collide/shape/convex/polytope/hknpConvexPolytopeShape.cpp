@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/ByteBuffer.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141655150
 namespace ns_hkMath_quadReciprocal_hknpConvexPolytopeShape {
@@ -21,11 +23,6 @@ __m128 hkMath_quadReciprocal_hknpConvexPolytopeShape(const __m128* values)
 
 // @f4 0x141655170
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape(const Vector4* vector)
 {
@@ -803,12 +800,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {

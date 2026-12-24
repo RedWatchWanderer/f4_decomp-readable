@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c76d00
 namespace ns_NiPSysPositionModifier_CreateClone {
@@ -230,7 +231,6 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
 
 // @f4 0x141c77000
 namespace ns_NiPSysPositionModifier_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysPositionModifier_vftable[];
 void NiPSysModifier_ctor(DispatchObject* self);
 

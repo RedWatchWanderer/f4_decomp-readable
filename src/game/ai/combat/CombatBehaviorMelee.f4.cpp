@@ -14,6 +14,13 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatState.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -93,7 +100,6 @@ class TESObjectREFR : public TESForm
 public:
 	BGSEquipIndex GetEquipIndex(const BGSEquipSlot* apSlot) const;
 };
-
 
 enum ATTACK_STATE_ENUM
 {
@@ -222,14 +228,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -336,7 +334,6 @@ public:
 	__forceinline void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
 };
 
-
 class CombatAimController : public CombatObject
 {
 public:
@@ -389,7 +386,6 @@ public:
 	float fAttackTime;
 	AITimer RecoveryTimer;
 };
-
 
 class SubgraphIdentifier
 {
@@ -918,7 +914,6 @@ public:
     BSUntypedPointerHandle() : iHandle(0) {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
 
-
     unsigned int iHandle;  // guess
 };
 
@@ -1031,7 +1026,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1052,8 +1046,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1197,19 +1189,8 @@ public:
     TBO_InstanceData* pInstanceData;  // name inferred
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // name inferred
-};
-
 class CombatMeleeAimController;
 class CombatAttackData;
-
-template <class T>
-class CombatBehaviorContext
-{
-};
 
 class CombatBehaviorContextMelee : public CombatBehaviorContext<CombatBehaviorContextMelee>
 {
@@ -1961,14 +1942,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -1992,13 +1965,6 @@ struct CombatBehaviorStack
 
 		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
 	};
-};
-
-class CombatState
-{
-public:
-	uint8_t pad00[0x22];
-	bool bFlag22;
 };
 
 class CombatController
@@ -2313,14 +2279,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -2344,13 +2302,6 @@ struct CombatBehaviorStack
 
 		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
 	};
-};
-
-class CombatState
-{
-public:
-	uint8_t pad00[0x22];
-	bool bFlag22;
 };
 
 class CombatController
@@ -3072,7 +3023,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -3093,8 +3043,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -3291,13 +3239,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
-
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
 };
 
 struct CombatBehaviorStack
@@ -3531,14 +3472,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-
-struct CombatBehaviorStackFrame
-{
-	uint64_t unk00;
-	uint32_t uiDataOffset;
-	uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
 	char* pDataBuffer;
@@ -3562,13 +3495,6 @@ struct CombatBehaviorStack
 
 		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
 	};
-};
-
-class CombatState
-{
-public:
-	uint8_t pad00[0x22];
-	bool bFlag22;
 };
 
 class CombatController
@@ -3991,7 +3917,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -4012,8 +3937,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -4178,10 +4101,7 @@ T* CombatBehaviorThread::ObjectPtr::Get() const
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
 class CombatAttackData;
-
-class CombatBehaviorContextBase {};
 
 template <class Context, class Base>
 class CombatBehaviorStaticBlackboardBase : public Base {};
@@ -4861,8 +4781,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
-
-class CombatBehaviorContextBase {};
 
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};

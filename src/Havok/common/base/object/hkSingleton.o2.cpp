@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14175b7b0
 namespace ns_hkSingletonInitNode_findByName {
@@ -42,10 +43,6 @@ namespace ns_hkStringMap_hkSingletonInitNode_hkContainerHeapAllocator_ctor {
 // Starts the map empty.
 
 struct hkSingletonInitNode;
-
-struct hkStringMapOperations
-{
-};
 
 struct hkContainerHeapAllocator
 {

@@ -7,6 +7,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413b18d0
 namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_ctor {
@@ -465,13 +469,6 @@ bool BGSBGSRefAliasBindings_lambda_3c4e3d61_operator_call(unsigned int* apValue,
 
 // @f4 0x1413b2190
 namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -492,13 +489,6 @@ bool BGSBGSRefAliasBindings_lambda_2a51b73b_operator_call(void* context, Managed
 
 // @f4 0x1413b21e0
 namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1021,23 +1011,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias(void* apArg1, in
 
 // @f4 0x1413b2a00
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_0 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -1079,23 +1052,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413b2ae0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefAlias {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -1137,26 +1093,6 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* object, void
 
 // @f4 0x1413b2bc0
 namespace ns_BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);

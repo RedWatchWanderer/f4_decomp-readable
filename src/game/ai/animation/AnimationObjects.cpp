@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include <cstdint>
 #include <string.h>
+#include "shared/ManagedObject.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x140f8c6f0
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -27,13 +30,6 @@ bool AnimationObjects_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140f8c740
 namespace ns_AnimationObjects_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1370,13 +1366,6 @@ bool AnimationObjects_lambda_a47ad428_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140f8ecc0
 namespace ns_AnimationObjects_lambda_9c1a1c02_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1397,13 +1386,6 @@ bool AnimationObjects_lambda_9c1a1c02_operator_call(void* context, ManagedObject
 
 // @f4 0x140f8ed10
 namespace ns_AnimationObjects_lambda_9c1a1c02_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1664,21 +1646,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(Object* object, void** v
 
 // @f4 0x140f8f0c0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, TraversalNode* node);

@@ -5,6 +5,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/OwnedRef.h"
 
 // @f4 0x141cfe280
 namespace ns_BSPSysScaleModifier_CopyMembers {
@@ -422,13 +423,6 @@ void CreateNS_BSPSysScaleModifier_Create(void)
 
 // @f4 0x141cfe6d0
 namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include <cstdint>
 #include <stdint.h>
+#include "shared/HeapAlloc.h"
+#include "shared/TlsAlloc.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141a82af0
 namespace ns_hkcdDynamicTree_DynamicStoragePtr_staticClass {
@@ -1210,31 +1213,11 @@ namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_Codec32 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1258,31 +1241,11 @@ namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1365,31 +1328,11 @@ namespace ns_hkcdDynamicTree_DefaultDynamicStorage_scalar_deleting_dtor_CodecRaw
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1413,31 +1356,11 @@ namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_Codec32 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1461,31 +1384,11 @@ namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecInt16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1575,31 +1478,11 @@ namespace ns_hkcdDynamicTree_DynamicStorage_scalar_deleting_dtor_CodecRawUlong {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1623,31 +1506,11 @@ namespace ns_hkcdDynamicTree_DynamicStorage16_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1733,31 +1596,11 @@ namespace ns_hkcdDynamicTree_DynamicStorageInt16_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {
@@ -1781,31 +1624,11 @@ namespace ns_hkcdDynamicTree_DynamicStoragePtr_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
-
-struct TlsAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
 
 struct TlsBlock {
     uint8_t unk00[0x58];
     TlsAlloc* alloc58;
-};
-
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
 };
 
 hkArr* target(hkArr* self, uint32_t flags) {

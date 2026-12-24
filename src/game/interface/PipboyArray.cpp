@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140c04260
 namespace ns_PipboyArray_GetSize {
@@ -521,10 +522,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key>
 struct BSTSetEntry
 {
@@ -707,10 +704,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-struct BSTSetKeyValuePolicy
-{
 };
 
 template <class Key>

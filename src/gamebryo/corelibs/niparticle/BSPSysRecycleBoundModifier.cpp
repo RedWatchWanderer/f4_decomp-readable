@@ -15,6 +15,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
 
 // @f4 0x141c7eba0
 namespace ns_BSPSysRecycleBoundModifier_CopyMembers {
@@ -551,10 +553,8 @@ template <class Key, class Value> struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {

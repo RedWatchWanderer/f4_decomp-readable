@@ -4,6 +4,8 @@
 #include <new>
 #include <stdint.h>
 #include <type_traits>
+#include "shared/ObjectSlot.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1424728b0
 namespace ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash {
@@ -584,11 +586,6 @@ PairB220* Scaleform_HashSetBase_Iterator_ctor_Render(PairB220* self, void* first
 
 // @f4 0x142473200
 namespace ns_Scaleform_HashNode_NodeRef_ctor_Render {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* Scaleform_HashNode_NodeRef_ctor_Render(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -1306,11 +1303,6 @@ void Scaleform_HashSetBase_Clear_GlyphParamHash(Owner* owner)
 // @f4 0x142473bc0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_Clear {
 void Scaleform_Render_Fence_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 void Scaleform_Ptr_Scaleform_Render_Fence_Clear(ObjectSlot* slot)
 {

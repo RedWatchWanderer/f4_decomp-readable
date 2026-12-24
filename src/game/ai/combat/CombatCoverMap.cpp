@@ -7,15 +7,24 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HashMap.h"
+#include "shared/HashMapEntry.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RemovedEntry.h"
 
 // @f4 0x141003950
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -38,13 +47,6 @@ bool CombatCoverMap_lambda_3917b636_operator_call(HandleOwner* owner, void** han
 
 // @f4 0x1410039a0
 namespace ns_CombatCoverMap_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -690,11 +692,6 @@ public:
     static bool FixCoverEdge(CombatCoverEdge& arEdge);
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator {
 public:
@@ -842,7 +839,6 @@ public:
 };
 
 template <class Key, class Value> struct BSTScatterTableEntry;
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -869,7 +865,6 @@ protected:
         : BSTScatterTableKernel<Key, Value>(endEntry), entries(nullptr) {}
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap
     : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
@@ -1193,11 +1188,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1219,13 +1209,6 @@ bool CombatCoverMap_lambda_ba9d2494_operator_call(void* context, Entry** item)
 
 // @f4 0x141005df0
 namespace ns_CombatCoverMap_lambda_ba9d2494_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1444,21 +1427,6 @@ bool BSTScatterTableKernel_GetAt_CombatCoverMap(TableHeader* table, TableEntry* 
 
 // @f4 0x1410061e0
 namespace ns_BSTScatterTableBase_KillTable_uint_CombatCoverReservation {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1606,7 +1574,6 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableKe
 
 // @f4 0x1410065e0
 namespace ns_BSScrapArray_CombatCoverReservation_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_CombatCoverReservation_ctor(InitializedOwner* self)
@@ -1658,11 +1625,6 @@ Obj* BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1410068e0
 namespace ns_BSScrapArray_CombatCoverReservation_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1689,11 +1651,6 @@ void AllocatorArray::BSScrapArray_CombatCoverReservation_dtor()
 
 // @f4 0x141006910
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2309,14 +2266,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatCoverMap_2(TableEntry* 
 // @f4 0x141007370
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatCoverReservation {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct HashMapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -3035,12 +2984,6 @@ namespace ns_BSTScatterTableKernel_Remove_CombatCoverReservation {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatCoverReservation(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -3237,16 +3180,6 @@ bool BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAlloc
 
 // @f4 0x141007cd0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatCoverReservation_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_CombatCoverReservation(HashMap* map);
@@ -3444,19 +3377,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoverMap()
 
 // @f4 0x142be9f60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverMap {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

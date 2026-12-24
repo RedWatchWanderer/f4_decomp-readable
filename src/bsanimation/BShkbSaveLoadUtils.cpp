@@ -13,6 +13,16 @@
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashNode.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/SharedObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x14172d000
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_char {
@@ -606,10 +616,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -633,19 +639,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
 };
 
 inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -793,7 +786,6 @@ __forceinline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type&
     return pFound ? true : false;
 }
 
-
 template <class Traits>
 class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
 {
@@ -819,7 +811,6 @@ public:
             this->Rehash();
     }
 };
-
 
 // Stores the value under the key; false when the table must grow first.
 template <class Traits>
@@ -879,11 +870,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
                                                                       BSTScatterTableDefaultHashPolicy<Key>,
                                                                       BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >,
                                                                       8> >
-{
-};
-
-template <class Entry>
-class BSTScatterTableScrapAllocator
 {
 };
 
@@ -1521,12 +1507,6 @@ unsigned int CreateIntervalSaveInformationHelper(
 
 // @f4 0x141730b90
 namespace ns_BShkbSaveLoadUtils_lambda_3007bda6_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1549,13 +1529,6 @@ bool BShkbSaveLoadUtils_lambda_3007bda6_operator_call(HandleOwner* owner, void**
 
 // @f4 0x141730c20
 namespace ns_BShkbSaveLoadUtils_lambda_b2285848_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1576,13 +1549,6 @@ bool BShkbSaveLoadUtils_lambda_b2285848_operator_call(void* context, ManagedObje
 
 // @f4 0x141730c70
 namespace ns_BShkbSaveLoadUtils_lambda_b2285848_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2883,17 +2849,6 @@ BShkbUtils::SavedManualSelectorGeneratorData::SavedManualSelectorGeneratorData(B
 
 // @f4 0x141731ec0
 namespace ns_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor_BShkbSaveLoadUtils {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_dtor(SharedObject** slot)
@@ -3167,12 +3122,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -3361,24 +3310,12 @@ void BSTHashMapBase_GetAt_SavedManualSelectorGeneratorData(Object2* apArg1, Obje
 
 // @f4 0x141733c70
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbSaveLoadUtils_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbSaveLoadUtils_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)

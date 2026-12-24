@@ -16,6 +16,10 @@
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x1416a65b0
 namespace ns_AnimationFileManagerSingleton_ctor {
@@ -866,9 +870,6 @@ enum ForEachResult {
 };
 }
 
-struct BSTSetKeyValuePolicy {
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(const Key& key) const
@@ -1030,7 +1031,6 @@ struct LoadingIdleAnimData {
 };
 
 uint32_t InsertHeapArrayValueOfSize28(unsigned char* array, const void* value);
-
 
 // src: PC_PDB_2019 0x1416a7770
 
@@ -1404,12 +1404,6 @@ extern "C" uint32_t AnimationFileManagerSingleton_lambda_1638893e_operator_call(
 
 // @f4 0x1416a8870
 namespace ns_AnimationFileManagerSingleton_lambda_87262e31_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1432,13 +1426,6 @@ bool AnimationFileManagerSingleton_lambda_87262e31_operator_call(HandleOwner* ow
 
 // @f4 0x1416a8900
 namespace ns_AnimationFileManagerSingleton_lambda_b351af72_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1459,13 +1446,6 @@ bool AnimationFileManagerSingleton_lambda_b351af72_operator_call(void* context, 
 
 // @f4 0x1416a8950
 namespace ns_AnimationFileManagerSingleton_lambda_b351af72_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2363,17 +2343,6 @@ BSResource::RHandleType<BSResource::AnimEntry, BSResource::EntryDB<BShkbHkxDB::D
 
 // @f4 0x1416aa340
 namespace ns_hkRefPtr_hkaAnimationBinding_operator_assign_AnimationFileManagerSingleton {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2456,17 +2425,6 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
 
 // @f4 0x1416aa470
 namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2 {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {

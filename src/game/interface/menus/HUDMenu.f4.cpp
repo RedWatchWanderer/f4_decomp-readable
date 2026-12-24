@@ -16,6 +16,11 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <utility>
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTValueEventSink.h"
+#include "shared/IMenu.h"
+#include "shared/NiRect.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x141278970
 namespace ns_HUDMenu_ctor {
@@ -124,15 +129,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A rectangle.  src: PC_PDB_2019 (struct name); layout src: modding community (CommonLibF4)
-template <class T>
-struct NiRect {
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
-
 class UIMessage;
 class IMenu;
 class HUDModeType;
@@ -166,18 +162,6 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -2824,17 +2808,6 @@ const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 // nsHUDModes::QQuestUpdateModesA  src: PC_PDB_2019 0x140a4fa40
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 
-// A sink that keeps the last value of an event.  src: PC_PDB_2019 (class name); size src: reasoned (0x18 between
-// the sinks)
-template <class Event>
-class BSTValueEventSink {
-public:
-    // BSTValueEventSink::BSTValueEventSink  src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-
-    uint8_t pad00[0x18];
-};
-
 // nsHUDModes::QExplosiveAmmoTextModesA  src: PC_PDB_2019 0x140a4f860
 const HUDModeInitParams& nsHUDModes_QExplosiveAmmoTextModesA();
 
@@ -4287,10 +4260,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class HUDMenu : public IMenu {

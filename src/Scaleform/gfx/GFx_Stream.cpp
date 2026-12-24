@@ -7,6 +7,7 @@
 #include <wchar.h>
 #include <math.h>
 #include <stdarg.h>
+#include "shared/ArrData.h"
 
 // @f4 0x1422f9d80
 namespace ns_Scaleform_GFx_Stream_ctor_File {
@@ -3069,12 +3070,6 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 
 // @f4 0x1422fc0c0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_char {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

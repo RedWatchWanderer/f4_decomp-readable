@@ -19,21 +19,21 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/CapsuleShape.h"
+#include "shared/DispatchKey.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/Point3.h"
+#include "shared/PointShape.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/SphereShape.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1408c4480
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -57,11 +57,6 @@ namespace ns_CombatMathUtilities_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -357,27 +352,6 @@ void QueryPair(void* self, void* arg) { float a = 0.0f; float b = 0.0f; CombatMa
 
 // @f4 0x1408c4fe0
 namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the sphere's centre lies within its radius of the segment.
@@ -396,20 +370,6 @@ void QueryPair(void* self, void* arg) { float a = 0.0f; float b = 0.0f; CombatMa
 
 // @f4 0x1408c5320
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Point {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-overlap template). True when the point lies inside the capsule
@@ -423,27 +383,6 @@ bool CombatMathUtilities_CheckIntersection_Capsule_Point(CapsuleShape* capsule, 
 
 // @f4 0x1408c5360
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
-// src: reasoned name. A shape whose point starts at +4.
-struct PointShape {
-    uint32_t unk00;  // 00
-    float point[3];  // 04
-};
-
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). True when the capsule and the sphere overlap.
@@ -456,14 +395,6 @@ bool CombatMathUtilities_CheckIntersection_Capsule_Sphere(CapsuleShape* capsule,
 
 // @f4 0x1408c53a0
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule {
-// src: reasoned name. A segment with a radius (a capsule): the segment starts at +4, the radius is at +0x20.
-struct CapsuleShape {
-    uint32_t unk00;     // 00
-    float segment[6];   // 04  start point and direction
-    float unk1C;        // 1C
-    float radius;       // 20
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -628,13 +559,6 @@ bool CombatMathUtilities::CheckIntersection(const Cone& arCone, const Point& arP
 
 // @f4 0x1408c5550
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -647,13 +571,6 @@ bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* shape, Sphere
 
 // @f4 0x1408c55c0
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -754,13 +671,6 @@ bool CheckIntersection(const Box& arBox, const Point& arPoint) {
 
 // @f4 0x1408c5730
 namespace ns_CombatMathUtilities_CheckIntersection_Box_Sphere {
-// src: reasoned name. A sphere: its centre starts at +4, the radius is at +0x10.
-struct SphereShape {
-    uint32_t unk00;   // 00
-    float center[3];  // 04
-    float radius;     // 10
-};
-
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
@@ -1440,13 +1350,6 @@ namespace ns_CombatMathUtilities_Save_Shape {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
 
 class BGSLoadGameBuffer;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
@@ -2289,17 +2192,6 @@ void CombatMathUtilities::CreateRandomShape(CombatMathUtilities::GenericShape &a
 namespace ns_CombatMathUtilities_lambda_4977c004_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -2319,17 +2211,6 @@ bool CombatMathUtilities_lambda_4977c004_operator_call(const RegistryKey* key, R
 // @f4 0x1408ce360
 namespace ns_CombatMathUtilities_lambda_84724882_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -2379,11 +2260,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2405,13 +2281,6 @@ bool CombatMathUtilities_lambda_026cca66_operator_call(void* context, Entry** it
 
 // @f4 0x1408ce4b0
 namespace ns_CombatMathUtilities_lambda_026cca66_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2669,7 +2538,6 @@ template bool CalculateIntersection<SweptShape<SweptShape<AABB> >>(const Line& l
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Box {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2687,7 +2555,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box(void* context,
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2705,7 +2572,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule(void* cont
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2723,7 +2589,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone(void* context
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2741,7 +2606,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace(void* co
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Point {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2759,7 +2623,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point(void* contex
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2777,7 +2640,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere(void* conte
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2795,7 +2657,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2(void* conte
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2813,7 +2674,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2(void* contex
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2831,7 +2691,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2(void* co
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2849,7 +2708,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2(void* conte
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2867,7 +2725,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2(void* 
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2885,7 +2742,6 @@ void CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2(void* cont
 namespace ns_CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2959,7 +2815,6 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box(void)
 namespace ns_CombatMathUtilities_CalculateLineIntersection_Capsule {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -2977,7 +2832,6 @@ void CombatMathUtilities_CalculateLineIntersection_Capsule(void* context, const 
 namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3007,7 +2861,6 @@ void CombatMathUtilities_CalculateLineIntersection_HalfSpace(void)
 namespace ns_CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3037,7 +2890,6 @@ void CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere(vo
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3055,7 +2907,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB(void* cont
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3073,7 +2924,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box(void* conte
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3091,7 +2941,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule(void* c
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3109,7 +2958,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone(void* cont
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3127,7 +2975,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace(void*
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3145,7 +2992,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point(void* con
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3163,7 +3009,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere(void* co
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3181,7 +3026,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2(void* co
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3199,7 +3043,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2(void* con
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3217,7 +3060,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2(void*
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3235,7 +3077,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2(void* co
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3253,7 +3094,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2(voi
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3271,7 +3111,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2(void* c
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2 {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3357,7 +3196,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box(vo
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Capsule {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3375,7 +3213,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_Capsule(void* context, con
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Cone {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -3405,7 +3242,6 @@ void CombatMathUtilities_CalculateSegmentIntersection_HalfSpace(void)
 namespace ns_CombatMathUtilities_CalculateSegmentIntersection_Point {
 #ifndef DISPATCH_TABLE_145A5CF48
 #define DISPATCH_TABLE_145A5CF48
-struct DispatchKey { unsigned short id; unsigned char kind; };
 typedef void (*DispatchHandler)(void*, const DispatchKey*, void*, void*);
 struct DispatchEntry { DispatchHandler handlers[8]; };
 extern DispatchEntry* CombatMathUtilities_pShapeDataArray;
@@ -4494,13 +4330,6 @@ Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(Vec3* out
 
 // @f4 0x14091f1a0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_3 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct SupportBox
 {
     float margin;
@@ -11717,12 +11546,6 @@ Vec3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(Vec3* out, 
 
 // @f4 0x14092df20
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Planes {
     char field_00[4];
     char block[0x28];
@@ -11763,14 +11586,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(const void* 
 
 // @f4 0x14092e050
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5 {
-// Generic: a point from one helper, offset by a second helper's result when a dot product is positive,
-// and the difference written to the output.
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Context_record {
     uint32_t field_00;
     Vector3 field_04;
@@ -11910,12 +11725,6 @@ Vec3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_7(const void* shapeA, 
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6 {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
@@ -11935,12 +11744,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6(Object* first
 // @f4 0x14092e3d0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6 {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
@@ -11962,12 +11765,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6(Object* f
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6 {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
@@ -11987,12 +11784,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6(Object* firs
 // @f4 0x14092e530
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6 {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
@@ -19003,12 +18794,6 @@ Vec3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(const Object* 
 namespace ns_CombatMathUtilities_CalculateSupport_Box_2 {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
@@ -19774,12 +19559,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Box_AABB(const void* shapeA, const Box
 namespace ns_CombatMathUtilities_CalculateSupport_Box_Capsule {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 
@@ -19800,12 +19579,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_Capsule(Object* first, Object* 
 namespace ns_CombatMathUtilities_CalculateSupport_Box_Cone {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 
@@ -19825,12 +19598,6 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_Cone(Object* first, Object* sec
 // @f4 0x14093b0b0
 namespace ns_CombatMathUtilities_CalculateSupport_Box_HalfSpace {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
@@ -19883,13 +19650,6 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule(Float3*
 
 // @f4 0x14093b1f0
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_2 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Transform;
 
 Point3* CombatMathUtilities_CalculateSupport_Capsule(Point3* result, const Transform* transform, const Point3* vector);
@@ -20608,12 +20368,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Capsule_AABB(const void* shapeA, const
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Box {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
@@ -20662,12 +20416,6 @@ Vec146 CombatMathUtilities_CalculateSupport_Capsule_Cone(void* p2, void* p3, Vec
 // @f4 0x14093c6b0
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_HalfSpace {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_Capsule(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
@@ -20721,12 +20469,6 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Cone(Float3* re
 // @f4 0x14093c8f0
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_2 {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
@@ -21282,12 +21024,6 @@ Vec3* CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(Vec3* out, 
 
 // @f4 0x14093d810
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_2 {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Planes {
     char field_00[4];
     char block[0x28];
@@ -21480,12 +21216,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Cone_AABB(const void* shapeA, const Bo
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_Box {
 struct Object;
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_Box(Vector3* result, Object* object, const Vector3* vector);
 
@@ -21529,12 +21259,6 @@ Vec3* CombatMathUtilities_CalculateSupport_Cone_Capsule(Vec3* result, void* a, v
 // @f4 0x14093dd70
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_HalfSpace {
 struct Object;
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 void CombatMathUtilities_CalculateSupport_Cone(Vector3* result, Object* object, const Vector3* vector);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/BSTValueEventSink.h"
 
 // @f4 0x140a349e0
 namespace ns_HUDFatigueWarning_ctor {
@@ -232,17 +233,6 @@ namespace nsHUDModes {
     // src: PC_PDB_2019 (bound names)
     const HUDModeInitParams& QActionPointsMeterModesA();
 }
-
-// A sink that keeps the last value of an event.  src: PC_PDB_2019 (class name); size src: reasoned (0x18 between
-// the sinks)
-template <class Event>
-class BSTValueEventSink {
-public:
-    // BSTValueEventSink::BSTValueEventSink  src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-
-    uint8_t pad00[0x18];
-};
 
 class DisplayFatigueWarningEvent;
 class ShowingWideSubtitleEvent;

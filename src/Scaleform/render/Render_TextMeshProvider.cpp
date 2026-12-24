@@ -9,6 +9,8 @@
 #include <new>
 #include <xlocale>
 #include <intrin.h>
+#include "shared/Matrix.h"
+#include "shared/Matrix3x4.h"
 
 // @f4 0x1424688e0
 namespace ns_Scaleform_Alg_QuickSort_TmpTextMeshEntry {
@@ -2376,11 +2378,6 @@ float Scaleform_Render_GlyphCache_GetMaxRasterScale(Obj* self) { return self->m_
 
 // @f4 0x14246c760
 namespace ns_Scaleform_Render_Matrix2x4_float_GetMaxScale {
-// 4x4 float matrix stored by rows.
-struct Matrix {
-    float m[4][4];
-};
-
 // Largest scale of the matrix's x/y axes: the longer of its first two columns,
 // measured over the first two rows.
 // src: reasoned (FUN_ placeholder until the owning class is known)
@@ -5558,11 +5555,6 @@ void init_Scaleform_Render_ImageGlyphVertex_Format()
 
 // @f4 0x142b38070
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TextMeshProvider {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

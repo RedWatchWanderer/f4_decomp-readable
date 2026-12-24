@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x14013f3b0
 namespace ns_BGSEquipType_ctor {
@@ -431,13 +432,6 @@ bool BGSEquipType_lambda_90d91ccb_helper_func_cdecl(void** handle)
 
 // @f4 0x14013fa30
 namespace ns_BGSEquipType_lambda_4c29e649_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -458,13 +452,6 @@ bool BGSEquipType_lambda_4c29e649_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14013fa80
 namespace ns_BGSEquipType_lambda_4c29e649_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);

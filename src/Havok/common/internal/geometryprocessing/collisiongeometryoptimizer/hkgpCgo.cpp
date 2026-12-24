@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14197e100
 namespace ns_hkArrayUtil_destruct_hkgpCgoInternal_VertexInfo {
@@ -34,18 +38,6 @@ public:
 	virtual void Unknown02();
 	virtual void Unknown03();
 	virtual void Free(void* p, int numBytes);
-};
-
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
 };
 
 template <typename OPS, typename ALLOC>
@@ -786,12 +778,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -892,12 +878,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_hkgpCgoInternal_HTriangle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -996,12 +976,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkgpCgoInternal_Set_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -1302,11 +1276,6 @@ template class hkArrayBase<Unnamed>;
 namespace ns_hkArrayBase_reserve_hkgpCgoInternal {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {

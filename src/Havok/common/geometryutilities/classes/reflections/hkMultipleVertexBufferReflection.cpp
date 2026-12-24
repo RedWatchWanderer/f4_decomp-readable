@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/SharedObject.h"
 
 // @f4 0x141df0b40
 namespace ns_finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo {
@@ -13,17 +14,6 @@ void finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo()
 
 // @f4 0x141df0b50
 namespace ns_cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo(SharedObject** slot)
@@ -107,17 +97,6 @@ void* getVtablehkMultipleVertexBuffer()
 
 // @f4 0x141df0c40
 namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkMultipleVertexBuffer_VertexBufferInfo_dtor(SharedObject** slot)

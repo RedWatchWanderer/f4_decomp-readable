@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x141e01110
 namespace ns_finishLoadedObjecthclSimpleWindAction {
@@ -49,7 +50,6 @@ void* getVtablehclSimpleWindAction()
 
 // @f4 0x141e01150
 namespace ns_hclAction_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hclAction_vftable[];
 
 DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -61,7 +61,6 @@ DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
 
 // @f4 0x141e01160
 namespace ns_hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hclSimpleWindAction_vftable[];
 
 DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)

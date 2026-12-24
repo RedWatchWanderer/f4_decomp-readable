@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <cstring>
 #include <stdint.h>
+#include "shared/BufferAllocator.h"
 
 // @f4 0x1428e4cb0
 namespace ns_Umbra_Array_int_ctor {
@@ -229,14 +230,6 @@ Object* Umbra_Array_Umbra_Portal_ctor(Object* object, uint32_t size, void* alloc
 
 // @f4 0x1428e5f80
 namespace ns_Umbra_Array_int_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -271,14 +264,6 @@ char* Umbra_Array_unsigned_int_dtor(Buffer* self)
 
 // @f4 0x1428e5fe0
 namespace ns_Umbra_Array_int_dtor_2 {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -300,14 +285,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6010
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_EmptyTile_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -329,14 +306,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6040
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_ExternalPortal_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -358,14 +327,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6070
 namespace ns_Umbra_Array_Umbra_RuntimeTomeGenerator_GeneratorTile_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -418,14 +379,6 @@ void ReleaseHeapBlock(HeapBlock* block)
 
 // @f4 0x1428e60d0
 namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_KDSplit_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -447,14 +400,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6100
 namespace ns_Umbra_Array_Umbra_RuntimeSpatialSubdivision_Umbra_Allocator_Node_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -476,14 +421,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6130
 namespace ns_Umbra_Array_Umbra_DataPtr_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -505,14 +442,6 @@ void* AllocatorBuffer_Release(AllocatorBuffer* buffer)
 
 // @f4 0x1428e6160
 namespace ns_Umbra_Array_Umbra_Portal_dtor {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {
@@ -3447,14 +3376,6 @@ template bool Array<char>::pushBack(const char& element);
 
 // @f4 0x1428f7030
 namespace ns_Umbra_Array_char_release {
-class BufferAllocator
-{
-public:
-    virtual ~BufferAllocator();
-    virtual void* Allocate(unsigned __int64 size);
-    virtual void Free(void* block);
-};
-
 // A buffer whose block starts with a 0x10-byte header in front of the data pointer.
 struct AllocatorBuffer
 {

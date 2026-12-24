@@ -1,10 +1,10 @@
 // Functions of bnet/VCCS/Wallet/PurchaseRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142686520
 namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ApplyResponse {
 struct BNetResponseData;
-
 
 namespace bnet {
 class BaseCallback;
@@ -19,7 +19,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 struct BNetPayload {
     uint64_t f0;
@@ -58,11 +57,6 @@ struct BNetResponseData {
     uint64_t statusCode;
 };
 
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
-};
-
 struct BNetHandler {
     virtual void v0();
     virtual void v1();
@@ -94,7 +88,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Wallet_PurchaseResult(this, p);

@@ -23,6 +23,8 @@
 #include <new>
 #include <type_traits>
 #include <DirectXMath.h>
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatCoverEdgeLocation.h"
 
 // @f4 0x1411bb7a0
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -1832,11 +1834,6 @@ public:
     bool bAttackLocationInvalid;                                        // +0x22
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -3418,15 +3415,6 @@ class CombatCoverEdgeSegment : public CombatCoverData
 public:
     float fOffsetArray[2];                                       // +0x08
     float fLOSOffsetArray[2];                                     // +0x10
-};
-
-// src: PC_PDB_2019 CombatCoverEdgeLocation  (game/ai/combat/combatcoverutilities.h)
-class CombatCoverEdgeLocation
-{
-public:
-    unsigned short usCoverEdgeIndex;                             // +0x00
-    unsigned short usCoverEdgeSegmentIndex;                      // +0x02
-    float fCoverOffset;                                          // +0x04
 };
 
 // src: PC_PDB_2019 CombatConnectedCoverLocation  (game/ai/combat/combatcoverutilities.h)

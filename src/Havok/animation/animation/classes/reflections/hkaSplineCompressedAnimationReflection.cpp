@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/DispatchObject.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141ddf3a0
 namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams {
@@ -104,7 +106,6 @@ void* hkRefPtr_hkaAnimatedReferenceFrame_ctor(void* value)
 
 // @f4 0x141ddf430
 namespace ns_hkaAnimation_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hkaAnimation_vftable[];
 
 DispatchObject* hkaAnimation_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -232,12 +233,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

@@ -10,6 +10,10 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140d57540
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -30,11 +34,6 @@ namespace ns_SpawnHazardEffect_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -164,13 +163,6 @@ bool SpawnHazardEffect_lambda_441cc7a7_operator_call(ResourceVisitor* visitor, c
 
 // @f4 0x140d57840
 namespace ns_SpawnHazardEffect_lambda_441cc7a7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -191,13 +183,6 @@ bool SpawnHazardEffect_lambda_441cc7a7_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x140d578a0
 namespace ns_SpawnHazardEffect_lambda_12215d00_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -218,13 +203,6 @@ bool SpawnHazardEffect_lambda_12215d00_operator_call(void* context, ManagedObjec
 
 // @f4 0x140d578f0
 namespace ns_SpawnHazardEffect_lambda_12215d00_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -969,19 +947,6 @@ void init_bhkConvert_vHk2BSScaleSC_SpawnHazardEffect()
 
 // @f4 0x142bdc660
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SpawnHazardEffect {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

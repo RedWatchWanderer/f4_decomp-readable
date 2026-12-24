@@ -14,6 +14,13 @@
 #include "Setting.h"
 #include <stdint.h>
 #include <cstdint>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/Counts.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x140d139b0
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -291,11 +298,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
-class BGSSaveLoadBuffer {
-public:
-    char* pBuffer;
-};
-
 class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();
@@ -514,7 +516,6 @@ struct SetEntry {
     next = link;
   }
 };
-struct NoOpPreviousValueFunctor {};
 struct SetKernel;
 // Array insertion passes the same item address for the set key and value.
 extern bool BSTScatterTableKernel_SetAt_MagicItem_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(SetKernel *self, SetEntry *apTable, unsigned int auiHashValue, MagicItem *const &aKey, MagicItem *const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);
@@ -1731,13 +1732,6 @@ bool BGSCreatedObjectManager_lambda_8ddc2b65_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d16180
 namespace ns_BGSCreatedObjectManager_lambda_892cd199_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1758,13 +1752,6 @@ bool BGSCreatedObjectManager_lambda_892cd199_operator_call(void* context, Manage
 
 // @f4 0x140d161d0
 namespace ns_BGSCreatedObjectManager_lambda_892cd199_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2794,14 +2781,6 @@ void BSTScatterTableBase_SetAtImpl_BGSCreatedObjectManager(Object* object, uint3
 
 // @f4 0x140d17020
 namespace ns_BSTScatterTableBase_SetAtImpl_MagicItem_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MagicItem_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_MagicItem_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2941,11 +2920,6 @@ namespace ns_BSTScatterTableBase_dtor_MagicItem_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
     void* resource;
-};
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
 };
 
 struct Container {
@@ -4065,12 +4039,6 @@ namespace ns_BSTScatterTableKernel_Remove_MagicItem {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_MagicItem_BSTSetKeyValuePolicy(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -4214,15 +4182,6 @@ void BSTArray_RemoveFast_BGSCreatedObjectManager(void* storage, uint32_t first, 
 
 // @f4 0x140d189b0
 namespace ns_BSTScatterTableBase_RemoveImpl_MagicItem {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_MagicItem_BSTSetKeyValuePolicy(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -4376,16 +4335,6 @@ bool BSTScatterTableKernel_SetAt_MagicItem_BSTSetKeyValuePolicy_BSTScatterTableH
 
 // @f4 0x140d18d40
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSCreatedObjectManager_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(HashMap* map);
@@ -4410,15 +4359,6 @@ void BSTScatterTableBase_SetAtImpl_BGSCreatedObjectManager_2(HashMap* map, const
 
 // @f4 0x140d18dd0
 namespace ns_BSTScatterTableBase_SetAtImpl_MagicItem_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_MagicItem_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_MagicItem_BSTSetKeyValuePolicy(HashMap* map);

@@ -29,15 +29,13 @@
 #include <wchar.h>
 #include <math.h>
 #include "BSSimpleList.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ProcessLists.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -60,15 +58,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -5074,14 +5063,6 @@ class Script;
 class ScriptLocals;
 class TESObjectREFR;
 
-// stand-in: ProcessLists (only the AI processing switches are used here)
-struct ProcessLists {
-    uint8_t pad00[0x34];
-    bool m_runMiddleHighProcess;        // 34
-    bool m_runMiddleLowProcess;         // 35
-    bool m_runSchedules;                // 36
-};
-
 // stand-in: the console log
 class ConsoleLog {
 public:
@@ -5110,14 +5091,6 @@ class Script;
 class ScriptLocals;
 class TESObjectREFR;
 
-// stand-in: ProcessLists (only the AI processing switches are used here)
-struct ProcessLists {
-    uint8_t pad00[0x34];
-    bool m_runMiddleHighProcess;        // 34
-    bool m_runMiddleLowProcess;         // 35
-    bool m_runSchedules;                // 36
-};
-
 // stand-in: the console log
 class ConsoleLog {
 public:
@@ -5145,14 +5118,6 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 class TESObjectREFR;
-
-// stand-in: ProcessLists (only the AI processing switches are used here)
-struct ProcessLists {
-    uint8_t pad00[0x34];
-    bool m_runMiddleHighProcess;        // 34
-    bool m_runMiddleLowProcess;         // 35
-    bool m_runSchedules;                // 36
-};
 
 // stand-in: the console log
 class ConsoleLog {

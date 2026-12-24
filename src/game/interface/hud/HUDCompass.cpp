@@ -8,21 +8,25 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <type_traits>
+#include "shared/ArrayCount.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTValueEventSourceSingleton.h"
+#include "shared/BSTValueState.h"
+#include "shared/EntryManager.h"
+#include "shared/GlobalEventSourceHolder.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OptionalEventValue.h"
+#include "shared/PointerEntry.h"
+#include "shared/RegisteredObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/ShowingLongSubtitleEvent.h"
 
 // @f4 0x140a1b6c0
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -46,11 +50,6 @@ namespace ns_HUDCompass_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -331,17 +330,6 @@ uint64_t * PowerArmorHUDCompass_ctor(uint64_t *argument1,uint64_t argument2,uint
 namespace ns_HUDCompass_lambda_212e8c87_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -362,17 +350,6 @@ bool HUDCompass_lambda_212e8c87_operator_call(const RegistryKey* key, RegistryIt
 namespace ns_HUDCompass_lambda_ff1036ee_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -391,13 +368,6 @@ bool HUDCompass_lambda_ff1036ee_operator_call(const RegistryKey* key, RegistryIt
 
 // @f4 0x140a1ce20
 namespace ns_HUDCompass_lambda_7227d769_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -418,13 +388,6 @@ bool HUDCompass_lambda_7227d769_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140a1ce70
 namespace ns_HUDCompass_lambda_7227d769_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1386,12 +1349,6 @@ uint8_t* InitializeHeapArrayFor8ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x140a1e050
 namespace ns_BSTArray_ctor_HUDCompassMarker {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1563,16 +1520,6 @@ struct ValueLock {
     volatile BSSpinLock lock;
 };
 
-// The cached value and its flags.
-template <class T>
-struct BSTValueState {
-    BSTValueState() : hasValue(false), requested(false) {}
-
-    T value;
-    bool hasValue;
-    bool requested;
-};
-
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -1582,13 +1529,6 @@ public:
 
     BSTValueState<T> state;
     ValueLock lock;
-};
-
-// The global event source holder: a header followed by the event source itself.
-struct GlobalEventSourceHolder {
-    void* vtable;
-    void* owner;
-    char source[1];
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
@@ -1723,11 +1663,6 @@ void BSTEventSinkShowingLongSubtitleEventPtrArray::BSTArray_dtor_BSTEventSink_Sh
 
 // @f4 0x140a1e7d0
 namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1754,11 +1689,6 @@ void AllocatorArray::BSTArray_HUDCompassMarker_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140a1e800
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDCompass {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2036,7 +1966,6 @@ void DestroyBSTValueEventSink_ShowingLongSubtitleEvent(BSTValueEventSink_Showing
 
 // @f4 0x140a1ecd0
 namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingLongSubtitleEvent {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_ShowingLongSubtitleEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent;
@@ -2051,7 +1980,6 @@ void BSTGlobalEvent_EventSource_dtor_ShowingLongSubtitleEvent(RegisteredObject* 
 
 // @f4 0x140a1ed00
 namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ShowingLongSubtitleEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
@@ -2244,14 +2172,6 @@ public:
     virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// src: reasoned name. The singleton that sends a value event (its event source is at +0x10).
-template <class Event>
-class BSTValueEventSourceSingleton {
-public:
-    char unk00[0x10];
-    char eventSource[8];  // 10
-};
-
 // src: RTTI (BSTValueEventSink<Event>, a BSTEventSink<Event>): a sink that keeps the latest value it was sent and
 // takes itself off the value source when destroyed (the destructor is specialized per event below).
 template <class Event>
@@ -2262,12 +2182,6 @@ public:
 
     Event value;    // 08
     bool hasValue;  // 09
-};
-
-// src: RTTI (ShowingLongSubtitleEvent): the event; its value is one byte.
-class ShowingLongSubtitleEvent {
-public:
-    uint8_t value;
 };
 
 extern BSTValueEventSourceSingleton<ShowingLongSubtitleEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;  // the event's value source
@@ -3233,31 +3147,6 @@ public:
     BSSpinLock* lock;
 };
 
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
 // guarding them.
 template <class Event>
@@ -3523,23 +3412,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3691,31 +3563,6 @@ public:
     BSSpinLock* lock;
 };
 
-// src: reasoned name. An optional event value: the value and whether there is one.
-template <class Event>
-struct OptionalEventValue {
-    // Takes the other value, or becomes empty when the other is empty (an optional-style assignment).
-    OptionalEventValue& operator=(const OptionalEventValue& other)
-    {
-        if (&other != this) {
-            if (other.present) {
-                if (present) {
-                    value = other.value;
-                } else {
-                    value = other.value;
-                    present = true;
-                }
-            } else if (present) {
-                present = false;
-            }
-        }
-        return *this;
-    }
-
-    Event value;   // 00
-    bool present;  // 01
-};
-
 // src: reasoned name. BSTValueEventSink<Event> seen as its fields: the held value, a changed flag and the lock
 // guarding them.
 template <class Event>
@@ -3725,12 +3572,6 @@ struct ValueEventSinkFields {
     bool changed;                      // 0A
     char pad0B;                        // 0B
     BSSpinLock lock;                   // 0C
-};
-
-// src: RTTI (ShowingLongSubtitleEvent): the event; its value is one byte.
-class ShowingLongSubtitleEvent {
-public:
-    uint8_t value;
 };
 
 // src: reasoned name (BSTValueEventSink<ShowingLongSubtitleEvent>, called from its ProcessEvent at 0x140a20520). Stores the value
@@ -4719,17 +4560,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCompass()
 
 // @f4 0x142bc8190
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompass {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

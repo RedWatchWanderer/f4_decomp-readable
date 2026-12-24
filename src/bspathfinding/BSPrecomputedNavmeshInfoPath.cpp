@@ -9,6 +9,13 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HashMap.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x142515090
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -135,12 +142,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* pNext;    // 10 null: the slot is free
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -921,21 +922,6 @@ bool BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath(Table* table, Tabl
 
 // @f4 0x1425167e0
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshInfo_uint {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1089,14 +1075,6 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashTabl
 
 // @f4 0x142516aa0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1610,12 +1588,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshInfo_uint(void*, void* blo
 
 // @f4 0x142517640
 namespace ns_BSTScatterTableKernel_GetAt_BSPrecomputedNavmeshInfoPath_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2200,13 +2172,6 @@ void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_BSPrecompu
 
 // @f4 0x142517f40
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -2257,15 +2222,6 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_BSTScatterTableHeapAllocator(Scat
 
 // @f4 0x142518090
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSNavmeshInfo_uint(HashMap* map);

@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "shared/HandleOwner.h"
 
 // @f4 0x1427d0380
 namespace ns_BSFadeNode_CreateClone {
@@ -1170,12 +1171,6 @@ unsigned int* BSFadeNode_lambda_0eb890f7_ctor(unsigned int* self, const unsigned
 
 // @f4 0x1427d2ad0
 namespace ns_BSFadeNode_lambda_0eb890f7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

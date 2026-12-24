@@ -12,6 +12,7 @@
 #include <cstring>
 #include "NiTransform.h"
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141cac9c0
 namespace ns_BSMultiBoundOBB_CreateClone {
@@ -277,12 +278,6 @@ OrientedMultiBound* BSMultiBoundOBB_CreateObject()
 
 // @f4 0x141cacc50
 namespace ns_BSMultiBoundOBB_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSMultiBoundAABB_ctor(ConstructedObject* object);
 

@@ -17,6 +17,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cec500
 namespace ns_BGSSaveLoadThread_ExecuteTask {
@@ -395,7 +397,6 @@ extern void ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(SaveGameArray 
 extern void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedString(const unsigned &, const BSFixedString &);
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 
-struct NoOpPreviousValueFunctor {};
 template <typename Key> struct SaveEntry {
   Key key;
   BSFixedString value;
@@ -2142,11 +2143,6 @@ struct _FILETIME
 {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
-};
-
-// src: PC_PDB_2019 (class layout)
-class DynamicMemoryManagementPol
-{
 };
 
 // src: PC_PDB_2019 (class layout)

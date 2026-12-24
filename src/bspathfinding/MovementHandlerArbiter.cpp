@@ -9,6 +9,11 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "shared/ChainTarget.h"
+#include "shared/FixedString.h"
+#include "shared/MovementArbiter.h"
+#include "shared/ScatterEntry.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424e7d30
 namespace ns_MovementHandlerArbiter_ctor {
@@ -1276,9 +1281,6 @@ void* BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x1424e8a30
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_MovementArbiter {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString constructor from a C string.
 void BSFixedString_ctor_2(FixedString* string, const char* text);
 
@@ -1763,16 +1765,6 @@ void IMovementHandlerAgentPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1424e91c0
 namespace ns_BSTScatterTableKernel_ConstructEntry_MovementArbiter {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -1829,10 +1821,6 @@ namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy {
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
 #define MovementArbiter_DESTRUCTOR_DECLARED
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
 #endif
 
 void BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
@@ -1905,10 +1893,6 @@ void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_MoveItems(CharPtrArray
 namespace ns_BSTSingletonImplicit_QInstance_MovementHandlerOutputDataSmallDelta {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct StaticObject {
-    void* vtable;
-};
-
 extern int BSTSingletonImplicit_initBarrier_MovementHandlerOutputDataSmallDelta;
 extern uint32_t BSTSingletonImplicit_local_static_guard_MovementHandlerOutputDataSmallDelta;
 extern StaticObject BSTSingletonImplicit_instance_MovementHandlerOutputDataSmallDelta;
@@ -1961,10 +1945,6 @@ StaticObject* BSTSingletonImplicit_QInstance_MovementHandlerOutputDataSmallDelta
 // @f4 0x1424e9450
 namespace ns_BSTSingletonImplicit_QInstance_MovementHandlerUpdateDataSmallDelta {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
 
 extern int BSTSingletonImplicit_initBarrier_MovementHandlerUpdateDataSmallDelta;
 extern uint32_t BSTSingletonImplicit_local_static_guard_MovementHandlerUpdateDataSmallDelta;
@@ -2138,13 +2118,6 @@ void BSTPointerArrayRemoveItems(BSTPointerArray* array, uint32_t index, uint32_t
 
 // @f4 0x1424e96d0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

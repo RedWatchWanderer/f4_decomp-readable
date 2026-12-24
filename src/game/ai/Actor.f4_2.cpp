@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/XMMATRIX.h"
 
 // @f4 0x140d76000
 namespace ns_Actor_InitHavok {
@@ -1735,9 +1736,6 @@ public:
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value) throw();
 extern const __m128 DirectX_g_XMNegateX;
 extern const __m128 DirectX_g_XMIdentityR2;
-struct XMMATRIX {
-    __m128 r[4];
-};
 static inline void XMStoreFloat3x4A(NiMatrix3 *pDestination, const XMMATRIX &M) {
     _mm_store_ps(&pDestination->entry[0].v.x, M.r[0]);
     _mm_store_ps(&pDestination->entry[1].v.x, M.r[1]);

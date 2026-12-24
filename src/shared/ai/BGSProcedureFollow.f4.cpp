@@ -10,6 +10,8 @@
 #include <utility>
 #include <new>
 #include "Setting.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406da600
 namespace ns_BGSProcedureFollow_InitExecState {
@@ -193,11 +195,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
-
 class BGSProcedureTargetContext {
 public:
     Actor* pActor;
@@ -226,11 +223,6 @@ struct BGSProcedureDataBool {
     void* vtable;
     bool bFlag0 : 1;
     bool bValue : 1;
-};
-
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedureFollowExecState : public IProcedureTreeExecState {
@@ -397,12 +389,6 @@ public:
     Actor* pActor;                       // 00
     TESQuest* pQuest;                    // 08
     BGSPackageDataList* pPackageData;    // 10
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcessContext

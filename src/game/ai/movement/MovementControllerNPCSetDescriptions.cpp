@@ -8,6 +8,8 @@
 #include <new>
 #include <cstdint>
 #include "BSSpinLock.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140f30bb0
 namespace ns_LoadedSetForHighActorDescription_ctor {
@@ -2273,13 +2275,6 @@ void SmallStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_dtor
 
 // @f4 0x140f36d30
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 // The trailing array header (size field) with its own destructor BSTArrayBase_dtor.
 struct ArrayHeader
 {
@@ -2765,12 +2760,6 @@ void SmallArr::ClearElements(bool freeMem) {
 
 // @f4 0x140f37610
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Clear {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_dtor(FixedString* string);
 
 // Small array of strings: up to three inline (top bit of the first word set), otherwise on the heap.
@@ -2811,12 +2800,6 @@ void FixedStringSmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24
 
 // @f4 0x140f37690
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_Clear {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_dtor(FixedString* string);
 
 // Small array of strings: up to five inline (flag bit 31 set), otherwise on the heap.

@@ -6,6 +6,8 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x1401e10c0
 namespace ns_MiscStats_lambda_3763db3e_ctor {
@@ -352,11 +354,6 @@ struct Local8
 	char pad04[0x4];
 };
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -469,13 +466,6 @@ bool MiscStats_lambda_912f32ba_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x1401e1950
 namespace ns_MiscStats_lambda_548ada1b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -496,13 +486,6 @@ bool MiscStats_lambda_548ada1b_operator_call(void* context, ManagedObject* const
 
 // @f4 0x1401e19a0
 namespace ns_MiscStats_lambda_548ada1b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

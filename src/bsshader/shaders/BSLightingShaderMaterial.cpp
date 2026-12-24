@@ -8,6 +8,12 @@
 #include <string.h>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "shared/InstancePool.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/NiColor.h"
+#include "shared/OwnedRef.h"
+#include "shared/PoolState.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -305,7 +311,6 @@ namespace ns_BSLightingShaderMaterialBase_CopyMembers {
 // lighting values.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 // Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
 class NiRefObject
@@ -356,15 +361,6 @@ class NiTexture : public NiRefObject
 
 class BSTextureSet : public NiRefObject
 {
-};
-
-// src: CommonLibF4 NiColor.h
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 };
 
 // src: RTTI (BSShaderMaterial)
@@ -1026,16 +1022,6 @@ void EnvmapMaterial::BSLightingShaderMaterialEnvmap_dtor()
 namespace ns_BSLightingShaderMaterialEnvmap_Create {
 // Create: BSLightingShaderMaterialEnvmap, virtual function slot 1 (Create): allocates a
 // new envmap material from the small-block pool and constructs it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -11033,36 +11019,6 @@ void NiBinaryStreamLoad_BSGraphics_TextureAddressMode(Object* object, uint64_t v
 namespace ns_NiBinaryStreamSave_BSGraphics_TextureAddressMode {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -11140,18 +11096,6 @@ void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* apThis, void* apValu
 
 // @f4 0x14282b800
 namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -11168,13 +11112,6 @@ void NiStreamSaveBinary_BSGraphics_TextureAddressMode(Object* object, void* cont
 
 // @f4 0x14282b870
 namespace ns_NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

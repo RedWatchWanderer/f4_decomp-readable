@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSInterpValueModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1640
 namespace ns_finishLoadedObjectBSInterpValueModifier {
@@ -68,17 +69,6 @@ void init_BSInterpValueModifierClass()
 
 // @f4 0x142b075f0
 namespace ns_init_BSInterpValueModifierTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo BSInterpValueModifierTypeInfo;
 const void* getVtableBSInterpValueModifier();
 void finishLoadedObjectBSInterpValueModifier(void* object, int finishing);

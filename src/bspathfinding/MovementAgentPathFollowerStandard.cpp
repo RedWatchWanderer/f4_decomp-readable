@@ -11,10 +11,18 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/ArrayCount.h"
+#include "shared/ConstructedObject.h"
+#include "shared/CreatorObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/LookupKey.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementSelectIdle_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -51,7 +59,6 @@ bool IPathFollowerAction_Init(const IPathFollowerAction*)
 
 // @f4 0x142503ad0
 namespace ns_IMovementQueryPathFollowing_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementQueryPathFollowing_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -473,12 +480,6 @@ void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, Visitor* 
 
 // @f4 0x142504030
 namespace ns_CheckStoppedMovingFunctor_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void ICheckEndReachedFunctor_ctor(ConstructedObject* object);
 
@@ -1079,8 +1080,6 @@ public:
     char movementAgentState[8];
     IMovementState* pMovementState;
 };
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 class PathFollowerStateKeepLastDirection {
 public:
     void Init(const NiPoint3A&);
@@ -2223,9 +2222,6 @@ public:
     char pad08[0x10];
 };
 
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
-
 class IMovementQueryPathFollowing
 {
 public:
@@ -2375,18 +2371,6 @@ public:
     virtual ~MovementAgent();
     uint64_t unk08;
     uint64_t unk10;
-};
-
-class IMovementPlannerAgent
-{
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
-class IMovementPathManagerAgent
-{
-public:
-    virtual ~IMovementPathManagerAgent();
 };
 
 class IMovementQueryPathFollowing
@@ -2594,9 +2578,6 @@ public:
     void* unk08;
     MovementController* pController;
 };
-
-class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
-class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 
 class IMovementQueryPathFollowing
 {
@@ -4365,10 +4346,6 @@ int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(con
 
 // @f4 0x14250b030
 namespace ns_Find_ICheckEndReachedFunctor_BSScrapArrayAllocator_BSTArray {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -4601,16 +4578,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_
 extern void* AutoRegisterFactory_vftable_MovementAgentPathFollowerStandard;
 extern void* AutoRegisterMovementAgentCreator_vftable_MovementAgentPathFollowerStandard;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -4779,11 +4746,6 @@ Mapper::Mapper(const void* apFirst, const void* apSecond, const void* apThird) {
 
 // @f4 0x14250b620
 namespace ns_BSScrapArray_ICheckEndReachedFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4810,11 +4772,6 @@ void AllocatorArray::BSScrapArray_ICheckEndReachedFunctor_dtor()
 
 // @f4 0x14250b650
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -5658,10 +5615,6 @@ namespace ns_BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_MovementAgentPathFollowerStandard(void*, MovementAgent* product)

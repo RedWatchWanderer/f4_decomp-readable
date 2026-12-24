@@ -13,6 +13,13 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "Setting.h"
+#include "shared/CullState.h"
+#include "shared/HashMap.h"
+#include "shared/OwnedRef.h"
+#include "shared/Position.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141ccb850
 namespace ns_CullingJob_QBatchEnabled {
@@ -1348,18 +1355,6 @@ class BSCompoundFrustum;
 class BSGeometry;
 class NiBound;
 class NiAVObject;
-
-struct CullState {
-  bool planes[5];
-
-  CullState() {
-    planes[0] = false;
-    planes[1] = false;
-    planes[2] = false;
-    planes[3] = false;
-    planes[4] = false;
-  }
-};
 
 class BSCuller {
 public:
@@ -3029,14 +3024,6 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
 
 // @f4 0x141ccf860
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -3474,13 +3461,6 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 
 // @f4 0x141cd0250
 namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4047,19 +4027,6 @@ namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Allocate {
 class CullingJob {
 public:
     struct SubGroupAlloc;
-};
-
-struct CullState {
-    bool planes[5];
-
-    CullState()
-    {
-        planes[0] = false;
-        planes[1] = false;
-        planes[2] = false;
-        planes[3] = false;
-        planes[4] = false;
-    }
 };
 
 class BSCuller {
@@ -4774,14 +4741,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -5432,12 +5391,6 @@ void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count
 
 // @f4 0x141cd2540
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -5515,13 +5468,6 @@ bool Map::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* key, uin
 
 // @f4 0x141cd2660
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t entryCount;
@@ -6638,13 +6584,6 @@ void* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(Arena* self)
 
 // @f4 0x141cd3080
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -6695,15 +6634,6 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
 
 // @f4 0x141cd31d0
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiAVObject_bool(HashMap* map);
@@ -6773,14 +6703,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -6816,14 +6738,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -6857,14 +6771,6 @@ struct Page
 {
     unsigned char data[0x3a70];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

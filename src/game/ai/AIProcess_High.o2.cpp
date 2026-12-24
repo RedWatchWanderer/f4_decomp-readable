@@ -20,6 +20,38 @@
 #include <windows.h>
 #include "BSFaceGenAnimationData.h"
 #include "NiRefObject.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/Collector.h"
+#include "shared/Container.h"
+#include "shared/CountedList.h"
+#include "shared/Cursor.h"
+#include "shared/EntryManager.h"
+#include "shared/FlagValue.h"
+#include "shared/Form.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/InitializedOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/NodeQueue.h"
+#include "shared/OwnedObject.h"
+#include "shared/Page.h"
+#include "shared/Pointer.h"
+#include "shared/PointerList.h"
+#include "shared/PointerPair.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/Position.h"
+#include "shared/QueueNode.h"
+#include "shared/RefObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/SortedRange.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140e5ca00
 namespace ns_AIProcess_ProcessGuardInit {
@@ -282,7 +314,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 class AIProcess;
 class Actor;
@@ -538,11 +569,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 class BGSDialogueBranch;
 extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 extern bool AIProcess_SetTargetForPackage(AIProcess *self, class Actor *apActor) throw();
@@ -5190,12 +5216,6 @@ extern "C" int AIProcess_High_lambda_6073d2ea_operator_call(Cls* self, Cls_b* ar
 
 // @f4 0x140e65300
 namespace ns_AIProcess_High_lambda_89f621b7_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -5250,11 +5270,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -5276,13 +5291,6 @@ bool AIProcess_High_lambda_50a3e8bb_operator_call(void* context, Entry** item)
 
 // @f4 0x140e65500
 namespace ns_AIProcess_High_lambda_50a3e8bb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5331,13 +5339,6 @@ char AIProcess_High_lambda_25962b32_helper_func_cdecl(void* aHandle)
 
 // @f4 0x140e655d0
 namespace ns_AIProcess_High_lambda_c7db568b_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5358,13 +5359,6 @@ bool AIProcess_High_lambda_c7db568b_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140e65620
 namespace ns_AIProcess_High_lambda_c7db568b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -5385,12 +5379,6 @@ bool AIProcess_High_lambda_c7db568b_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x140e656e0
 namespace ns_AIProcess_High_lambda_087eb0f0_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -5472,11 +5460,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -5719,11 +5702,6 @@ unsigned ArrayPartitionRecursive(BSTArray<KnowledgeEntry, BSTArrayHeapAllocator>
 
 // @f4 0x140e65e70
 namespace ns_ArrayQuickSortRecursive_ActorKnowledge {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_ActorKnowledge(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_ActorKnowledge(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -6644,20 +6622,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4d9f81dd
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4d9f81dd(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -7016,17 +6980,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(ItemList* 
 
 // @f4 0x140e67560
 namespace ns_AIProcess_ForEachEquippedItem_lambda_4fd4d345 {
-struct FlagValue;
-struct PointerPair {
-    FlagValue* first;
-    void* second;
-};
-
-struct FlagValue {
-    uint8_t value;
-    FlagValue(bool flag) : value(flag ? 1 : 0) {}
-};
-
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7513,21 +7466,6 @@ bool IsInArray_AnimationSpeedInformationTypes_AnimationStateAdjustment_ArrayEqua
 
 // @f4 0x140e68280
 namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_AITimeStamp {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7588,13 +7526,6 @@ bool BGSLoadGameBuffer_LoadFormID_BGSListForm(Reader* reader, BGSListForm** out)
 
 // @f4 0x140e683f0
 namespace ns_QuickSort_ActorKnowledge {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ActorKnowledge(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ActorKnowledge(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -7811,14 +7742,6 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_NoOpPreviousValueFunctor
 
 // @f4 0x140e686c0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_AITimeStamp_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSKeyword_AITimeStamp(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -8169,7 +8092,6 @@ InteractionUtils_MarkerDataScrapArray* InteractionUtils_MarkerDataScrapArray::BS
 
 // @f4 0x140e68a10
 namespace ns_BSScrapArray_PathingCoverLocation_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_PathingCoverLocation_ctor(InitializedOwner* self)
@@ -8451,10 +8373,6 @@ extern "C" TargetStruct* QueuedDialogueType_ctor(TargetStruct* self)
 
 // @f4 0x140e69aa0
 namespace ns_RandomDialogueFunctor_ctor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* RandomDialogueFunctor_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -8586,11 +8504,6 @@ void BSPathfindingTemporary_PathingRequestCover_dtor(BSPathfindingTemporary_Path
 
 // @f4 0x140e69b50
 namespace ns_BSScrapArray_AttractData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -8797,11 +8710,6 @@ void BSTArray_dtor_AnimationStateAdjustment(BSTArrayHeapAllocator* self)
 
 // @f4 0x140e69d10
 namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -9060,12 +8968,6 @@ void SmallArray::BSTSmallArray_DEFAULT_OBJECT_2_dtor()
 
 // @f4 0x140e6a7b0
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_High {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -9599,13 +9501,6 @@ void* ScalarDeletingDestructor(BSTEventSink<FirstThirdPersonSwitch::Event>* obje
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_AITimeStamp {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -10299,24 +10194,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSKeyword_AITimeStamp(ArrayAllocato
 
 // @f4 0x140e6be60
 namespace ns_BSTObjectArena_Begin_AnimationSpeedInformationTypes {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -10973,20 +10850,6 @@ void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)
 
 // @f4 0x140e6c5a0
 namespace ns_BSTObjectArena_End_AnimationSpeedInformationTypes {
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -11068,12 +10931,6 @@ void BSTHashMapBase_GetAt_BGSKeyword_AITimeStamp(Object* apArg1)
 
 // @f4 0x140e6c620
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSKeyword_AITimeStamp_AIProcess_High_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -11296,13 +11153,6 @@ float TESRace::GetChatterMinValue() const
 // @f4 0x140e6c910
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_AITimeStamp {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -11641,13 +11491,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community
@@ -12006,23 +11849,6 @@ void BSTArray<KnowledgeEntry, BSTArrayHeapAllocator>::RemoveFast(unsigned int ai
 
 // @f4 0x140e6db20
 namespace ns_BSTObjectArena_RemoveHeadPage_AnimationSpeedInformationTypes {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -12155,13 +11981,6 @@ void SubgraphIdentifierArraySmall16::SetAllocSize(uint32_t newSize)
 
 // @f4 0x140e6dd10
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -12212,15 +12031,6 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_BSTScatterTableHeapAlloc
 
 // @f4 0x140e6de60
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_AITimeStamp_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeyword_AITimeStamp_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSKeyword_AITimeStamp(HashMap* map);
@@ -12677,24 +12487,6 @@ void BSTArrayInternal_SwapItems_Swap_uint(Arg* a, Arg* b)
 
 // @f4 0x140e6e550
 namespace ns_BSTObjectArena_begin_AnimationSpeedInformationTypes {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -13293,17 +13085,6 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess_High()
 
 // @f4 0x142bdf470
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AIProcess_High {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

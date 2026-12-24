@@ -7,14 +7,16 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/FixedString.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/Sink.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1413e8fa0
 namespace ns_BGSTESEffectShaderBindings_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -45,11 +47,6 @@ bool BGSTESEffectShaderBindings_lambda_3763db3e_operator_call(void*** self, void
 
 // @f4 0x1413e9170
 namespace ns_GameScript_mem_EffectShader_Stop {
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
 void BSScript_ICachedErrorMessage_dtor(void* self) throw();
@@ -171,18 +168,6 @@ void BSScript::Logger::GameScript_mem_EffectShader_Stop(uint32_t id, void* unuse
 
 // @f4 0x1413e9210
 namespace ns_GameScript_BindTESEffectShaderTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -222,13 +207,6 @@ bool BGSTESEffectShaderBindings_lambda_0bc39e61_operator_call(unsigned int* apVa
 
 // @f4 0x1413e9490
 namespace ns_BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -371,23 +349,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
 
 // @f4 0x1413e98b0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESEffectShader {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -934,19 +895,6 @@ void init_ScriptShared_sUserFlagConditional_BGSTESEffectShaderBindings()
 
 // @f4 0x142bf9dc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTESEffectShaderBindings {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

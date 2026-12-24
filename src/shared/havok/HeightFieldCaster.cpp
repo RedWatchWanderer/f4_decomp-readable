@@ -12,6 +12,29 @@
 #include <string.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Filter.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/Shape.h"
+#include "shared/Walker.h"
+#include "shared/hkObj.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x140060f10
 namespace ns_HeightField_QHighResEdgeSize {
@@ -147,12 +170,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -163,11 +180,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -322,7 +334,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -506,34 +517,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -568,43 +551,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -848,18 +794,6 @@ void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryC
 
 // @f4 0x140061f40
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_HeightFieldCaster {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -877,10 +811,8 @@ void hknpClosestPointFuncs_compoundVsCompound_HeightFieldCaster(void* object, Di
 namespace ns_hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -1440,12 +1372,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;    // 08 null: the slot is free
 };
 
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<Entry>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key, Value, Policy, HashPolicy, Allocator, N>)
 template <class Key, class Value, class Policy, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -1551,10 +1477,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -1564,19 +1486,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1725,7 +1634,6 @@ struct BSTScatterTableDefaultHashPolicy<TESObjectCELL*>
 // the cells the height-field caster works on
 extern BSTSet<TESObjectCELL*, BSTDefaultScatterTable> CellsWithHiRes;
 
-
 namespace
 {
     bool IsSetMember(TESObjectCELL& arCell)
@@ -1803,12 +1711,6 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
 
 // @f4 0x140063200
 namespace ns_HeightFieldCaster_lambda_ac4f495c_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1862,13 +1764,6 @@ bool HFC_Reschedule::HeightFieldCaster_lambda_f505e360_operator_call(HFC_Handle&
 
 // @f4 0x140063350
 namespace ns_HeightFieldCaster_lambda_dae7bd69_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2529,10 +2424,6 @@ namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_BSTSetKeyValuePolicy {
 
 class TESObjectCELL;
 
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key, class Value, class KeyValuePolicy>
 struct BSTScatterTableEntry
 {
@@ -2542,11 +2433,6 @@ struct BSTScatterTableEntry
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 
@@ -3032,25 +2918,12 @@ struct hknpCollisionQuery {
 
 class hknpShape;
 class hknpBody;
-class hknpTriangleShape;
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     const hknpShape* m_shape;
     float m_maxDistance;
     uint32_t unk2c;
     const hknpBody* m_body;
-};
-
-struct hknpShapeQueryInfo {
-    uint8_t unk00[0x60];
-};
-
-struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    uint32_t m_externallyAllocatedTriangles;
 };
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -4111,12 +3984,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 // src: PC_PDB_2019 0x1400662f0
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
@@ -4145,12 +4012,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -4353,10 +4214,6 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL
 
 class TESObjectCELL;
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
 {
@@ -4367,11 +4224,6 @@ struct BSTScatterTableEntry
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
-{
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 
@@ -5037,10 +4889,6 @@ public:
 };
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(Key key) const
@@ -5191,10 +5039,6 @@ namespace BSCRC32 {
 
 // src: PC_PDB_2019
 class TESObjectCELL;
-
-// Stores only the key; a set entry has no separate value.  src: PC_PDB_2019
-struct BSTSetKeyValuePolicy {
-};
 
 // src: PC_PDB_2019
 template <class Key>

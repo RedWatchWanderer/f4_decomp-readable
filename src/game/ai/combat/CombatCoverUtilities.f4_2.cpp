@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/ActorStance.h"
 
 // @f4 0x14100a0f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -10,15 +11,6 @@ namespace ns_CombatCoverSearchData_CheckAim {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class HandleManager;
-
-// src: PC_PDB_2019 (ActorStance, 3 bytes)
-class ActorStance
-{
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -318,15 +310,6 @@ namespace ns_CombatCoverActorUtilities_CheckCoverAim {
 class HandleManager;
 class CombatAimController;
 
-// src: PC_PDB_2019 (ActorStance, 3 bytes)
-class ActorStance
-{
-public:
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
-
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
 {
@@ -422,7 +405,6 @@ public:
     // src: reasoned name (the aim controller in use)
     CombatAimController* GetActiveAimController() const { return pActiveAimController; }
 };
-
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 // src: PC_PDB_2019 (pCombatController at 328, hCurrentCombatTarget at 380)

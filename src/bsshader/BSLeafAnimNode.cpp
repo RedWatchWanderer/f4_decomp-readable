@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <math.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x1427d38b0
 namespace ns_BSLeafAnimNode_CreateClone {
@@ -197,7 +198,6 @@ extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_NiNode(BSLeafAnimNode* self)
 
 // @f4 0x1427d3af0
 namespace ns_BSLeafAnimNode_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BSLeafAnimNode_vftable[];
 void BSFadeNode_dtor(DispatchObject* self);
 

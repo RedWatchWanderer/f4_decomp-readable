@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <atomic>
 #include <new>
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c5eeb0
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -643,18 +644,6 @@ void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* apValu
 
 // @f4 0x141c603d0
 namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];

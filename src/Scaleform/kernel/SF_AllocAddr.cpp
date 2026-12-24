@@ -3,6 +3,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "shared/Member10_Object.h"
+#include "shared/Member8_Object.h"
+#include "shared/Pointer.h"
 
 // @f4 0x14243e420
 namespace ns_Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_ctor {
@@ -25,10 +28,6 @@ Object* Object::Scaleform_List_Scaleform_AllocAddrNode_Scaleform_AllocAddrNode_c
 
 // @f4 0x14243e430
 namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -38,10 +37,6 @@ Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_AddrAccessor(Pointer* 
 
 // @f4 0x14243e440
 namespace ns_Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -51,10 +46,6 @@ Pointer* Scaleform_RadixTree_ctor_AllocAddrNode_AllocAddr_SizeAccessor(Pointer* 
 
 // @f4 0x14243e450
 namespace ns_Scaleform_RadixTreeMulti_ctor_AllocAddrNode {
-struct Pointer {
-    void* ptr;
-};
-
 Pointer* Scaleform_RadixTreeMulti_ctor_AllocAddrNode(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -1032,16 +1023,6 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t arg1, uint64_t arg2)
 namespace ns_Scaleform_AllocAddr_RemoveSegment {
 struct Object;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -1402,16 +1383,6 @@ namespace ns_Scaleform_AllocAddr_pullBest {
 struct Object;
 struct Result0;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x8];
@@ -1451,16 +1422,6 @@ unsigned __int64 Scaleform_AllocAddr_pullBest(Object* apThis)
 // @f4 0x14243f380
 namespace ns_Scaleform_AllocAddr_pullNode {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

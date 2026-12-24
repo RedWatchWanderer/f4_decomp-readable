@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/Geometry.h"
 
 // @f4 0x14174c5d0
 namespace ns_hkbProjectData_staticClass {
@@ -54,15 +55,6 @@ namespace ns_getVtablehkbProjectData {
 struct hkFinishLoadedObjectFlag
 {
     int m_finishing;
-};
-
-struct Geometry
-{
-    void* vtable;
-    long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
 };
 
 extern "C" {

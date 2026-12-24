@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include <cmath>
 #include <new>
+#include "shared/CombatTargetLocationAngle.h"
 
 // @f4 0x141094f60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,16 +18,6 @@ namespace ns_CombatTargetReservation_ReserveArc {
 
 // src: PC_PDB_2019 DEG_360
 extern const float DEG_360_CombatTargetMap;
-
-// src: PC_PDB_2019 class layout (CombatTargetMap::GetUnreservedAngle pack)
-class CombatTargetLocationAngle
-{
-public:
-    float fAngle;
-    float fWidth;
-    float fStart;
-    float fEnd;
-};
 
 // src: RTTI base classes
 class CombatObjectBase : public NiRefObject {};

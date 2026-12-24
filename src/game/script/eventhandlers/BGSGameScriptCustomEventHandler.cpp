@@ -9,6 +9,22 @@
 #include <atomic>
 #include <stdint.h>
 #include <string.h>
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/FixedStr.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/InstancePool.h"
+#include "shared/InternedString.h"
+#include "shared/MessageObject.h"
+#include "shared/PoolState.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/StringHandle.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1413129c0
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -1956,8 +1972,6 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
 
 // @f4 0x1413156a0
 namespace ns_BGSGameScriptCustomEventHandler_lambda_d238acb2_operator_call {
-class FixedLengthMemoryManagementPol {};
-
 template <typename T, int N, typename P>
 class BSStringT {
 public:
@@ -2506,8 +2520,6 @@ public:
 
     const char* pData;
 };
-
-class FixedLengthMemoryManagementPol {};
 
 template <class T, uint32_t N, class AllocPolicy>
 class BSStringT {
@@ -3738,19 +3750,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_28cbda7f(SlotTable* table, void** co
 
 // @f4 0x1413172d0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_CustomEventRelay(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -4400,8 +4399,6 @@ struct KeyPtr {
     }
 };
 
-struct RefObj { volatile long refCount; };
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -4485,14 +4482,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyPtr* key
 
 // @f4 0x141317c50
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler {
-struct FixedStr {
-    void* pData;
-};
-
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -4598,14 +4587,6 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWr
 
 // @f4 0x141317dd0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CustomEventRelay(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4624,14 +4605,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScrip
 
 // @f4 0x141317e60
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptCustomEventHandler {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_CustomEventTargets(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -5291,12 +5264,6 @@ namespace ns_BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dto
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
-
 void BSScript_Array_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void*,uint32_t*);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
@@ -5610,16 +5577,6 @@ namespace ns_BSTSmartPointer_operator_assign_CustomEventRelay {
 // drops the old one; the last reference clears the old block's map and returns the block to
 // the pool.
 
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
-
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 
@@ -5798,11 +5755,6 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_68ae5d28 {
 struct MemoryManager;
 struct CachedErrorMessage;
-
-struct InternedString
-{
-    const char* text;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -6294,12 +6246,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets(void*, void* blo
 
 // @f4 0x141319fd0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -6330,12 +6276,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 
 // @f4 0x14131a030
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptCustomEventHandler_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -6366,12 +6306,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptCustomEventHandl
 
 // @f4 0x14131a090
 namespace ns_BSTScatterTableBase_GetAtImpl_CustomEventRelay {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -6413,12 +6347,6 @@ bool BSTScatterTableBase_GetAtImpl_CustomEventRelay(HashTable* table, uint64_t* 
 
 // @f4 0x14131a130
 namespace ns_BSTScatterTableBase_GetAtImpl_CustomEventTargets {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -6517,16 +6445,6 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 
 // @f4 0x14131a2c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_68ae5d28_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -6671,16 +6589,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_GetErrorMsg(Cache
 
 // @f4 0x14131a4e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -6708,16 +6616,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_GetErrorMsg(Messa
 
 // @f4 0x14131a560
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e2db3016_GetErrorMsg {
-struct StringHandle {
-    uint64_t field_0;
-};
-
-struct MessageObject {
-    void* vtable;
-    void* owner;
-    StringHandle name;
-};
-
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
 extern char str_empty;
@@ -7649,15 +7547,6 @@ Iter Table::ScatterTable_Erase(Iter pos)
 
 // @f4 0x14131af90
 namespace ns_BSTScatterTableBase_RemoveImpl_CustomEventRelay {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CustomEventRelay(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -7672,15 +7561,6 @@ bool BSTScatterTableBase_RemoveImpl_CustomEventRelay(HashMap* a_map, void** a_ke
 
 // @f4 0x14131afe0
 namespace ns_BSTScatterTableBase_RemoveImpl_CustomEventTargets {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CustomEventTargets(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -7814,13 +7694,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEve
 
 // @f4 0x14131b270
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -7871,13 +7744,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x14131b3c0
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -7928,15 +7794,6 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler_2(ScatterTable*
 
 // @f4 0x14131b510
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CustomEventRelay(HashMap* map);

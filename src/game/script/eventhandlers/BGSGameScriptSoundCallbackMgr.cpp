@@ -7,6 +7,9 @@
 #include <string.h>
 #include <new>
 #include <stdint.h>
+#include "shared/HashMap.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
 
 // @f4 0x141355b00
 namespace ns_GameScript_SoundCallbackMgr_ctor {
@@ -874,16 +877,6 @@ void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* arg0)
 namespace ns_BSTScatterTableEntry_dtor_SoundMgrInternal {
 // BSTScatterTableEntry_dtor_SoundMgrInternal: clears the cached pointer and drops the shared block's reference; the last
 // reference tears down the payload and returns the block to the small-block pool.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -1869,16 +1862,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x141357c60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptSoundCallbackMgr_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_SoundMgrInternal(HashMap* map);

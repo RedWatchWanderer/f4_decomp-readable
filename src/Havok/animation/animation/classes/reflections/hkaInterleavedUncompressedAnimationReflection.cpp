@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "shared/hkObj.h"
 
 // @f4 0x141e131c0
 namespace ns_finishLoadedObjecthkaInterleavedUncompressedAnimation {
@@ -187,12 +188,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

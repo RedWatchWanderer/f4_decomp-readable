@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/AllocInfo.h"
+#include "shared/Matrix3x4.h"
 
 // @f4 0x14243bc70
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -3777,10 +3779,6 @@ void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(MeshArr* sel
 
 // @f4 0x14243e2d0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_MeshCacheItem {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;
@@ -4021,11 +4019,6 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 
 // @f4 0x142b37f20
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MeshCache {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

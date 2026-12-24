@@ -4,6 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/IMemoryStore.h"
 
 // @f4 0x141b13d90
 namespace ns_ScrapHeap_AllocateAlignImpl {
@@ -134,12 +135,6 @@ class IMemoryHeap;
 
 // MemoryManager::ProcessMemoryProblem; not yet declared in MemoryManager.h.
 unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* apManager, IMemoryHeap* apHeap, int aState, bool* apRetry, unsigned __int64 aSize);
-
-// src: PC_PDB_2019 (base of ScrapHeap)
-class IMemoryStore {
-public:
-    virtual ~IMemoryStore();
-};
 
 // src: PC_PDB_2019 (ScrapHeap layout, 144 bytes)
 class ScrapHeap : public IMemoryStore {

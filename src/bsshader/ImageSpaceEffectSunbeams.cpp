@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <utility>
+#include "shared/HandleOwner.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142870e60
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -84,7 +86,6 @@ void ImageSpaceEffectSunbeams_dtor(Object* apThis)
 
 // @f4 0x142871280
 namespace ns_ImageSpaceEffectSunbeams_UpdateParams {
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
@@ -190,12 +191,6 @@ unsigned int* ImageSpaceEffectSunbeams_lambda_006046ef_ctor(unsigned int* self, 
 
 // @f4 0x142871430
 namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 

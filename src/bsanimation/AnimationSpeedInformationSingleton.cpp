@@ -11,6 +11,23 @@
 #include <locale.h>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BucketNode.h"
+#include "shared/FixedString.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member10_Object.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x14164ae90
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -127,12 +144,6 @@ void AnimationSpeedInformationSingleton_QueueSpeedInformationForSubgraph(const u
 
 // @f4 0x14164aff0
 namespace ns_AnimationSpeedInformationSingleton_lambda_b83431ba_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -155,13 +166,6 @@ bool AnimationSpeedInformationSingleton_lambda_b83431ba_operator_call(HandleOwne
 
 // @f4 0x14164b080
 namespace ns_AnimationSpeedInformationSingleton_lambda_319ea9fa_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -182,13 +186,6 @@ bool AnimationSpeedInformationSingleton_lambda_319ea9fa_operator_call(void* cont
 
 // @f4 0x14164b0d0
 namespace ns_AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -209,20 +206,6 @@ bool AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl(Manage
 
 // @f4 0x14164b130
 namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -291,21 +274,6 @@ bool BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_No
 
 // @f4 0x14164b210
 namespace ns_BSTScatterTableBase_KillTable_AnimationSpeedInformation {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -346,19 +314,6 @@ void BSTScatterTableBase_KillTable_AnimationSpeedInformation(PoolOwner* owner, v
 
 // @f4 0x14164b2d0
 namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -434,14 +389,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSp
 
 // @f4 0x14164b440
 namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_AnimationSpeedInformation(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -464,10 +411,6 @@ namespace ns_AutoRegisterCreator_ctor_AnimationSpeedInformationDBData {
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
 extern const void* const AutoRegisterFactory_vftable_AnimationSpeedInformationDBData[];
 extern const void* const AutoRegisterCreator_vftable_AnimationSpeedInformationDBData[];
-
-struct FixedString {
-    const char* data;
-};
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -585,7 +528,6 @@ namespace ns_AnimationSpeedInformationHelperSingleton_ctor {
 struct SubgraphIdentifier { uint64_t ulIdentifier; };
 class AnimationSpeedInformation;
 
-struct BSTObjectArenaHeapAlloc {};
 template<class T, class A, unsigned N> class BSTObjectArena : public A {
 public:
     struct Page {
@@ -844,11 +786,6 @@ void* AnimationSpeedInformationDBData_dtor(Object2* self)
 // @f4 0x14164bad0
 namespace ns_AnimationSpeedInformationHelperSingleton_dtor {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1175,10 +1112,6 @@ namespace ns_BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData {
 
 #ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
 #define BSAnimationDBData_DESTRUCTOR_DECLARED
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimationDBData* product)
@@ -1191,11 +1124,6 @@ void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimatio
 // @f4 0x14164c030
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1216,24 +1144,12 @@ void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingle
 
 // @f4 0x14164c070
 namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -1333,13 +1249,6 @@ const void* BGSProcedureRangeExecState::AnimationSpeedInformationDBData_GetDBDat
 // @f4 0x14164c180
 namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure>*>: one slot of the hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntry {
-    void* key;
-    void* value;
-    BSFixedStringIBSTCreatorIProcedureEntry* next;
-};
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
@@ -1723,22 +1632,6 @@ void BSTScatterTableBase_Rehash_AnimationSpeedInformation(ScatterTable* table)
 
 // @f4 0x14164c890
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 

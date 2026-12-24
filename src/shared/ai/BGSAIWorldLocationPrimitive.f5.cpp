@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "BSPathingLocation.h"
 #include "BSSpinLock.h"
+#include "shared/FindTriangleForLocationFilter.h"
 
 // @f4 0x140009840
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -65,9 +66,6 @@ protected:
 
 extern const void* FindTriangleForLocationFilterCheckDeltaZ_vftable[];
 extern const void* FindTriangleForLocationFilter_vftable[];
-struct FindTriangleForLocationFilter {
-    const void* const* vtable;
-};
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
     float fMaxDistAbove, fMaxDistBelow;
 };

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <type_traits>
+#include "shared/VirtualObject.h"
 
 // @f4 0x141c6a790
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -554,18 +555,6 @@ void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
 
 // @f4 0x141c6b470
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -582,18 +571,6 @@ void NiStreamSaveEnum_NiPSysBombModifier_DecayType(Object* object, void* context
 
 // @f4 0x141c6b4a0
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];

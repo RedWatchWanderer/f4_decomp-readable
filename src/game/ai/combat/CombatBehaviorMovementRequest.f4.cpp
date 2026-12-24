@@ -14,6 +14,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include <float.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
 
 // @f4 0x140882b10
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -728,17 +731,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {
@@ -938,13 +932,6 @@ template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT {
 public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack

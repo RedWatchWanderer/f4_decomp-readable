@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "shared/AllocInfo.h"
 
 // @f4 0x1421f9400
 namespace ns_Scaleform_GFx_MovieDefImpl_GetASSupport {
@@ -5833,10 +5834,6 @@ void Scaleform::GFx::LoadUpdateSync::WaitForLoadFinished()
 
 // @f4 0x1421ffa50
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

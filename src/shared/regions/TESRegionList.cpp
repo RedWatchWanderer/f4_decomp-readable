@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "shared/ListNode.h"
 
 // @f4 0x140292180
 namespace ns_TESRegionList_ctor {
@@ -820,11 +821,6 @@ bool TESRegionList_lambda_278cbd02_helper_func_cdecl(void** handle)
 
 // @f4 0x140292ec0
 namespace ns_BSSimpleList_TESRegion_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);

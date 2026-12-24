@@ -10,6 +10,9 @@
 #include <atomic>
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
+#include "shared/IMovementQueryPathingState.h"
+#include "shared/MovementArbiter.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424fee20
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -159,7 +162,6 @@ struct BSSpinLockConstructed
     volatile uint32_t uiLockCount;
 };
 
-
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T, class Allocator>
 class BSTArray
@@ -248,13 +250,6 @@ class IMovementSetGoal
 {
 public:
     virtual ~IMovementSetGoal();
-};
-
-// src: PC_PDB_2019
-class IMovementQueryPathingState
-{
-public:
-    virtual ~IMovementQueryPathingState();
 };
 
 // src: PC_PDB_2019
@@ -3510,10 +3505,6 @@ namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destro
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
 #define MovementArbiter_DESTRUCTOR_DECLARED
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
 #endif
 
 void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
@@ -3677,10 +3668,6 @@ void IMovementPathManagerAgentPtrArray::MoveItems(uint32_t destIndex, uint32_t s
 // @f4 0x142502320
 namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
 
 extern int BSTSingletonImplicit_initBarrier_MovementPathManagerNullTracker;
 extern uint32_t BSTSingletonImplicit_local_static_guard_MovementPathManagerNullTracker;

@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include "NiPoint3.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/Member38_Object.h"
 
 // @f4 0x14251f740
 namespace ns_BSPathingLOSMap_ctor {
@@ -71,11 +74,6 @@ struct Object;
 struct Member8_Object
 {
 	char data[0x28];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -379,7 +377,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
     Value value;
     BSTScatterTableEntry* next;
 };
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> class BSTScatterTableKernel :
@@ -409,7 +406,6 @@ template <class Key, class Value> struct BSTDefaultScatterTable : BSTScatterTabl
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* entries;
 };
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
     bool GetAt(const Key& key, Value& value) const {
@@ -576,7 +572,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
     Value value;
     BSTScatterTableEntry* next;
 };
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> class BSTScatterTableKernel :
@@ -606,7 +601,6 @@ template <class Key, class Value> struct BSTDefaultScatterTable : BSTScatterTabl
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* entries;
 };
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
     bool GetAt(const Key& key, Value& value) const {

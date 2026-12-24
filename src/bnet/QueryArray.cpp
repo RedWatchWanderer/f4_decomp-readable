@@ -5,24 +5,10 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <algorithm>
+#include "shared/TextBuffer.h"
 
 // @f4 0x14263d080
 namespace ns_bnet_QueryArray_ctor {
-
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    char* first;
-    char* last;
-    char* end;
-};
-
 struct Buffer
 {
     __forceinline Buffer(const Buffer& other) : m_length(0)

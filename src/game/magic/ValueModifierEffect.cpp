@@ -7,6 +7,12 @@
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
+#include "shared/EffectSettingData.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140c8a780
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -23,13 +29,6 @@ bool ValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, vo
 
 // @f4 0x140c8a7d0
 namespace ns_ValueModifierEffect_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -897,16 +896,7 @@ namespace ns_ValueModifierEffect_ShouldModifyOnFinish {
 // Whether the effect modifies its value when it finishes: bit 1 of its base effect's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
-
-// The effect data after CommonLibF4 TESForms.h, with a bit test of our own.
-struct EffectSettingData
-{
-    bool IsFlagSet(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
-
-    uint32_t flags;   // 000
-};
 
 // src: RTTI (EffectSetting); data after CommonLibF4 TESForms.h
 class EffectSetting
@@ -915,7 +905,6 @@ public:
     unsigned char unknown000[0x70];
     EffectSettingData data;   // 070
 };
-
 
 // src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
 class ActiveEffect
@@ -1107,11 +1096,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -1133,13 +1117,6 @@ bool ValueModifierEffect_lambda_123fb89b_operator_call(void* context, Entry** it
 
 // @f4 0x140c8bab0
 namespace ns_ValueModifierEffect_lambda_123fb89b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1160,13 +1137,6 @@ bool ValueModifierEffect_lambda_123fb89b_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140c8bb30
 namespace ns_ValueModifierEffect_lambda_d6b9f9fc_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1187,13 +1157,6 @@ bool ValueModifierEffect_lambda_d6b9f9fc_operator_call(void* context, ManagedObj
 
 // @f4 0x140c8bb80
 namespace ns_ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1214,12 +1177,6 @@ bool ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140c8bc00
 namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1581,17 +1538,6 @@ void RegisterHandlerTable()
 
 // @f4 0x142bd6480
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

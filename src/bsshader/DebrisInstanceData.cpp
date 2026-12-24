@@ -9,6 +9,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/RefBase.h"
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -615,19 +616,6 @@ void BSTArray_dtor_DebrisData(void* array) {
 
 // @f4 0x1428dc820
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -880,19 +868,6 @@ void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
 
 // @f4 0x1428dcb20
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };

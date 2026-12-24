@@ -16,6 +16,15 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
+#include "shared/BSTIteratorBase.h"
+#include "shared/ScriptNativeFunctionBase.h"
+#include "shared/ScriptObjectTypeInfo.h"
+#include "shared/ScriptObjectTypePtr.h"
+#include "shared/ScriptParameter.h"
+#include "shared/ScriptTypeInfo.h"
+#include "shared/ScriptVirtualMachine.h"
+#include "shared/VMRefHandle.h"
+#include "shared/VarType.h"
 
 // @f4 0x1413865c0
 namespace ns_GameScript_PlayIdleAction {
@@ -7857,13 +7866,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -8001,13 +8003,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -8149,13 +8144,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -8293,13 +8281,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -8441,13 +8422,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -8585,13 +8559,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -8733,13 +8700,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -8877,13 +8837,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -9061,13 +9014,6 @@ public:
     }
 
     T* pPtr;
-};
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 template <class T>
@@ -11988,87 +11934,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_int_Actor_vftable;
 
@@ -12122,87 +11988,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_int_TESFaction_vftable;
 
@@ -12256,87 +12042,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_unsigned_int_Actor_vftable;
 
@@ -12390,87 +12096,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_unsigned_int_TESObjectREFR_vftable;
 
@@ -13092,85 +12718,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_Actor_vftable;
 
@@ -13223,85 +12771,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_BGSKeyword_vftable;
 
@@ -13354,87 +12824,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_BGSPerk_vftable;
 
@@ -13487,87 +12877,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_BGSTextureSet_vftable;
 
@@ -13620,87 +12930,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_BGSVoiceType_vftable;
 
@@ -13753,87 +12983,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_TESCombatStyle_vftable;
 
@@ -13886,87 +13036,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_TESFaction_vftable;
 
@@ -14301,7 +13371,6 @@ namespace ns_BSScript_NativeFunction1_Actor_void_TESObjectREFR_ctor {
 // set). With the listed /EHsc added, the inlined helper is emitted as a real
 // call and the function is 162 bytes instead of 247.
 
-
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
 
@@ -14317,86 +13386,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand: decrement the count and
-// delete the object when it reaches zero.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_TESObjectREFR_vftable;
 
@@ -14449,87 +13439,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_void_TESRace_vftable;
 
@@ -14582,87 +13492,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_Actor_vftable;
 
@@ -14716,87 +13546,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_BGSKeyword_vftable;
 
@@ -14850,87 +13600,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_BGSPerk_vftable;
 
@@ -14984,87 +13654,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_EffectSetting_vftable;
 
@@ -15118,87 +13708,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_SpellItem_vftable;
 
@@ -15252,87 +13762,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_TESFaction_vftable;
 
@@ -15667,87 +14097,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_TESIdleForm_vftable;
 
@@ -15801,85 +14151,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_vftable;
 
@@ -16088,87 +14360,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_Actor_void_Actor_int_vftable;
 
@@ -16222,87 +14414,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_Actor_void_Actor_bool_vftable;
 
@@ -16648,31 +14760,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS.m_scriptState = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
 
 // Smart pointer to an object type, released by hand.
 struct ScriptObjectTypePtr
@@ -16702,30 +14790,6 @@ struct ScriptVirtualMachine
 	virtual void FUN_Unknown38();
 	virtual void FUN_Unknown40();
 	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
 };
 
 extern const void* BSScript_NativeFunction2_Actor_void_BGSPerk_bool_vftable;
@@ -16780,87 +14844,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native script function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_Actor_void_SpellItem_unsigned_int_vftable;
 
@@ -16914,87 +14898,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_Actor_void_TESFaction_int_vftable;
 
@@ -17332,87 +15236,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction2_Actor_void_TESObjectREFR_bool_vftable;
 
@@ -18897,87 +16721,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction3_Actor_void_BGSHeadPart_bool_bool_vftable;
 
@@ -19428,7 +17172,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -19437,12 +17180,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -19809,7 +17546,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -19845,7 +17581,6 @@ public:
 };
 
 template bool NativeFunction1<Actor, int, unsigned int>::StubHandler<int, unsigned int, false, NativeFunction1<Actor, int, unsigned int>::DummyStruct>::CallStub(Variable&, int (*)(IVirtualMachine*, unsigned int, Actor*, unsigned int), unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_int_0_BGSActorBindings
@@ -21516,7 +19251,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -21525,12 +19259,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -21897,7 +19625,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -21933,7 +19660,6 @@ public:
 };
 
 template bool NativeFunction0<Actor, BSScript::ArrayWrapper<BGSLocationRefType * > >::StubHandler<BSScript::ArrayWrapper<BGSLocationRefType * >, false, NativeFunction0<Actor, BSScript::ArrayWrapper<BGSLocationRefType * > >::DummyStruct>::CallStub(Variable&, BSScript::ArrayWrapper<BGSLocationRefType * > (*)(IVirtualMachine*, unsigned int, Actor*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_ArrayWrapper
@@ -21984,7 +19710,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -21993,12 +19718,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -22365,7 +20084,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -22401,7 +20119,6 @@ public:
 };
 
 template bool NativeFunction2<Actor, bool, Actor *, bool>::StubHandler<bool, Actor *, bool, false, NativeFunction2<Actor, bool, Actor *, bool>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, Actor*, Actor *, bool), Actor *, bool, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_SpellItem
@@ -22452,7 +20169,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -22461,12 +20177,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -22833,7 +20543,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1, class P2>
 class NativeFunction2 {
 public:
@@ -22869,7 +20578,6 @@ public:
 };
 
 template bool NativeFunction2<Actor, bool, TESObjectREFR *, float>::StubHandler<bool, TESObjectREFR *, float, false, NativeFunction2<Actor, bool, TESObjectREFR *, float>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, Actor*, TESObjectREFR*, float), TESObjectREFR *, float, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_float

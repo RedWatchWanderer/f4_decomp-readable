@@ -18,6 +18,10 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x14116d280
 namespace ns_CombatBehaviorFaceAngle_Update {
@@ -276,7 +280,6 @@ public:
     T* pPointer;             // +08
 };
 
-
 class CombatBehaviorController;
 class CombatState;
 class CombatGroup;
@@ -420,10 +423,6 @@ public:
     void SetAim(const NiPoint3& arAimLocation);
 };
 
-class CombatBehaviorAction
-{
-};
-
 class CombatBehaviorFaceAngle : public CombatBehaviorAction
 {
 public:
@@ -458,7 +457,6 @@ namespace ns_CombatBehaviorCheckUnreachableTarget_Update {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
-
 
 class CombatBehaviorController;
 class CombatGroup;
@@ -750,7 +748,6 @@ struct UnreachableTargetEntry {
   AITimeStamp Value;
   UnreachableTargetEntry *pNext;
 };
-struct NoOpPreviousValueFunctor {};
 // The map passes its kernel subobject, entry storage and callback by address.
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatBehaviorMisc(void *self, void *apTable, unsigned int auiHashValue, const void *aKey,
                           const AITimeStamp &aValue, void *arPreviousValueHandler);
@@ -1146,7 +1143,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1167,8 +1163,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1626,7 +1620,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1647,8 +1640,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>

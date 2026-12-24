@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/KeyObject.h"
 
 // @f4 0x141083500
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive {
@@ -492,22 +496,6 @@ void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table)
 
 // @f4 0x141083880
 namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -546,15 +534,6 @@ bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHea
 
 // @f4 0x1410839d0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatMagicEffectData(HashMap* map);
@@ -2053,12 +2032,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster()
 
 // @f4 0x142ab9e10
 namespace ns_init_MagicDisarmRestrictionTimerKey {
-
 extern char str_MagicDisarmRestrictionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject MagicDisarmRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2086,12 +2060,7 @@ int init_MagicDisarmRestrictionTimerKey() {
 
 // @f4 0x142ab9e90
 namespace ns_init_MagicParalyzeRestrictionTimerKey {
-
 extern char str_MagicParalyzeRestrictionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject MagicParalyzeRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2119,12 +2088,7 @@ int init_MagicParalyzeRestrictionTimerKey() {
 
 // @f4 0x142ab9f10
 namespace ns_init_MagicReanimateRestrictionTimerKey {
-
 extern char str_MagicReanimateRestrictionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject MagicReanimateRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2152,12 +2116,7 @@ int init_MagicReanimateRestrictionTimerKey() {
 
 // @f4 0x142ab9f90
 namespace ns_init_MagicRestoreRestrictionTimerKey {
-
 extern char str_MagicRestoreRestrictionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject MagicRestoreRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
@@ -2187,10 +2146,6 @@ int init_MagicRestoreRestrictionTimerKey() {
 namespace ns_init_MagicScriptRestrictionTimerKey {
 extern char str_MagicScriptRestrictionTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject MagicScriptRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -2218,10 +2173,6 @@ int init_MagicScriptRestrictionTimerKey() {
 namespace ns_init_MagicStaggerRestrictionTimerKey {
 extern char str_MagicStaggerRestrictionTimer;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject MagicStaggerRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -2248,10 +2199,6 @@ int init_MagicStaggerRestrictionTimerKey() {
 // @f4 0x142aba110
 namespace ns_init_MagicSummonRestrictionTimerKey {
 extern char str_MagicSummonRestrictionTimer;
-
-struct KeyObject {
-    void* vtable;
-};
 
 extern KeyObject MagicSummonRestrictionTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;

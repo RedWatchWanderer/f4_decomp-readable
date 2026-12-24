@@ -14,6 +14,17 @@
 #include <string.h>
 #include "TESForm.h"
 #include <typeinfo>
+#include "shared/BucketNode.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMapCtl.h"
+#include "shared/HashNode.h"
+#include "shared/HashTable.h"
+#include "shared/KeyReference.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Task.h"
 
 // @f4 0x140046dd0
 namespace ns_BGSAttachParentArray_ctor {
@@ -928,20 +939,6 @@ void Array::BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e(Context* 
 
 // @f4 0x140047f70
 namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray {
-struct BucketNode {
-    unsigned long long key;                   // +0x00
-    unsigned long long value;                 // +0x08
-    BucketNode* next;                         // +0x10
-};
-
-struct HashMapCtl {
-    unsigned int f0;                          // +0x00
-    unsigned int bucketCount;                 // +0x04
-    unsigned int pad0;                        // +0x08
-    unsigned int pad1;                        // +0x0c
-    BucketNode* end;                          // +0x10
-};
-
 bool BSTScatterTableKernel_GetAt_BGSAttachParentArray(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1018,11 +1015,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -1058,19 +1050,6 @@ void BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword(unsigned char
 
 // @f4 0x140048140
 namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -1188,12 +1167,6 @@ void BSTScatterTableBase_SetAtImpl_BGSAttachParentArray(HashTable* table, const 
 
 // @f4 0x140048360
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor {
-struct Task
-{
-    uint8_t unknown000[0x10];
-    uint64_t state;
-};
-
 void BSTArrayHeapAllocator_ctor(Task* task);
 void BSTArrayBase_ctor(uint64_t* state);
 
@@ -1635,24 +1608,12 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray(ContainerAlloc
 
 // @f4 0x140048d40
 namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_BGSAttachParentArray_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -2123,23 +2084,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(unsigned char* ta
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* table)
@@ -2317,22 +2265,6 @@ bool ScatterTable::BSTScatterTableBase_RemoveImpl_BGSAttachParentArray(const uin
 
 // @f4 0x1400496d0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2381,8 +2313,6 @@ struct AttachParentScatterTable
     char reserved[0x20];
     void* pTable;                         // +0x20
 };
-
-struct NoOpPreviousValueFunctor {};       // src: PDB 1.10.155
 
 unsigned int* BSCRC32_GenerateCRC_uint64(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 bool BSTScatterTableKernel_SetAt_BGSAttachParentArray(AttachParentScatterTable* self, void* table, unsigned int crc,

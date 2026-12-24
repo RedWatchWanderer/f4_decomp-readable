@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141cfe850
 namespace ns_BSLagBoneController_CreateClone {
@@ -71,11 +72,6 @@ class NiTimeController : public NiObject
 {
 private:
     char controllerState[56];
-};
-
-struct NiQuaternion
-{
-    float w, x, y, z;
 };
 
 class BSLagBoneController : public NiTimeController

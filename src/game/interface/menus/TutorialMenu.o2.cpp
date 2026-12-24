@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x142acf3d0
 namespace ns_init_TutorialMenu_TutorialsShownA {
@@ -52,17 +54,6 @@ uint64_t init_g_TutorialMenuFactory()
 
 // @f4 0x142bf56a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TutorialMenu {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

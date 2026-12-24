@@ -3,6 +3,10 @@
 #include <cstdint>
 #include <string.h>
 #include <new>
+#include "shared/ArrData.h"
+#include "shared/CreatedObject.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x142247e70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
@@ -621,11 +625,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -665,11 +664,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ApplicationDomain {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -713,11 +707,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -757,11 +746,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_DisplayObject {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -805,11 +789,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -849,11 +828,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_EventDispatcher {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -897,11 +871,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -941,11 +910,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Loader {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -989,11 +953,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1033,11 +992,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Point {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1081,11 +1035,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1125,11 +1074,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Sprite {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1173,11 +1117,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1217,11 +1156,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_TextSnapshot {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1265,11 +1199,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1311,11 +1240,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1355,11 +1279,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Vector_uint {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1548,11 +1467,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1592,11 +1506,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_DisplayObject_long {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1640,11 +1549,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1684,11 +1588,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_Object_Rectangle {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1732,11 +1631,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1776,11 +1670,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Point_Vector3D {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1824,11 +1713,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1868,11 +1752,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Rectangle {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -1916,11 +1795,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -1960,11 +1834,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_vec_Vector_uint_Rectangle {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -6050,11 +5919,6 @@ SPtr<Instances::fl_system::ApplicationDomain>& SPtr<Instances::fl_system::Applic
 
 // @f4 0x14224c250
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_display_BitmapData {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6170,11 +6034,6 @@ SPtr<Instances::fl_display::BitmapData>& SPtr<Instances::fl_display::BitmapData>
 
 // @f4 0x14224c340
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Graphics {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6200,11 +6059,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x14224c3b0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Loader {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6230,11 +6084,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x14224c420
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_LoaderInfo {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6260,11 +6109,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x14224c4c0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Scene {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6368,11 +6212,6 @@ namespace Scaleform
 
 // @f4 0x14224c5d0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Transform {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -6581,18 +6420,6 @@ void* Scaleform_GFx_AS3_AS3Vectoruint_DIPixelProvider_scalar_deleting_dtor(Objec
 
 // @f4 0x14224ca10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_AVM1Movie_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6692,18 +6519,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_scalar_deleting_dtor(void
 
 // @f4 0x14224cb00
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_ActionScriptVersion_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6768,18 +6583,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_scalar_deleting_d
 
 // @f4 0x14224cbb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Bitmap_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6844,18 +6647,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Bitmap_scalar_deleting_dtor(vo
 
 // @f4 0x14224ccd0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_BitmapData_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -6981,18 +6772,6 @@ void* BitmapData::destroy(unsigned int flags)
 
 // @f4 0x14224cdf0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_BitmapDataChannel_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7057,18 +6836,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_scalar_deleting_dto
 
 // @f4 0x14224cea0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_BlendMode_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7133,18 +6900,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_BlendMode_scalar_deleting_dtor(void* 
 
 // @f4 0x14224cf50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_CapsStyle_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7321,18 +7076,6 @@ void DeleteDescr(Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScr
 
 // @f4 0x14224d080
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObject_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7432,18 +7175,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scalar_deleting_dtor(
 
 // @f4 0x14224d170
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_DisplayObjectContainer_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7577,18 +7308,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_scalar_delet
 
 // @f4 0x14224d2a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_FrameLabel_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7713,18 +7432,6 @@ MainObject* Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_scalar_deleting_dt
 
 // @f4 0x14224d3a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GradientType_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7789,18 +7496,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_GradientType_scalar_deleting_dtor(voi
 
 // @f4 0x14224d450
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Graphics_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -7912,18 +7607,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Graphics_scalar_deleting_dtor(Objec
 
 // @f4 0x14224d550
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPath_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8023,18 +7706,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_GraphicsPath_scalar_deleting_dtor(v
 
 // @f4 0x14224d640
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8099,18 +7770,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_scalar_deleting_d
 
 // @f4 0x14224d6f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathWinding_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8175,18 +7834,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathWinding_scalar_deleting_d
 
 // @f4 0x14224d7a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_IBitmapDrawable_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8216,18 +7863,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x14224d810
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_IGraphicsData_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8257,18 +7892,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x14224d880
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_IGraphicsPath_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8298,18 +7921,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x14224d8f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_InteractiveObject_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8443,18 +8054,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_scalar_deleting_d
 
 // @f4 0x14224da20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_InterpolationMethod_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8519,18 +8118,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_InterpolationMethod_scalar_deleting_d
 
 // @f4 0x14224dad0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_JointStyle_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8595,18 +8182,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_JointStyle_scalar_deleting_dtor(void*
 
 // @f4 0x14224db80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_LineScaleMode_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8671,18 +8246,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_LineScaleMode_scalar_deleting_dtor(vo
 
 // @f4 0x14224dc30
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Loader_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8782,18 +8345,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Loader_scalar_deleting_dtor(void* a
 
 // @f4 0x14224dd20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_LoaderInfo_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -8928,18 +8479,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_scalar_deleting_dtor(voi
 
 // @f4 0x14224de50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_MorphShape_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9039,18 +8578,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MorphShape_scalar_deleting_dtor(voi
 
 // @f4 0x14224df40
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_MovieClip_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9152,18 +8679,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_scalar_deleting_dtor(void
 
 // @f4 0x14224e040
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_PixelSnapping_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9228,18 +8743,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_PixelSnapping_scalar_deleting_dtor(vo
 
 // @f4 0x14224e0f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_SWFVersion_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9304,18 +8807,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_scalar_deleting_dtor(void*
 
 // @f4 0x14224e1a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Scene_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9427,18 +8918,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Scene_scalar_deleting_dtor(Object* 
 
 // @f4 0x14224e2a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Shader_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9468,18 +8947,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x14224e310
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_ShaderData_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9509,18 +8976,6 @@ Traits* target(Traits* self, uint32_t flags) {
 
 // @f4 0x14224e380
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Shape_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9654,18 +9109,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Shape_scalar_deleting_dtor(Object* 
 
 // @f4 0x14224e4b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_SimpleButton_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9765,18 +9208,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_scalar_deleting_dtor(v
 
 // @f4 0x14224e5a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_SpreadMethod_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -9841,18 +9272,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_SpreadMethod_scalar_deleting_dtor(voi
 
 // @f4 0x14224e650
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_Sprite_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -10160,18 +9579,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_Stage_scalar_deleting_dtor(Object* 
 
 // @f4 0x14224e8b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_StageAlign_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -10236,18 +9643,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageAlign_scalar_deleting_dtor(void*
 
 // @f4 0x14224e960
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_StageDisplayState_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -10312,18 +9707,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageDisplayState_scalar_deleting_dto
 
 // @f4 0x14224ea10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_StageQuality_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -10388,18 +9771,6 @@ void* Scaleform_GFx_AS3_Classes_fl_display_StageQuality_scalar_deleting_dtor(voi
 
 // @f4 0x14224eac0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_StageScaleMode_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -15518,11 +14889,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Stage_MakeInstance(Object2* ap
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_vftable[];
 
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
-
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
@@ -16137,11 +15503,6 @@ namespace AS3
 // @f4 0x1422539a0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_display_MorphShape_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MorphShape_vftable[];
-
-struct CreatedObject
-{
-    unsigned char* unknown000;
-};
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(CreatedObject* object, void* source);
@@ -17747,12 +17108,6 @@ bool* Scaleform_GFx_AS3_VectorBase_unsigned_long_Resize(Object* object, bool* re
 
 // @f4 0x142254bc0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Display_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Display_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -17769,12 +17124,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x142254c20
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_double_AS3_Obj_Display_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -17919,11 +17268,6 @@ template void ArrayDataBase<FrameScriptDescr, AllocatorGH_CPP<FrameScriptDescr, 
 
 // @f4 0x142254d50
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_BitmapData {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -17949,11 +17293,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x142254dc0
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_Graphics {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -17979,11 +17318,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x142254e30
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_display_Loader_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -18078,11 +17412,6 @@ template <> SPtr<Instances::fl_display::LoaderInfo>& SPtr<Instances::fl_display:
 
 // @f4 0x142254f10
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_display_Scene_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -18108,11 +17437,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x142254f80
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_TextSnapshot {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -18138,11 +17462,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x142254ff0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Transform_Set {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {

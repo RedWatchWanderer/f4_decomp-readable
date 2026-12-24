@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140e90a80
 namespace ns_BSDoorHavokController_CopyMembers {
@@ -491,13 +492,6 @@ bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, 
 
 // @f4 0x140e910a0
 namespace ns_BSDoorHavokController_lambda_92620c8a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -518,13 +512,6 @@ bool BSDoorHavokController_lambda_92620c8a_operator_call(void* context, ManagedO
 
 // @f4 0x140e910f0
 namespace ns_BSDoorHavokController_lambda_92620c8a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

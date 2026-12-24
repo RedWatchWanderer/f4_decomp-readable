@@ -12,6 +12,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "shared/BSShapeConstructor.h"
 
 // @f4 0x141ce2760
 namespace ns_BSGeometryConstructor_AddWireCapsule {
@@ -62,12 +63,6 @@ class BSUtilities
 {
 public:
     static void GetRotationZToVectorTranspose(const NiPoint3A& arVector, NiMatrix3& arMatrix);
-};
-
-class BSShapeConstructor
-{
-public:
-    virtual ~BSShapeConstructor();
 };
 
 class BSCapsuleConstructor : public BSShapeConstructor

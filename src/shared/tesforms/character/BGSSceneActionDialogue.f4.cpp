@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140598b30
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -2010,12 +2011,6 @@ public:
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
 };
 
 // src: PC_PDB_2019 IKeywordFormBase

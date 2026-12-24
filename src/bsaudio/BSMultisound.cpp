@@ -4,6 +4,9 @@
 #include <new>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/AttenIndexPair.h"
+#include "shared/SortList.h"
 
 // @f4 0x141af0270
 namespace ns_BSMultisound_QMasterID {
@@ -424,12 +427,6 @@ BSContainer::ForEachResult MultisoundArray::ForEach(const Lambda& functor)
 
 // @f4 0x141af0990
 namespace ns_QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -537,11 +534,6 @@ S12* BSMultisoundComponent_ctor(S12* object) {
 
 // @f4 0x141af0b60
 namespace ns_BSScrapArray_AttenIndexPair_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -568,11 +560,6 @@ void AllocatorArray::BSScrapArray_AttenIndexPair_dtor()
 
 // @f4 0x141af0b90
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -711,12 +698,6 @@ struct AttenIndexArray
 {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
-};
-
-struct AttenIndexPair
-{
-    uint32_t uiIndex;
-    float fVolume;
 };
 
 struct ScrapFunctor

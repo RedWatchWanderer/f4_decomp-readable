@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1428761e0
 namespace ns_BSDFCompositeShader_ctor {
@@ -36,15 +37,6 @@ class NiPoint2
 public:
     float x;
     float y;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class BSTriShape : public NiRefObject

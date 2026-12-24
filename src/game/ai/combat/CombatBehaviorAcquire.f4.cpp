@@ -19,6 +19,18 @@
 #include <float.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorContextChild.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatRange.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/NodeData.h"
 
 // @f4 0x1410cc580
 namespace ns_CombatAcquireObject_IsValid {
@@ -290,13 +302,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
@@ -917,11 +922,6 @@ public:
 
 class CombatPath;
 
-template <class T>
-class CombatBehaviorContext
-{
-};
-
 class CombatBehaviorContextAcquireObject : public CombatBehaviorContext<CombatBehaviorContextAcquireObject>
 {
 protected:
@@ -1519,7 +1519,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -1540,8 +1539,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -1674,7 +1671,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class NiPoint3;
@@ -1721,7 +1717,6 @@ public:
     static unsigned int GetGoalIndex(const CombatPath* apPath);
 };
 
-
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -1746,15 +1741,6 @@ public:
     float fUnknown28;                        // meaning unknown
 };
 
-class CombatBehaviorAction
-{
-};
-
-template <class Context, class Action>
-class CombatBehaviorContextChild
-{
-};
-
 template <class Context>
 class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, CombatBehaviorAction>
 {
@@ -1767,7 +1753,6 @@ public:
     CombatAcquireObject SecondaryObject;  // +0x30
     NiPointer<CombatPath> spPath;         // +0x60
 };
-
 
 class CombatBehaviorFindObject : public CombatBehaviorContextAction<CombatBehaviorContextAcquireObject>
 {
@@ -2093,10 +2078,6 @@ class BGSWorldLocation {
 public:
     NiPoint3 Point;
     TESForm* pSpace;
-};
-class CombatRange {
-public:
-    float fMinRange, fMaxRange;
 };
 class CombatController;
 class CombatBehaviorFindObject {
@@ -2532,7 +2513,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
     BSTScatterTableEntry* pNext;
 };
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -2553,8 +2533,6 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
     BSTScatterTableHeapAllocator<Entry> allocator;
     Entry* pTable;
 };
-
-template <class Key, class Value> struct BSTHashMapTraits {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
@@ -2797,15 +2775,6 @@ public:
     float fUnknown20;                        // meaning unknown
     float fUnknown24;                        // meaning unknown
     float fUnknown28;                        // meaning unknown
-};
-
-class CombatBehaviorAction
-{
-};
-
-template <class Context, class Action>
-class CombatBehaviorContextChild
-{
 };
 
 template <class Context>
@@ -3090,13 +3059,6 @@ int CombatBehaviorAcquire_lambda_e7075648_operator_call(Closure* apThis, int, co
 
 // @f4 0x1410d2cd0
 namespace ns_CombatBehaviorMemberFunc_operator_cast_NiPointer_CombatPath_NiPointer_CombatPath {
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
-
 struct CombatBehaviorStack
 {
     char* pDataBuffer;
@@ -3403,12 +3365,6 @@ struct BSFixedString
     const char* data;
     BSFixedString(const char* text);
     ~BSFixedString();
-};
-
-struct NodeData
-{
-    void* first;
-    void* second;
 };
 
 struct NodeBase
@@ -3808,11 +3764,6 @@ public:
     TExpression kExpression;
 };
 
-// game/ai/combat/combatbehaviorcontext.h
-class CombatBehaviorAction
-{
-};
-
 template <class TContext, class TParent>
 class CombatBehaviorContextChild : public TParent
 {
@@ -4089,11 +4040,6 @@ public:
     template <class T> operator T() const;
 
     TExpression kExpression;
-};
-
-// src: PC_PDB_2019 CombatBehaviorFollowPath  (game/ai/combat/combatbehaviormisc.h)
-class CombatBehaviorAction
-{
 };
 
 class CombatBehaviorFollowPath : public CombatBehaviorAction
@@ -5030,11 +4976,6 @@ public:
     TExpression kExpression;
 };
 
-// src: PC_PDB_2019 CombatBehaviorFollowPath  (game/ai/combat/combatbehaviormisc.h)
-class CombatBehaviorAction
-{
-};
-
 class CombatBehaviorFollowPath : public CombatBehaviorAction
 {
 public:
@@ -5153,17 +5094,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorContextBase {};
-
 template <class DerivedT, class BaseT>
 class CombatBehaviorStaticBlackboardBase {};
-
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
 template <class T>
 class BSTSingletonImplicit {
@@ -5372,13 +5304,6 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 };
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
 class CombatBehaviorStack {
 public:
@@ -5583,13 +5508,6 @@ template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT {
 public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack

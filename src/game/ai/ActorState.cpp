@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <stddef.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x140e22df0
 namespace ns_ActorState_SetWeaponMagicDrawn {
@@ -692,7 +693,6 @@ int ActorState_Revert(PendingState* self) {
 
 // @f4 0x140e23870
 namespace ns_IMovementState_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementState_vftable[];
 
 DispatchObject* IMovementState_ctor(DispatchObject* self)

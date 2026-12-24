@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "BSFixedString.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x141cf7a60
 namespace ns_BSBezierCurve_ctor {
@@ -53,11 +54,6 @@ PairedArrays* PairedArrays::BSBezierCurve_ctor()
 namespace ns_BSBezierCurve_GenerateCurve_BSTArray {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x18];
@@ -75,11 +71,6 @@ void BSBezierCurve_GenerateCurve_BSTArray(Object* apThis, unsigned __int64 auiAr
 // @f4 0x141cf7ae0
 namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

@@ -5,15 +5,17 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CountedList.h"
+#include "shared/LockFields.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/RegisteredObject.h"
 
 // @f4 0x140a30900
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -28,13 +30,6 @@ bool HUDExplosivesDataModel_lambda_3917b636_operator_call(uint32_t* key, uint64_
 
 // @f4 0x140a30950
 namespace ns_HUDExplosivesDataModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -174,12 +169,6 @@ uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const
 
 // @f4 0x140a31320
 namespace ns_HUDExplosivesDataModel_lambda_13c83e8b_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -194,12 +183,6 @@ bool HUDExplosivesDataModel_lambda_13c83e8b_operator_call(uint32_t* key, uint64_
 
 // @f4 0x140a313a0
 namespace ns_HUDExplosivesDataModel_lambda_02ef83cd_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -214,13 +197,6 @@ bool HUDExplosivesDataModel_lambda_02ef83cd_operator_call(uint32_t* key, uint64_
 
 // @f4 0x140a31430
 namespace ns_HUDExplosivesDataModel_lambda_d1f72492_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -241,13 +217,6 @@ bool HUDExplosivesDataModel_lambda_d1f72492_operator_call(void* context, Managed
 
 // @f4 0x140a31480
 namespace ns_HUDExplosivesDataModel_lambda_d1f72492_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -966,13 +935,6 @@ void BSTGlobalEvent_Notify_ExplosiveIndicatorResultEvent(void* item)
 
 // @f4 0x140a32440
 namespace ns_QuickSort_HUDExplosiveIndicatorData {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_HUDExplosiveIndicatorData(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -1275,12 +1237,6 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_Ex
 extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_RegisterSink_ExplosiveIndicatorResultEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(void* self);
-
-struct LockFields {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields() : owningThread(0), lockCount(0) {}
-};
 
 struct PadBase {
     uint8_t pad00[0x18];
@@ -1595,7 +1551,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_dtor_ExplosiveIndicatorResultE
 
 // @f4 0x140a32f60
 namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_dtor {
-struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ExplosiveIndicatorResultEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
@@ -2407,23 +2362,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
@@ -3340,17 +3278,6 @@ void init_bhkConvert_vHk2BSScaleSC_HUDExplosivesDataModel()
 
 // @f4 0x142bc8ac0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDExplosivesDataModel {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

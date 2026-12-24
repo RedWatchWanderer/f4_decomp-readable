@@ -5,6 +5,11 @@
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/AllocatorStub.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140ba8aa0
 namespace ns_IPromptMenuRequest_ctor {
@@ -197,13 +202,6 @@ bool PromptMenu_lambda_5688f077_operator_call(unsigned int* apValue, void** appO
 
 // @f4 0x140ba9720
 namespace ns_PromptMenu_lambda_a1cf9fd7_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -224,13 +222,6 @@ bool PromptMenu_lambda_a1cf9fd7_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140ba9770
 namespace ns_PromptMenu_lambda_a1cf9fd7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -385,12 +376,6 @@ void PromptMenuData_dtor(char* arg0)
 
 // @f4 0x140ba9b40
 namespace ns_BSTSmartPointer_operator_assign_IPromptMenuRequest {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -454,23 +439,6 @@ void* IPromptMenuRequest_scalar_deleting_dtor(Object* apArg1, int apArg2)
 // @f4 0x140ba9c40
 namespace ns_PromptMenu_scalar_deleting_dtor {
 extern "C" void PromptMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -748,19 +716,6 @@ void init_g_PromptMenuFactory()
 
 // @f4 0x142bcfbc0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PromptMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

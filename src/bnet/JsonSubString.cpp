@@ -21,6 +21,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmemory>
+#include "shared/TextSpan.h"
 
 // @f4 0x142608120
 namespace ns_bnet_JsonSubString_CopyTo_512 {
@@ -367,11 +368,6 @@ String View::bnet_JsonSubString_str() const
 
 // @f4 0x142634ca0
 namespace ns_bnet_JsonSubString_CopyTo_128_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_128_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_128_1(char* position, unsigned int length, void* output);
@@ -441,11 +437,6 @@ String Object::bnet_JsonSubString_str_128_1() const
 
 // @f4 0x14264fa50
 namespace ns_bnet_JsonSubString_CopyTo_1024_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1024_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1024_1(char* position, unsigned int length, void* output);
@@ -480,11 +471,6 @@ void bnet_JsonSubString_CopyTo_1024_1(TextSpan* text, void* output)
 
 // @f4 0x14264fb00
 namespace ns_bnet_JsonSubString_CopyTo_1100_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1100_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1100_1(char* position, unsigned int length, void* output);
@@ -637,11 +623,6 @@ void* bnet_JsonSubString_size(void** block)
 
 // @f4 0x1426629d0
 namespace ns_bnet_JsonSubString_CopyTo_40_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_40_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_40_1(char* position, unsigned int length, void* output);
@@ -676,11 +657,6 @@ void bnet_JsonSubString_CopyTo_40_1(TextSpan* text, void* output)
 
 // @f4 0x142662a80
 namespace ns_bnet_JsonSubString_CopyTo_64_0 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_64_0(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_64_0(char* position, unsigned int length, void* output);
@@ -715,11 +691,6 @@ void bnet_JsonSubString_CopyTo_64_0(TextSpan* text, void* output)
 
 // @f4 0x142667550
 namespace ns_bnet_JsonSubString_CopyTo_2000_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_2000_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_2000_1(char* position, unsigned int length, void* output);
@@ -804,11 +775,6 @@ FixedString2000 bnet::JsonSubString::str<FixedString2000>() const
 
 // @f4 0x142699720
 namespace ns_bnet_JsonSubString_CopyTo_96_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_96_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_96_1(char* position, unsigned int length, void* output);
@@ -843,11 +809,6 @@ void bnet_JsonSubString_CopyTo_96_1(TextSpan* text, void* output)
 
 // @f4 0x1426a0e60
 namespace ns_bnet_JsonSubString_CopyTo_256_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_256_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_256_1(char* position, unsigned int length, void* output);
@@ -882,11 +843,6 @@ void bnet_JsonSubString_CopyTo_256_1(TextSpan* text, void* output)
 
 // @f4 0x1426a0f10
 namespace ns_bnet_JsonSubString_CopyTo_20_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_20_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_20_1(char* position, unsigned int length, void* output);
@@ -921,11 +877,6 @@ void bnet_JsonSubString_CopyTo_20_1(TextSpan* text, void* output)
 
 // @f4 0x1426a0fc0
 namespace ns_bnet_JsonSubString_CopyTo_512_1_0 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_char_512_1(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_512_1_0(char* position, unsigned int length, void* output);
@@ -960,11 +911,6 @@ void bnet_JsonSubString_CopyTo_512_1_0(TextSpan* text, void* output)
 
 // @f4 0x1426a1070
 namespace ns_bnet_JsonSubString_CopyTo_33_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_33_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_33_1(char* position, unsigned int length, void* output);
@@ -999,11 +945,6 @@ void bnet_JsonSubString_CopyTo_33_1(TextSpan* text, void* output)
 
 // @f4 0x1426a1120
 namespace ns_bnet_JsonSubString_CopyTo_50_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_50_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_50_1(char* position, unsigned int length, void* output);
@@ -1038,11 +979,6 @@ void bnet_JsonSubString_CopyTo_50_1(TextSpan* text, void* output)
 
 // @f4 0x1426a11d0
 namespace ns_bnet_JsonSubString_CopyTo_65_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_65_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_65_1(char* position, unsigned int length, void* output);
@@ -1077,11 +1013,6 @@ void bnet_JsonSubString_CopyTo_65_1(TextSpan* text, void* output)
 
 // @f4 0x1426a1280
 namespace ns_bnet_JsonSubString_CopyTo_14_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_14_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_14_1(char* position, unsigned int length, void* output);
@@ -1434,11 +1365,6 @@ void bnet_JsonSubString_CopyTo_256_0(const SourceText* source, OutputBuffer* out
 
 // @f4 0x1426c9660
 namespace ns_bnet_JsonSubString_CopyTo_50_0 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_50_0(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_50_0(char* position, unsigned int length, void* output);
@@ -1473,11 +1399,6 @@ void bnet_JsonSubString_CopyTo_50_0(TextSpan* text, void* output)
 
 // @f4 0x1426c9710
 namespace ns_bnet_JsonSubString_CopyTo_80_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_80_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_80_1(char* position, unsigned int length, void* output);
@@ -1561,11 +1482,6 @@ void bnet_JsonSubString_CopyTo_200_1(const TextView& input, TextBuffer& output)
 
 // @f4 0x1426ce450
 namespace ns_bnet_JsonSubString_CopyTo_37_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_37_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_37_1(char* position, unsigned int length, void* output);
@@ -1600,11 +1516,6 @@ void bnet_JsonSubString_CopyTo_37_1(TextSpan* text, void* output)
 
 // @f4 0x1426d0e70
 namespace ns_bnet_JsonSubString_CopyTo_300_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_300_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_300_1(char* position, unsigned int length, void* output);
@@ -1639,11 +1550,6 @@ void bnet_JsonSubString_CopyTo_300_1(TextSpan* text, void* output)
 
 // @f4 0x1426d39b0
 namespace ns_bnet_JsonSubString_CopyTo_500_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_500_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_500_1(char* position, unsigned int length, void* output);
@@ -1725,11 +1631,6 @@ unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
 
 // @f4 0x1426d7da0
 namespace ns_bnet_JsonSubString_CopyTo_16_0 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_16_0(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_16_0(char* position, unsigned int length, void* output);
@@ -1764,11 +1665,6 @@ void bnet_JsonSubString_CopyTo_16_0(TextSpan* text, void* output)
 
 // @f4 0x1426d7e50
 namespace ns_bnet_JsonSubString_CopyTo_1000_0 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1000_0(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1000_0(char* position, unsigned int length, void* output);
@@ -1803,11 +1699,6 @@ void bnet_JsonSubString_CopyTo_1000_0(TextSpan* text, void* output)
 
 // @f4 0x1426dac90
 namespace ns_bnet_JsonSubString_CopyTo_70_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_70_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_70_1(char* position, unsigned int length, void* output);
@@ -1892,11 +1783,6 @@ FixedString70 bnet::JsonSubString::str<FixedString70>() const
 
 // @f4 0x1426dbd40
 namespace ns_bnet_JsonSubString_CopyTo_1800_1 {
-struct TextSpan {
-    char* data;
-    size_t size;
-};
-
 char bnet_JsonSubString_GetSpecialChar(char value);
 void bnet_impl_detail_FixedString_Append_1800_uint64(void* output, const char* bytes, unsigned int count);
 size_t bnet_impl_StringUtil_UTF16toUTF8_1800_1(char* position, unsigned int length, void* output);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x14193ce00
 namespace ns_hkDataWorldCloner_copyArray {
@@ -255,12 +256,6 @@ __forceinline hkDataArray hkDataArray_Value::asArray() const
 	return hkDataArray( const_cast<hkDataArrayImpl*>(m_impl->asArray(m_index)) );
 }
 
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
-
 // Havok 2014.1 hkDataWorldCloner.h
 class hkDataWorldCloner
 {
@@ -448,12 +443,6 @@ typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
 typedef int hkDataObject_Iterator;
 class hkDataObject_Value;
 class hkDataArrayImpl;
-
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 
 typedef hkTypeManager::Type* hkDataObject_Type;
 

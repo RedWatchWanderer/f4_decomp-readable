@@ -5,6 +5,8 @@
 #include <functional>
 #include <windows.h>
 #include <stdint.h>
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140b74050
 namespace ns_ModManager_FixModDependencies {
@@ -572,12 +574,6 @@ uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context,
 
 // @f4 0x140b74b30
 namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -642,13 +638,6 @@ bool MainMenu_ModManager_lambda_264e59af_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b74cb0
 namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -669,13 +658,6 @@ bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObj
 
 // @f4 0x140b74d00
 namespace ns_MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

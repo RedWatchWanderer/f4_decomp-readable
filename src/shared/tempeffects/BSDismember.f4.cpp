@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiExtraData.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1402adc00
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -292,7 +293,6 @@ template <class T, class U> struct BSTTuple {
 };
 typedef BSTTuple<NiPointer<NiAVObject>, bool> DetachObject;
 
-struct BSTObjectArenaHeapAlloc {};
 template <class T, class A = BSTObjectArenaHeapAlloc, unsigned Count = 16>
 class BSTObjectArena {
   struct Page;

@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include "NiTransform.h"
 #include <math.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x1428785d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -77,11 +78,6 @@ public:
   }
 };
 static inline NiPoint3 CameraAxis(const NiPoint4 &row) { return NiPoint3(row.v.x, row.v.y, row.v.z); }
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 class NiCamera {
 public:
   char sceneObject[0x70];

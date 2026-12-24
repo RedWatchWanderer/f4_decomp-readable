@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/OwnedRef.h"
 
 // @f4 0x141c33500
 namespace ns_NiBoolData_LoadBinary {
@@ -450,13 +451,6 @@ NiBoolData::NiBoolData() throw()
 
 // @f4 0x141c33b70
 namespace ns_NiPointer_NiBoolData_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/ListNode.h"
 
 // @f4 0x140291550
 namespace ns_TESRegionGrassObjectList_ctor {
@@ -460,11 +461,6 @@ void SampleSet::TESRegionGrassObjectList_MergeLists(float lower, SampleSources* 
 
 // @f4 0x140291c50
 namespace ns_BSSimpleList_TESRegionGrassObject_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);

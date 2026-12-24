@@ -17,15 +17,32 @@
 #include <stddef.h>
 #include <windows.h>
 #include <cstdint>
+#include "shared/AlwaysMatch.h"
+#include "shared/Area.h"
+#include "shared/ArrayCount.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSPathfindingTemporary.h"
+#include "shared/BlockPool.h"
+#include "shared/EntryManager.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/LookupKey.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/PoolBlock.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefObject.h"
+#include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -44,11 +61,6 @@ namespace ns_Pathfind_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1513,23 +1525,6 @@ namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena {
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena with the
 // area's cells. The first argument is not used. The area, its cells and the visitor are private stand-ins in own words.
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct CellSet;
-
-struct Area
-{
-    float x;
-    float y;
-    uint8_t unknown008[0x8];
-    CellSet* cells;
-};
-
 struct Visitor
 {
     void* context;
@@ -1558,23 +1553,6 @@ namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo {
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor with the
 // area's cells. The first argument is not used. The area, its cells and the visitor are private stand-ins in own words.
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct CellSet;
-
-struct Area
-{
-    float x;
-    float y;
-    uint8_t unknown008[0x8];
-    CellSet* cells;
-};
-
 struct Visitor
 {
     void* context;
@@ -1602,23 +1580,6 @@ namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray {
 // the radius in x and y (the height bounds are the fixed values in real_ff7fffff and real_7f7fffff) and, when
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator with the
 // area's cells. The first argument is not used. The area, its cells and the visitor are private stand-ins in own words.
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct CellSet;
-
-struct Area
-{
-    float x;
-    float y;
-    uint8_t unknown008[0x8];
-    CellSet* cells;
-};
 
 struct Visitor
 {
@@ -2840,12 +2801,6 @@ extern "C" void FindMatchingOrOldestCell(Cls* self, Key* key, uint32_t* outMatch
 
 // @f4 0x14076d190
 namespace ns_Pathfind_lambda_0d8004ac_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2860,12 +2815,6 @@ bool Pathfind_lambda_0d8004ac_operator_call(uint32_t* key, uint64_t* value) {
 
 // @f4 0x14076d210
 namespace ns_Pathfind_lambda_bdd412e9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2884,11 +2833,6 @@ namespace ns_Pathfind_lambda_e0e69d45_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2912,13 +2856,6 @@ bool Pathfind_lambda_e0e69d45_operator_call(void* context, Entry** item)
 
 // @f4 0x14076d310
 namespace ns_Pathfind_lambda_e0e69d45_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3439,8 +3376,6 @@ struct ScatterEntry {
     __forceinline ~ScatterEntry() { next = 0; }
 };
 
-struct AlwaysMatch {};
-
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
@@ -3809,10 +3744,6 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqu
 
 // @f4 0x14076e3f0
 namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3939,10 +3870,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->m_pData)[auiIndex]; }
 };
 
-template<class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& left, const T& right) const { return right > left; }
-};
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -3982,7 +3909,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     arbFoundExact = false;
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
-
 
 class BSNavmeshInfo;
 typedef const BSNavmeshInfo* SearchKey;
@@ -4091,13 +4017,6 @@ public:
     uint8_t formType;
 
     bool IsDeleted() const { return (formFlags & (1u << 5)) != 0; }
-};
-
-// src: modding community child-cell interface
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
 };
 
 // src: PC_PDB_2019 type name, with the reference count inferred from the lifetime operations
@@ -5774,11 +5693,6 @@ namespace ns_BSPathfindingTemporary_BSPathingSolution_ctor {
 extern "C" void BSPathingSolution_ctor(void* self);
 extern "C" void* BSPathfindingTemporary_BSPathingSolution_vftable;
 
-struct BSPathfindingTemporary {
-    void* vtable;
-    volatile long refCount;
-};
-
 extern "C" BSPathfindingTemporary* BSPathfindingTemporary_BSPathingSolution_ctor(BSPathfindingTemporary* self)
 {
     BSPathingSolution_ctor(reinterpret_cast<uint8_t*>(self) + 8);
@@ -6461,11 +6375,6 @@ void BSFastNavmeshTriLocationArrayScrap::BSScrapArray_BSFastNavmeshTriLocation_d
 
 // @f4 0x140772d40
 namespace ns_BSTArray_float_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6535,11 +6444,6 @@ void BSTArray_dtor_PathingCell(RefCountedArray* array)
 
 // @f4 0x140772df0
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6566,11 +6470,6 @@ void AllocatorArray::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_dtor
 
 // @f4 0x140772e20
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6685,12 +6584,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingCell_BSTSmart
 
 // @f4 0x140773160
 namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -7311,10 +7204,6 @@ extern char BSTEventSink_CellAttachDetachEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_CellAttachDetachEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -8039,12 +7928,6 @@ void BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo(void*, void* block)
 
 // @f4 0x140774ac0
 namespace ns_BSTArray_DestructItems_PathingCell {
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-    long refCount;
-};
-
 struct Entry
 {
     uint64_t key;
@@ -8725,13 +8608,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_Pathfind_2(
     BSTScatterTable* table,
@@ -8828,12 +8704,6 @@ namespace ns_BSTScatterTableKernel_Remove_PathingCellInfo {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -8892,15 +8762,6 @@ void BSTArray_RemoveFast_PathingCell(Array* self, uint32_t first, uint32_t count
 
 // @f4 0x140775940
 namespace ns_BSTScatterTableBase_RemoveImpl_PathingCellInfo {
-struct HashMap
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -8915,24 +8776,6 @@ bool BSTScatterTableBase_RemoveImpl_PathingCellInfo(HashMap* a_map, void** a_key
 
 // @f4 0x140775990
 namespace ns_BSTObjectArena_Reserve_BSNavmesh {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_BSNavmesh(BlockPool* pool)
@@ -9087,22 +8930,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh
 
 // @f4 0x140775ca0
 namespace ns_BSTScatterTableKernel_SetAt_Pathfind_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -9141,16 +8968,6 @@ bool BSTScatterTableKernel_SetAt_Pathfind_2(HashTable* table, HashEntry* entries
 
 // @f4 0x140775df0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSNavmesh(HashMap* map);
@@ -9175,15 +8992,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pa
 
 // @f4 0x140775e80
 namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_Pathfind(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_PathingCellInfo(HashMap* map);
@@ -9411,17 +9219,6 @@ void init_bhkConvert_vHk2BSScaleSC_Pathfind()
 
 // @f4 0x142bbdf60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

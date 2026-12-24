@@ -2,16 +2,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14242a670
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter(ObjectSlot* destination, ObjectSlot* source)
 {

@@ -11,6 +11,7 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x140b51f70
 namespace ns_CreationClub_HandleAsyncRequests {
@@ -131,7 +132,6 @@ public:
 void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value* pvalue, const char* className, const Scaleform::GFx::Value* pargs, unsigned nargs);
 
 class DynamicMemoryManagementPol {};
-class FixedLengthMemoryManagementPol {};
 
 template <class T, int Size, class Policy>
 class BSStringT;
@@ -213,7 +213,6 @@ public:
     const T& operator[](uint32_t aIdx) const { return static_cast<const T*>(data)[aIdx]; }
 };
 
-
 template <class T>
 class BSScrapArray {
 public:
@@ -233,7 +232,6 @@ public:
     iterator begin() { return iterator(kBase.size == 0 ? 0 : static_cast<T*>(kAllocator.data)); }
     iterator end() { return iterator(kBase.size == 0 ? 0 : static_cast<T*>(kAllocator.data) + kBase.size); }
 };
-
 
 class BSSystemFileStorage {
 public:

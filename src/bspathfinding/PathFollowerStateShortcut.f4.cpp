@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "shared/IPathFollowerState.h"
 
 // @f4 0x1425693f0
 namespace ns_PathFollowerStateShortcut_dtor {
@@ -25,7 +26,6 @@ void Object::PathFollowerStateShortcut_dtor(){vtable=PathFollowerStateShortcut_v
 
 // @f4 0x142569b40
 namespace ns_PathFollowerStateShortcut_SubmitTrace {
-
 // This unit's copy of the internal-linkage header constant fBS2HkScaleSC (1 / Havok scale), set at startup.
 extern const float fBS2HkScaleSC_PathFollowerStateShortcut;
 
@@ -100,12 +100,6 @@ namespace bhkCollisionQuery
 {
 bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& arRequest);
 }
-
-class IPathFollowerState
-{
-public:
-    virtual ~IPathFollowerState();
-};
 
 class PathFollowerStateShortcut : public IPathFollowerState
 {

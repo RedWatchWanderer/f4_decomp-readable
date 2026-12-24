@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/DispatchObject.h"
 
 // @f4 0x14078d3c0
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -29,7 +30,6 @@ uint64_t NavMeshSearchSLPoint_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, 
 
 // @f4 0x14078d460
 namespace ns_NavMeshSearchSLPoint_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char NavMeshSearchSLPoint_vftable[];
 void BSNavmeshSearch_dtor(DispatchObject* self);
 

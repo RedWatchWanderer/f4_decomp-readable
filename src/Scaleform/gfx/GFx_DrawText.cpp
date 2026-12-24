@@ -2,15 +2,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1422e9ad0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void* replacement)
 {

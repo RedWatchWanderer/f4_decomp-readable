@@ -3,6 +3,10 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/CombatBehaviorFunc.h"
+#include "shared/CombatBehaviorTree.h"
 
 // @f4 0x14113e460
 namespace ns_CombatBehaviorTreeHide_Initialize {
@@ -70,8 +74,6 @@ public:
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
-class CombatBehaviorTree {};
-
 class CombatBehaviorHide;
 class CombatBehaviorFaceAngle;
 class CombatBehaviorTrackTarget;
@@ -91,12 +93,6 @@ template <class C, class F>
 class CombatBehaviorMemberFunc {
 public:
     CombatBehaviorMemberFunc(F f) : func(f) {}
-    F func;
-};
-template <class F>
-class CombatBehaviorFunc {
-public:
-    CombatBehaviorFunc(F f) : func(f) {}
     F func;
 };
 template <class E>
@@ -243,7 +239,6 @@ extern float NiPoint3_ZERO_z;
 template<class T,class E> class AStarNode;
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };
@@ -252,7 +247,6 @@ class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;un
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
 template<class T,class E> class AStarQueue { public: float fMaxFitness; AStarNode<T,E>* Buckets[20]; };
-class BSPrecisionTimer { public: __int64 iStartTime,iTargetTime; };
 class SearchSmallArray { public: unsigned int uiCapacity; union { void* heap; AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* entries[3]; } storage; unsigned int size; };
 template<class T,class E,int N> class __declspec(novtable) AStarSearch : public AStarSearchBase {
 public:

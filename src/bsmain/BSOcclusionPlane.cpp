@@ -17,6 +17,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/Point3.h"
 
 // @f4 0x141cc9a10
 namespace ns_BSOcclusionPlane_CreateClone {
@@ -478,14 +479,6 @@ bool BSOcclusionPlane_WithinFrustumFullTest(BSOcclusionPlane *plane, const NiFru
 
 // @f4 0x141cca8a0
 namespace ns_BSOcclusionPlane_CompletelyWithinFrustum {
-// Point or direction in 3D (NiPoint3).
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 // Plane: unit normal and distance from the origin (NiPlane).
 struct Plane
 {

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "shared/BSIMusicType.h"
 
 // @f4 0x140e8ff20
 namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorCellEvent {
@@ -37,12 +38,6 @@ public:
     uint32_t formID;
     uint16_t inGameFormFlags;
     uint8_t formType;
-};
-
-// The music interface of a music type.  src: PC_PDB_2019 BSIMusicType
-class BSIMusicType {
-public:
-    virtual ~BSIMusicType();
 };
 
 // A music type form.  src: PC_PDB_2019 BGSMusicType (bases TESForm, BSIMusicType at 0x20)

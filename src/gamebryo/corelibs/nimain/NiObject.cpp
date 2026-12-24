@@ -10,6 +10,13 @@
 #include "BSFixedString.h"
 #include <windows.h>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/ConstructedObject.h"
+#include "shared/OwnedRef.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141b94990
 namespace ns_NiObject_CreateClone {
@@ -709,19 +716,6 @@ void Reader::NiStreamLoadBinary_unsigned_int_NiStream(void* buffer)
 
 // @f4 0x141b94ff0
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -912,14 +906,6 @@ void BucketTable::BSTScatterTableBase_SetAtImpl_NiObject_256_BSTScatterTableKern
 
 // @f4 0x141b95360
 namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_256_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_NiObject_bool_256(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -938,12 +924,6 @@ void BSTScatterTableBase_SetAtImpl_NiObject_bool_256_BSTScatterTableKernel(Scatt
 
 // @f4 0x141b95470
 namespace ns_DeepCopyStream_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiStream_ctor(ConstructedObject* object);
 
@@ -960,13 +940,6 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 
 // @f4 0x141b954b0
 namespace ns_NiPointer_NiObject_operator_assign {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1193,12 +1166,6 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(RefCounted** items)
 
 // @f4 0x141b95900
 namespace ns_BSTScatterTableKernel_GetAt_NiObject_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1441,10 +1408,6 @@ namespace BSCRC32 {
 class NiObject;
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(Key key) const
@@ -1664,13 +1627,6 @@ uint64_t DeepCopyStream_SaveHeader(uint64_t arg1)
 
 // @f4 0x141b95e70
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -1721,13 +1677,6 @@ bool BSTScatterTableKernel_SetAt_NiObject_BSTScatterTableHeapAllocator_256(Scatt
 
 // @f4 0x141b95fc0
 namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

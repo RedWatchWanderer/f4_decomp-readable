@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140703940
 namespace ns_BGSProcedureTravelExecState_ProcessNonHighFlight {
@@ -992,12 +993,6 @@ class BGSProcessParams
 {
 public:
     Actor* pActor;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcessContext

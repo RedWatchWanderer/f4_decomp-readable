@@ -1,5 +1,6 @@
 // Functions of bnet/UgcContentRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BNetHttpResponse.h"
 
 // @f4 0x142629a10
 namespace ns_bnet_UgcContentRequest_ctor {
@@ -73,7 +74,6 @@ UgcContentRequest::UgcContentRequest(const void* options, const void* service, c
 namespace ns_bnet_UgcContentRequest_ApplyResponse {
 struct BNetResponseData;
 
-
 namespace bnet {
 class BaseCallback;
 template <class T>
@@ -87,7 +87,6 @@ public:
 }
 
 typedef bnet::UniquePtr<bnet::BaseCallback> BNetResultPtr;
-
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
 extern "C" const char str_platform_response_content[];   // "platform.response.content"
@@ -128,11 +127,6 @@ struct BNetResponseData {
     uint64_t statusCode;
 };
 
-struct BNetHttpResponse {
-    uint32_t f0;
-    uint32_t statusCode;
-};
-
 struct BNetHandler {
     virtual void v0();
     virtual void v1();
@@ -163,7 +157,6 @@ template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
     bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UgcContent(this, (BNetResponseData**)&other);
 }
-
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
     bnet_impl_UniquePtrFactory_Create_bnet_UgcContent(this, p);

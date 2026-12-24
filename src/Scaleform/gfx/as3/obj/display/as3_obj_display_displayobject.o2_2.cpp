@@ -2,6 +2,12 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x142256680
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -16826,9 +16832,6 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Display_All()
 
 // @f4 0x142b1d9e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_2 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_pixelSnappingGet();
@@ -16844,9 +16847,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_2()
 
 // @f4 0x142b1da10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_4 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_smoothingGet();
@@ -16862,18 +16862,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_4()
 
 // @f4 0x142b1da40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Bitmap_BitmapData {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -16915,18 +16903,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_Rectangle()
 
 // @f4 0x142b1daa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -16945,18 +16921,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_2()
 
 // @f4 0x142b1dad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -16975,18 +16939,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_3()
 
 // @f4 0x142b1db00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17005,18 +16957,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_5()
 
 // @f4 0x142b1db30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17035,18 +16975,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_10()
 
 // @f4 0x142b1db60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17065,9 +16993,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_long()
 
 // @f4 0x142b1db90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_lock();
@@ -17083,18 +17008,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_BitmapData_22()
 
 // @f4 0x142b1dbc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17113,18 +17026,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_2()
 
 // @f4 0x142b1dbf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17143,18 +17044,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_4()
 
 // @f4 0x142b1dc20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17173,18 +17062,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_6()
 
 // @f4 0x142b1dc50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_8_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17203,18 +17080,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_8_Array()
 
 // @f4 0x142b1dc80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17233,9 +17098,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_10()
 
 // @f4 0x142b1dcb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_accessibility {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_accessibilityPropertiesGet();
@@ -17280,18 +17142,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_16()
 
 // @f4 0x142b1dd10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_17 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17310,9 +17160,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_17()
 
 // @f4 0x142b1dd40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_Object {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_opaqueBackgroundGet();
@@ -17328,18 +17175,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_Object()
 
 // @f4 0x142b1dd70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_21_DisplayObjectContainer {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17358,18 +17193,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_21_DisplayObjectContainer()
 
 // @f4 0x142b1dda0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17388,18 +17211,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_22()
 
 // @f4 0x142b1ddd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_23 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17418,18 +17229,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_23()
 
 // @f4 0x142b1de00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_25 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17448,18 +17247,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_25()
 
 // @f4 0x142b1de30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_27 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17478,18 +17265,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_27()
 
 // @f4 0x142b1de60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_29 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17508,18 +17283,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_29()
 
 // @f4 0x142b1de90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_31_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17538,18 +17301,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_31_Rectangle()
 
 // @f4 0x142b1dec0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_33 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17568,18 +17319,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_33()
 
 // @f4 0x142b1def0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_35 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17598,18 +17337,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_35()
 
 // @f4 0x142b1df20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_37 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17628,18 +17355,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_37()
 
 // @f4 0x142b1df50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_39_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17658,18 +17373,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_39_Rectangle()
 
 // @f4 0x142b1df80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_41_Stage {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17688,18 +17391,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_41_Stage()
 
 // @f4 0x142b1dfb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_42_Transform {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17718,18 +17409,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_42_Transform()
 
 // @f4 0x142b1dfe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_44 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17748,18 +17427,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_44()
 
 // @f4 0x142b1e010
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_46 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17778,18 +17445,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_46()
 
 // @f4 0x142b1e040
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_48 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17808,18 +17463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_48()
 
 // @f4 0x142b1e070
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_50 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17838,18 +17481,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_50()
 
 // @f4 0x142b1e0a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_52 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17868,18 +17499,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_52()
 
 // @f4 0x142b1e0d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_12_LoaderInfo {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17898,18 +17517,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_12_LoaderInfo()
 
 // @f4 0x142b1e100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17928,18 +17535,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_13()
 
 // @f4 0x142b1e130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -17958,9 +17553,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_15()
 
 // @f4 0x142b1e160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_numChildrenGet();
@@ -17976,9 +17568,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_long()
 
 // @f4 0x142b1e190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_3 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_tabChildrenGet();
@@ -17994,18 +17583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_3()
 
 // @f4 0x142b1e1c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_TextSnapshot {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18024,9 +17601,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_TextSnapsho
 
 // @f4 0x142b1e1f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_0 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenGet();
@@ -18042,18 +17616,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObjectContainer_0()
 
 // @f4 0x142b1e220
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18072,9 +17634,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_1()
 
 // @f4 0x142b1e250
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_frameGet();
@@ -18090,18 +17649,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long()
 
 // @f4 0x142b1e280
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18120,18 +17667,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_3()
 
 // @f4 0x142b1e2b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18150,18 +17685,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Graphics_12()
 
 // @f4 0x142b1e2e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GraphicsPath {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18180,18 +17703,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GraphicsPath()
 
 // @f4 0x142b1e310
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18210,18 +17721,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_2()
 
 // @f4 0x142b1e340
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18240,9 +17739,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_4()
 
 // @f4 0x142b1e370
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_6 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_mouseEnabledGet();
@@ -18258,9 +17754,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_6()
 
 // @f4 0x142b1e3a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_8 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_tabEnabledGet();
@@ -18276,9 +17769,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_8()
 
 // @f4 0x142b1e3d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_tabIndexGet();
@@ -18294,18 +17784,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_10()
 
 // @f4 0x142b1e400
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18324,18 +17802,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_InteractiveObject_Object()
 
 // @f4 0x142b1e430
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_LoaderInfo {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18354,9 +17820,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_LoaderInfo()
 
 // @f4 0x142b1e460
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Loader_close();
@@ -18372,9 +17835,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_2()
 
 // @f4 0x142b1e490
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Loader_unload();
@@ -18390,18 +17850,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_5()
 
 // @f4 0x142b1e4c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_DisplayObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18420,18 +17868,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Loader_DisplayObject()
 
 // @f4 0x142b1e4f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ApplicationDomain {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18450,9 +17886,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ApplicationDomain()
 
 // @f4 0x142b1e520
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ByteArray {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_bytesGet();
@@ -18468,18 +17901,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ByteArray()
 
 // @f4 0x142b1e550
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18498,18 +17919,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_3()
 
 // @f4 0x142b1e580
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18528,9 +17937,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_4()
 
 // @f4 0x142b1e5b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_5 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_childAllowsParentGet();
@@ -18546,9 +17952,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_5()
 
 // @f4 0x142b1e5e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_6_Object {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_childSandboxBridgeGet();
@@ -18564,18 +17967,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_6_Object()
 
 // @f4 0x142b1e610
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_8 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18650,9 +18041,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_10()
 
 // @f4 0x142b1e6a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_actionScriptVersionGet();
@@ -18668,9 +18056,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_ulong()
 
 // @f4 0x142b1e6d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_16_Object {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parentSandboxBridgeGet();
@@ -18686,9 +18071,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_16_Object()
 
 // @f4 0x142b1e700
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_18 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_sameDomainGet();
@@ -18704,9 +18086,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_18()
 
 // @f4 0x142b1e730
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_EventDispatcher {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_sharedEventsGet();
@@ -18722,18 +18101,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_EventDispatcher()
 
 // @f4 0x142b1e760
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18752,18 +18119,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20()
 
 // @f4 0x142b1e790
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_21 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18782,18 +18137,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_21()
 
 // @f4 0x142b1e7c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18812,18 +18155,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_22()
 
 // @f4 0x142b1e7f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18842,18 +18173,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11()
 
 // @f4 0x142b1e820
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_Loader {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18872,18 +18191,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_Loader()
 
 // @f4 0x142b1e850
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18902,18 +18209,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_13()
 
 // @f4 0x142b1e880
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_14_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18932,9 +18227,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_14_Object()
 
 // @f4 0x142b1e8b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_15 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parentAllowsChildGet();
@@ -18950,18 +18242,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_15()
 
 // @f4 0x142b1e8e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -18980,18 +18260,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_1()
 
 // @f4 0x142b1e910
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19010,18 +18278,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_2()
 
 // @f4 0x142b1e940
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_3_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19040,18 +18296,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_3_Array()
 
 // @f4 0x142b1e970
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_Scene {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19070,9 +18314,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_Scene()
 
 // @f4 0x142b1e9a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_5 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_enabledGet();
@@ -19088,18 +18329,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_5()
 
 // @f4 0x142b1e9d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19118,18 +18347,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7()
 
 // @f4 0x142b1ea00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_8_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19148,18 +18365,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_8_Array()
 
 // @f4 0x142b1ea30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19178,9 +18383,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_9()
 
 // @f4 0x142b1ea60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_10 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_trackAsMenuGet();
@@ -19196,18 +18398,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_10()
 
 // @f4 0x142b1ea90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19226,18 +18416,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_long()
 
 // @f4 0x142b1eac0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19256,9 +18434,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_16()
 
 // @f4 0x142b1eaf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_play();
@@ -19274,18 +18449,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_17()
 
 // @f4 0x142b1eb20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19304,18 +18467,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_18()
 
 // @f4 0x142b1eb50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19334,9 +18485,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_19()
 
 // @f4 0x142b1eb80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_stop();
@@ -19352,18 +18500,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_20()
 
 // @f4 0x142b1ebb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19382,18 +18518,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_15()
 
 // @f4 0x142b1ebe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19412,18 +18536,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_1()
 
 // @f4 0x142b1ec10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19442,18 +18554,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_long()
 
 // @f4 0x142b1ec40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19472,18 +18572,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Scene_Array()
 
 // @f4 0x142b1ec70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Shape {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19502,9 +18590,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Shape()
 
 // @f4 0x142b1eca0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_2 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_enabledGet();
@@ -19520,18 +18605,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_2()
 
 // @f4 0x142b1ecd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19550,18 +18623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_4_DisplayObject()
 
 // @f4 0x142b1ed00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19580,9 +18641,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_6()
 
 // @f4 0x142b1ed30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_SoundTransform {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_soundTransformGet();
@@ -19598,9 +18656,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_SoundTransform()
 
 // @f4 0x142b1ed60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_10 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_trackAsMenuGet();
@@ -19616,18 +18671,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_10()
 
 // @f4 0x142b1ed90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_0_DisplayObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19646,18 +18689,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_0_DisplayObject()
 
 // @f4 0x142b1edc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19676,9 +18707,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_12()
 
 // @f4 0x142b1edf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_14 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorGet();
@@ -19694,18 +18722,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_SimpleButton_14()
 
 // @f4 0x142b1ee20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_DisplayObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19724,18 +18740,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_DisplayObject()
 
 // @f4 0x142b1ee50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_Graphics {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19754,18 +18758,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_Graphics()
 
 // @f4 0x142b1ee80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19784,9 +18776,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_4()
 
 // @f4 0x142b1eeb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_SoundTransform {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_soundTransformGet();
@@ -19802,9 +18791,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_SoundTransform()
 
 // @f4 0x142b1eee0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_8 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100).
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorGet();
@@ -19820,8 +18806,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_8()
 
 // @f4 0x142b1ef10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_0 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Sprite_buttonModeGet(void* event);
@@ -19837,18 +18821,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_0() {
 
 // @f4 0x142b1ef40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19867,8 +18839,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Sprite_11()
 
 // @f4 0x142b1ef70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Stage {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet(void* event);
@@ -19884,8 +18854,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_Stage() {
 
 // @f4 0x142b1efa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_autoOrientsGet(void* event);
@@ -19922,8 +18890,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_3()
 
 // @f4 0x142b1f000
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_display_Stage_displayStateGet(void* event);
@@ -19939,18 +18905,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_4() {
 
 // @f4 0x142b1f030
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_InteractiveObject {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

@@ -13,6 +13,12 @@
 #include <stddef.h>
 #include <math.h>
 #include <type_traits>
+#include "shared/AngleSinCos.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/LookupKey.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -568,8 +574,6 @@ struct IPathingNodeGenerator {
 };
 
 template<class N, class E> class AStarNode;
-
-struct BSTObjectArenaHeapAlloc {};
 
 template<class T, class Alloc, unsigned PageSize>
 class BSTObjectArena : public Alloc {
@@ -1195,11 +1199,6 @@ unsigned ArrayPartitionRecursive<AngleSinCosArc, ArcOrder, BSScrapArrayAllocator
 
 // @f4 0x1424d1a50
 namespace ns_ArrayQuickSortRecursive_AngleSinCosArc {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_AngleSinCosArc(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1538,10 +1537,6 @@ int PtrArray::Find_BSNavmesh_BSScrapArrayAllocator(void* const& item, uint32_t s
 
 // @f4 0x1424d23c0
 namespace ns_Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -2212,12 +2207,6 @@ void Pool::BSTBTreePolicy_InsertEntryAtRoot_BSPathSmootherPOVNode(void* first, v
 
 // @f4 0x1424d2d50
 namespace ns_QuickSort_AngleSinCosArc {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_AngleSinCosArc(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_AngleSinCosArc(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -3015,11 +3004,6 @@ void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(SearchObjec
 
 // @f4 0x1424d3c20
 namespace ns_BSScrapArray_BSPathSmootherPOV_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3046,11 +3030,6 @@ void AllocatorArray::BSScrapArray_BSPathSmootherPOV_dtor()
 
 // @f4 0x1424d3c50
 namespace ns_BSScrapArray_BSNavmesh_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3077,11 +3056,6 @@ void AllocatorArray::BSScrapArray_BSNavmesh_dtor()
 
 // @f4 0x1424d3c80
 namespace ns_BSScrapArray_AngleSinCosArc_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3108,11 +3082,6 @@ void AllocatorArray::BSScrapArray_AngleSinCosArc_dtor()
 
 // @f4 0x1424d3cb0
 namespace ns_BSScrapArray_BSPathSmootherPOVLink_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3139,11 +3108,6 @@ void AllocatorArray::BSScrapArray_BSPathSmootherPOVLink_dtor()
 
 // @f4 0x1424d3ce0
 namespace ns_BSScrapArray_BSPathSmootherPOVNode_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3170,11 +3134,6 @@ void AllocatorArray::BSScrapArray_BSPathSmootherPOVNode_dtor()
 
 // @f4 0x1424d3d10
 namespace ns_BSScrapArray_PathEdgeVert_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3201,11 +3160,6 @@ void AllocatorArray::BSScrapArray_PathEdgeVert_dtor()
 
 // @f4 0x1424d3d40
 namespace ns_BSScrapArray_StaticAvoidNode_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3232,11 +3186,6 @@ void AllocatorArray::BSScrapArray_StaticAvoidNode_dtor()
 
 // @f4 0x1424d3d70
 namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3311,11 +3260,6 @@ void SmallArray::BSTArray_dtor_BSPathSmootherPOVNode()
 
 // @f4 0x1424d3de0
 namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3342,11 +3286,6 @@ void AllocatorArray::BSTArray_BSNavmesh_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424d3e10
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3373,11 +3312,6 @@ void AllocatorArray::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424d3e40
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3404,11 +3338,6 @@ void AllocatorArray::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424d3e70
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3435,11 +3364,6 @@ void AllocatorArray::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424d3ea0
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -3466,11 +3390,6 @@ void AllocatorArray::BSTArray_PathEdgeVert_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1424d3ed0
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4600,12 +4519,6 @@ struct BSPathSmootherPOVNode
         : rPOV(arOther.rPOV), eDir(arOther.eDir)
     {
     }
-};
-
-struct AngleSinCos
-{
-    float fCos;  // +0x00
-    float fSin;  // +0x04
 };
 
 struct BSFastNavmeshEdgeHandle

@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include <algorithm>
 #include "hkPlanarPrelude.h"
+#include "shared/StackAlloc.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1418e5900
 namespace ns_hkTaskScheduler_getNextTask {
@@ -619,14 +621,6 @@ namespace ns_hkAllocateStack_hkTaskScheduler_TaskDepth {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
-
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
 void* hkAllocateStack_hkTaskScheduler_TaskDepth(int n, const char*) {
@@ -807,12 +801,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

@@ -8,6 +8,8 @@
 #include <windows.h>
 #include <cstdint>
 #include <Windows.h>
+#include "shared/ValueBuffer.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x1419cf680
 namespace ns_hkDebugDisplayHandler_updateGeometry {
@@ -1164,14 +1166,6 @@ public:
 };
 
 template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
-};
-
-template <typename T>
 class hkLocalBuffer : public hkFixedArray<T>
 {
 public:
@@ -1205,12 +1199,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

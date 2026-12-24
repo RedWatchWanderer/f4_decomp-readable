@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x1400f41d0
 namespace ns_TES_lambda_3763db3e_ctor {
@@ -87,13 +89,6 @@ bool TES_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 
 // @f4 0x1400f42b0
 namespace ns_TES_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -800,10 +795,6 @@ extern char BSTEventSink_PositionPlayerEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -832,10 +823,6 @@ extern char BSTEventSink_BSResource_Archive2_StreamOpenedEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

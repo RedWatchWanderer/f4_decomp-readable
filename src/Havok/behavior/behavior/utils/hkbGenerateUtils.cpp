@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <Windows.h>
+#include "shared/hkFixedArray.h"
 
 // @f4 0x1419b76a0
 namespace ns_hkbSceneCharacters_ctor {
@@ -339,14 +340,6 @@ public:
 };
 
 template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
-};
-
-template <typename T>
 class hkLocalBuffer : public hkFixedArray<T>
 {
 public:
@@ -401,14 +394,6 @@ public:
         else
             slowBlockFree(p, alignedSize);
     }
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>

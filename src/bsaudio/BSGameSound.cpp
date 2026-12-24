@@ -9,6 +9,7 @@
 #include "BSTSmallArrayHeapAllocator_24.h"
 #include "BSSimpleList.h"
 #include "NiPoint3.h"
+#include "shared/RefObject.h"
 
 // @f4 0x141aeeaf0
 namespace ns_BSGameSound_OpenResult {
@@ -1585,12 +1586,6 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
 
 // @f4 0x141aefc20
 namespace ns_BSTSmartPointer_operator_assign_BSGameSound {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;

@@ -5,6 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkaNpRagdollRaycastInterface.h"
 
 // @f4 0x141db66b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -27,14 +28,6 @@ class hknpMotion;
 struct hknpBodyId;
 struct hknpCollisionFlags;
 struct hknpMotionId;
-
-// src: Havok 2014.1.0 SDK, hkaDetectRagdollPenetration.h (the detector's nested types; the game class name and
-// member layout below are the PDB's)
-class hkaNpRagdollRaycastInterface
-{
-public:
-    virtual ~hkaNpRagdollRaycastInterface();
-};
 
 class hkaNpRagdollPenetrationDetector : public hkReferencedObject
 {

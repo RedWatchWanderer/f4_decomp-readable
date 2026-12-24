@@ -8,6 +8,15 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSSpinLock.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IProcedureTreeItem.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/SourceStruct.h"
 
 // @f4 0x1406be6b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -16,10 +25,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTravelExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTravelExecState(void*, IProcedureTreeExecState* product)
@@ -36,10 +41,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureTreeProcedure_IProcedureTreeItem_Dest
 
 #ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
 #define IProcedureTreeItem_DESTRUCTOR_DECLARED
-class IProcedureTreeItem {
-public:
-    virtual ~IProcedureTreeItem();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureTreeProcedure_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* product)
@@ -56,10 +57,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureTreeRandom_IProcedureTreeItem_Destroy
 
 #ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
 #define IProcedureTreeItem_DESTRUCTOR_DECLARED
-class IProcedureTreeItem {
-public:
-    virtual ~IProcedureTreeItem();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureTreeRandom_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* product)
@@ -76,10 +73,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTreeRandomExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTreeRandomExecState(void*, IProcedureTreeExecState* product)
@@ -96,10 +89,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Destr
 
 #ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
 #define IProcedureTreeItem_DESTRUCTOR_DECLARED
-class IProcedureTreeItem {
-public:
-    virtual ~IProcedureTreeItem();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* product)
@@ -116,10 +105,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTreeSequenceExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTreeSequenceExecState(void*, IProcedureTreeExecState* product)
@@ -136,10 +121,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneous {
 
 #ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
 #define IProcedureTreeItem_DESTRUCTOR_DECLARED
-class IProcedureTreeItem {
-public:
-    virtual ~IProcedureTreeItem();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneous(void*, IProcedureTreeItem* product)
@@ -156,10 +137,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneousExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTreeSimultaneousExecState(void*, IProcedureTreeExecState* product)
@@ -176,10 +153,6 @@ namespace ns_BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Destro
 
 #ifndef IProcedureTreeItem_DESTRUCTOR_DECLARED
 #define IProcedureTreeItem_DESTRUCTOR_DECLARED
-class IProcedureTreeItem {
-public:
-    virtual ~IProcedureTreeItem();
-};
 #endif
 
 void BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Destroy(void*, IProcedureTreeItem* product)
@@ -196,10 +169,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureTreeStackedExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureTreeStackedExecState(void*, IProcedureTreeExecState* product)
@@ -216,10 +185,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureUseIdleMarkerExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureUseIdleMarkerExecState(void*, IProcedureTreeExecState* product)
@@ -236,10 +201,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureUseMagicExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureUseMagicExecState(void*, IProcedureTreeExecState* product)
@@ -256,10 +217,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureUseWeaponExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureUseWeaponExecState(void*, IProcedureTreeExecState* product)
@@ -276,10 +233,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureWaitExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureWaitExecState(void*, IProcedureTreeExecState* product)
@@ -296,10 +249,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGSProcedureWanderExecState {
 
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGSProcedureWanderExecState(void*, IProcedureTreeExecState* product)
@@ -1602,28 +1551,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IProcedureTreeExecState {
 // src: PC_PDB_2019 0x1406bf130
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedureTreeExecState>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedureTreeExecState;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedureTreeExecState;
@@ -1710,28 +1641,10 @@ namespace ns_BSTSingletonImplicit_QInstance_IProcedureTreeItem {
 // src: PC_PDB_2019 0x1406bf210
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IProcedureTreeItem>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedureTreeItem;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedureTreeItem;
@@ -3148,22 +3061,6 @@ void BSTScatterTableBase_Rehash_IProcedureTreeItem(void* self)
 
 // @f4 0x1406bfbc0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_4 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3202,22 +3099,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x1406bfd10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_5 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3256,22 +3137,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x1406bfe60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3599,13 +3464,6 @@ void* BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageP
 
 // @f4 0x1406c0250
 namespace ns_BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -3622,13 +3480,6 @@ extern "C" uint64_t* BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInf
 
 // @f4 0x1406c0270
 namespace ns_BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2 {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -5075,17 +4926,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPackageProcedureSDM()
 
 // @f4 0x142bb87f0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageProcedureSDM {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

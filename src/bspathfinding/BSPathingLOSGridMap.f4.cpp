@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "BSPathingLocation.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14251b6d0
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -280,10 +281,6 @@ struct BSTScatterTableDefaultHashPolicy {
         BSCRC32::GenerateCRC(hash, aKey, 0);
         return hash;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, int N>

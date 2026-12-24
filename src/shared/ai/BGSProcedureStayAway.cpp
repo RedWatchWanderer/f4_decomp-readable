@@ -5,6 +5,15 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/BSTDerivedCreator.h"
+#include "shared/Collector.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/IPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/ManagedObject.h"
+#include "shared/Resource.h"
+#include "shared/ResourceSlot.h"
 
 // @f4 0x1400275f0
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -24,13 +33,6 @@ bool BGSProcedureStayAway_lambda_3917b636_operator_call(const uint32_t& key, voi
 
 // @f4 0x140027640
 namespace ns_BGSProcedureStayAway_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -109,9 +111,6 @@ public:
 
     void Assign( const char* text );
 };
-
-template <class Derived, class Base>
-struct BSTDerivedCreator {}; // src: RTTI
 
 struct ProcedureFactoryTable; // src: reasoned
 
@@ -769,13 +768,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
 class IPackageDataAIWorldLocationHandleBase
 {
@@ -1241,13 +1233,6 @@ bool BGSProcedureStayAway_lambda_19c585d7_operator_call(const uint32_t& key, voi
 
 // @f4 0x140028970
 namespace ns_BGSProcedureStayAway_lambda_3316f5d2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1268,13 +1253,6 @@ bool BGSProcedureStayAway_lambda_3316f5d2_operator_call(void* context, ManagedOb
 
 // @f4 0x1400289c0
 namespace ns_BGSProcedureStayAway_lambda_3316f5d2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1323,18 +1301,6 @@ bool BGSProcedureStayAway_lambda_326c8701_helper_func_cdecl(void* const& item)
 
 // @f4 0x140028af0
 namespace ns_BGSProcedureStayAway_lambda_29b9aa74_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1369,11 +1335,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2223,11 +2184,6 @@ void BSPathingAvoidNodeArray::Clear(bool freeMemory)
 // @f4 0x140029970
 namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy {
 class BGSProcedureStayAway;
-
-class IProcedure {
-public:
-    virtual ~IProcedure();
-};
 
 template <class Derived, class Base>
 struct BSTDerivedCreator;
@@ -3181,20 +3137,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureStayAway()
 
 // @f4 0x142b52280
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway {
-struct Resource
-{
-    virtual void Detach() = 0;
-    virtual void DeleteThis() = 0;
-
-    long referenceFlags;
-};
-
-struct ResourceSlot
-{
-    Resource* resource;
-    uint64_t key;
-};
-
 extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway()

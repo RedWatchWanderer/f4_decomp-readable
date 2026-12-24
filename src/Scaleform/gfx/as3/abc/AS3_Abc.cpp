@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "shared/ArrData.h"
 
 // @f4 0x1421a8620
 namespace ns_Scaleform_GFx_AS3_Abc_Read16_unsigned_char {
@@ -3894,12 +3895,6 @@ void Scaleform_ArrayData_Resize_StringView(Object* array, uint64_t newCount)
 
 // @f4 0x1421aa900
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_339 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_long_339(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3916,12 +3911,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aa960
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_339 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ulong_339(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3938,12 +3927,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aa9c0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ClassInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ClassInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3960,12 +3943,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aaa20
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MetadataInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_MetadataInfo_338(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3982,12 +3959,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aaa80
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MethodBodyInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_MethodBodyInfo_338(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4004,12 +3975,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aaae0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Abc_MethodInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_MethodInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4087,12 +4052,6 @@ namespace Scaleform
 
 // @f4 0x1421aaba0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TraitInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_TraitInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4109,12 +4068,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aac00
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname_339 {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Multiname(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4131,12 +4084,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aac60
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_NamespaceInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4153,12 +4100,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aacc0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_NamespaceSetInfo {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_NamespaceSetInfo(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -4175,12 +4116,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1421aad20
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StringView {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_StringView(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

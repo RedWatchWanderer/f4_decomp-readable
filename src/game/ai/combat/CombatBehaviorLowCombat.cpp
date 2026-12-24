@@ -7,6 +7,15 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BehaviorThread.h"
+#include "shared/DispatchObject.h"
+#include "shared/EntryManager.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/PopStackObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14115bbb0
 namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor {
@@ -80,11 +89,6 @@ namespace ns_CombatBehaviorLowCombat_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -308,13 +312,6 @@ bool CombatBehaviorLowCombat_lambda_5ae8a7b0_helper_func_cdecl(void* entry)
 
 // @f4 0x14115cb60
 namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -335,13 +332,6 @@ bool CombatBehaviorLowCombat_lambda_1a5629dd_operator_call(void* context, Manage
 
 // @f4 0x14115cbb0
 namespace ns_CombatBehaviorLowCombat_lambda_1a5629dd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -668,10 +658,6 @@ struct Allocator {
     uint32_t state;
 };
 
-struct FixedString {
-    const char* data;
-};
-
 struct Node {
     void* vtable;
     char field_08[0x20];
@@ -729,10 +715,6 @@ struct Allocator {
     uint32_t state;
 };
 
-struct FixedString {
-    const char* data;
-};
-
 struct Node {
     void* vtable;
     char field_08[0x20];
@@ -788,10 +770,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatState_bool(void* result, const char
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_CombatState {
 struct Allocator {
     uint32_t state;
-};
-
-struct FixedString {
-    const char* data;
 };
 
 struct Node {
@@ -1057,15 +1035,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorPurs
 
 // @f4 0x14115d7e0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -1097,7 +1066,6 @@ void CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget(PopStack8* stack)
 
 // @f4 0x14115da00
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackLow_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorAttackLow_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1133,7 +1101,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x14115da60
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1147,7 +1114,6 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_ctor(Di
 
 // @f4 0x14115da90
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_vftable[];
 void CombatBehaviorTreeNode_ctor(DispatchObject* self);
 
@@ -1754,15 +1720,6 @@ void CombatBehaviorTreeNodeObjectBase::Exit(void* node)
 
 // @f4 0x14115e280
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Exit {
-// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
-class PopStackObject {
-public:
-    virtual ~PopStackObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 08
-};
-
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
     PopStackObject* object;  // 00
@@ -2034,11 +1991,6 @@ struct Cls {
     uint32_t unk120;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_LoadGame(Cls* self, Cls* obj, void* arg)
 {
     uint32_t ebx = obj->unk0c + 8;
@@ -2088,12 +2040,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame(void* 
 
 // @f4 0x14115e630
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAttackLow_Update(void* object);
 
@@ -2388,17 +2334,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorLowCombat()
 
 // @f4 0x142bec840
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorLowCombat {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

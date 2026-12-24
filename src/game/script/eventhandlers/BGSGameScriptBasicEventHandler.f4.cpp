@@ -14,42 +14,15 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "shared/CallbackObj.h"
+#include "shared/FuncBase.h"
+#include "shared/ScrapFunc.h"
+#include "shared/SmallBufGuard.h"
+#include "shared/SmartPtr.h"
+#include "shared/VarType.h"
 
 // @f4 0x141458a60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnLocationLoadedEventC;
@@ -77,24 +50,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -132,39 +87,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x141458b90
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerCompanionDismiss {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnCompanionDismissEventC;
@@ -192,24 +114,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -247,14 +151,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x141458e40
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -322,24 +218,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -375,14 +253,6 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x1414592b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -450,24 +320,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -503,39 +355,6 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x141459720
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerSwimmingEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnPlayerSwimmingEventC;
@@ -564,24 +383,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -620,14 +421,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x141459860
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -695,24 +488,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -748,14 +523,6 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x1414599d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -818,24 +585,6 @@ struct SingleArg {
             RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
-            }
-        }
-    }
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
             }
         }
     }
@@ -1036,14 +785,6 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
 
 // @f4 0x141459e50
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -1105,24 +846,6 @@ struct SingleArg {
             RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
-            }
-        }
-    }
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
             }
         }
     }
@@ -1336,39 +1059,6 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(
 
 // @f4 0x14145a3e0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellAttachDetachEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnCellDetachEventC;
@@ -1398,24 +1088,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -1462,39 +1134,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145a910
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeEnterEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnCommandModeEnterEventC;
@@ -1522,24 +1161,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -1577,39 +1198,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145aa40
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeExitEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnCommandModeExitEventC;
@@ -1637,24 +1225,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -1692,14 +1262,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b020
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -1766,24 +1328,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -1823,39 +1367,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b310
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterBleedoutEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnEnterBleedoutEventC;
@@ -1883,24 +1394,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -1938,39 +1431,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b440
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterSneakingEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnEnterSneakingEventC;
@@ -1998,24 +1458,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -2053,39 +1495,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b570
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStartEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnEscortWaitStartEventC;
@@ -2113,24 +1522,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -2168,39 +1559,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b6a0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStopEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnEscortWaitStopEventC;
@@ -2228,24 +1586,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -2283,14 +1623,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b7d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -2357,24 +1689,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -2414,14 +1728,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b940
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -2489,11 +1795,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
 struct SmartPtr {
     CallbackObj* ptr;
     SmartPtr() : ptr(0) {}
@@ -2551,39 +1852,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145bad0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESGrabReleaseEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnReleaseEventC;
@@ -2612,24 +1880,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -2870,39 +2120,6 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &
 
 // @f4 0x14145bf30
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLoadGameEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnPlayerLoadGameEventC;
@@ -2931,24 +2148,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -2987,39 +2186,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145c070
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLocationClearedEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnLocationClearedEventC;
@@ -3047,24 +2213,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -3106,39 +2254,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145c1c0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLockChangedEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnLockStateChangedEventC;
@@ -3166,24 +2281,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -3221,39 +2318,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145c750
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOnPCDialogueTargetEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnPlayerDialogueTargetEventC;
@@ -3281,24 +2345,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -3336,14 +2382,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145c880
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -3410,11 +2448,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
 struct SmartPtr {
     CallbackObj* ptr;
     SmartPtr() : ptr(0) {}
@@ -3467,39 +2500,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145ca00
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESPickpocketFailedEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* PickPocketFailedEventC;
@@ -3527,24 +2527,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -3582,39 +2564,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145ce60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESResetEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnResetEventC;
@@ -3642,24 +2591,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct IVM {
@@ -3900,39 +2831,6 @@ uint32_t Unknown::GameScript_BasicEventHandler_ProcessEvent_TESSellEvent(Unknown
 
 // @f4 0x14145d2a0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSwitchRaceCompleteEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnRaceSwitchCompleteEventC;
@@ -3960,24 +2858,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -4015,14 +2895,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145d660
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -4089,24 +2961,6 @@ struct SingleArg {
     }
 };
 
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
-};
-
 struct Form {
     uint8_t pad00[0x1a];
     uint8_t formType;
@@ -4146,14 +3000,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145d7c0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -4215,24 +3061,6 @@ struct SingleArg {
             RefTarget* rc = reinterpret_cast<RefTarget*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
                 rc->DeleteThis();
-            }
-        }
-    }
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
             }
         }
     }
@@ -5242,39 +4070,6 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
 
 // @f4 0x14145e470
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOffEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnPowerOffEventC;
@@ -5302,24 +4097,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -5359,14 +4136,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145e5b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
 struct ScrapFunc {
     void* storage[3];
     FuncBase* impl;
@@ -5430,11 +4199,6 @@ struct SingleArg {
             }
         }
     }
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
 };
 
 struct SmartPtr {
@@ -6199,39 +4963,6 @@ bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* funct
 
 // @f4 0x14145f340
 namespace ns_BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call {
-struct FuncBase {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void Delete_this(bool dealloc) = 0;
-};
-
-struct SmallBufGuard {
-    ~SmallBufGuard() {}
-};
-
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ScrapFunc(void* vt, void* fn) {
-        if (sizeof(void*) * 4 <= sizeof(storage)) {
-            (void)(fn ? SmallBufGuard() : SmallBufGuard());
-        }
-        storage[0] = vt;
-        storage[1] = fn;
-        impl = reinterpret_cast<FuncBase*>(storage);
-    }
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
-
 extern "C" {
     extern void* sOnCellLoadEventC;
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
@@ -6248,24 +4979,6 @@ struct HandlePolicy {
     virtual void v5() = 0;
     virtual void v6() = 0;
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
-};
-
-struct CallbackObj {
-    virtual void Destroy(uint32_t flags) = 0;
-    volatile long refCount;
-};
-
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                p->Destroy(1);
-            }
-        }
-    }
 };
 
 struct Form {
@@ -6585,13 +5298,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -6729,13 +5435,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {
@@ -6877,13 +5576,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -7021,13 +5713,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

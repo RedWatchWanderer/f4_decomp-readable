@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <cstring>
 #include "MemoryManager.h"
+#include "shared/PipboyPrimitiveValue.h"
 
 // @f4 0x140b9d860
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_char {
@@ -14,14 +15,6 @@ class BSFixedStringCS {
 public:
     // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
     const char* BSFixedStringCS_QString() const;
-};
-
-// A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
-template <class T>
-class PipboyPrimitiveValue {
-public:
-    uint8_t pad000[0x18];
-    T value;  // src: reasoned (read at +0x18)
 };
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
@@ -124,14 +117,6 @@ public:
     const char* BSFixedStringCS_QString() const;
 };
 
-// A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
-template <class T>
-class PipboyPrimitiveValue {
-public:
-    uint8_t pad000[0x18];
-    T value;  // src: reasoned (read at +0x18)
-};
-
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 class PipboyObject {
 public:
@@ -230,14 +215,6 @@ class BSFixedStringCS {
 public:
     // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
     const char* BSFixedStringCS_QString() const;
-};
-
-// A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
-template <class T>
-class PipboyPrimitiveValue {
-public:
-    uint8_t pad000[0x18];
-    T value;  // src: reasoned (read at +0x18)
 };
 
 // An object in the Pipboy data model.  src: modding community (Buffout 4 PDB)

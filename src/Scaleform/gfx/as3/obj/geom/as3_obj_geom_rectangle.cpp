@@ -9,6 +9,29 @@
 #include <math.h>
 #include <new>
 #include <string.h>
+#include "shared/AnimationContext.h"
+#include "shared/CallContext.h"
+#include "shared/CallState.h"
+#include "shared/CheckResult.h"
+#include "shared/ConstructedObject.h"
+#include "shared/Counted.h"
+#include "shared/CountedHandle.h"
+#include "shared/CountedObject.h"
+#include "shared/Frame.h"
+#include "shared/HandleTarget.h"
+#include "shared/Less.h"
+#include "shared/Matrix3x4.h"
+#include "shared/MovieRoot.h"
+#include "shared/NativeBaseA.h"
+#include "shared/NativeBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/ResultSlot.h"
+#include "shared/ResultValue.h"
+#include "shared/ScaleformVMState.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1423bd4b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
@@ -98,12 +121,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11(void* unused, Context* ctx, H
 
 // @f4 0x1423bd560
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -192,11 +209,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -235,11 +247,6 @@ extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
 CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
-
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 
 struct LocalVM {
     uint8_t unk00[0xa8];
@@ -363,10 +370,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
 struct ObjectDefinition;
-struct MovieRoot
-{
-    const void* dispatch;
-};
 struct MovieChild
 {
     const void* dispatch;
@@ -460,11 +463,6 @@ double Scaleform_GFx_NumberUtil_NaN();
 CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -543,12 +541,6 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_20(
 
 // @f4 0x1423bdb50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -975,12 +967,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point(void* unused, Context*
 
 // @f4 0x1423be750
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -1384,11 +1370,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -1411,71 +1392,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, SceneObject* obj
 
 // @f4 0x1423bf310
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17 {
-// Bound native method taking one handle argument; the target object derives from two bases, so the stored member
-// pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(bool& result, uint64_t handle);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
 };
 
 // Temporary argument value; releases what it holds when it goes out of scope.
@@ -2263,78 +2190,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix(void* unused, Context*
 
 // @f4 0x1423bfec0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -2567,12 +2433,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24(const ThunkInfo& info, VM& v
 
 // @f4 0x1423c01f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -2628,12 +2488,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423c0310
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -3006,7 +2860,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D(void* unused, Context* 
 // @f4 0x1423c07b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2 {
 extern double Scaleform_GFx_NumberUtil_NaN();
-struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 
@@ -3334,11 +3187,6 @@ struct SceneObject {
     Node* node;
     uint8_t pad1[0x90];
     bool visible;
-};
-
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
 };
 
 struct Frame {
@@ -3695,11 +3543,6 @@ double Scaleform_GFx_NumberUtil_NaN();
 CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -3871,11 +3714,6 @@ double Scaleform_GFx_NumberUtil_NaN();
 CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
-
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -3987,11 +3825,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -4014,12 +3847,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, SceneObject* object
 
 // @f4 0x1423c1bf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4288,12 +4115,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9(void* unused, Context* ctx, Ho
 
 // @f4 0x1423c1fa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4553,12 +4374,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong(void* self, Caller* 
 
 // @f4 0x1423c2440
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4701,12 +4516,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* a
 
 // @f4 0x1423c2660
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -4836,11 +4645,6 @@ struct SceneObject {
     bool visible;
 };
 
-struct AnimationContext {
-    uint8_t pad0[0x10];
-    char* anchor;
-};
-
 struct Frame {
     SceneObject* object;
     void* target;
@@ -4863,12 +4667,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, SceneObject
 
 // @f4 0x1423c2910
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5155,12 +4953,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6(NativeCallback*, MovieContext*
 
 // @f4 0x1423c2e30
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5216,12 +5008,6 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423c2ea0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -5277,78 +5063,17 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423c2f10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15 {
-// Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
-struct NativeBaseA
-{
-    virtual ~NativeBaseA();
-};
-
-struct NativeBaseB
-{
-    virtual ~NativeBaseB();
-};
-
 struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(bool& result);
 
-struct CallState
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
-    uint64_t unknown88;
-    uint64_t unknown90;
-    uint64_t unknown98;
-    uint64_t unknownA0;
-    bool failed;  // 0xA8
-};
-
 struct CallArgs
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
-};
-
-struct ResultValue
-{
-    bool flag;
-    uint64_t extra;
-
-    explicit ResultValue(bool newFlag) : flag(newFlag) {}
-};
-
-struct ResultSlot
-{
-    uint32_t flags;  // bit 0: holds a value; bits 1-4: value kind
-    uint32_t unknown04;
-    uint64_t unknown08;
-    ResultValue value;  // 0x10
-};
-
-// The call keeps its inputs and the returned flag together; the method writes the flag through a reference.
-struct CallContext
-{
-    CallState* state;
-    ResultSlot* out;
-    bool result;
 };
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15(void* self, CallState* state, CallArgs* args, ResultSlot* out)
@@ -5612,12 +5337,6 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D(const void* formal, VM* vm, cons
 
 // @f4 0x1423c3230
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9 {
-struct ScaleformVMState
-{
-    char unk00[0xa8];
-    bool exceptionRaised;
-};
-
 union ScaleformValueData
 {
     double number;
@@ -6433,9 +6152,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_ColorTransform {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_ColorTransform(void* a_first, void* a_last, Less a_pred)
@@ -6449,9 +6165,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Matrix3D {
 // Scaleform_GFx_AS3_Value_Pick_Matrix3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -6467,9 +6180,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Ma
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix(void* a_first, void* a_last, Less a_pred)
@@ -6483,9 +6193,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection {
 // Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -6519,9 +6226,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Rectangle {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Rectangle(void* a_first, void* a_last, Less a_pred)
@@ -6536,9 +6240,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Transform {
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
-struct Less {
-};
-
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Transform(void* a_first, void* a_last, Less a_pred)
@@ -6552,9 +6253,6 @@ namespace ns_Scaleform_GFx_AS3_Value_Pick_Vector3D {
 // Scaleform_GFx_AS3_Value_Pick_Vector3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
@@ -7964,19 +7662,6 @@ struct Source {
 };
 
 // src: reasoned name
-struct Frame {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
-
-// src: reasoned name
 struct Variant {
     int32_t bits;
     uint64_t value;
@@ -8345,12 +8030,6 @@ extern "C" UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double(UnboxAr
 
 // @f4 0x1423c6940
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -10511,12 +10190,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -10545,12 +10218,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -10583,12 +10250,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -10616,12 +10277,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -10654,12 +10309,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -10688,12 +10337,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -10726,12 +10369,6 @@ struct HandleOwner {
     uintptr_t handle;
 };
 
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
-};
-
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
@@ -10760,12 +10397,6 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_dtor {
 struct HandleOwner {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
-};
-
-// Reference-counted target of a handle; the count sits at offset 0x20.
-struct HandleTarget {
-    uint8_t leadingBytes[0x20];
-    uint32_t refCount;
 };
 
 void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
@@ -10847,20 +10478,6 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Cls* self)
 
 // @f4 0x1423c8080
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10891,20 +10508,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHand
 
 // @f4 0x1423c80f0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10935,20 +10538,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* de
 
 // @f4 0x1423c8160
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -10979,20 +10568,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* dest
 
 // @f4 0x1423c81d0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -11023,20 +10598,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(Coun
 
 // @f4 0x1423c8240
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -11515,11 +11076,6 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_scalar_deleting_dtor(void* ap
 
 // @f4 0x1423c86d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -11639,11 +11195,6 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_scalar_deleting_dtor(void* apTh
 
 // @f4 0x1423c87c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -11763,11 +11314,6 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_scalar_deleting_
 
 // @f4 0x1423c88b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -11919,11 +11465,6 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Point_scalar_deleting_dtor(void* apThi
 
 // @f4 0x1423c89e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -12043,11 +11584,6 @@ void* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_scalar_deleting_dtor(void* a
 
 // @f4 0x1423c8ad0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_scalar_deleting_dtor {
-struct Counted {
-    char field_00[0x20];
-    uint32_t refs;
-};
-
 struct Object {
     char field_00[0xc8];
     int64_t tagged;
@@ -14290,20 +13826,6 @@ Handle* RefCountedHandle_Assign(Handle* self, const Handle* other)
 
 // @f4 0x1423cbb80
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_Set {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -14334,20 +13856,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 
 // @f4 0x1423cbbf0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_Set {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -14378,20 +13886,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 
 // @f4 0x1423cbc60
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_PerspectiveProjection {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -14422,20 +13916,6 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, co
 
 // @f4 0x1423cbcd0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_Set {
-// Object whose reference count and flag bits share one word at offset 0x20.
-struct CountedObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint32_t refCountAndFlags;
-};
-
-// Handle holding one counted object, or a tagged value that is not a counted object.
-struct CountedHandle {
-    CountedObject* object;
-};
-
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
@@ -19558,11 +19038,6 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet(Record* self, void*, doub
 
 // @f4 0x142b33b00
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Geom_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -19577,18 +19052,6 @@ void InitIdentityMatrix()
 
 // @f4 0x142b33b40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19607,8 +19070,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3()
 
 // @f4 0x142b33b70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet(void* event);
@@ -19624,18 +19085,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong() {
 
 // @f4 0x142b33ba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19654,18 +19103,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D()
 
 // @f4 0x142b33bd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19684,18 +19121,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double()
 
 // @f4 0x142b33c00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19714,18 +19139,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9()
 
 // @f4 0x142b33c30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19744,18 +19157,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D()
 
 // @f4 0x142b33c60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19774,18 +19175,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24()
 
 // @f4 0x142b33c90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19804,18 +19193,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12()
 
 // @f4 0x142b33cc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -19834,8 +19211,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15()
 
 // @f4 0x142b33cf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity(void* event);
@@ -19851,18 +19226,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5() {
 
 // @f4 0x142b33d20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

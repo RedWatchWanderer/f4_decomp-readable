@@ -8,21 +8,15 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <stdint.h>
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x140833290
 namespace ns_BSAlignBoneModifierInterface_lambda_3917b636_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
@@ -42,13 +36,6 @@ bool BSAlignBoneModifierInterface_lambda_3917b636_operator_call(const RegistryKe
 
 // @f4 0x1408332e0
 namespace ns_BSAlignBoneModifierInterface_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -153,17 +140,6 @@ void MirrorTransform(const hkQsTransformf& arInC, hkQsTransformf& arOut)
 namespace ns_BSAlignBoneModifierInterface_lambda_ba3b76c9_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -184,17 +160,6 @@ bool BSAlignBoneModifierInterface_lambda_ba3b76c9_operator_call(const RegistryKe
 namespace ns_BSAlignBoneModifierInterface_lambda_cc8de5ae_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -213,13 +178,6 @@ bool BSAlignBoneModifierInterface_lambda_cc8de5ae_operator_call(const RegistryKe
 
 // @f4 0x140833ed0
 namespace ns_BSAlignBoneModifierInterface_lambda_7746d87e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -240,13 +198,6 @@ bool BSAlignBoneModifierInterface_lambda_7746d87e_operator_call(void* context, M
 
 // @f4 0x140833f20
 namespace ns_BSAlignBoneModifierInterface_lambda_7746d87e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -293,12 +244,6 @@ bool BSAlignBoneModifierInterface_lambda_4de0ea8d_helper_func_cdecl(void* const&
 
 // @f4 0x140834030
 namespace ns_BSAlignBoneModifierInterface_lambda_f6f0d151_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -335,12 +280,6 @@ uint32_t BSAlignBoneModifierInterface_lambda_55d5d404_operator_call(VisitedItem*
 
 // @f4 0x1408340b0
 namespace ns_BSAlignBoneModifierInterface_lambda_fddc439a_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -601,12 +540,6 @@ int init_WeaponForeGripTargetRootC()
 
 // @f4 0x142a6e1d0
 namespace ns_init_WeaponGripTargetRootC {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern FixedString WeaponGripTargetRootC;
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);

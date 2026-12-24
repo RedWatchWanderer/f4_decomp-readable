@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "shared/ObjectSlot.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x142208720
 namespace ns_Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -1089,16 +1086,6 @@ Scaleform::GFx::AvmDisplayObjContainerBase* Scaleform::GFx::DisplayObjContainer:
 
 // @f4 0x1422090a0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc {
-// Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

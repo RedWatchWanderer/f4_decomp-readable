@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "shared/BGSSceneAction.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1402c2af0
 namespace ns_BGSSceneActionNPCResponseDialogue_StartAction {
@@ -1227,12 +1229,6 @@ template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
-};
-
 // src: PC_PDB_2019 IKeywordFormBase
 class IKeywordFormBase {
 public:
@@ -1468,21 +1464,6 @@ extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;           
 extern NiPointer<PlayerCharacter> pPlayer_2;
 extern const unsigned int BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[];         // per response: the action flag that answers with a keyword
 
-// src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-
-    unsigned int iActorID;          // 08
-    unsigned short iStartPhase;     // 0c
-    unsigned short iEndPhase;       // 0e
-    unsigned int iFlags;            // 10
-    bool bActive : 1;               // 14
-    bool bActionComplete : 1;       // 14
-    unsigned int iUniqueID : 30;    // 18
-};
-
 // src: PC_PDB_2019 (BGSSceneActionConversationBase)
 // src: reasoned layout (one topic and one subtype keyword per player response)
 class BGSSceneActionConversationBase : public BGSSceneAction
@@ -1681,21 +1662,6 @@ extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;           
 // rdx rather than r8 and the story teller's arguments are set up in another order.
 extern NiPointer<PlayerCharacter> pPlayer_2;
 extern const unsigned int BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[];         // per response: the action flag that answers with a keyword
-
-// src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-
-    unsigned int iActorID;          // 08
-    unsigned short iStartPhase;     // 0c
-    unsigned short iEndPhase;       // 0e
-    unsigned int iFlags;            // 10
-    bool bActive : 1;               // 14
-    bool bActionComplete : 1;       // 14
-    unsigned int iUniqueID : 30;    // 18
-};
 
 // src: PC_PDB_2019 (BGSSceneActionConversationBase)
 // src: reasoned layout (one topic and one subtype keyword per player response)

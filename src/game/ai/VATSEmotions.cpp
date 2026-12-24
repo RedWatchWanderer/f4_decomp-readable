@@ -7,6 +7,12 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
 
 // @f4 0x1409dd170
 namespace ns_VATSEmotions_lambda_3763db3e_ctor {
@@ -72,17 +78,6 @@ Handle32& Handle32::VATSEmotions_lambda_3917b636_ctor(const Handle32& other)
 namespace ns_VATSEmotions_lambda_3917b636_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -101,13 +96,6 @@ bool VATSEmotions_lambda_3917b636_operator_call(const RegistryKey* key, Registry
 
 // @f4 0x1409dd230
 namespace ns_VATSEmotions_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -189,17 +177,6 @@ void FaceEmotionalIdles_KillVATSFaceIdles()
 namespace ns_VATSEmotions_lambda_2959e1a8_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -219,17 +196,6 @@ bool VATSEmotions_lambda_2959e1a8_operator_call(const RegistryKey* key, Registry
 // @f4 0x1409dd3d0
 namespace ns_VATSEmotions_lambda_169c4059_operator_call {
 class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
@@ -274,13 +240,6 @@ bool VATSEmotions_lambda_f5da435d_helper_func_cdecl(void* object) {
 
 // @f4 0x1409dd4d0
 namespace ns_VATSEmotions_lambda_f4cfb301_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -301,13 +260,6 @@ bool VATSEmotions_lambda_f4cfb301_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1409dd520
 namespace ns_VATSEmotions_lambda_f4cfb301_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -328,12 +280,6 @@ bool VATSEmotions_lambda_f4cfb301_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x1409dd5c0
 namespace ns_VATSEmotions_lambda_5d33b360_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -370,12 +316,6 @@ uint32_t VATSEmotions_lambda_40d54f6f_operator_call(VisitedItem* const* const& h
 
 // @f4 0x1409dd640
 namespace ns_VATSEmotions_lambda_1f952b89_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -794,17 +734,6 @@ void init_bhkConvert_vHk2BSScaleSC_VATSEmotions()
 
 // @f4 0x142bc6750
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSEmotions {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

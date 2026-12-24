@@ -5,6 +5,8 @@
 #include <float.h>
 #include <new>
 #include <intrin.h>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14078f150
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath {
@@ -120,14 +122,6 @@ struct BSPathingSearchAreaRestrictions {
 struct BSPathingRestrictions {
     BSPathingAvoidNodeArray* spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
-};
-
-// The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    uint16_t uiRetryCount;
-    uint16_t uiFlags;
 };
 
 // The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
@@ -464,11 +458,6 @@ struct BSFastNavmeshTriLocation
     uint32_t unk0c;
     NiPoint3 Location;
     uint32_t unk1c;
-};
-
-struct INavmeshSearchFilterSet
-{
-    virtual ~INavmeshSearchFilterSet();
 };
 
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet

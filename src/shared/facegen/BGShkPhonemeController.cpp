@@ -12,15 +12,18 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "shared/BShkNonTransformController.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/IBSTCreator.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140666780
 namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -43,15 +46,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -967,12 +961,6 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BShkNonTransformController {
 struct Owner;
 struct Target;
 
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 void BSFixedString_ctor_2(FixedString* string, const char* text);
 
 // Named link: a name, its target and the owner.
@@ -1051,10 +1039,6 @@ namespace ns_BSTDerivedCreator_Destroy_BGShkPhonemeController {
 
 #ifndef BShkNonTransformController_DESTRUCTOR_DECLARED
 #define BShkNonTransformController_DESTRUCTOR_DECLARED
-class BShkNonTransformController {
-public:
-    virtual ~BShkNonTransformController();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformController* product)
@@ -1221,28 +1205,10 @@ namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController {
 // src: PC_PDB_2019 0x140667840
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BShkNonTransformController>,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BShkNonTransformController;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BShkNonTransformController;
@@ -1392,22 +1358,6 @@ void BSTScatterTableBase_Rehash_BShkNonTransformController(void* self)
 
 // @f4 0x140667a60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BShkNonTransformController(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 

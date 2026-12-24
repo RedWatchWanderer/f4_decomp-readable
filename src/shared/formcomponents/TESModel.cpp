@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
+#include "shared/ArrayCount.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x14015fd20
 namespace ns_TESModel_ctor {
@@ -836,13 +838,6 @@ bool TESModel_lambda_3917b636_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x140160e00
 namespace ns_TESModel_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -895,13 +890,6 @@ bool TESModel_lambda_96c63bcd_operator_call(const uint32_t& key, void* const& it
 
 // @f4 0x140160f70
 namespace ns_TESModel_lambda_dc785359_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -922,13 +910,6 @@ bool TESModel_lambda_dc785359_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140160fc0
 namespace ns_TESModel_lambda_dc785359_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1184,11 +1165,6 @@ void BSResource_IDArrayScrap::BSScrapArray_BSResource_ID_dtor()
 
 // @f4 0x1401618f0
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

@@ -1,10 +1,10 @@
 // Functions of bsshader/ImageSpaceEffectBokehDepthOfField in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142875340
 namespace ns_ImageSpaceEffectBokehDepthOfField_Render {
 class BSTriShape;
-class ImageSpaceEffectParam {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     char unk00[0xc];

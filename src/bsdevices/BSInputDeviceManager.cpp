@@ -5,6 +5,7 @@
 #include <new>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "shared/InputEvent.h"
 
 // @f4 0x141b2bd10
 namespace ns_BSInputDeviceManager_ctor {
@@ -932,15 +933,6 @@ extern "C" void* InputEvent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct InputEvent {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
 extern "C" InputEvent* CursorMoveEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
@@ -1035,15 +1027,6 @@ extern "C" void* InputEvent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct InputEvent {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
-
 extern "C" InputEvent* MouseMoveEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
@@ -1066,15 +1049,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
-
-struct InputEvent {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
 
 extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {

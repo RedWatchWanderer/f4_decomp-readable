@@ -7,6 +7,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
+#include "shared/IMovementHandlerAgent.h"
 
 // @f4 0x142552c30
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
@@ -98,12 +99,6 @@ public:
     virtual ~MovementAgent();
     uint8_t pad08[0x8];
     IMovementState* pMovementState;
-};
-
-class IMovementHandlerAgent
-{
-public:
-    virtual ~IMovementHandlerAgent();
 };
 
 class IMovementTweenerAgent
@@ -398,12 +393,6 @@ public:
     virtual ~MovementAgent();
     uint64_t unk08;
     MovementControllerStandIn* pController; // 0x10
-};
-
-class IMovementHandlerAgent
-{
-public:
-    virtual ~IMovementHandlerAgent();
 };
 
 class IMovementTweenerAgent

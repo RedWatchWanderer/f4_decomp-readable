@@ -6,15 +6,16 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140726450
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -33,11 +34,6 @@ namespace ns_PackageLocation_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -128,13 +124,6 @@ enum PACK_LOC_TYPE
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
 enum PACK_INTERRUPT_LOCATION
 {
-};
-
-// src: PC_PDB_2019 (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 // src: PC_PDB_2019 (PACK_LOC_FILE)
@@ -282,13 +271,6 @@ enum PACK_LOC_TYPE
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
 enum PACK_INTERRUPT_LOCATION
 {
-};
-
-// src: PC_PDB_2019 (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 // src: PC_PDB_2019 (PackageLocation)
@@ -990,13 +972,6 @@ enum PACK_INTERRUPT_LOCATION
 {
 };
 
-// src: PC_PDB_2019 (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation : public IAIWorldLocationHandle
 {
@@ -1304,12 +1279,6 @@ namespace ns_PackageLocation_IsLocationGeneric {
 // src: PC_PDB_2019 0x140726f10
 // PackageLocation::IsLocationGeneric: whether the location is one of the two generic kinds (types 4 and 5).
 
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-};
-
 class PackageLocation : public IAIWorldLocationHandle
 {
 public:
@@ -1370,7 +1339,6 @@ public:
 
     Handle m_handle;
 };
-
 
 // src: symbol map (NiPointer<TESObjectREFR>); stand-in without destructor, released by hand as in the original
 template <class T>
@@ -1467,13 +1435,6 @@ enum PACKAGE_OBJECT_TYPE
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
 enum PACK_INTERRUPT_LOCATION
 {
-};
-
-// src: PC_PDB_2019 (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
 };
 
 // src: PC_PDB_2019 (PackageLocation)
@@ -2278,12 +2239,6 @@ int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* self)
 
 // @f4 0x140728ab0
 namespace ns_PackageLocation_lambda_9cef43e3_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -2298,12 +2253,6 @@ bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x140728b30
 namespace ns_PackageLocation_lambda_b3fac105_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -2351,11 +2300,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2377,13 +2321,6 @@ bool PackageLocation_lambda_33c21ba5_operator_call(void* context, Entry** item)
 
 // @f4 0x140728ca0
 namespace ns_PackageLocation_lambda_33c21ba5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2404,12 +2341,6 @@ bool PackageLocation_lambda_33c21ba5_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140728d60
 namespace ns_PackageLocation_lambda_fc19cf8f_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2443,12 +2374,6 @@ int PackageLocation_lambda_0d38383c_operator_call(void* apArg1)
 
 // @f4 0x140728de0
 namespace ns_PackageLocation_lambda_5be484ed_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -2824,17 +2749,6 @@ void init_bhkConvert_vHk2BSScaleSC_PackageLocation()
 
 // @f4 0x142bbcd70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

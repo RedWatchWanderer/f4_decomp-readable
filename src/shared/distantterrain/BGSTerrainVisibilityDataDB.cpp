@@ -8,6 +8,17 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/EntryNode.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/SlotBlock.h"
+#include "shared/Token.h"
+#include "shared/TreeNode.h"
+#include "shared/VolInt.h"
 
 // @f4 0x1407cbca0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -873,27 +884,6 @@ void BSResource_EntryBucketQueue_Process_lambda_6c1d3102(SlotRing* ring, Owner* 
 
 // @f4 0x1407cc920
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(TreeNode** root, TreeNode* node);
 
@@ -953,27 +943,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1407cca60
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -1033,26 +1002,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1407ccba0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1125,26 +1074,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1407cccf0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2 {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -1936,15 +1865,6 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
 
 // @f4 0x1407cd8a0
 namespace ns_BSResource_EntryDBBase_dtor_BGSTerrainVisibilityDataDB {
-// src: PC_PDB_2019 0x1407cd8a0
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
-
 struct Slot
 {
     BSFixedString_dtor_ name;       // 0x00
@@ -2000,10 +1920,6 @@ void BSResource_REntryCache_dtor_BGSTerrainVisibilityData(NiAVObject* object)
 
 // @f4 0x1407cd950
 namespace ns_BSResource_RHandleType_dtor_BGSTerrainVisibilityData {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(void* apQueue, EntryNode* apEntry);
 
@@ -2286,25 +2202,16 @@ void* BSResource_Streamer_AcquireEntry_BGSTerrainVisibilityData(uint8_t* begin, 
 
 // @f4 0x1407cdd40
 namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainVisibilityData {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2333,7 +2240,6 @@ struct Lock {
     // src: PC_PDB_2019 0x1407cdd40
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2400,16 +2306,6 @@ struct BSSafeSleep
 	}
 };
 
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
-	}
-};
-
 void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainVisibilityData(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	long iExpected = apCtrl->iValue & 0x7fffffff;
@@ -2445,16 +2341,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -2541,24 +2427,6 @@ void PushPointer(LockFreePointerRing* ring, void* item)
 
 // @f4 0x1407ce0c0
 namespace ns_BSTObjectArena_Begin_BGSTerrainVisibilityData {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -2609,10 +2477,6 @@ void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* a
 
 // @f4 0x1407ce170
 namespace ns_BSResource_EntryDBBase_CancelEntry_BGSTerrainVisibilityDataDB {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(void* apQueue, EntryNode* apEntry);
 
@@ -2857,12 +2721,6 @@ namespace ns_BSTObjectArena_ClearFront_BGSTerrainVisibilityData {
 // BSTObjectArena_ClearFront_BGSTerrainVisibilityData: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[128];
-    SlotBlock* next;
-};
 
 struct SlotPool
 {
@@ -4232,11 +4090,6 @@ void BSTScatterTable::RehashClearTombstones() {
 
 // @f4 0x1407d0200
 namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_Request {
-struct Token {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 struct Owner {
     uint8_t unk00[0x100];
     uint8_t inner[8];
@@ -4658,11 +4511,6 @@ void BSResource_Streamer_Reschedule_BGSTerrainVisibilityData(Streamer* queue, un
 
 // @f4 0x1407d0970
 namespace ns_BSTObjectArena_Reserve_BGSTerrainVisibilityData {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;

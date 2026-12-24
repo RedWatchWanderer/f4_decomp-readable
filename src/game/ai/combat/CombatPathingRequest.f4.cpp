@@ -8,6 +8,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <stdlib.h>
+#include "shared/CombatPathingGoalPolicyStandard.h"
+#include "shared/IPathBuilderFactoryBase.h"
 
 // @f4 0x1411ed7e0
 namespace ns_CombatPathingRequest_UpdateRequest {
@@ -779,8 +781,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingGoalPolicyStandard {};
-// src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
@@ -819,8 +819,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingGoalPolicyStandard {};
 // src: RTTI
 class CombatPathingSearchPolicyStandard {};
 // src: RTTI
@@ -1094,13 +1092,6 @@ public:
     }
 };
 
-// src: RTTI
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-};
-
 // src: PDB 1.10.155
 class CombatPathingRequestBuilder
 {
@@ -1146,7 +1137,6 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
 
 // @f4 0x1411f4440
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard {
-
 // Memory manager and path request type identifiers.
 
 extern const char str_CombatPathingRequestStandard[];      // "CombatPathingRequestStandard"  // src: STRING
@@ -1283,13 +1273,6 @@ public:
 
         return CombatPathingRequestStandard_GetClassType_uiclassType;
     }
-};
-
-// src: RTTI
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
 };
 
 // src: PDB 1.10.155

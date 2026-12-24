@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/BSShapeConstructor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141ce2a50
 namespace ns_BSGeometryConstructor_AddOrientedWireBox {
@@ -65,11 +67,6 @@ public:
 
 class NiColorA;
 class NiMatrix3;
-
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor();
-};
 
 // Builds an arrow of the given head size along a direction.
 class BSArrowConstructor : public BSShapeConstructor {
@@ -246,15 +243,6 @@ void BSGeometryConstructor::AddShape(BSShapeConstructor& shape, const NiPoint3& 
 // @f4 0x141ce3060
 namespace ns_BSGeometryConstructor_AddWireShape {
 // Adds the wireframe of a shape, placed at a position with a rotation, in one colour.
-
-// src: PC_PDB_2019 (class name)
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiMatrix3;

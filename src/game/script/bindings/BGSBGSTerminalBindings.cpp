@@ -6,14 +6,15 @@
 #include <stdint.h>
 #include <utility>
 #include <intrin.h>
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x1413b84d0
 namespace ns_BGSBGSTerminalBindings_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -132,13 +133,6 @@ bool BGSBGSTerminalBindings_lambda_13efb577_operator_call(unsigned int* apValue,
 
 // @f4 0x1413b88f0
 namespace ns_BGSBGSTerminalBindings_lambda_6255d550_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -159,13 +153,6 @@ bool BGSBGSTerminalBindings_lambda_6255d550_operator_call(void* context, Managed
 
 // @f4 0x1413b8940
 namespace ns_BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -242,13 +229,6 @@ bool BGSBGSTerminalBindings_lambda_7b7ed15f_helper_func_cdecl(void* item)
 
 // @f4 0x1413b8a60
 namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -269,13 +249,6 @@ bool BGSBGSTerminalBindings_lambda_6f9d85a0_operator_call(void* context, Managed
 
 // @f4 0x1413b8ab0
 namespace ns_BGSBGSTerminalBindings_lambda_6f9d85a0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -459,26 +432,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTerminal(void* base, void 
 
 // @f4 0x1413b8d70
 namespace ns_BSScript_TypeTraits_BGSTerminal_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -731,17 +684,6 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTerminalBindings
 
 // @f4 0x142bf91d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBGSTerminalBindings {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

@@ -15,6 +15,33 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BuildEdge.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Filter.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/QueryCollector.h"
+#include "shared/Shape.h"
+#include "shared/StackAlloc.h"
+#include "shared/ThreadData.h"
+#include "shared/ValueBuffer.h"
+#include "shared/Walker.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkFixedInplaceArray.h"
+#include "shared/hkObj.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x14157aee0
 namespace ns_hkMath_quadCos_hknpCompressedMeshShape {
@@ -1461,12 +1488,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -1477,11 +1498,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -1636,7 +1652,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -1821,34 +1836,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -1883,43 +1870,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -2163,18 +2113,6 @@ void hknpClosestPointFuncs_compoundVsShape_hknpCompressedMeshShape(hknpCollision
 
 // @f4 0x141582450
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpCompressedMeshShape {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCompressedMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpCompressedMeshShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -3216,24 +3154,6 @@ class hknpConvexShapeUtil
 		static int __cdecl getNumberOfUniqueVertices(const hknpConvexShape* shape);
 };
 
-// src: Havok 2014.1 SDK, Common/Base/Container/Array/hkFixedInplaceArray.h:57,69
-template <typename T, int N>
-class hkFixedInplaceArray
-{
-	public:
-		hkFixedInplaceArray() : m_size(0) {}
-		__forceinline int getSize() const { return m_size; }
-		__forceinline bool isFull() const { return m_size == N; }
-		__forceinline T& expandOne() { return m_data[m_size++]; }
-		__forceinline const T& operator[](int i) const { return m_data[i]; }
-		__forceinline T& operator[](int i) { return m_data[i]; }
-		__forceinline void pushBack(const T& e) { expandOne() = e; }
-		inline int indexOf(const T& v) const { for (int i = 0; i < m_size; ++i) { if (m_data[i] == v) return i; } return -1; }
-
-		T m_data[N];
-		int m_size;
-};
-
 // src: PC_PDB_2019 hkcdStaticMeshTreeBase::BuildCustomInfos (size 0x40)
 struct hkcdStaticMeshTreeBase
 {
@@ -3397,7 +3317,6 @@ void hknpCompressedMeshShapeInternals::GeometryProvider::getCustomPrimitiveInfos
 	buildInfo.m_aabb = primitiveCache->m_aabb;
 	buildInfo.m_numVertices = primitiveCache->m_vertices.getSize();
 }
-
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
 template<class T0, class T1, int V2, int V3> struct hkcdStaticMeshTreeCommonConfig;
@@ -4326,12 +4245,6 @@ struct hkcdStaticMeshTreeCommonConfig
 };
 
 // src: PDB 1.10.155
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-	unsigned short m_data;
-};
-
-// src: PDB 1.10.155
 struct hknpCompressedMeshShapeTreeDataRun
 {
 	hknpCompressedMeshShapeTreeDataRunData m_value;
@@ -5030,12 +4943,6 @@ struct hkcdStaticMeshTreeCommonConfig
 };
 
 // src: PDB 1.10.155
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-	unsigned short m_data;
-};
-
-// src: PDB 1.10.155
 struct hknpCompressedMeshShapeTreeDataRun
 {
 	hknpCompressedMeshShapeTreeDataRunData m_value;
@@ -5725,11 +5632,6 @@ namespace hkAabbUtil {
     void calcAabb(const hkTransformf& transform, const hkAabb& aabbIn, hkAabb& aabbOut);
 }
 
-struct QueryCollector {
-    uint8_t unk00[0x10];
-    __m128 m_maxDistance;
-};
-
 struct SectionNodeContext {
     hkAabb m_aabb0;
     uint8_t unk20[0x20];
@@ -6095,11 +5997,6 @@ public:
 namespace hkAabbUtil {
     void calcAabb(const hkTransformf& transform, const hkAabb& aabbIn, hkAabb& aabbOut);
 }
-
-struct QueryCollector {
-    uint8_t unk00[0x10];
-    __m128 m_maxDistance;
-};
 
 struct SectionNodeContext {
     hkAabb m_aabb0;
@@ -6980,11 +6877,6 @@ namespace hkAabbUtil {
     void calcAabb(const hkTransformf& transform, const hkAabb& aabbIn, hkAabb& aabbOut);
 }
 
-struct QueryCollector {
-    uint8_t unk00[0x10];
-    __m128 m_maxDistance;
-};
-
 struct SectionNodeContext {
     hkAabb m_aabb0;
     uint8_t unk20[0x20];
@@ -7350,11 +7242,6 @@ public:
 namespace hkAabbUtil {
     void calcAabb(const hkTransformf& transform, const hkAabb& aabbIn, hkAabb& aabbOut);
 }
-
-struct QueryCollector {
-    uint8_t unk00[0x10];
-    __m128 m_maxDistance;
-};
 
 struct SectionNodeContext {
     hkAabb m_aabb0;
@@ -8372,24 +8259,6 @@ class hknpConvexShapeUtil
 		static int __cdecl getNumberOfUniqueVertices(const hknpConvexShape* shape);
 };
 
-// src: Havok 2014.1 SDK, Common/Base/Container/Array/hkFixedInplaceArray.h:57,69
-template <typename T, int N>
-class hkFixedInplaceArray
-{
-	public:
-		hkFixedInplaceArray() : m_size(0) {}
-		__forceinline int getSize() const { return m_size; }
-		__forceinline bool isFull() const { return m_size == N; }
-		__forceinline T& expandOne() { return m_data[m_size++]; }
-		__forceinline const T& operator[](int i) const { return m_data[i]; }
-		__forceinline T& operator[](int i) { return m_data[i]; }
-		__forceinline void pushBack(const T& e) { expandOne() = e; }
-		inline int indexOf(const T& v) const { for (int i = 0; i < m_size; ++i) { if (m_data[i] == v) return i; } return -1; }
-
-		T m_data[N];
-		int m_size;
-};
-
 // src: PC_PDB_2019 hkcdStaticMeshTreeBase::BuildCustomInfos (size 0x40)
 struct hkcdStaticMeshTreeBase
 {
@@ -8557,7 +8426,6 @@ void hknpCompressedMeshShapeInternals::GeometryProvider::getCustomPrimitiveInfos
 	buildInfo.m_aabb = primitiveCache->m_aabb;
 	buildInfo.m_numVertices = primitiveCache->m_vertices.getSize();
 }
-
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
 template<class T0, class T1, int V2, int V3> struct hkcdStaticMeshTreeCommonConfig;
@@ -8989,24 +8857,6 @@ class hknpConvexShapeUtil
 		static int __cdecl getNumberOfUniqueVertices(const hknpConvexShape* shape);
 };
 
-// src: Havok 2014.1 SDK, Common/Base/Container/Array/hkFixedInplaceArray.h:57,69
-template <typename T, int N>
-class hkFixedInplaceArray
-{
-	public:
-		hkFixedInplaceArray() : m_size(0) {}
-		__forceinline int getSize() const { return m_size; }
-		__forceinline bool isFull() const { return m_size == N; }
-		__forceinline T& expandOne() { return m_data[m_size++]; }
-		__forceinline const T& operator[](int i) const { return m_data[i]; }
-		__forceinline T& operator[](int i) { return m_data[i]; }
-		__forceinline void pushBack(const T& e) { expandOne() = e; }
-		inline int indexOf(const T& v) const { for (int i = 0; i < m_size; ++i) { if (m_data[i] == v) return i; } return -1; }
-
-		T m_data[N];
-		int m_size;
-};
-
 // src: PC_PDB_2019 hkcdStaticMeshTreeBase::BuildCustomInfos (size 0x40)
 struct hkcdStaticMeshTreeBase
 {
@@ -9174,7 +9024,6 @@ void hknpCompressedMeshShapeInternals::GeometryProvider::getCustomPrimitiveInfos
 	buildInfo.m_aabb = primitiveCache->m_aabb;
 	buildInfo.m_numVertices = primitiveCache->m_vertices.getSize();
 }
-
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
 template<class T0, class T1, int V2, int V3> struct hkcdStaticMeshTreeCommonConfig;
@@ -9608,11 +9457,6 @@ public:
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct BuildEdge
-{
-	char m_pad[12];
-};
 
 template <typename T, typename A>
 class hkArray
@@ -10902,25 +10746,12 @@ struct hknpCollisionQuery {
 
 class hknpShape;
 class hknpBody;
-class hknpTriangleShape;
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     const hknpShape* m_shape;
     float m_maxDistance;
     uint32_t unk2c;
     const hknpBody* m_body;
-};
-
-struct hknpShapeQueryInfo {
-    uint8_t unk00[0x60];
-};
-
-struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    uint32_t m_externallyAllocatedTriangles;
 };
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -11168,14 +10999,6 @@ namespace ns_hkAllocateStack_hkcdStaticMeshTree {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct StackAlloc {
-    uint64_t f0[2];
-    int maxSize;
-    int f14;
-    char* cur;
-    char* end;
-};
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(StackAlloc* self, int size);
 
@@ -21645,7 +21468,6 @@ struct hknpCompressedMeshShapeData;
 struct hknpCompressedMeshShapeInternals;
 struct hknpCompressedMeshShapeTree;
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;
 struct hknpMaterialId;
@@ -21698,10 +21520,6 @@ namespace hkcdStaticTree {
 		hkAabb m_domain;
 	};
 }
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-	unsigned short m_data;
-};
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
 	struct CodecParameters;
@@ -22350,7 +22168,6 @@ namespace ns_hknpCompressedMeshShapeInternals_ShapeCastQueryScaled_processNode_h
 
 #endif
 
-
 template<class T0> class hknpSparseCompactMap;
 
 template<class T0, class T1, int V2, int V3> struct hkcdStaticMeshTreeCommonConfig;
@@ -22459,8 +22276,6 @@ struct hknpCompressedMeshShapeTree;
 
 struct hknpCompressedMeshShapeTreeDataRun;
 
-struct hknpCompressedMeshShapeTreeDataRunData;
-
 class hknpConvexPolytopeShape;
 
 class hknpConvexShape;
@@ -22562,14 +22377,6 @@ namespace hkcdStaticTree {
 	};
 
 }
-
-struct hknpCompressedMeshShapeTreeDataRunData
-
-{
-
-	unsigned short m_data;
-
-};
 
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 
@@ -23078,8 +22885,6 @@ namespace hkcdStaticTree {
     template<class T0> class Tree;
 }
 template<class T0, class T1> struct hkcdStaticMeshTree;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hkRelArray;
 struct hkAabb16;
 class hkBitField;
@@ -23122,7 +22927,6 @@ struct hknpCompressedMeshShapeData;
 struct hknpCompressedMeshShapeInternals;
 struct hknpCompressedMeshShapeTree;
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;
 struct hknpMaterialId;
@@ -23210,11 +23014,6 @@ namespace hkcdStaticTree {
         hkAabb m_domain;   // 0x10
     };
 }
-// Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h:31  (size 0x2)
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;   // 0x0
-};
 // Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h:40  (size 0x70)
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
@@ -23320,20 +23119,6 @@ template<class T0, class T1> struct hkcdStaticMeshTree : public hkcdStaticMeshTr
     hkArray<unsigned int,hkContainerHeapAllocator> m_packedVertices;   // 0x70
     hkArray<unsigned __int64,hkContainerHeapAllocator> m_sharedVertices;   // 0x80
     hkArray<T1,hkContainerHeapAllocator> m_primitiveDataRuns;   // 0x90
-};
-// generic: one definition for 1 instance(s) here (hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >)
-// havok/source/common/base/container/bitfield/hkbitfield.h:43  (size 0x18)
-template<class T0> struct hkBitFieldStorage
-{
-    T0 m_words;   // 0x0
-    int m_numBits;   // 0x10
-};
-// generic: one definition for 1 instance(s) here (hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >)
-// havok/source/common/base/container/bitfield/hkbitfield.h:231  (size 0x18)
-template<class T0> class hkBitFieldBase
-{
-public:
-    T0 m_storage;   // 0x0
 };
 // havok/source/common/base/container/bitfield/hkbitfield.h:455  (size 0x18)
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
@@ -24150,8 +23935,6 @@ namespace hkcdStaticTree {
     template<class T0> class Tree;
 }
 template<class T0, class T1> struct hkcdStaticMeshTree;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hkRelArray;
 struct hkAabb16;
 class hkBitField;
@@ -24194,7 +23977,6 @@ struct hknpCompressedMeshShapeData;
 struct hknpCompressedMeshShapeInternals;
 struct hknpCompressedMeshShapeTree;
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;
 struct hknpMaterialId;
@@ -24282,11 +24064,6 @@ namespace hkcdStaticTree {
         hkAabb m_domain;   // 0x10
     };
 }
-// Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h:31  (size 0x2)
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;   // 0x0
-};
 // Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h:40  (size 0x70)
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
@@ -24392,20 +24169,6 @@ template<class T0, class T1> struct hkcdStaticMeshTree : public hkcdStaticMeshTr
     hkArray<unsigned int,hkContainerHeapAllocator> m_packedVertices;   // 0x70
     hkArray<unsigned __int64,hkContainerHeapAllocator> m_sharedVertices;   // 0x80
     hkArray<T1,hkContainerHeapAllocator> m_primitiveDataRuns;   // 0x90
-};
-// generic: one definition for 1 instance(s) here (hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >)
-// havok/source/common/base/container/bitfield/hkbitfield.h:43  (size 0x18)
-template<class T0> struct hkBitFieldStorage
-{
-    T0 m_words;   // 0x0
-    int m_numBits;   // 0x10
-};
-// generic: one definition for 1 instance(s) here (hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >)
-// havok/source/common/base/container/bitfield/hkbitfield.h:231  (size 0x18)
-template<class T0> class hkBitFieldBase
-{
-public:
-    T0 m_storage;   // 0x0
 };
 // havok/source/common/base/container/bitfield/hkbitfield.h:455  (size 0x18)
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
@@ -51233,13 +50996,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-// A block of values with the count of them and the flags that count carries.
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 // Frees the buffer's block and marks the buffer empty.
 void hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4_dtor(ValueBuffer* buffer)
 {
@@ -53556,27 +53312,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hknpCompressedMeshShapeData_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -54202,12 +53937,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hknpCompressedMeshShapeData_dtor(self);
     if (flags & 1) {
@@ -54276,12 +54005,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_clearAndDeallocate_DynamicTree(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -54308,12 +54031,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_clearAndDeallocate_hknpCompressedMeshShapeInternals(ValueBuffer* buffer, Allocator* allocator)
@@ -54493,12 +54210,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_InternalEdgeSortingStruct_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -54949,12 +54660,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_clearAndDeallocate_hkcdStaticMeshTreeBase(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -55039,12 +54744,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_clearAndDeallocate_VertexMap(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -55112,11 +54811,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct BuildEdge
-{
-	char m_pad[12];
-};
 
 template <typename T, typename A>
 class hkArray
@@ -56835,11 +56529,6 @@ namespace ns_hkArrayBase_int_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -56871,11 +56560,6 @@ HashSlot* hkArrayBase_int_reserve(HashTable* table, HashSlot* slot, void* key, i
 namespace ns_hkArrayBase_reserve_DynamicTree {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -56909,11 +56593,6 @@ namespace ns_hkArrayBase_reserve_hknpCompressedMeshShapeInternals {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -56946,11 +56625,6 @@ namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -56982,11 +56656,6 @@ HashSlot* hkArrayBase_hkcdStaticTree_Codec3Axis4_reserve(HashTable* table, HashS
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis5_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -59907,11 +59576,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-struct BuildEdge
-{
-	char m_pad[12];
-};
 
 template <typename T, typename A>
 class hkArray

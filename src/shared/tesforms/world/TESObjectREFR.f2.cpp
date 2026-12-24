@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include <new>
 #include <algorithm>
+#include "shared/Vector3.h"
 
 // @f4 0x1403eebb0
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -2786,12 +2787,6 @@ bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
 // @f4 0x14040f560
 namespace ns_TESObjectREFR_GetDistanceFromPoint {
 extern "C" float sqrtf(float);
-
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct Object {
     uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;

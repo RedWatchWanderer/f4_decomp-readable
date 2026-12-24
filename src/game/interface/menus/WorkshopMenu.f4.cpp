@@ -20,6 +20,8 @@
 #include "BSScrapArray.h"
 #include <algorithm>
 #include <type_traits>
+#include "shared/IMenu.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -814,9 +816,6 @@ struct NiPoint2 {
 };
 struct NiMatrix3 {
     float entry[3][4];
-};
-struct NiQuaternion {
-    float w, x, y, z;
 };
 struct LoadedInventoryModel {
     void *model[12];
@@ -5459,10 +5458,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class WorkshopMenu : public IMenu {

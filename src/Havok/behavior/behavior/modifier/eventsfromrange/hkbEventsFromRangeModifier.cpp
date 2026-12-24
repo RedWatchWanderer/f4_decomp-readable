@@ -5,6 +5,13 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkTypeIsClass.h"
+#include "shared/hkTypeIsPod.h"
 
 // @f4 0x141ed3f10
 namespace ns_hkbEventsFromRangeModifier_ctor {
@@ -228,9 +235,6 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
-// Whether Havok copies a type as plain memory.  src: modding community (Havok headers)
-struct hkTypeIsPod {};
-struct hkTypeIsClass {};
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <class T> struct hkIsPodType<T*> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<bool> { typedef hkTypeIsPod type; };
@@ -354,19 +358,9 @@ struct Object2
     virtual void vf4(void*, int);
 };
 
-
 extern unsigned char hkbEventsFromRangeModifier_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkbNode_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1114,27 +1108,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbEventsFromRangeModifier_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1169,15 +1142,6 @@ struct Object2
     uint8_t padc[0x4];
     void* m10; // +0x10
     unsigned char m18; // +0x18
-};
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
 };
 
 static inline void HkAddReference(void* p)
@@ -1250,12 +1214,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

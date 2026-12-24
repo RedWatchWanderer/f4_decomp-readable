@@ -11,6 +11,7 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140255670
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -1125,10 +1126,6 @@ public:
     float m_convexRadius;            // 14
     unsigned __int64 m_userData;     // 18
     void* m_properties;              // 20
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class TKey>

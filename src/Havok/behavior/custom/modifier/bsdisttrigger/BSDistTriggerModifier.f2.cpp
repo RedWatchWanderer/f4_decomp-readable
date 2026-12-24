@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hkbEventBase.h"
 
 // @f4 0x141f66590
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19,16 +20,8 @@ extern "C" unsigned long hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" char str_Et[];
 
-class hkbEventPayload;
 class hkbNode;
 class hkbBehaviorGraph;
-
-class hkbEventBase
-{
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-};
 
 class hkbEventProperty : public hkbEventBase
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x1421b4d60
 namespace ns_Scaleform_HashSetBase_GetAlt_StringDataPtr {
@@ -5546,16 +5547,6 @@ bool Scaleform_Formatter_GetRequirements()
 
 // @f4 0x1421b8600
 namespace ns_Scaleform_ResourceFormatter_ValueType_GetResouceProvider {
-// Scaleform_ResourceFormatter_ValueType_GetResouceProvider: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ResourceFormatter_ValueType_GetResouceProvider(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

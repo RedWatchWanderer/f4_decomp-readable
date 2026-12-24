@@ -12,6 +12,14 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/Collector.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140f4fea0
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
@@ -32,11 +40,6 @@ namespace ns_AlarmPackage_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1512,12 +1515,6 @@ int AlarmPackage_lambda_cff21b62_operator_call(Target** slot)
 
 // @f4 0x140f51750
 namespace ns_AlarmPackage_lambda_5bd19d54_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1578,13 +1575,6 @@ bool AlarmPackage_lambda_45567118_helper_func_cdecl(void* entry)
 
 // @f4 0x140f518f0
 namespace ns_AlarmPackage_lambda_470832f2_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1605,13 +1595,6 @@ bool AlarmPackage_lambda_470832f2_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140f51940
 namespace ns_AlarmPackage_lambda_470832f2_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1632,12 +1615,6 @@ bool AlarmPackage_lambda_470832f2_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140f519c0
 namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1678,11 +1655,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1858,11 +1830,6 @@ extern "C" void AlarmPackage_RemoveCrime(void* a, void* b, void* c);
 
 struct Cls {
     void* unk00;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void* a)
@@ -2048,19 +2015,6 @@ void init_bhkConvert_vHk2BSScaleSC_AlarmPackage()
 
 // @f4 0x142be6590
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AlarmPackage {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

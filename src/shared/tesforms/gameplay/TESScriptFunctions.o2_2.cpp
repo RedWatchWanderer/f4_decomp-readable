@@ -13,6 +13,14 @@
 #include <string.h>
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "shared/ArrayCount.h"
+#include "shared/DispatchView.h"
+#include "shared/Form.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefStub.h"
 
 // @f4 0x140513be0
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -96,12 +104,6 @@ uint32_t FillItemAndCheck::TESScriptFunctions_lambda_79ff84d7_operator_call(cons
 
 // @f4 0x140513d40
 namespace ns_TESScriptFunctions_lambda_5e49adf0_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1624,11 +1626,6 @@ void* BSTSmallArray_TESFaction_128_ctor_TESScriptFunctions(void* apArg1)
 namespace ns_ModifyMapMarkerFunctor_ctor {
 struct Object;
 
-struct Member18_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned __int64 u0;
@@ -1754,11 +1751,6 @@ void TESNPCPtrArrayScrap::BSScrapArray_TESNPC_dtor()
 
 // @f4 0x140515700
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1811,11 +1803,6 @@ void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_dtor(Object* object)
 
 // @f4 0x140515770
 namespace ns_BSTArray_TESNPC_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1842,11 +1829,6 @@ void AllocatorArray::BSTArray_TESNPC_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1405157a0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_dtor_TESScriptFunctions {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1944,15 +1926,6 @@ void BSTSmallArray_TESFaction_128_dtor(Object* object)
 
 // @f4 0x140515900
 namespace ns_BSTThreadScrapFunction_void_cdecl_BSFixedString_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2015,15 +1988,6 @@ void std_Func_class_dtor_TESScriptFunctions(OwnerBlock239D* self)
 
 // @f4 0x1405159b0
 namespace ns_std_function_void_cdecl_BSFixedString_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -2111,11 +2075,6 @@ void HeapBlockHolder::DisplayInventoryFunctor_dtor()
 
 // @f4 0x140515ac0
 namespace ns_ModifyMapMarkerFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2612,10 +2571,6 @@ extern char std_Func_base_vftable_BSFixedString;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_fad6a62d(PolymorphicObject* object, uint32_t flags)
 {
@@ -2644,10 +2599,6 @@ extern char IMessageBoxCallback_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* DefaultMessageBoxCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3029,7 +2980,6 @@ NamedEntry* NamedEntryOwner::SettingCollectionList_Setting_GetPtr(const char* na
 
 // @f4 0x140516e20
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -3918,19 +3868,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESScriptFunctions()
 
 // @f4 0x142b6c6a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptFunctions {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

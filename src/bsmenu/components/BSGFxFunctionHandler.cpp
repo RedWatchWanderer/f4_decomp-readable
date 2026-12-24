@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <string.h>
+#include "shared/AllocatorStub.h"
 
 // @f4 0x1420f0190
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -395,23 +396,6 @@ void* BSGFxFunctionBase_scalar_deleting_dtor(Object* apArg1, int apArg2)
 // @f4 0x1420f0640
 namespace ns_BSGFxFunctionHandler_scalar_deleting_dtor {
 extern "C" void BSGFxFunctionHandler_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

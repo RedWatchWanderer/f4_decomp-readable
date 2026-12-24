@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/Vector3.h"
 
 // @f4 0x140ff9960
 namespace ns_CombatAnimation_ExecuteTween_float {
@@ -363,12 +364,6 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
 
 // @f4 0x140ff9f50
 namespace ns_CombatAnimation_GetDistance {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct ScaledObject {
     uint8_t pad00[8];
     void* sceneNode;

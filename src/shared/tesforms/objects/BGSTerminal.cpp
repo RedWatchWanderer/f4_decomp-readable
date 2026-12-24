@@ -7,6 +7,13 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <new>
+#include "shared/FixedString.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140306cf0
 namespace ns_BGSTerminal_lambda_3763db3e_ctor {
@@ -79,13 +86,6 @@ bool BGSTerminal_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x140306db0
 namespace ns_BGSTerminal_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1233,13 +1233,6 @@ bool BGSTerminal_lambda_22ab5b39_operator_call(const uint32_t& key, void* const&
 
 // @f4 0x1403088d0
 namespace ns_BGSTerminal_lambda_b93449dd_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1260,13 +1253,6 @@ bool BGSTerminal_lambda_b93449dd_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140308920
 namespace ns_BGSTerminal_lambda_b93449dd_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1312,18 +1298,6 @@ bool BGSTerminal_lambda_b1b2bf98_helper_func_cdecl(void** handle)
 
 // @f4 0x140308a10
 namespace ns_BGSTerminal_lambda_328fe0ad_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -1352,12 +1326,6 @@ int BGSTerminal_lambda_e7104359_operator_call(void* apArg1)
 
 // @f4 0x140308a90
 namespace ns_BGSTerminal_lambda_9849c5b5_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -1808,9 +1776,6 @@ ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory()
 
 // @f4 0x140308ff0
 namespace ns_BGSTerminal_BodyTextItem_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedStringCS_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -3010,17 +2975,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTerminal()
 
 // @f4 0x142b63800
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerminal {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

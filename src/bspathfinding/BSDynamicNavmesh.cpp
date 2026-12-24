@@ -13,6 +13,15 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/NodeQueue.h"
+#include "shared/QueueNode.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/SavedContext.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x1424d6bb0
 namespace ns_DynamicNavmesh_Shutdown {
@@ -50,11 +59,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 extern uint64_t appTimer_uiLastTime;
 extern const float real_3a83126f;
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 struct FoundVisitor
 {
@@ -299,12 +303,6 @@ namespace ns_DynamicNavmesh_BuildThread_ClearTask {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
-
 // An object holding a reference-counted block at +0xa8.
 struct BlockOwner
 {
@@ -467,12 +465,6 @@ private:
 };
 
 class TESFile;
-
-// src: RTTI
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
 
 // src: RTTI
 class BSNavmesh {
@@ -701,12 +693,6 @@ public:
     uint32_t refCount;
     Unknown_VertexArray Vertices;
     Unknown_TriangleArray Triangles;
-};
-
-// src: PC_PDB_2019 NavMesh (base TESChildCell)
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 
 // src: PC_PDB_2019 NavMesh
@@ -1220,12 +1206,6 @@ int BSDynamicNavmesh_lambda_04502ff3_operator_call(void* p1, Arg2* a2, bool* out
 
 // @f4 0x1424e12f0
 namespace ns_BSDynamicNavmesh_lambda_e9cf34b3_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1336,13 +1316,6 @@ bool BSDynamicNavmesh_lambda_1b4b6d8b_operator_call(const void* visitor, Asset* 
 
 // @f4 0x1424e1580
 namespace ns_BSDynamicNavmesh_lambda_1b4b6d8b_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1363,13 +1336,6 @@ bool BSDynamicNavmesh_lambda_1b4b6d8b_helper_func_cdecl(ManagedObject* const& ob
 
 // @f4 0x1424e1600
 namespace ns_BSDynamicNavmesh_lambda_c2059022_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3056,24 +3022,6 @@ uint32_t DynamicNavmesh_BuildThread_ConnectExternalPortalsVoid_2_ValidPortalLink
 
 // @f4 0x1424e4d40
 namespace ns_BSTObjectArena_Begin_NavMesh {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -4269,23 +4217,6 @@ void BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_RemoveFast(vo
 
 // @f4 0x1424e62d0
 namespace ns_BSTObjectArena_RemoveHeadPage_NavMesh {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -4716,24 +4647,6 @@ void BSTArrayInternal_SwapItems_Swap_DynamicNavmesh(void* target, void* source)
 
 // @f4 0x1424e6a50
 namespace ns_BSTObjectArena_begin_NavMesh {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

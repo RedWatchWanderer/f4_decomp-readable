@@ -27,6 +27,20 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "shared/AlwaysMatch.h"
+#include "shared/ArenaPage.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/FixedStr.h"
+#include "shared/FixedString.h"
+#include "shared/InitObject.h"
+#include "shared/Less.h"
+#include "shared/ObjectArena.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/RefObj.h"
+#include "shared/ScatterTable.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -201,13 +215,6 @@ int Parser::bnet_ElementNode_GetInteger_caller()
 
 // @f4 0x1426b0dc0
 namespace ns_std_vector_Assign_rv_FixedString_10 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_FixedString_10(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -222,13 +229,6 @@ extern "C" void std_vector_Assign_rv_FixedString_10(TargetStruct* dest, TargetSt
 
 // @f4 0x1426b0df0
 namespace ns_std_vector_Assign_rv_FixedString_64 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_FixedString_64(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -243,13 +243,6 @@ extern "C" void std_vector_Assign_rv_FixedString_64(TargetStruct* dest, TargetSt
 
 // @f4 0x1426b0e20
 namespace ns_std_vector_Assign_rv_FixedString_128 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_FixedString_128(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -264,13 +257,6 @@ extern "C" void std_vector_Assign_rv_FixedString_128(TargetStruct* dest, TargetS
 
 // @f4 0x1426b0e50
 namespace ns_std_vector_Assign_rv_MediaImage {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_MediaImage(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -285,13 +271,6 @@ extern "C" void std_vector_Assign_rv_MediaImage(TargetStruct* dest, TargetStruct
 
 // @f4 0x1426b0e80
 namespace ns_std_vector_Assign_rv_MediaImageFile {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_MediaImageFile(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -306,13 +285,6 @@ extern "C" void std_vector_Assign_rv_MediaImageFile(TargetStruct* dest, TargetSt
 
 // @f4 0x1426b0eb0
 namespace ns_std_vector_Assign_rv_MediaLink {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_MediaLink(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -327,13 +299,6 @@ extern "C" void std_vector_Assign_rv_MediaLink(TargetStruct* dest, TargetStruct*
 
 // @f4 0x1426b0ee0
 namespace ns_std_vector_Assign_rv_VCCS {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -348,13 +313,6 @@ extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
 
 // @f4 0x1426b0f10
 namespace ns_std_vector_Assign_rv_UgcReleaseNote {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_Assign_rv_UgcReleaseNote(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -369,13 +327,6 @@ extern "C" void std_vector_Assign_rv_UgcReleaseNote(TargetStruct* dest, TargetSt
 
 // @f4 0x1426b0f40
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
@@ -7893,11 +7844,6 @@ struct Element
     uint8_t unk00[0x48];
 };
 
-// An empty comparison functor passed by value.
-struct Less
-{
-};
-
 void std_Sort_bnet_ElementNode_int64_lessThanKey(Element* first, Element* last, int64_t count, Less pred);
 
 // Sorts the range (std::sort front end).
@@ -7912,9 +7858,6 @@ namespace ns_std_sort_heap_bnet_ElementNode_lessThanKey {
 // std_sort_heap_bnet_ElementNode_lessThanKey: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_ElementNode_lessThanKey. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
-
-struct Less {
-};
 
 void std_Sort_heap_bnet_ElementNode_lessThanKey(void* a_first, void* a_last, Less a_pred);
 
@@ -9687,12 +9630,6 @@ bool BSScript_ObjectBindPolicy_WriteString(Object* object, String* arkStorage)
 
 // @f4 0x1426e4a30
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSaveSize {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 // One keyed entry of a record: key at 0x00, value at 0x08.
 struct RecordEntry
 {
@@ -10160,8 +10097,6 @@ struct ScatterEntry {
         next = 0;
     }
 };
-
-struct AlwaysMatch {};
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -11171,19 +11106,6 @@ bool ScatterTable::GetImpl(ScatterEntry* entries, uint32_t hash, const uint64_t&
 
 // @f4 0x1426e7670
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -11534,14 +11456,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy
 
 // @f4 0x1426e7c30
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy {
-struct FixedStr {
-    void* pData;
-};
-
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmartPtr {
     RefObj* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
@@ -11647,7 +11561,6 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWr
 
 // @f4 0x1426e7f30
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2 {
-struct FixedStr { void* pData; };
 struct ValObj {
     uint64_t unk00[3];
 };
@@ -11732,10 +11645,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1426e80a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy {
-struct RefObj {
-    volatile long refCount;
-};
-
 struct SmallSharedArr {
     uint32_t size;
     RefObj* data;
@@ -11833,14 +11742,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x1426e8260
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -11859,14 +11760,6 @@ void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy(ScatterTable* table,
 
 // @f4 0x1426e82f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_MergedBoundScript(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -12150,26 +12043,6 @@ void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectB
 
 // @f4 0x1426e8720
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2 {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
@@ -12742,26 +12615,6 @@ void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1)
 
 // @f4 0x1426e8f30
 namespace ns_BSTScrapHashMap_ctor_BSFixedString_BoundScript {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
@@ -12830,25 +12683,6 @@ Object* BSScript_ScriptIsDeletedFunctor_ctor(Object* object)
 
 // @f4 0x1426e91c0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -12994,9 +12828,6 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(Cls* s
 
 // @f4 0x1426e9420
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_MergedBoundScript {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -13687,12 +13518,6 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 
 // @f4 0x1426e9d40
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -13758,25 +13583,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(Arra
 
 // @f4 0x1426e9ee0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 
 inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)

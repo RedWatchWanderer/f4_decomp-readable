@@ -17,6 +17,18 @@
 #include "BSSimpleList.h"
 #include "BSScrapArray.h"
 #include <emmintrin.h>
+#include "shared/DispatchView.h"
+#include "shared/FixedString.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/QueryData.h"
+#include "shared/RbNode.h"
+#include "shared/RbTree.h"
+#include "shared/RefCounted.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x1400f52e0
 namespace ns_TES_InitVars {
@@ -2444,7 +2456,6 @@ void SetNodeStateAndNotify(StatefulNode* node, uint8_t state)
 
 // @f4 0x1400f9930
 namespace ns_TES_ShowCellNode {
-struct FixedString { const char* data; };
 struct NiNode;
 struct NiDispatch {
     void* methods[45];
@@ -5391,11 +5402,6 @@ extern "C" void NiAVObject_Update(void* self, void* req);
 extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(void* self, int flag);
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(void* self);
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     uint8_t unk00[0x28];
     void* unk28;
@@ -8257,13 +8263,6 @@ bool TES_lambda_b6ad9bf7_operator_call(const uint32_t& key, void* const& item)
 
 // @f4 0x140101880
 namespace ns_TES_lambda_9d02b10f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8284,13 +8283,6 @@ bool TES_lambda_9d02b10f_operator_call(void* context, ManagedObject* const& obje
 
 // @f4 0x1401018d0
 namespace ns_TES_lambda_9d02b10f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -8339,13 +8331,6 @@ bool TES_lambda_57c55807_helper_func_cdecl(void* const& item)
 
 // @f4 0x1401019e0
 namespace ns_TES_lambda_430f395a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -8366,13 +8351,6 @@ bool TES_lambda_430f395a_operator_call(void* context, ManagedObject* const& obje
 
 // @f4 0x140101a30
 namespace ns_TES_lambda_430f395a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -8393,13 +8371,6 @@ bool TES_lambda_430f395a_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140101ad0
 namespace ns_TES_lambda_382d49e5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -8420,13 +8391,6 @@ bool TES_lambda_382d49e5_operator_call(void* context, ManagedObject* const& obje
 
 // @f4 0x140101b20
 namespace ns_TES_lambda_382d49e5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -8447,13 +8411,6 @@ bool TES_lambda_382d49e5_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140101be0
 namespace ns_TES_lambda_7f75bf8a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -8474,13 +8431,6 @@ bool TES_lambda_7f75bf8a_operator_call(void* context, ManagedObject* const& obje
 
 // @f4 0x140101c30
 namespace ns_TES_lambda_7f75bf8a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -8553,18 +8503,6 @@ bool TES_lambda_1c0cdc63_helper_func_cdecl(void* object) {
 
 // @f4 0x140101db0
 namespace ns_TES_lambda_d53b3133_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -8593,12 +8531,6 @@ int TES_lambda_0e8bf220_operator_call(void* apArg1)
 
 // @f4 0x140101e30
 namespace ns_TES_lambda_df65ca84_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -9753,10 +9685,6 @@ public:
 };
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -9841,17 +9769,6 @@ done:
 
 // @f4 0x140103bc0
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences {
-// Packs its arguments into a query record and hands the visitor a pointer to a pointer to it.
-struct QueryData
-{
-    void* first;
-    void* second;
-    float radius;
-    float radiusSquared;
-    bool flagA;
-    bool flagB;
-};
-
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences(void* a_owner, QueryData** a_context);
 
 void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_CollectReferences(void* a_owner, void* a_first, void* a_second, float a_radius, bool a_flagA, bool a_flagB)
@@ -9870,17 +9787,6 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
 
 // @f4 0x140103c10
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
-// Packs its arguments into a query record and hands the visitor a pointer to a pointer to it.
-struct QueryData
-{
-    void* first;
-    void* second;
-    float radius;
-    float radiusSquared;
-    bool flagA;
-    bool flagB;
-};
-
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* a_owner, QueryData** a_context);
 
 void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* a_owner, void* a_first, void* a_second, float a_radius, bool a_flagA, bool a_flagB)
@@ -9899,17 +9805,6 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesForAllKeywordsOfSet_
 
 // @f4 0x140103c60
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
-// Packs its arguments into a query record and hands the visitor a pointer to a pointer to it.
-struct QueryData
-{
-    void* first;
-    void* second;
-    float radius;
-    float radiusSquared;
-    bool flagA;
-    bool flagB;
-};
-
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(void* a_owner, QueryData** a_context);
 
 void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(void* a_owner, void* a_first, void* a_second, float a_radius, bool a_flagA, bool a_flagB)
@@ -9977,17 +9872,6 @@ uint32_t TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfAnyBaseObjectO
 
 // @f4 0x140103d00
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences {
-// Packs its arguments into a query record and hands the visitor a pointer to a pointer to it.
-struct QueryData
-{
-    void* first;
-    void* second;
-    float radius;
-    float radiusSquared;
-    bool flagA;
-    bool flagB;
-};
-
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences(void* a_owner, QueryData** a_context);
 
 void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_CollectReferences(void* a_owner, void* a_first, void* a_second, float a_radius, bool a_flagA, bool a_flagB)
@@ -10006,17 +9890,6 @@ void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_Collect
 
 // @f4 0x140103d50
 namespace ns_TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference {
-// Packs its arguments into a query record and hands the visitor a pointer to a pointer to it.
-struct QueryData
-{
-    void* first;
-    void* second;
-    float radius;
-    float radiusSquared;
-    bool flagA;
-    bool flagB;
-};
-
 void TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference(void* a_owner, QueryData** a_context);
 
 void TES_ForEachLoadedReferenceWithinRadius_FilterReferencesOfBaseObject_FindClosestReference(void* a_owner, void* a_first, void* a_second, float a_radius, bool a_flagA, bool a_flagB)
@@ -10475,27 +10348,6 @@ void ProcessObjectWithSavedContext(void* context, void* object)
 
 // @f4 0x140104770
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_LeftRight {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_LeftRight(TreeNode** root, TreeNode* node);
 
@@ -10555,27 +10407,6 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_Left
 
 // @f4 0x1401048b0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_RightLeft {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
 extern void BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSShaderData_BSMaterialDB_8192_RightLeft(TreeNode** root, TreeNode* node);
 
@@ -10699,26 +10530,6 @@ bool RemoveFirstEqualFast_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL(Obje
 
 // @f4 0x140104b30
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_LeftRight {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -10791,26 +10602,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_Left
 
 // @f4 0x140104c80
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_RightLeft {
-struct RbNode {
-    void* m_key;            // 0x00
-    void* m_value;          // 0x08
-    RbNode* m_left;         // 0x10
-    RbNode* m_right;        // 0x18
-    void* m_extra;          // 0x20
-    union {
-        unsigned __int64 m_parentColor;  // 0x28, parent pointer | colour
-        RbNode* m_parent;
-        unsigned char m_colorByte;
-        struct {
-            unsigned char m_color : 1;
-        };
-    };
-};
-
-struct RbTree {
-    RbNode* m_root;         // 0x00
-};
-
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSShaderData_BSMaterialDB_8192_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -11698,7 +11489,6 @@ void BSTSingletonSDMBase_InitSDM_TESWaterSystem()
 
 // @f4 0x14010a310
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 

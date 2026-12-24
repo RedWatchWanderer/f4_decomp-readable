@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include <new>
+#include "shared/BSTFactoryManager.h"
+#include "shared/BSTScatterTable.h"
 
 // @f4 0x140f3eee0
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
@@ -446,16 +448,6 @@ public:
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
-};
-
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
-
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
 };
 
 extern "C" {

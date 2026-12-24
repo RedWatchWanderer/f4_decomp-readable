@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/ManagedObject.h"
+#include "shared/Sink.h"
 
 // @f4 0x14147f720
 namespace ns_BGSObjectModBindings_lambda_3917b636_operator_call {
@@ -22,13 +24,6 @@ bool BGSObjectModBindings_lambda_3917b636_operator_call(unsigned int* apValue, v
 
 // @f4 0x14147f770
 namespace ns_BGSObjectModBindings_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -49,18 +44,6 @@ bool BGSObjectModBindings_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x14147f7c0
 namespace ns_GameScript_BindObjectModTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };

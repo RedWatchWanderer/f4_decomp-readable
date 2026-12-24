@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140027a80
 namespace ns_BGSProcedureStayAwayExecState_ctor {
@@ -36,16 +38,6 @@ public:
     BSTSmartPointer() : pointer(0) {}
     ~BSTSmartPointer();
     T* pointer;
-};
-
-// The running state of one procedure in an actor's package tree.  src: PC_PDB_2019 (class name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-// Names the concrete type of an item.  src: PC_PDB_2019 (class name)
-template <class T, class Base>
-class BGSTypedItem : public Base {
 };
 
 // The state of a stay-away procedure: the distances to keep and the references to avoid.  src: PC_PDB_2019 (class
@@ -136,11 +128,6 @@ class IProcedureTreeExecState
 {
 public:
     virtual ~IProcedureTreeExecState() {}
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 struct ObjectRefHandle;

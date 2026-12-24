@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/ByteBuffer.h"
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x1417e81b0
 namespace ns_hkBinaryTagfileWriter_save {
@@ -206,12 +210,6 @@ public:
 };
 
 extern Allocator hkContainerTempAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
 {
@@ -630,13 +628,6 @@ void hkDataObject_operator_delete(int64_t argument1)
 
 // @f4 0x1417e8f90
 namespace ns_hkDataObject_operator_eq {
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-
-};
-
 inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& b)
 {
     return b.p0 == a.p0 && b.p1 == a.p1;
@@ -675,13 +666,6 @@ bool hkDataObject::operator==(const hkDataObject& o)
 
 // @f4 0x1417e9040
 namespace ns_hkDataObject_operator_ne {
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-
-};
-
 inline bool operator==(const hkDataObject_Handle& a, const hkDataObject_Handle& b)
 {
     return b.p0 == a.p0 && b.p1 == a.p1;
@@ -802,12 +786,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -1020,11 +998,6 @@ namespace ns_hkArrayBase_Writer_ObjectDetails_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -1056,11 +1029,6 @@ HashSlot* hkArrayBase_Writer_ObjectDetails_reserve(HashTable* table, HashSlot* s
 namespace ns_hkArrayBase_Writer_TodoItem_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
-
-struct HashSlot
-{
-    uint32_t value;
-};
 
 struct HashTable
 {
@@ -1443,12 +1411,6 @@ TodoItem* TodoItemArray::hkArray_Writer_TodoItem_hkContainerTempAllocator_expand
 
 // @f4 0x1417ea4d0
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findKey {
-// src: PC_PDB_2019 0x1417ea4d0
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 struct Pair {
     hkDataObject_Handle key;
     int value;
@@ -1537,12 +1499,6 @@ struct ResultSlot
 };
 
 extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(void* self, ResultSlot* pResult, hkMemoryAllocator& alloc, int newcap);
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 template<typename KEY>
 struct hkMapOperations;
@@ -1754,12 +1710,6 @@ void* hkDataObject_getMemberValue(Object* apArg1, void* apArg2)
 
 // @f4 0x1417eaac0
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault {
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
-
 struct HandleMapPair
 {
     hkDataObject_Handle key;
@@ -1832,11 +1782,6 @@ public:
     char m_bool;
 };
 
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 // hkMapBase<hkDataObject_Handle, int, Writer::HandleOps> from the packfile writer; its operations class lives in an
 // anonymous namespace, so the members keep their placeholder names.
 class HandleIndexMap {
@@ -1906,12 +1851,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// A handle of a tagfile data object.
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 // hkMapBase<hkDataObject_Handle,int,Writer::HandleOps>::insert(hkMemoryAllocator&, key, val)
 unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* map, hkMemoryAllocator& alloc, hkDataObject_Handle key, int val);
 
@@ -1927,12 +1866,6 @@ unsigned int hkMap_insert_Writer(void* map, hkDataObject_Handle key, int val)
 // @f4 0x1417eac70
 namespace ns_hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert {
 class hkMemoryAllocator;
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 struct hkResult
 {
@@ -2583,11 +2516,6 @@ namespace ns_Writer_writeObjectReal {
 class hkDataClassImpl;
 class hkDataObjectImpl;
 
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 class hkOArchive {
 public:
     void* m_vftable;                    // 00
@@ -2828,11 +2756,6 @@ void Writer_writeString(uint64_t a0, uint64_t a1, uint64_t a2)
 
 // @f4 0x1417ecd30
 namespace ns_Writer_writeStructReal {
-struct hkDataObject_Handle {
-    void* p0;
-    void* p1;
-};
-
 class hkDataObjectImpl {
 public:
     virtual ~hkDataObjectImpl();

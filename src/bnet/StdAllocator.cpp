@@ -19,6 +19,7 @@
 #include <bitset>
 #include <atomic>
 #include <stdarg.h>
+#include "shared/Details.h"
 
 // @f4 0x1425b0e30
 namespace ns_bnet_impl_StdAllocator_bnet_UniquePtr_bnet_Job_destroy {
@@ -630,14 +631,7 @@ extern "C" void bnet_impl_StdAllocator_destroy_VCCS(std_Wrap_alloc_destroy_Exter
 
 // @f4 0x14268d0e0
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_destroy {
-
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
-
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()

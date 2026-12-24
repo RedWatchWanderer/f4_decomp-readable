@@ -2,14 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140631f80
 namespace ns_FOIslandActivationListener_onBodyActivationEvent {
-struct hknpThreadSafetyCheck {
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
-
 struct hknpBody {
     unsigned char pad0[0x40];
     unsigned char m_flags;

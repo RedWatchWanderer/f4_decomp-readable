@@ -11,6 +11,14 @@
 #include <atomic>
 #include <windows.h>
 #include <emmintrin.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BehaviorThread.h"
+#include "shared/ChildLink.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x141188350
 namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_ctor {
@@ -80,13 +88,6 @@ bool CombatBehaviorRangedBow_lambda_3917b636_operator_call(unsigned int* apValue
 
 // @f4 0x141188410
 namespace ns_CombatBehaviorRangedBow_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -312,10 +313,6 @@ public:
 class CombatBehaviorContextBow;
 class CombatBehaviorContextBase;
 template <class Context, class Base> class CombatBehaviorStaticBlackboardBase {};
-template <class B> class CombatStaticBlackboard {
-public:
-  CombatStaticBlackboard();
-};
 template <class Context>
 class CombatBehaviorContext
     : public CombatStaticBlackboard<
@@ -611,13 +608,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
-};
-
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
 };
 
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
@@ -1107,13 +1097,6 @@ bool CombatBehaviorRangedBow_lambda_479bae0f_helper_func_cdecl(void* item)
 
 // @f4 0x1411898a0
 namespace ns_CombatBehaviorRangedBow_lambda_66ab848d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1134,13 +1117,6 @@ bool CombatBehaviorRangedBow_lambda_66ab848d_operator_call(void* context, Manage
 
 // @f4 0x1411898f0
 namespace ns_CombatBehaviorRangedBow_lambda_66ab848d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1161,13 +1137,6 @@ bool CombatBehaviorRangedBow_lambda_66ab848d_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x141189950
 namespace ns_CombatBehaviorRangedBow_lambda_32e2ed41_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1188,13 +1157,6 @@ bool CombatBehaviorRangedBow_lambda_32e2ed41_operator_call(void* context, Manage
 
 // @f4 0x1411899a0
 namespace ns_CombatBehaviorRangedBow_lambda_32e2ed41_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1717,18 +1679,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(void* object);
 
 void CombatBehaviorContext_CombatBehaviorContextBow_dtor(void* object) {
@@ -1750,18 +1700,6 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
-};
-
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(void* object);
 
 void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextBow(void* object) {
@@ -1781,18 +1719,6 @@ namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextBow {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// An object called through a virtual slot with its address inside the owner.
-struct ChildLink {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4(void* target) = 0;
-
-    uint64_t field_8;
-    uint32_t offset;
 };
 
 PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(void* object);
@@ -2018,12 +1944,6 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextBow_Abort()
 
 // @f4 0x14118a440
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Abort {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextBow_Abort(void* object);
 
@@ -2796,10 +2716,6 @@ uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(u
 
 // @f4 0x14118aeb0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_SaveGame {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
-
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
@@ -2923,12 +2839,6 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(Owner* owner, Stre
 
 // @f4 0x14118afc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_Update {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorBowAttack_Update(void* object);
 
@@ -3196,19 +3106,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedBow()
 
 // @f4 0x142bece60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedBow {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

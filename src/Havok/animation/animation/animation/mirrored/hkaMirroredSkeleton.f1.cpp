@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141986e40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -63,14 +64,9 @@ namespace ns_hkaMirroredSkeleton_mirrorPairedBone {
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkLocalFrame;
-struct hkStringMapOperations;
 class hkaBone;
 class hkaMirroredSkeleton;
 class hkaSkeleton;
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
-};
 // Havok/common/base/container/stringmap/hkcachedhashmap.h:14  (size 0x18)
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {

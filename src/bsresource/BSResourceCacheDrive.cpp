@@ -10,6 +10,10 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CountedList.h"
+#include "shared/RefObject.h"
+#include "shared/SortedRange.h"
 
 // @f4 0x141b88680
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -1871,11 +1875,6 @@ unsigned ArrayPartitionRecursive(OpArray& arArray, const OpOrder& arFunctor,
 
 // @f4 0x141b8a8d0
 namespace ns_ArrayQuickSortRecursive_BSResource {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -2644,13 +2643,6 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
 
 // @f4 0x141b8ae90
 namespace ns_QuickSort_BSResource {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSResource(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSResource(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -3337,12 +3329,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSResource_CacheDrive(RefObject*
 
 // @f4 0x141b8baa0
 namespace ns_BSTSmartPointer_operator_assign_CacheDrive_Op {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -3932,23 +3918,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

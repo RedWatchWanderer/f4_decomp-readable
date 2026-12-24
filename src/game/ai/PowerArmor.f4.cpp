@@ -19,6 +19,9 @@
 #include "Setting.h"
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "NiRefObject.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x1409cb1f0
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -1214,13 +1217,6 @@ public:
 
 BGSBipedObjectForm* BGSBipedObjectForm_GetFormAsBipedObject(TESForm* apForm);   // BGSBipedObjectForm::GetFormAsBipedObject
 BGSKeyword* PowerArmor_GetArmorKeyword();                           // PowerArmor::GetFrameKeyword
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
@@ -2440,7 +2436,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-
 // src: reasoned name (looks a reference up by its handle)
 inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjectREFR>& handle)
 {
@@ -2504,13 +2499,6 @@ enum SEX
 {
     SEX_MALE,     // guess
     SEX_FEMALE    // guess
-};
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
 };
 
 class Actor : public TESObjectREFR,
@@ -2688,7 +2676,6 @@ public:
     // src: reasoned name (the power armor furniture member)
     TESFurniture* GetPowerArmorFurniture() const { return pPowerArmorFurn; }
 };
-
 
 extern Actor* TESObjectREFR_pPlayerRefr;  // the player character
 
@@ -4712,13 +4699,6 @@ namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedE
 class ActorCPMEvent;
 class BGSLocation;
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
-
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -6125,13 +6105,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -6501,12 +6474,6 @@ template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& arLock) { arLock.LockForRead(); }
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
 class BSExtraData {

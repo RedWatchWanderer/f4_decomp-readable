@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/Input.h"
 
 // @f4 0x142655f30
 namespace ns_bnet_AddFingerprintRequest_dtor {
@@ -37,12 +38,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142656010
 namespace ns_bnet_AddFingerprintRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

@@ -3,15 +3,11 @@
 #include <intrin.h>
 #include <windows.h>
 #include "BSTArray.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x14241fad0
 namespace ns_Scaleform_Render_FileHeaderReader_18_ctor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

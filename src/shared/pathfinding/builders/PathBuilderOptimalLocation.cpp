@@ -5,6 +5,7 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/IPathBuilderFactoryBase.h"
 
 // @f4 0x1407a6390
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation {
@@ -72,12 +73,6 @@ struct MemoryManager
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-
-class IPathBuilderFactoryBase  // src: RTTI
-{
-public:
-	virtual ~IPathBuilderFactoryBase() {}
-};
 
 template <class Request, class Builder>
 class AutoRegisterPathBuilderFactory : public IPathBuilderFactoryBase  // src: RTTI

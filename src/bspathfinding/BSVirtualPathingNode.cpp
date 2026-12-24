@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/RefObject.h"
 
 // @f4 0x1424fb4c0
 namespace ns_BSVirtualPathingNode_ctor {
@@ -20,12 +21,6 @@ char* BSVirtualPathingNode_ctor(char* object)
 
 // @f4 0x1424fb4f0
 namespace ns_BSVirtualPathingNode_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct Holder {
     char unknown000[0x30];

@@ -15,6 +15,8 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/Collector.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140f62670
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -31,13 +33,6 @@ bool ActorAnimationChannels_lambda_3917b636_operator_call(unsigned int* apValue,
 
 // @f4 0x140f626c0
 namespace ns_ActorAnimationChannels_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1655,13 +1650,6 @@ bool ActorAnimationChannels_lambda_73380843_operator_call(unsigned int* apValue,
 
 // @f4 0x140f64110
 namespace ns_ActorAnimationChannels_lambda_d682d955_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1682,13 +1670,6 @@ bool ActorAnimationChannels_lambda_d682d955_operator_call(void* context, Managed
 
 // @f4 0x140f64160
 namespace ns_ActorAnimationChannels_lambda_d682d955_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1784,11 +1765,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);

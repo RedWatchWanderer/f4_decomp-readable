@@ -5,15 +5,11 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "shared/Member8_Object.h"
 
 // @f4 0x141c56aa0
 namespace ns_NiTextKey_ctor_float {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

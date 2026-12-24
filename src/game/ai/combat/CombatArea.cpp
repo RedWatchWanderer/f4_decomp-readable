@@ -19,6 +19,20 @@
 #include <float.h>
 #include "BSFixedString.h"
 #include <type_traits>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CombatMember.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/ConstructedObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/KeyObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Range2_.h"
+#include "shared/Registrant.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140ffb2d0
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -56,13 +70,6 @@ bool CombatArea_lambda_3917b636_operator_call(const Event* event, Object* const*
 
 // @f4 0x140ffb320
 namespace ns_CombatArea_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -83,7 +90,6 @@ bool CombatArea_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140ffb3a0
 namespace ns_CombatArea_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char CombatArea_vftable[];
 void CombatObjectBase_dtor(DispatchObject* self);
 
@@ -607,13 +613,6 @@ BGSWorldLocation *CombatAreaShape::GetWorldLocation(BGSWorldLocation *result)
 
 // @f4 0x140ffb960
 namespace ns_CombatAreaShape_CalculateDistance {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct MessageData
 {
     uint16_t unknown000;
@@ -1731,13 +1730,6 @@ bool CombatArea_lambda_35465d25_helper_func_cdecl(void* entry)
 
 // @f4 0x140ffe110
 namespace ns_CombatArea_lambda_f6ebb504_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1758,13 +1750,6 @@ bool CombatArea_lambda_f6ebb504_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x140ffe160
 namespace ns_CombatArea_lambda_f6ebb504_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2471,11 +2456,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -2489,12 +2469,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -2667,20 +2641,6 @@ struct BSAutoWriteLock
             m_lock->UnlockWrite();
     }
     BSReadWriteLock* m_lock;
-};
-
-// src: PC_PDB_2019 (vtable: dtor, then pure virtuals)
-class CombatBlackboardMemberBase
-{
-public:
-    virtual ~CombatBlackboardMemberBase();
-    virtual uint32_t GetSize() const = 0;
-    virtual uint32_t GetAlignment() const = 0;
-    virtual void Construct(void* apData) const = 0;
-    // Destroys the member's value stored at apData.  src: reasoned name
-    virtual void Destroy(void* apData) const = 0;
-
-    const char* pName;          // 08
 };
 
 // src: PC_PDB_2019
@@ -3040,11 +3000,6 @@ void CombatEventSource_NotifyInternal_CombatHoldPositionAreaInvalidatedEvent(voi
 struct Actor;
 struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
 
-struct CombatMember {           // src: PDB 1.10.155
-    unsigned int handle;
-    char pad[20];
-};
-
 struct MemberArray {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
     unsigned __int64 allocator;
@@ -3171,10 +3126,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatAreaHoldPosition;
 extern char AutoRegisterCombatObject_CombatAreaHoldPosition_vftable;
 extern unsigned int CombatAreaHoldPosition_GetClassType_uiclassType;
@@ -3220,10 +3171,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatAreaReference;
@@ -3273,10 +3220,6 @@ struct Holder {
     Manager manager;
 };
 
-struct Registrant {
-    void* vtable;
-};
-
 extern char AutoRegisterFactory_vftable_CombatAreaShape;
 extern char AutoRegisterCombatObject_CombatAreaShape_vftable;
 extern unsigned int CombatAreaShape_GetClassType_uiclassType;
@@ -3322,10 +3265,6 @@ struct Manager {
 struct Holder {
     void* field_0000;
     Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
 };
 
 extern char AutoRegisterFactory_vftable_CombatAreaStandard;
@@ -3980,12 +3919,6 @@ CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_ctor(CombatBlackboardKe
 
 // @f4 0x140fffdb0
 namespace ns_CombatBlackboardMember_ctor_BSTSet_BSPointerHandle {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void CombatBlackboardMemberBase_ctor(ConstructedObject* object);
 
@@ -4092,7 +4025,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
 struct Tail_ { uint32_t count; float a; float b; Tail_() : count(0), a(-3.402823466e+38f), b(-3.402823466e+38f) {} };
 struct Flag_ { uint8_t v; Flag_() : v(0xff) {} };
 class CombatArea : public NiRefObject {
@@ -5902,10 +5834,6 @@ namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -5922,10 +5850,6 @@ namespace ns_BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -5942,10 +5866,6 @@ namespace ns_BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Destroy(void*, CombatObjectBase* product)
@@ -6346,10 +6266,6 @@ extern "C" uint32_t init_CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiE
 namespace ns_init_CombatAreaInvalidatedAreaSetKey {
 extern char str_CombatAreaInvalidatedAreaSet;
 
-struct KeyObject {
-    void* vtable;
-};
-
 extern KeyObject CombatAreaInvalidatedAreaSetKey;
 extern char CombatBlackboardKey_vftable_TESObjectREFR;
 extern __declspec(thread) int etMemContextS;
@@ -6583,17 +6499,6 @@ void init_bhkConvert_vHk2BSScaleSC_CombatArea()
 
 // @f4 0x142be9e80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatArea {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

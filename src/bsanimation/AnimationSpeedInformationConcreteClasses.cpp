@@ -16,6 +16,12 @@
 #include <locale.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/AnimationSpeedContour.h"
+#include "shared/ChainTarget.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x1416eef60
 namespace ns_IndividualClipAnimationSpeedContour_ctor {
@@ -1385,10 +1391,6 @@ namespace ns_AutoRegisterCreator_ctor_CollectionAnimationSpeedContour {
 extern const void* const AutoRegisterFactory_vftable_CollectionAnimationSpeedContour[];
 extern const void* const AutoRegisterCreator_vftable_CollectionAnimationSpeedContour[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1920,13 +1922,6 @@ Outer_BSTArray_dtor_BSSpeedSampleStateData::~Outer_BSTArray_dtor_BSSpeedSampleSt
 
 // @f4 0x1416f1d50
 namespace ns_BSTArray_dtor_AnimationSpeedContour {
-struct RefCountedObject
-{
-    virtual ~RefCountedObject();
-
-    long refCount;
-};
-
 struct ObjectPointer
 {
     RefCountedObject* object;
@@ -2700,16 +2695,6 @@ void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner,
 
 // @f4 0x1416f27b0
 namespace ns_BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32 {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -2921,10 +2906,6 @@ namespace ns_BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour {
 
 #ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
-class AnimationSpeedContour {
-public:
-    virtual ~AnimationSpeedContour();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationSpeedContour* product)
@@ -2941,10 +2922,6 @@ namespace ns_BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour {
 
 #ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
-class AnimationSpeedContour {
-public:
-    virtual ~AnimationSpeedContour();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, AnimationSpeedContour* product)
@@ -2961,10 +2938,6 @@ namespace ns_BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour {
 
 #ifndef AnimationSpeedContour_DESTRUCTOR_DECLARED
 #define AnimationSpeedContour_DESTRUCTOR_DECLARED
-class AnimationSpeedContour {
-public:
-    virtual ~AnimationSpeedContour();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, AnimationSpeedContour* product)
@@ -3182,13 +3155,6 @@ bool BSTFactoryManager_RegisterFactory_AnimationSpeedContour(uint64_t* object, u
 
 // @f4 0x1416f2c90
 namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_32 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable
 {
     uint32_t unk00;
@@ -3257,22 +3223,6 @@ void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetAllocSi
 
 // @f4 0x1416f2da0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 

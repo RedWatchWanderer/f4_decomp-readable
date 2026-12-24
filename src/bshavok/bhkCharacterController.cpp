@@ -25,6 +25,35 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/ChildBounds.h"
+#include "shared/ChildCollection.h"
+#include "shared/ChildData.h"
+#include "shared/ChildListener.h"
+#include "shared/ChildShape.h"
+#include "shared/CollisionDetector.h"
+#include "shared/CollisionQuery.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Filter.h"
+#include "shared/HashNode.h"
+#include "shared/HashSlot.h"
+#include "shared/InitializedOwner.h"
+#include "shared/KeyReference.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/QueryFilterData.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Shape.h"
+#include "shared/SharedObject.h"
+#include "shared/Walker.h"
+#include "shared/hkObj.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x141d959d0
 namespace ns_hkMath_quadSin_bhkCharacterController {
@@ -3778,12 +3807,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
-
 struct hknpCollisionQuery {
     hkPadSpu<void*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -3794,11 +3817,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
     hkPadSpu<const hknpBody*> m_body;
-};
-
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
 };
 
 struct hknpShapeQueryInfo {
@@ -3953,7 +3971,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     hkVector4f s; s.setAdd(c0, c1);
     dotsOut.setAdd(s, c2);
 }
-
 
 struct hknpCollisionQueryContext;
 
@@ -4137,34 +4154,6 @@ struct KeyPath
     int size;                   // 0x04
 };
 
-// A collection of child shapes.
-struct ChildCollection
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int GetCount();
-    virtual void GetChild(int index, void* child);
-    virtual unsigned short GetChildKey(int index);
-};
-
-// A shape whose children are walked.
-struct Shape
-{
-    char pad00[0x12];
-    unsigned char keyBits;                  // 0x12
-    char pad13[0x60 - 0x13];
-    ChildCollection* children;    // 0x60
-};
-
-// The shape a child is unpacked into.
-struct ChildShape
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
 // The query being run (0x38 bytes).
 struct Query
 {
@@ -4199,43 +4188,6 @@ struct Context
     int unk38;                  // 0x38
     __m128 unk40;               // 0x40
     __m128 unk50;               // 0x50
-};
-
-struct Filter
-{
-    char pad00[0x14];
-    unsigned int filterInfo;    // 0x14
-};
-
-// Told about each child before it is processed.
-struct ChildListener
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
-};
-
-struct Walker
-{
-    void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
-};
-
-struct ChildData
-{
-    __m128 unk00;
-};
-
-// The bounds of a child: lower and upper corner.
-struct ChildBounds
-{
-    ChildData lower;
-    ChildData upper;
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -4501,18 +4453,6 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
 
 // @f4 0x141d9edc0
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -4530,10 +4470,8 @@ void hknpClosestPointFuncs_compoundVsCompound_bhkCharacterController(void* objec
 namespace ns_hknpCastShapeFuncs_castShapeConvex_bhkCharacterController {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -5289,21 +5227,6 @@ bool Map::BSTScatterTableKernel_GetAt_bhkCharacterController(Node* buckets, uint
 
 // @f4 0x141da0870
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5426,19 +5349,6 @@ void ScatterTableBase::KillTable(Deleter& fn, bool freeMem) {
 
 // @f4 0x141da0a40
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_NoOpPreviousValueFunctor {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
-
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DamageImpactData(BSTScatterTable* table, ScatterTableEntry* entries);
@@ -5610,23 +5520,6 @@ struct hkTransform
     hkVector4 m_translation;
 };
 
-struct QueryFilterData
-{
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-};
-
-struct CollisionQuery
-{
-    uint64_t unk00;
-    QueryFilterData filterData;
-    uint64_t unk18;
-    void* shapeInfo;
-    uint64_t unk28;
-    uint64_t unk30;
-};
-
 extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
 
 class hknpCollisionQueryCollector
@@ -5655,14 +5548,6 @@ public:
     virtual void addHit(const void* hit);
 
     hknpCollisionQueryCollector* m_childCollector;
-};
-
-struct CollisionDetector
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* shapeA;
-    void* shapeB;
 };
 
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
@@ -5968,7 +5853,6 @@ void* BSScrapArray_hknpBody_ctor(BSScrapArray* array, uint32_t capacity)
 
 // @f4 0x141da11b0
 namespace ns_BSScrapArray_NiPointer_bhkNPCollisionObject_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_NiPointer_bhkNPCollisionObject_ctor(InitializedOwner* self)
@@ -6399,11 +6283,6 @@ Object* bhkNPCollisionObjectUnlinked_ctor(Object* apThis)
 
 // @f4 0x141da1990
 namespace ns_BSScrapArray_hknpBody_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6505,11 +6384,6 @@ void BSTEventSinkBhkNonSupportContactEventPtrArray::BSTArray_dtor_bhkNonSupportC
 
 // @f4 0x141da1a90
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -6796,17 +6670,6 @@ void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
 
 // @f4 0x141da1eb0
 namespace ns_hkRefPtr_bhkCharacterState_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
@@ -6857,17 +6720,6 @@ void hkRefPtr_hknpCapsuleShape_dtor(hkRefPtr_hknpCapsuleShape_dtor_Object** poin
 
 // @f4 0x141da1f70
 namespace ns_hkRefPtr_hknpCharacterStateManager_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCharacterStateManager_dtor(SharedObject** slot)
@@ -6889,17 +6741,6 @@ void hkRefPtr_hknpCharacterStateManager_dtor(SharedObject** slot)
 
 // @f4 0x141da1fd0
 namespace ns_hkRefPtr_hknpConvexShape_dtor_bhkCharacterController {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpConvexShape_dtor(SharedObject** slot)
@@ -7395,17 +7236,6 @@ void IndexedObject::hknpCharacterState_operator_delete(size_t defaultIndex)
 
 // @f4 0x141da2420
 namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7433,17 +7263,6 @@ void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject
 
 // @f4 0x141da24b0
 namespace ns_hkRefPtr_hknpCharacterStateManager_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7471,17 +7290,6 @@ void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, Sha
 
 // @f4 0x141da2540
 namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -7727,13 +7535,6 @@ BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionO
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
@@ -8019,12 +7820,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {
@@ -8844,24 +8639,12 @@ void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructI
 
 // @f4 0x141da3ed0
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
 struct HashTable
 {
     uint8_t unknown000[4];
     uint32_t capacity;
     uint8_t unknown008[8];
     HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
 };
 
 HashNode* BSTScatterTableKernel_GetAt_bhkCharacterController_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
@@ -9508,10 +9291,6 @@ class bhkNPCollisionObject;
 struct DamageImpactData;
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(Key key) const
@@ -9829,11 +9608,6 @@ void hkArrayBase_hknpBSMaterial_pushBack(hknpBSMaterialTable* table, void* lock,
 
 // @f4 0x141da5300
 namespace ns_hkArrayBase_hknpShapeInstance_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

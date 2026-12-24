@@ -4,18 +4,13 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+#include "shared/Subject.h"
 
 // @f4 0x1423d78c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter {
-
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_ArrayTI;
@@ -165,15 +160,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23(void* unused, Source* sour
 
 // @f4 0x1423d9f60
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData {
-
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_display_BitmapDataTI;
@@ -227,15 +216,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData(void* un
 
 // @f4 0x1423da2a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point {
-
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;

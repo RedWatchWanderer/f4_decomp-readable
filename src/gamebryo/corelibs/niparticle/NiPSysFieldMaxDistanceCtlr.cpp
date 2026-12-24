@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c723a0
 namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone {
@@ -112,7 +113,6 @@ void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
 
 // @f4 0x141c72580
 namespace ns_NiPSysFieldMaxDistanceCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -126,7 +126,6 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c725b0
 namespace ns_NiPSysFieldMaxDistanceCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

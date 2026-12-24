@@ -7,6 +7,10 @@
 #include <new>
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407e62e0
 namespace ns_BGSKillActorEvent_ctor {
@@ -167,12 +171,6 @@ HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference* first,
 
 // @f4 0x1407e64c0
 namespace ns_BGSCombatEvents_lambda_5ee54a06_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -187,12 +185,6 @@ bool BGSCombatEvents_lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x1407e6540
 namespace ns_BGSCombatEvents_lambda_7af5899f_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -207,13 +199,6 @@ bool BGSCombatEvents_lambda_7af5899f_operator_call(uint32_t* key, uint64_t* valu
 
 // @f4 0x1407e65d0
 namespace ns_BGSCombatEvents_lambda_8c45fc2a_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -234,13 +219,6 @@ bool BGSCombatEvents_lambda_8c45fc2a_operator_call(void* context, ManagedObject*
 
 // @f4 0x1407e6620
 namespace ns_BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -901,19 +879,6 @@ void RegisterTriggerMineExplosionEvent()
 
 // @f4 0x142bc00c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

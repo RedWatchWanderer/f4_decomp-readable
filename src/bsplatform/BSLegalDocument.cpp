@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "havok_base.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14256c220
 namespace ns_BSPlatform_BSLegalDocument_ctor {
@@ -205,10 +206,6 @@ namespace ns_BSPlatform_BSLegalDocument_operator_assign {
 // src: PC_PDB_2019 0x14256c470
 
 extern char str_empty;
-
-class DynamicMemoryManagementPol
-{
-};
 
 template <typename T, int N, typename Pol>
 class BSStringT

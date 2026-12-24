@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <functional>
+#include "shared/IPipboyThrottledValue.h"
 
 // @f4 0x140c25940
 namespace ns_PipboyMapData_UpdatePlayerMarkerRotation {
@@ -621,8 +622,6 @@ namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_ctor {
 // src: PC_PDB_2019 0x140c2bfe0
 // Game/Interface/PipboyMapData.cpp
 
-class IPipboyThrottledValue;
-
 class PipboyThrottleManager
 {
 public:
@@ -668,13 +667,6 @@ protected:
 	virtual void OnValueChanged();
 
 	T Value;
-};
-
-class IPipboyThrottledValue
-{
-public:
-	virtual ~IPipboyThrottledValue();
-	virtual void Update() = 0;
 };
 
 template <class T>
@@ -723,8 +715,6 @@ namespace ns_PipboyPrimitiveThrottledValue_float_ctor {
 // src: PC_PDB_2019 0x140c2c0d0
 // Game/Interface/PipboyMapData.cpp
 
-class IPipboyThrottledValue;
-
 class PipboyThrottleManager
 {
 public:
@@ -770,13 +760,6 @@ protected:
 	virtual void OnValueChanged();
 
 	T Value;
-};
-
-class IPipboyThrottledValue
-{
-public:
-	virtual ~IPipboyThrottledValue();
-	virtual void Update() = 0;
 };
 
 template <class T>
@@ -825,8 +808,6 @@ namespace ns_PipboyPrimitiveThrottledValue_bool_ctor {
 // src: PC_PDB_2019 0x140c2c1b0
 // Game/Interface/PipboyMapData.cpp
 
-class IPipboyThrottledValue;
-
 class PipboyThrottleManager
 {
 public:
@@ -872,13 +853,6 @@ protected:
 	virtual void OnValueChanged();
 
 	T Value;
-};
-
-class IPipboyThrottledValue
-{
-public:
-	virtual ~IPipboyThrottledValue();
-	virtual void Update() = 0;
 };
 
 template <class T>

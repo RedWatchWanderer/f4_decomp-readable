@@ -4,6 +4,7 @@
 #include "AITimer.h"
 #include "Actor.h"
 #include <new>
+#include "shared/CombatPathController.h"
 
 // @f4 0x141199a10
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -134,7 +135,6 @@ public:
 };
 extern void *operator_new(size_t);
 class CombatAimController {};
-class CombatPathController {};
 class CombatCoverSearch;
 class CombatEnterCoverPathController : public CombatPathController {
   char controllerData[0x40];

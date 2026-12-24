@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "shared/ByteBuffer.h"
 
 // @f4 0x141a78640
 namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader {
@@ -153,12 +154,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ByteBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-};
 
 void hkInplaceArray_char_4096_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 {

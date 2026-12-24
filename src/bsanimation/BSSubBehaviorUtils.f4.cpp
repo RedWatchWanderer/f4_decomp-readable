@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x1414afc10
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
@@ -155,8 +156,6 @@ bool QuerySource::BSSubBehaviorUtils_CreateID(void* filter) {
 
 // @f4 0x1414afeb0
 namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena {
-class FixedLengthMemoryManagementPol {};
-
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
 public:

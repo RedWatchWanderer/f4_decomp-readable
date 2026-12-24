@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "hknpSolverInfo.h"
+#include "shared/hkBlockStreamBase.h"
 
 // @f4 0x14191cca0
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpMxContactSolverSetup {
@@ -413,11 +414,6 @@ template void hknpContactSolverSetup_setRhsSubLastVelocity<4, 1>(
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkBlockStreamBase
-{
-    struct Block;
-};
-
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
@@ -749,11 +745,6 @@ void hknpContactSolverSetup_buildFrictionJacobian<1>(const hknpSolverInfo& solve
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkBlockStreamBase
-{
-    struct Block;
-};
-
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
@@ -1084,11 +1075,6 @@ void hknpContactSolverSetup_buildFrictionJacobian<2>(const hknpSolverInfo& solve
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactSolverSetup_buildFrictionJacobian_3 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-struct hkBlockStreamBase
-{
-    struct Block;
-};
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;

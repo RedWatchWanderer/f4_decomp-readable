@@ -8,6 +8,17 @@
 #include <atomic>
 #include <cstdint>
 #include <string.h>
+#include "shared/ArrData.h"
+#include "shared/ArrayData.h"
+#include "shared/CallbackBaseFirst.h"
+#include "shared/CallbackBaseSecond.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1422c6980
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8 {
@@ -573,16 +584,6 @@ int Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize(const Reco
 
 // @f4 0x1422c8750
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_long {
-// Scaleform_ArrayDataBase_GetCapacity_long: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_long(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -591,16 +592,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_long(Scaleform_ArrayDataBase_GetCap
 
 // @f4 0x1422c8760
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH {
-// Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -609,16 +600,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH(Scaleform_ArrayDa
 
 // @f4 0x1422c8770
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH {
-// Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -627,16 +608,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH(Scaleform_ArrayD
 
 // @f4 0x1422c8780
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All {
-// Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -645,16 +616,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_Al
 
 // @f4 0x1422c8790
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_AS3 {
-// Scaleform_ArrayDataBase_GetCapacity_AS3: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AS3(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -663,16 +624,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_AS3(Scaleform_ArrayDataBase_GetCapa
 
 // @f4 0x1422c87a0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Pair_double {
-// Scaleform_ArrayDataBase_GetCapacity_Pair_double: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Pair_double(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -681,16 +632,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Pair_double(Scaleform_ArrayDataBase
 
 // @f4 0x1422c87b0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ASString {
-// Scaleform_ArrayDataBase_GetCapacity_ASString: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ASString(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -699,16 +640,6 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ASString(Scaleform_ArrayDataBase_Ge
 
 // @f4 0x1422c87c0
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2 {
-// Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
@@ -7973,13 +7904,6 @@ void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
 
 // @f4 0x1422ccba0
 namespace ns_Scaleform_ArrayBase_RemoveAt_double {
-struct ArrayData
-{
-    uint64_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
-};
-
 struct Allocator
 {
     virtual void unknown000();
@@ -9923,12 +9847,6 @@ template CheckResult VectorBase<double>::Resize(UPInt newSise);
 
 // @f4 0x1422cdcf0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Vec_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -9945,12 +9863,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1422cdd50
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AS3_Obj_Vec_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_ulong_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -9967,12 +9879,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1422cddb0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_double_AS3_Obj_Vec_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -9989,12 +9895,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1422cde10
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Ptr_ASStringNode(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -10011,12 +9911,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1422cde70
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_Obj_Vec_All {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Value_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -10033,12 +9927,6 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
 
 // @f4 0x1422cded0
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_double {
-struct ArrData {
-    void* data;
-    uint64_t size;
-    uint64_t cap;
-};
-
 extern "C" void Scaleform_ArrayDataBase_Reserve_Pair_double(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -11543,8 +11431,6 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint::lengthSet(const Scalef
 
 // @f4 0x142b228d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet();
@@ -11559,18 +11445,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_3()
 
 // @f4 0x142b22900
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11589,18 +11463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_4()
 
 // @f4 0x142b22930
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11619,8 +11481,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_5()
 
 // @f4 0x142b22960
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_ulong {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthGet();
@@ -11635,18 +11495,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_ulong()
 
 // @f4 0x142b22990
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11665,8 +11513,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_16()
 
 // @f4 0x142b229c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3shift();
@@ -11681,8 +11527,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_17()
 
 // @f4 0x142b229f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3pop();
@@ -11697,8 +11541,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_15()
 
 // @f4 0x142b22a20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet();
@@ -11713,18 +11555,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3()
 
 // @f4 0x142b22a50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11743,18 +11573,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_4()
 
 // @f4 0x142b22a80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11773,18 +11591,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_5()
 
 // @f4 0x142b22ab0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11803,8 +11609,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong()
 
 // @f4 0x142b22ae0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_16 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3reverse();
@@ -11819,8 +11623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_16()
 
 // @f4 0x142b22b10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3shift();
@@ -11835,12 +11637,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17()
 
 // @f4 0x142b22b40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15 {
-// 43-byte pointer-to-member dynamic initializer (family M140/C100, 1,611 copies).
-// The 16-byte MSVC pointer-to-member {function, this-adjustment} needs a
-// multiple-inheritance stand-in; two int bases reproduce the frame and the
-// two-qword store exactly.
-class HandlerBaseA { public: int field00; };
-class HandlerBaseB { public: int field04; };
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop();
@@ -11856,8 +11652,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15()
 
 // @f4 0x142b22b70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet();
@@ -11872,18 +11666,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3()
 
 // @f4 0x142b22ba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11902,18 +11684,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_4()
 
 // @f4 0x142b22bd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11932,18 +11702,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_5()
 
 // @f4 0x142b22c00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -11962,8 +11720,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong()
 
 // @f4 0x142b22c30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_16 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3reverse();
@@ -11978,8 +11734,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_16()
 
 // @f4 0x142b22c60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3shift();
@@ -11994,8 +11748,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17()
 
 // @f4 0x142b22c90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3pop();
@@ -12010,8 +11762,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15()
 
 // @f4 0x142b22cc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet();
@@ -12026,18 +11776,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3()
 
 // @f4 0x142b22cf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12056,18 +11794,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_4()
 
 // @f4 0x142b22d20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12086,18 +11812,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_5()
 
 // @f4 0x142b22d50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12116,18 +11830,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong()
 
 // @f4 0x142b22d80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_16 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12146,8 +11848,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_16()
 
 // @f4 0x142b22db0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3shift();
@@ -12162,8 +11862,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17()
 
 // @f4 0x142b22de0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3pop();
@@ -12178,8 +11876,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15()
 
 // @f4 0x142b22e10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet();
@@ -12194,18 +11890,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3()
 
 // @f4 0x142b22e40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12224,18 +11908,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_4()
 
 // @f4 0x142b22e70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12254,18 +11926,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_5()
 
 // @f4 0x142b22ea0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12284,8 +11944,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong()
 
 // @f4 0x142b22ed0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_16 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3reverse();
@@ -12300,8 +11958,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_16()
 
 // @f4 0x142b22f00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3shift();
@@ -12316,8 +11972,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17()
 
 // @f4 0x142b22f30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3pop();
@@ -12332,18 +11986,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15()
 
 // @f4 0x142b22f60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12362,8 +12004,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_ulong()
 
 // @f4 0x142b22f90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet();
@@ -12378,18 +12018,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_2()
 
 // @f4 0x142b22fc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12408,8 +12036,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6()
 
 // @f4 0x142b22ff0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3sort();
@@ -12424,18 +12050,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19()
 
 // @f4 0x142b23020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12454,8 +12068,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_ulong()
 
 // @f4 0x142b23050
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet();
@@ -12470,18 +12082,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_2()
 
 // @f4 0x142b23080
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12500,8 +12100,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6()
 
 // @f4 0x142b230b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3sort();
@@ -12516,18 +12114,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19()
 
 // @f4 0x142b230e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12546,8 +12132,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_ulong()
 
 // @f4 0x142b23110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet();
@@ -12562,18 +12146,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_2()
 
 // @f4 0x142b23140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12592,8 +12164,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6()
 
 // @f4 0x142b23170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3sort();
@@ -12608,18 +12178,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19()
 
 // @f4 0x142b231a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12638,8 +12196,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_ulong()
 
 // @f4 0x142b231d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet();
@@ -12654,18 +12210,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_2()
 
 // @f4 0x142b23200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12684,8 +12228,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6()
 
 // @f4 0x142b23230
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3sort();
@@ -12700,18 +12242,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19()
 
 // @f4 0x142b23260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_ulong {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12730,8 +12260,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_ulong()
 
 // @f4 0x142b23290
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_2 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet();
@@ -12746,18 +12274,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_2()
 
 // @f4 0x142b232c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12776,8 +12292,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6()
 
 // @f4 0x142b232f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3sort();
@@ -12792,18 +12306,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19()
 
 // @f4 0x142b23320
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12822,8 +12324,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7()
 
 // @f4 0x142b23350
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_8 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3forEach();
@@ -12838,18 +12338,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_8()
 
 // @f4 0x142b23380
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12868,18 +12356,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9()
 
 // @f4 0x142b233b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12898,18 +12374,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_10()
 
 // @f4 0x142b233e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12928,18 +12392,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_18()
 
 // @f4 0x142b23410
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12958,18 +12410,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_20()
 
 // @f4 0x142b23440
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -12988,18 +12428,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21()
 
 // @f4 0x142b23470
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13018,18 +12446,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22()
 
 // @f4 0x142b234a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13048,18 +12464,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11()
 
 // @f4 0x142b234d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13078,18 +12482,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_12()
 
 // @f4 0x142b23500
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13108,18 +12500,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_13()
 
 // @f4 0x142b23530
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13138,18 +12518,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14()
 
 // @f4 0x142b23560
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13168,8 +12536,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7()
 
 // @f4 0x142b23590
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3forEach(void* event);
@@ -13185,18 +12551,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8() {
 
 // @f4 0x142b235c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13215,18 +12569,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9()
 
 // @f4 0x142b235f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13245,18 +12587,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_10()
 
 // @f4 0x142b23620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13275,18 +12605,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_18()
 
 // @f4 0x142b23650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13305,8 +12623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_20()
 
 // @f4 0x142b23680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3indexOf();
@@ -13321,8 +12637,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21()
 
 // @f4 0x142b236b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3lastIndexOf();
@@ -13337,18 +12651,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22()
 
 // @f4 0x142b236e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13367,18 +12669,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11()
 
 // @f4 0x142b23710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13397,18 +12687,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_12()
 
 // @f4 0x142b23740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13427,18 +12705,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_13()
 
 // @f4 0x142b23770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13457,18 +12723,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14()
 
 // @f4 0x142b237a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13487,8 +12741,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7()
 
 // @f4 0x142b237d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_8 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3forEach();
@@ -13503,18 +12755,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_8()
 
 // @f4 0x142b23800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13533,18 +12773,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9()
 
 // @f4 0x142b23830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13563,18 +12791,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_10()
 
 // @f4 0x142b23860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13593,18 +12809,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_18()
 
 // @f4 0x142b23890
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13623,8 +12827,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_20()
 
 // @f4 0x142b238c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_21 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3indexOf();
@@ -13639,8 +12841,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_21()
 
 // @f4 0x142b238f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3lastIndexOf();
@@ -13655,18 +12855,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22()
 
 // @f4 0x142b23920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13685,18 +12873,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11()
 
 // @f4 0x142b23950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13715,18 +12891,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_12()
 
 // @f4 0x142b23980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13745,18 +12909,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_13()
 
 // @f4 0x142b239b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13775,18 +12927,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14()
 
 // @f4 0x142b239e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13805,8 +12945,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7()
 
 // @f4 0x142b23a10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_8 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3forEach();
@@ -13821,18 +12959,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_8()
 
 // @f4 0x142b23a40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13851,18 +12977,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9()
 
 // @f4 0x142b23a70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13881,18 +12995,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10()
 
 // @f4 0x142b23aa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13911,18 +13013,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18()
 
 // @f4 0x142b23ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -13941,8 +13031,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20()
 
 // @f4 0x142b23b00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3indexOf();
@@ -13957,8 +13045,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21()
 
 // @f4 0x142b23b30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3lastIndexOf();
@@ -14005,18 +13091,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11()
 
 // @f4 0x142b23b90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14035,18 +13109,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_12()
 
 // @f4 0x142b23bc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14065,18 +13127,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13()
 
 // @f4 0x142b23bf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14095,18 +13145,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14()
 
 // @f4 0x142b23c20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14125,8 +13163,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7()
 
 // @f4 0x142b23c50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_8 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3forEach();
@@ -14141,18 +13177,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_8()
 
 // @f4 0x142b23c80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14171,18 +13195,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9()
 
 // @f4 0x142b23cb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14201,18 +13213,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10()
 
 // @f4 0x142b23ce0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_18 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14231,18 +13231,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_18()
 
 // @f4 0x142b23d10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14261,8 +13249,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20()
 
 // @f4 0x142b23d40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_21 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3indexOf();
@@ -14277,8 +13263,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_21()
 
 // @f4 0x142b23d70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22 {
-struct CallbackBaseFirst { int firstBase; };
-struct CallbackBaseSecond { int secondBase; };
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3lastIndexOf();
@@ -14293,18 +13277,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22()
 
 // @f4 0x142b23da0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14323,18 +13295,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11()
 
 // @f4 0x142b23dd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14353,18 +13313,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12()
 
 // @f4 0x142b23e00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -14383,18 +13331,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13()
 
 // @f4 0x142b23e30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {

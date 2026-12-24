@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406cbc20
 namespace ns_BGSProcedureEat_Process {
@@ -70,7 +71,6 @@ public:
     uint16_t usInGameFormFlags; // 18
     uint8_t ucFormType;         // 1a
 };
-
 
 // src: PC_PDB_2019 (TESBoundObject: a TESForm at 0; its members are not used here)
 class TESBoundObject : public TESForm
@@ -239,13 +239,6 @@ public:
 };
 
 class BGSProcessContext;
-
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 // src: PC_PDB_2019 (BGSProcedureEatExecState: the food at 08, its object type at 10, the flag at 15)
 class BGSProcedureEatExecState : public IProcedureTreeExecState

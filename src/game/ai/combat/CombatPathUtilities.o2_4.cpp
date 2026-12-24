@@ -6,6 +6,8 @@
 #include <new>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSPathingRequest.h"
+#include "shared/Vector3.h"
 
 // @f4 0x141227a10
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
@@ -4886,12 +4888,6 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoa
 
 // @f4 0x14122ae50
 namespace ns_CombatMathUtilities_LineSegment_GetPosition {
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Plane {
     Vector3 point;   // +0x00
     Vector3 normal;  // +0x0c
@@ -7496,18 +7492,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -7630,7 +7614,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatCoveredPath)
 class CombatCoveredPath : public CombatPath
 {
@@ -7718,7 +7701,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>
@@ -9825,18 +9807,6 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -9959,7 +9929,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-
 // src: PC_PDB_2019 (CombatSharedPathT<T>)
 template <class T>
 class CombatSharedPathT : public T
@@ -10034,7 +10003,6 @@ public:
     Goal GoalPolicy;                // 08
     Search SearchPolicy;            // 20
 };
-
 
 // src: PC_PDB_2019 (CombatPathT<Path, Request, Destination>)
 template <class Path, class Request, class Destination>

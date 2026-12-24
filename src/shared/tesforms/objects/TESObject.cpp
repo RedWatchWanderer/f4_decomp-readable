@@ -11,6 +11,15 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/Collector.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/Point3.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x1403234d0
 namespace ns_TESObject_lambda_3763db3e_ctor {
@@ -92,10 +101,6 @@ const char* GetObjectLabelByType(OBJECT_TYPE aeType)
 // @f4 0x140323560
 namespace ns_TESObject_ctor {
 extern char TESObject_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void TESForm_ctor(VtableObject* object);
 
@@ -919,13 +924,6 @@ void TESBoundObject_CopyBoundData(Destination* destination, const Source* source
 namespace ns_TESBoundObject_CalcBoundingBox {
 struct SceneObject;
 struct RotationMatrix;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct BoundsProvider;
 
@@ -2014,10 +2012,6 @@ Mesh* TESBoundObject_GetLODObjectExists(TESForm* form)
 namespace ns_TESBoundAnimObject_ctor {
 extern char TESBoundAnimObject_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void TESBoundObject_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -2102,13 +2096,6 @@ bool TESObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& i
 
 // @f4 0x140326d80
 namespace ns_TESObject_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2224,13 +2211,6 @@ bool TESObject_lambda_35999505_helper_func_cdecl(void** handle)
 
 // @f4 0x140327020
 namespace ns_TESObject_lambda_5f0ec73d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2251,13 +2231,6 @@ bool TESObject_lambda_5f0ec73d_operator_call(void* context, ManagedObject* const
 
 // @f4 0x140327070
 namespace ns_TESObject_lambda_5f0ec73d_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2278,18 +2251,6 @@ bool TESObject_lambda_5f0ec73d_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140327150
 namespace ns_TESObject_lambda_5f82410d_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -2325,11 +2286,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2429,10 +2385,6 @@ extern char TBO_InstanceData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TBO_InstanceData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2829,17 +2781,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObject()
 
 // @f4 0x142b646e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObject {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

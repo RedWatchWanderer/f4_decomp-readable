@@ -7,6 +7,7 @@
 #include <memory>
 #include <intrin.h>
 #include <type_traits>
+#include "shared/BSTOptional.h"
 
 // @f4 0x140ad5170
 namespace ns_HUDSubtitleText_ctor {
@@ -991,23 +992,6 @@ public:
     ~BSFixedStringCS();
 
     const char* pString;
-};
-
-template <class T>
-class BSTOptional
-{
-public:
-    ~BSTOptional()
-    {
-        if (bHasValue)
-        {
-            reinterpret_cast<T*>(auiStorage)->~T();
-            bHasValue = false;
-        }
-    }
-
-    unsigned __int64 auiStorage[(sizeof(T) + 7) / 8];  // a T, constructed only while bHasValue is set
-    bool bHasValue;
 };
 
 template <class Event>

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c520a0
 namespace ns_NiStepRotKey_Interpolate {
@@ -13,11 +14,6 @@ public:
     float w, x, y, z;
 };
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiRotKey : public NiAnimationKey
 {
 protected:

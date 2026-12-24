@@ -5,14 +5,11 @@
 #include <new>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "shared/ManagedObject.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x140f3edd0
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -73,13 +70,6 @@ bool MovementTweenerAgentNodeFollower_lambda_3917b636_operator_call(unsigned int
 
 // @f4 0x140f3ee90
 namespace ns_MovementTweenerAgentNodeFollower_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -434,13 +424,6 @@ bool MovementTweenerAgentNodeFollower_lambda_aad54531_helper_func_cdecl(void* en
 
 // @f4 0x140f3f510
 namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -461,13 +444,6 @@ bool MovementTweenerAgentNodeFollower_lambda_72dab89c_operator_call(void* contex
 
 // @f4 0x140f3f560
 namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

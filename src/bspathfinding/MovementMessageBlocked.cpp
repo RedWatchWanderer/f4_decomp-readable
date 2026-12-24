@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/Factory.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x142536860
 namespace ns_MovementMessageBlocked_ctor {
@@ -170,10 +172,6 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageBlocked, MovementMessage >,
 namespace ns_AutoRegisterPathing_ctor_MovementMessageBlocked {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageBlocked;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageBlocked;
-
-struct Factory {
-    const void* vtable;
-};
 
 struct FactoryManager {
     uint8_t field_0[0x618];
@@ -411,10 +409,6 @@ namespace ns_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy {
 
 #ifndef MovementMessage_DESTRUCTOR_DECLARED
 #define MovementMessage_DESTRUCTOR_DECLARED
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-};
 #endif
 
 void BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Destroy(void*, MovementMessage* product)

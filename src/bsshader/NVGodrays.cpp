@@ -8,6 +8,8 @@
 #include "NiTransform.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "shared/NiFrustum.h"
+#include "shared/RenderTargetManager.h"
 
 // @f4 0x142878490
 namespace ns_NVGodrays_Initialize {
@@ -171,9 +173,6 @@ inline RenderPassState &CurrentPassState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderTargetManager {
-    unsigned char managerData[0xc80];
-};
 struct DepthEntry {
     IUnk *res;
     IUnk *views[4][4];
@@ -388,11 +387,6 @@ public:
   float r, g, b;
 };
 static inline NiPoint3 CameraAxis(const NiPoint4 &row) { return NiPoint3(row.v.x, row.v.y, row.v.z); }
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 class NiCamera {
 public:
   char sceneObject[0x70];

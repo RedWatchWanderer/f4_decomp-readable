@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141b9a670
 namespace ns_BSGeometrySegmentFlagData_SetSegmentBoneName {
@@ -40,10 +41,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(crc, key, 0);
         return crc;
     }
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class K, class V, class S>

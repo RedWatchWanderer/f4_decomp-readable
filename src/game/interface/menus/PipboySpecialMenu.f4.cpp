@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <cstring>
 #include "MemoryManager.h"
+#include "shared/MemberValue.h"
 
 // @f4 0x140b9dbc0
 namespace ns_PipboySpecialMenu_UpdateData {
@@ -143,12 +144,6 @@ struct FixedText
     const char* data;
 };
 
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
-};
-
 template <class T>
 struct PrimitiveValue : MemberValue
 {
@@ -209,7 +204,6 @@ struct ObjectWithValue28
     PipboyObject** items;        // 18
 };
 
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 extern FixedText PipboySpecialData_SpecialNameKeySC;
@@ -264,7 +258,6 @@ struct OwnedText
 
     const char* c_str() const { return data ? data : str_empty; }
 };
-
 
 struct TextBase_BSFixedStringCS_dtor : FixedText
 {

@@ -7,6 +7,16 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/IFormFactory.h"
+#include "shared/MapEntry.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
 
 // @f4 0x1402d8df0
 namespace ns_BGSSoundCategorySnapshot_ctor {
@@ -40,7 +50,6 @@ protected:
 
 struct BSTScatterTableDefaultKVStorage;
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Key, class Value> struct BSTScatterTableTraits {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 
@@ -67,7 +76,6 @@ protected:
         : BSTScatterTableKernel<Key, Value>(endEntry), entries(nullptr) {}
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
 template <class Key, class Value> class BSTHashMap
     : BSTHashMapTraits<Key, Value>, BSTDefaultScatterTable<Key, Value> {
 public:
@@ -340,14 +348,6 @@ void BGSSoundCategorySnapshot::InitItemImpl() {
 
 // @f4 0x1402d94b0
 namespace ns_BGSSoundCategorySnapshot_ClearData {
-// One chained hash-map slot.  src: reasoned name
-struct MapEntry
-{
-    uint64_t key;                   // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry* next;       // 0x10
-};
-
 // src: reasoned name
 struct HashMap
 {
@@ -877,14 +877,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor
 
 // @f4 0x1402d9c70
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BGSSoundCategory_float(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1016,26 +1008,7 @@ Table* BSTScatterTableBase_ctor_BGSSoundCategory(Table* table, uint32_t requeste
 
 // @f4 0x1402d9fd0
 namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_ctor {
-class TESForm;
 class BGSSoundCategorySnapshot;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1797,23 +1770,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHe
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BGSSoundCategory_float(unsigned char* table)
@@ -1859,22 +1819,6 @@ void BSTScatterTableBase_Rehash_BGSSoundCategory_float(unsigned char* table)
 
 // @f4 0x1402daa70
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundCategory_float(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1913,15 +1857,6 @@ bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_BSTScatterTableHeapAlloc
 
 // @f4 0x1402dabc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundCategory_float_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSoundCategory_float(HashMap* map);

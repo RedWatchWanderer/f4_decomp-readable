@@ -10,6 +10,11 @@
 #include <new>
 #include <Windows.h>
 #include <windows.h>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/FixedString.h"
+#include "shared/IFormFactory.h"
+#include "shared/ListNode.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x1404b4d30
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -893,26 +898,7 @@ bool TESForm_InitItemTT_BGSMenuIcon_TESForm_DefaultFormIDResolver_BGSMenuIcon(BG
 
 // @f4 0x1404b5f90
 namespace ns_ConcreteFormFactory_BGSMessage_108_ctor {
-class TESForm;
 class BGSMessage;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -963,11 +949,6 @@ Object* Object::MESSAGEBOX_BUTTON_ctor()
 
 // @f4 0x1404b6020
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1038,9 +1019,6 @@ ConcreteFormFactory<BGSMessage, 108>::~ConcreteFormFactory()
 
 // @f4 0x1404b6120
 namespace ns_MESSAGEBOX_BUTTON_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedStringCS_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -1211,17 +1189,6 @@ void* MESSAGEBOX_BUTTON_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1404b63a0
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -1454,9 +1421,6 @@ extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
 
 // @f4 0x1404b6600
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_QByteLengthWithNull {
-class DynamicMemoryManagementPol {
-};
-
 template <class T, int N, class Alloc>
 class BSStringT {
 public:

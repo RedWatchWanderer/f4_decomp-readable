@@ -10,6 +10,12 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "BSTArray.h"
+#include "shared/HashSlot.h"
+#include "shared/SharedObject.h"
+#include "shared/ValueBuffer.h"
+#include "shared/hkObj.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418b1cc0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
@@ -1903,17 +1909,6 @@ void* hkbBehaviorGraphStringData_operator_delete(RoutedHandle* handle, uint64_t 
 
 // @f4 0x1418b6230
 namespace ns_hkRefPtr_hkbAssetBundle_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2002,12 +1997,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbBehaviorGraphStringData_dtor(self);
     if (flags & 1) {
@@ -2032,12 +2021,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
@@ -2068,10 +2051,6 @@ public:
 };
 
 struct hkContainerHeapAllocator : hkMemoryAllocator
-{
-};
-
-struct hkStringMapOperations
 {
 };
 
@@ -2518,11 +2497,6 @@ void hkArrayBase<hkbVariableValue>::_pushBack(hkMemoryAllocator& alloc, hkbVaria
 
 // @f4 0x1418b67b0
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;
@@ -2856,18 +2830,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
-};
-
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap
 {
@@ -3163,10 +3125,6 @@ struct hkResult
 };
 
 struct hkContainerHeapAllocator;
-
-struct hkStringMapOperations
-{
-};
 
 template<typename OPS, typename Allocator>
 class hkCachedHashMap

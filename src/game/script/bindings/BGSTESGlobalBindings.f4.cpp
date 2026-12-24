@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413f0b00
 namespace ns_GameScript_BindTESGlobalToScript {
@@ -314,7 +315,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -323,12 +323,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -694,7 +688,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT>
 class NativeFunction0 {
 public:
@@ -730,7 +723,6 @@ public:
 };
 
 template bool NativeFunction0<TESGlobal, float>::StubHandler<float, false, NativeFunction0<TESGlobal, float>::DummyStruct>::CallStub(Variable&, float (*)(IVirtualMachine*, unsigned int, TESGlobal*), Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal

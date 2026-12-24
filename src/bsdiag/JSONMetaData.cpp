@@ -10,6 +10,10 @@
 #include <Windows.h>
 #include <windows.h>
 #include <intrin.h>
+#include "shared/BlockTree.h"
+#include "shared/InstancePool.h"
+#include "shared/PoolState.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x14296ecf0
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -1786,23 +1790,6 @@ void BSTBTreePolicy_SetAtImpl_Json_Value_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
 
 // @f4 0x142970f70
 namespace ns_BSTBTree_ctor_Json {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1824,23 +1811,6 @@ BlockTree* BSTBTree_ctor_Json(BlockTree* tree)
 
 // @f4 0x142970fc0
 namespace ns_BSTBTreePolicy_ctor_Json {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1862,23 +1832,6 @@ BlockTree* BSTBTreePolicy_ctor_Json(BlockTree* tree)
 
 // @f4 0x142971010
 namespace ns_BSTHashMapBase_ctor_Json {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1900,23 +1853,6 @@ BlockTree* BSTHashMapBase_ctor_Json(BlockTree* tree)
 
 // @f4 0x142971060
 namespace ns_BSTScrapSet_Json_Value_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2003,16 +1939,6 @@ void BSTBTreePolicy_dtor_Json(Policy* self)
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_Json {
 // BSTScrapSet_Entry_scalar_deleting_dtor_Json: deleting destructor of a pooled object with nothing to tear down: returns
 // the block to the small-block pool when bit 0 of a_flags asks for it.
-
-struct PoolState
-{
-    int state;
-};
-
-struct InstancePool
-{
-    unsigned char pad00[0x10];
-};
 
 extern InstancePool MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;

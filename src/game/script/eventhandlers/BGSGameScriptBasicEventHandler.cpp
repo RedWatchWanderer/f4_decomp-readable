@@ -16,6 +16,13 @@
 #include <cstdint>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/SavedContext.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
 
 // @f4 0x141457220
 namespace ns_BGSGameScriptBasicEventHandler_lambda_3763db3e_ctor {
@@ -92,13 +99,6 @@ bool BGSGameScriptBasicEventHandler_lambda_3917b636_operator_call(unsigned int* 
 
 // @f4 0x1414572e0
 namespace ns_BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1492,11 +1492,6 @@ class VirtualMachine;
 void GameVM_SendEventToObjectAndRelated(VirtualMachine* vm, uint64_t handle, const BSFixedString& eventName, const ArgumentFunction& arguments,
                    const ArgumentFunction& filter, const CallbackPointer& callback);
 
-struct SavedContext
-{
-    uint32_t value;
-};
-
 // BSTEventSink<TESCommandModeGiveCommandEvent>, the base at +0xC0 of GameScript::BasicEventHandler.
 struct CommandModeGiveCommandSink
 {
@@ -1748,11 +1743,6 @@ struct ScriptDispatcher
 struct Updater
 {
     void GameScript_HandlePolicy_UpdatePersistence();
-};
-
-struct SavedContext
-{
-    uint32_t value;
 };
 
 struct ChangeEvent
@@ -3641,12 +3631,6 @@ bool PackStruct(const Src& src, VarArray& outArr) {
 
 // @f4 0x1414606d0
 namespace ns_BGSGameScriptBasicEventHandler_lambda_5e0556e4_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -4392,13 +4376,6 @@ bool BGSGameScriptBasicEventHandler_lambda_49f26e00_helper_func_cdecl(void* apAr
 
 // @f4 0x141461800
 namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4419,13 +4396,6 @@ bool BGSGameScriptBasicEventHandler_lambda_680ea244_operator_call(void* context,
 
 // @f4 0x141461850
 namespace ns_BGSGameScriptBasicEventHandler_lambda_680ea244_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4446,13 +4416,6 @@ bool BGSGameScriptBasicEventHandler_lambda_680ea244_helper_func_cdecl(ManagedObj
 
 // @f4 0x141461910
 namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4473,13 +4436,6 @@ bool BGSGameScriptBasicEventHandler_lambda_d6da2aba_operator_call(void* context,
 
 // @f4 0x141461960
 namespace ns_BGSGameScriptBasicEventHandler_lambda_d6da2aba_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5373,10 +5329,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint8_t field00;
@@ -5392,12 +5344,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_GameScript_SingleSimpleArgument), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -5436,10 +5382,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
 struct SingleSimpleArgumentCallable {
     uint8_t field00;
@@ -5455,12 +5397,6 @@ struct SingleSimpleArgumentFunctionImpl {
     SingleSimpleArgumentCallable callable;
     ThreadScrapAllocatorCopy allocator;
     explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_GameScript_SingleSimpleArgument), callable(source) {}
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
@@ -13995,19 +13931,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb430
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptBasicEventHandler {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1407f1170
 namespace ns_BGSStoryManagerBranchNode_AddChild {
@@ -259,26 +260,7 @@ int32_t Find_BGSStoryManagerNodeBase_BSTArray(PointerArray* array, void* const& 
 
 // @f4 0x1407f1520
 namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_ctor {
-class TESForm;
 class BGSStoryManagerBranchNode;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -303,26 +285,7 @@ ConcreteFormFactory<BGSStoryManagerBranchNode, 116>::ConcreteFormFactory(const c
 
 // @f4 0x1407f1550
 namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_dtor {
-class TESForm;
 class BGSStoryManagerBranchNode;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

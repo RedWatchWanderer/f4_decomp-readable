@@ -15,6 +15,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x141b09d40
 namespace ns_BSCompanionAutodiscover_ctor {
@@ -50,11 +51,6 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_ctor(BSCompanionAuto
 // @f4 0x141b09da0
 namespace ns_BSCompanionAutodiscover_dtor {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

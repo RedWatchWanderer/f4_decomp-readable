@@ -19,6 +19,15 @@
 #include <algorithm>
 #include <stdio.h>
 #include <xutility>
+#include "shared/ArrayCount.h"
+#include "shared/DispatchView.h"
+#include "shared/HashMap.h"
+#include "shared/ListNode.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/RefStub.h"
+#include "shared/Vector3.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -64,11 +73,6 @@ void BSScrapArray_BSScript_Variable_dtor(Object* object)
 
 // @f4 0x140549c70
 namespace ns_BSSimpleList_TESQuestStageItem_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -95,11 +99,6 @@ void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
 
 // @f4 0x140549d90
 namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -126,11 +125,6 @@ void AllocatorArray::BSTArray_BSTriShape_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140549dc0
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -157,11 +151,6 @@ void AllocatorArray::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor(
 
 // @f4 0x140549df0
 namespace ns_BSTArray_dtor_float_TESObjectREFR {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -472,12 +461,6 @@ namespace ns_BSTSmartPointer_dtor_PropertyGroupInfo {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-// Intrusive reference count of the block released below.
-struct RefCountedBlock
-{
-    volatile long refCount;
-};
-
 void BSScript_PropertyGroupInfo_dtor(RefCountedBlock* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
@@ -504,15 +487,6 @@ void BSTSmartPointer_dtor_PropertyGroupInfo(RefCountedBlock** slot)
 
 // @f4 0x14054a4c0
 namespace ns_BSTThreadScrapFunction_dtor_uint {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -580,15 +554,6 @@ void BSTThreadScrapFunction_void_cdecl_void_dtor(ScriptVisitor& visitor)
 
 // @f4 0x14054a560
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -957,15 +922,6 @@ extern "C" void std_basic_stringstream_char_std_char_traits_char_std_allocator_c
 
 // @f4 0x14054aba0
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -995,15 +951,6 @@ void ObjectStub::std_function_BSContainer_ForEachResult_cdecl_unsigned_int_float
 
 // @f4 0x14054abf0
 namespace ns_std_function_void_cdecl_Interface3D_Renderer_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1033,15 +980,6 @@ void ObjectStub::std_function_void_cdecl_Interface3D_Renderer_dtor()
 
 // @f4 0x14054ac40
 namespace ns_std_function_void_cdecl_char_char_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1071,15 +1009,6 @@ void ObjectStub::std_function_void_cdecl_char_char_dtor()
 
 // @f4 0x14054ac90
 namespace ns_std_function_void_cdecl_void_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1109,15 +1038,6 @@ void ObjectStub::ReleaseStored()
 
 // @f4 0x14054ace0
 namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1282,11 +1202,6 @@ struct Cls {
     void* unk28;
     uint8_t unk30[8];
     uint8_t unk38[8];
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" void BSScript_PropertyTypeInfo_dtor(Cls* self)
@@ -1889,13 +1804,6 @@ uint64_t std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul(
 
 // @f4 0x14054b820
 namespace ns_operator_mul_NiColor {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 Vector3* operator_mul_NiColor(Vector3* object, float scale, const Vector3* source)
 {
     *object = *source;
@@ -1908,13 +1816,6 @@ Vector3* operator_mul_NiColor(Vector3* object, float scale, const Vector3* sourc
 
 // @f4 0x14054b860
 namespace ns_NiColor_operator_mul {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 Vector3* NiColor_operator_mul(const Vector3& source, Vector3* result, float scale)
 {
     *result = source;
@@ -3029,10 +2930,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(PolymorphicObject* object, uint32_t flags)
 {
@@ -3061,10 +2958,6 @@ extern char std_Func_base_vftable_Interface3D;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
@@ -3095,10 +2988,6 @@ extern char std_Func_base_vftable_char;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_t flags)
 {
@@ -3127,10 +3016,6 @@ extern char std_Func_base_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicObject* object, uint32_t flags)
@@ -3161,10 +3046,6 @@ extern char std_Func_base_vftable_BSScrapArray;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object, uint32_t flags)
 {
@@ -3194,10 +3075,6 @@ extern char std_Func_base_vftable_BSScrapArray;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicObject* object, uint32_t flags)
 {
@@ -3226,10 +3103,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_13e98d26(PolymorphicObject* object, uint32_t flags)
@@ -3302,10 +3175,6 @@ extern char std_Func_base_vftable_BSScrapArray;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8(PolymorphicObject* object, uint32_t flags)
 {
@@ -3334,10 +3203,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* object, uint32_t flags)
@@ -3368,10 +3233,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* object, uint32_t flags)
 {
@@ -3400,10 +3261,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* object, uint32_t flags)
@@ -3434,10 +3291,6 @@ extern char std_Func_base_vftable_Interface3D;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
 {
@@ -3467,10 +3320,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* object, uint32_t flags)
 {
@@ -3499,10 +3348,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_80b87164(PolymorphicObject* object, uint32_t flags)
@@ -3559,10 +3404,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* object, uint32_t flags)
@@ -3624,10 +3465,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* object, uint32_t flags)
@@ -3691,10 +3528,6 @@ extern char std_Func_base_vftable_char;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b(PolymorphicObject* object, uint32_t flags)
 {
@@ -3723,10 +3556,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* object, uint32_t flags)
@@ -3757,10 +3586,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_d628282d(PolymorphicObject* object, uint32_t flags)
 {
@@ -3789,10 +3614,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* object, uint32_t flags)
@@ -3823,10 +3644,6 @@ extern char std_Func_base_vftable_BSContainer_ForEachResult;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* object, uint32_t flags)
 {
@@ -3855,10 +3672,6 @@ extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* object, uint32_t flags)
@@ -4269,10 +4082,6 @@ extern char MobIterOperator_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Script_ResetDialogueFlags_MobDialogueFlagResetter_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -4301,10 +4110,6 @@ extern char MobIterOperator_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* MobIterOperator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5462,11 +5267,6 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     uint8_t unk00[0x20];
     RefCounted* unk20;
@@ -6589,7 +6389,6 @@ bool ScrapPointerArray::BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14054f400
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -6652,7 +6451,6 @@ void Array::BSTArray_InitialReserve_BSPointerHandle_Actor(uint32_t count)
 
 // @f4 0x14054f4c0
 namespace ns_BSTArray_InitialReserve_BSPointerHandleSmartPointer {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -6665,7 +6463,6 @@ void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t in
 
 // @f4 0x14054f500
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve {
-struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -9304,15 +9101,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTa
 
 // @f4 0x140551010
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(HashMap* map);

@@ -3,6 +3,12 @@
 #include <new>
 #include <intrin.h>
 #include <cstdint>
+#include "shared/Condition.h"
+#include "shared/ConstructedObject.h"
+#include "shared/InstTraits.h"
+#include "shared/RCntPtr.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x14220b850
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
@@ -22,10 +28,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -175,12 +177,6 @@ void ThunkFunc1<Instances::fl_events::KeyboardEvent, 11, const Value, unsigned l
 
 // @f4 0x14220bee0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_21 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -220,10 +216,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -284,12 +276,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent(int32_t first, void* second,
 
 // @f4 0x14220bff0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -329,10 +315,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -376,12 +358,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_3(
 
 // @f4 0x14220c3c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_20 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -527,10 +503,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -590,10 +562,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -837,11 +805,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -882,12 +845,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_events_PressAndTapGestureEvent_MakeCla
 
 // @f4 0x14220d590
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_KeyboardEvent_15 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -927,10 +884,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -998,11 +951,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -1120,11 +1068,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -1297,11 +1240,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -1691,11 +1629,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -1760,11 +1693,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -1833,11 +1761,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -1902,11 +1825,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -2043,10 +1961,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2114,11 +2028,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -2361,10 +2270,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2424,10 +2329,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2681,11 +2582,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -2726,12 +2622,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_events_GestureEvent_MakeClassTraits(Lo
 
 // @f4 0x14220fdb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2771,10 +2661,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2818,12 +2704,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TransformGestureEvent_7(
 
 // @f4 0x142210110
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2847,12 +2727,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_1(void* object, Condition* c
 
 // @f4 0x142210250
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2876,12 +2750,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_3(void* object, Condition* con
 
 // @f4 0x1422102b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2921,10 +2789,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -2968,12 +2832,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TransformGestureEvent_9(
 
 // @f4 0x1422105a0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -2997,12 +2855,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_3(void* object, Condition* c
 
 // @f4 0x142210720
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_5 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -3026,12 +2878,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_5(void* object, Condition* con
 
 // @f4 0x142210780
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_3 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -3255,10 +3101,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -3326,11 +3168,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -3741,12 +3578,6 @@ Pickable<Traits> TextEvent::MakeClassTraits(VM& vm)
 
 // @f4 0x142211010
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_5 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -3796,11 +3627,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -3841,12 +3667,6 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_events_SyncEvent_MakeClassTraits(Local
 
 // @f4 0x142211240
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4135,10 +3955,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4182,12 +3998,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GeolocationEvent_3(
 
 // @f4 0x142211670
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_6 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4320,12 +4130,6 @@ Pickable<ClassTraits::fl_events::EventPhase> ClassTraits::fl_events::EventPhase:
 
 // @f4 0x1422117d0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4349,12 +4153,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_7(void* object, Condition* c
 
 // @f4 0x142211910
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_9 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4484,12 +4282,6 @@ template struct ThunkFunc1<Instances::fl_events::GeolocationEvent, 5, const Valu
 
 // @f4 0x142211bc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_8 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4529,10 +4321,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4654,12 +4442,6 @@ PickableClassTraits MakeClassTraits(LocalVM& vm) {
 
 // @f4 0x142211e40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_KeyboardEvent_1 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4683,12 +4465,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_KeyboardEvent_1(void* object, Condition* 
 
 // @f4 0x142211fc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_11 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4728,10 +4504,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -4775,12 +4547,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GeolocationEvent_7(
 
 // @f4 0x1422122e0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_10 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -4820,10 +4586,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5178,10 +4940,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5241,10 +4999,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5363,12 +5117,6 @@ void ThunkFunc1<Instances::fl_events::MouseEvent, 12, const Value, long>::Func(c
 
 // @f4 0x142212d10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_KeyboardEvent_5 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -5408,10 +5156,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5481,11 +5225,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     void* vftable;
     uint64_t f0[9];
@@ -5542,10 +5281,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5605,10 +5340,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5652,12 +5383,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_14(
 
 // @f4 0x142213340
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_15 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -5681,12 +5406,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_15(void* object, Condition* 
 
 // @f4 0x1422134f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_KeyboardEvent_7 {
-struct Condition
-{
-    uint8_t unknown000[0xa8];
-    uint8_t unknown0a8;
-};
-
 struct Holder
 {
     uint8_t unknown000[0x10];
@@ -5726,10 +5445,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5789,10 +5504,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -5958,10 +5669,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6021,10 +5728,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6276,10 +5979,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6432,10 +6131,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6503,11 +6198,6 @@ struct LocalVM {
 struct Traits {
     void* vftable;
     uint8_t data[200];
-};
-
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
 };
 
 struct Ctor {
@@ -6760,11 +6450,6 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct InstTraits {
-    void* vftable;
-    uint8_t data[232];
-};
-
 struct Ctor {
     uint8_t data[80];
 };
@@ -6814,10 +6499,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -6877,10 +6558,6 @@ public:
 }
 }
 
-struct ThunkInfo {
-    uint8_t unk00[0x10];
-    void* obj;
-};
 struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
@@ -9490,12 +9167,6 @@ UnboxArgV1<bool, Instances::fl_events::Event*>::UnboxArgV1(VM& vm, Value& result
 
 // @f4 0x142216570
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AccelerometerEvent_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -12898,11 +12569,6 @@ struct VM {
     uint8_t flagA8;
 };
 
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 struct UnboxArgV0 {
     VM* vm00;
     void* dest08;
@@ -12942,11 +12608,6 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_InteractiveObject {
 struct VM {
     uint8_t unk00[0xa8];
     uint8_t flagA8;
-};
-
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
 };
 
 struct UnboxArgV0 {
@@ -15711,11 +15372,6 @@ void HashNode::Scaleform_HashNode_operator_assign_GFx_ASString_ArrayLH_AS3_Obj_E
 
 // @f4 0x14221a2c0
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_fl_events {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -15741,11 +15397,6 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 
 // @f4 0x14221a340
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_InteractiveObject {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 
 RCntPtr** target(RCntPtr** self, RCntPtr** other) {
@@ -15885,18 +15536,6 @@ void* Scaleform_GFx_AS3_SPtr_scalar_deleting_dtor_fl_display(Object* apArg1, int
 
 // @f4 0x14221a6f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AccelerometerEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16031,18 +15670,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_scalar_deleting_d
 
 // @f4 0x14221a820
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16107,18 +15734,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_scalar_deleting_dtor(voi
 
 // @f4 0x14221a8d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AppLifecycleEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16275,18 +15890,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_scalar_deleting_
 
 // @f4 0x14221aa30
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_AsyncErrorEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16477,18 +16080,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_scalar_deleting_dt
 
 // @f4 0x14221aba0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ContextMenuEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16553,18 +16144,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_scalar_deleting_dtor(
 
 // @f4 0x14221ac50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_DataEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16629,18 +16208,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_DataEvent_scalar_deleting_dtor(void* a
 
 // @f4 0x14221ad00
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ErrorEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16777,18 +16344,6 @@ ErrorEvent* Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_scalar_deleting_dto
 
 // @f4 0x14221ae40
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_Event_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -16923,18 +16478,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_Event_scalar_deleting_dtor(void* apA
 
 // @f4 0x14221af70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17113,18 +16656,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_EventDispatcherImp
 
 // @f4 0x14221b100
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_EventPhase_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17189,18 +16720,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_EventPhase_scalar_deleting_dtor(void* 
 
 // @f4 0x14221b1b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17366,18 +16885,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_scalar_deleting_dtor(Obje
 
 // @f4 0x14221b310
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FullScreenEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17442,18 +16949,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_scalar_deleting_dtor(v
 
 // @f4 0x14221b3c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GeolocationEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17588,18 +17083,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_scalar_deleting_dto
 
 // @f4 0x14221b4f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GestureEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17734,18 +17217,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_scalar_deleting_dtor(vo
 
 // @f4 0x14221b620
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17810,18 +17281,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_scalar_deleting_dtor(void
 
 // @f4 0x14221b6d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_HTTPStatusEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -17886,18 +17345,6 @@ void* Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_scalar_deleting_dtor(v
 
 // @f4 0x14221b780
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_IEventDispatcher_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -18060,18 +17507,6 @@ void* IMEEvent::Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_scalar_deleting_d
 
 // @f4 0x14221b930
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_IOErrorEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -18244,18 +17679,6 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_scalar_deleting_dtor(
 
 // @f4 0x14221ba80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -18460,18 +17883,6 @@ namespace Scaleform
 
 // @f4 0x14221bc10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_MouseEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
@@ -18637,18 +18048,6 @@ void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_scalar_deleting_dtor(Obje
 
 // @f4 0x14221bd70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_NetStatusEvent_scalar_deleting_dtor {
-struct RCntPtr {
-    uint8_t unk00[0x20];
-    uint32_t refCount20;
-};
-
-struct ScaleformHeap {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);
-};
-
 extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);

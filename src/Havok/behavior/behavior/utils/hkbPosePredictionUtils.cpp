@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141a89560
 namespace ns_hkMath_quadReciprocal_hkbPosePredictionUtils {
@@ -19,11 +20,6 @@ __m128 hkMath_quadReciprocal_hkbPosePredictionUtils(const __m128* values)
 
 // @f4 0x141a89580
 namespace ns_hkMath_quadReciprocalSquareRoot_hkbPosePredictionUtils {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPosePredictionUtils(const Vector4* vector)
 {

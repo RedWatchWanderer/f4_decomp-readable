@@ -10,6 +10,12 @@
 #include <intrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "shared/Factory.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140794f40
 namespace ns_PathingRequestFlyLand_ctor {
@@ -228,12 +234,6 @@ void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
 
 // @f4 0x1407953f0
 namespace ns_PathingRequestFlyLand_lambda_bb38a8cf_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -248,12 +248,6 @@ bool PathingRequestFlyLand_lambda_bb38a8cf_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140795470
 namespace ns_PathingRequestFlyLand_lambda_8d964cbf_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -268,13 +262,6 @@ bool PathingRequestFlyLand_lambda_8d964cbf_operator_call(uint32_t* key, uint64_t
 
 // @f4 0x140795500
 namespace ns_PathingRequestFlyLand_lambda_fbfc1bff_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -295,13 +282,6 @@ bool PathingRequestFlyLand_lambda_fbfc1bff_operator_call(void* context, ManagedO
 
 // @f4 0x140795550
 namespace ns_PathingRequestFlyLand_lambda_fbfc1bff_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -495,10 +475,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyLand;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyLand;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -580,10 +556,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyLand(PolymorphicObject* object, uint32_t flags)
 {
@@ -612,10 +584,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyLand(PolymorphicObject* object, uint32_t flags)
@@ -827,17 +795,6 @@ void init_autoRegisterPathingRequestFlyLand()
 
 // @f4 0x142bbe4e0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathingRequestFlyLand {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

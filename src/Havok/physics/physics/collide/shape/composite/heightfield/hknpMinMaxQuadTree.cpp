@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/HashSlot.h"
 
 // @f4 0x1417c2e10
 #pragma push_macro("g_vectorfConstants")
@@ -238,11 +239,6 @@ template hknpMinMaxQuadTree::MinMaxLevel& hkArrayBase<hknpMinMaxQuadTree::MinMax
 
 // @f4 0x1417c37c0
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

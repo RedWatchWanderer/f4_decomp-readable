@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141fae280
 namespace ns_hclStaticShadowBuffer_ctor {
@@ -101,7 +102,6 @@ Object* hclStaticShadowBuffer_ctor(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141fae340
 namespace ns_hclStaticShadowBuffer_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char hclStaticShadowBuffer_vftable[];
 void hclBuffer_dtor(DispatchObject* self);
 

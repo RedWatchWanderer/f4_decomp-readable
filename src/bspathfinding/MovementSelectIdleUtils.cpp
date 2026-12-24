@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/Position.h"
 
 // @f4 0x1424f3b40
 namespace ns_IMovementPlayIdleResult_dtor {
@@ -696,13 +697,6 @@ struct Page
     Page* next;
 };
 
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -1098,13 +1092,6 @@ struct Page
 {
     unsigned char data[0x1c00];
     Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-    unsigned char* where;
-    void* owner;
 };
 
 class PagedBuffer

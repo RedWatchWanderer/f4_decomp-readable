@@ -5,6 +5,13 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/ScriptNativeFunctionBase.h"
+#include "shared/ScriptObjectTypeInfo.h"
+#include "shared/ScriptObjectTypePtr.h"
+#include "shared/ScriptParameter.h"
+#include "shared/ScriptTypeInfo.h"
+#include "shared/ScriptVirtualMachine.h"
+#include "shared/VMRefHandle.h"
 
 // @f4 0x1413fabb0
 namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount {
@@ -372,87 +379,7 @@ struct ScriptStateScope
 	void Restore() { etMemContextS = m_savedState; }
 };
 
-// A script value type: the raw type code in the low dword of one pointer-sized word.
-struct ScriptTypeInfo
-{
-	union
-	{
-		int m_rawType;
-		unsigned long long m_data;
-	};
-
-	ScriptTypeInfo() {}
-	explicit ScriptTypeInfo(int a_rawType)
-	{
-		m_data = 0;
-		m_rawType = a_rawType;
-	}
-
-
-};
-
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
-
-// Reference-counted script object type information.
-struct ScriptObjectTypeInfo
-{
-	virtual ~ScriptObjectTypeInfo();
-	volatile long m_refCount;
-};
-
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
-
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
-
-// One parameter of a native function: its name and its type.
-struct ScriptParameter
-{
-	void* m_name;
-	ScriptTypeInfo m_type;
-};
-
-// The common part of a native script function.
-struct ScriptNativeFunctionBase
-{
-	void* m_vtable;
-	int m_refCount;
-	void* m_name;
-	void* m_objectName;
-	void* m_stateName;
-	ScriptTypeInfo m_returnType;
-	ScriptParameter* m_parameters;
-	void* m_parameterCount;
-	bool m_isStatic;
-	void* m_docString;
-
-	ScriptNativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(const char* a_name, const char* a_objectName, bool a_isStatic, unsigned int a_parameterCount);
-};
 
 extern const void* BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_vftable;
 
@@ -535,7 +462,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
-class TESObjectREFR;
 class TESQuest;
 class TESWeather;
 
@@ -544,12 +470,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-struct VMRefHandle {
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 VMRefHandle* GetRefFromHandle(VMRefHandle* apOut, uint64_t auiHandle);
 
@@ -915,7 +835,6 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     static __forceinline GameScript::RefrOrInventoryObj* Ptr(StorageType& arVal) { return &arVal; }
 };
 
-
 template <class BaseT, class RetT, class P1>
 class NativeFunction1 {
 public:
@@ -951,7 +870,6 @@ public:
 };
 
 template bool NativeFunction1<TESObjectMISC, unsigned int, BGSComponent *>::StubHandler<unsigned int, BGSComponent *, false, NativeFunction1<TESObjectMISC, unsigned int, BGSComponent *>::DummyStruct>::CallStub(Variable&, unsigned int (*)(IVirtualMachine*, unsigned int, TESObjectMISC*, BGSComponent *), BGSComponent *, Internal::VirtualMachine*, unsigned int, Variable&);
-
 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC

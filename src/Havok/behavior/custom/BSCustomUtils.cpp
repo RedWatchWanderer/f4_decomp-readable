@@ -5,14 +5,10 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/Vector4.h"
 
 // @f4 0x142008aa0
 namespace ns_hkMath_quadReciprocalSquareRoot_BSCustomUtils {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSCustomUtils(const Vector4* vector)
 {

@@ -17,6 +17,7 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include <string.h>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140015080
 namespace ns_BGSProcedureRange_UpdateLeader {
@@ -2284,7 +2285,6 @@ struct SettingMapEntry {
     Setting* value;
     SettingMapEntry() : value(0) {}
 };
-struct BSTObjectArenaHeapAlloc {};
 extern bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(void *self, void * apNode, unsigned int & aruiHeightModified, void * arAccum, class BSFixedString const & arKey, class Setting * const & arValue, void * arPreviousValue, bool abRequireUnique);
 extern void * BSTObjectArenaHeapAlloc_Allocate(BSTObjectArenaHeapAlloc const *self, unsigned int auiSize);
 template <class Key, class Value, class Entry, class Allocator, unsigned PageBytes, bool IsMap>

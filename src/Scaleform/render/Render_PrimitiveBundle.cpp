@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/Matrix3x4.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x142397c10
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
@@ -2334,11 +2336,6 @@ void* Scaleform_Render_MaskBundle_scalar_deleting_dtor(Object* apArg1, int apArg
 namespace ns_Scaleform_Render_MaskPrimitive_scalar_deleting_dtor {
 struct Object;
 class Type;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -6920,11 +6917,6 @@ void init_Scaleform_Render_SKI_ViewMatrix3D_End_Instance()
 
 // @f4 0x142b318f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_PrimitiveBundle {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

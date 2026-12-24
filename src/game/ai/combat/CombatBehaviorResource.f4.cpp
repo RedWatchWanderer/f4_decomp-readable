@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/CombatBehaviorAction.h"
 
 // @f4 0x1410c5810
 namespace ns_CombatBehaviorResource_ctor {
@@ -222,7 +224,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {
 public:
@@ -263,13 +264,6 @@ public:
     }
 
     T* m_pObject;
-};
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
 };
 
 // The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
@@ -344,10 +338,6 @@ class CombatBehaviorResource : public NiRefObject {
 class CombatBehaviorController {
 public:
     bool GetResource(const BSFixedString& arName, NiPointer<CombatBehaviorResource>& arspResource);
-};
-
-// The base of every combat behavior action.  src: PC_PDB_2019 CombatBehaviorAction
-class CombatBehaviorAction {
 };
 
 // A behavior that resets a named resource of the controller.  src: PC_PDB_2019 CombatBehaviorResetResource

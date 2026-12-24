@@ -9,6 +9,20 @@
 #include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x140379940
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -1268,15 +1282,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -1295,13 +1300,6 @@ bool BGSLoadedReferenceCollection_lambda_849af0e0_operator_call(void* unused, Re
 
 // @f4 0x14037afd0
 namespace ns_BGSLoadedReferenceCollection_lambda_849af0e0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1350,11 +1348,6 @@ bool BGSLoadedReferenceCollection_lambda_43f7f6b8_helper_func_cdecl(void* const&
 namespace ns_ArrayPartitionRecursive_FindObjectIterator {
 // src: PC_PDB_2019 0x14037b250
 
-struct BGSObjectInstance {
-	void* pObject;
-	void* spInstanceData;
-};
-
 namespace FindObjectIterator {
 	struct ObjectData {
 		unsigned int hRef;
@@ -1370,7 +1363,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
 	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
 };
-
 
 namespace BSTArrayInternal {
 	void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t aiSize);
@@ -1410,11 +1402,6 @@ template unsigned int ArrayPartitionRecursive<FindObjectIterator::ObjectData, Ob
 
 // @f4 0x14037b430
 namespace ns_ArrayQuickSortRecursive_FindObjectIterator {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_FindObjectIterator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1663,11 +1650,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14037b7c0
 namespace ns_BGSInventoryList_ForEach_FindObjectIterator {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -2044,11 +2026,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_uint_BSPointerHandle(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -2084,12 +2061,6 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_uint_BSPointerHandle(un
 
 // @f4 0x14037bd20
 namespace ns_QuickSort_FindObjectIterator {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_FindObjectIterator(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_FindObjectIterator(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -2319,11 +2290,6 @@ void LoadedReferenceMapPtrArrayScrap::BSScrapArray_LoadedReferenceMap_dtor()
 
 // @f4 0x14037c2f0
 namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2979,23 +2945,10 @@ extern bool BSTScatterTableKernel_SetAt_BGSLoadedReferenceCollection_2(unsigned 
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(unsigned char* table)
@@ -3118,21 +3071,6 @@ bool ScatterTable::BSTScatterTableBase_RemoveImpl_uint( const uint32_t* key )
 
 // @f4 0x14037d090
 namespace ns_BSTScatterTableKernel_SetAt_BGSLoadedReferenceCollection_2 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -3273,17 +3211,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLoadedReferenceCollection()
 
 // @f4 0x142b681a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSLoadedReferenceCollection {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

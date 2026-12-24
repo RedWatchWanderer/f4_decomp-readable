@@ -12,6 +12,22 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <wchar.h>
+#include "shared/AllocatorStub.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/EntryManager.h"
+#include "shared/Form.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/TableEntry.h"
+#include "shared/Task.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -32,11 +48,6 @@ namespace ns_TerminalMenu_lambda_4b841932_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -2930,11 +2941,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -2956,13 +2962,6 @@ bool TerminalMenu_lambda_8d316100_operator_call(void* context, Entry** item)
 
 // @f4 0x140bcec70
 namespace ns_TerminalMenu_lambda_8d316100_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3012,13 +3011,6 @@ bool TerminalMenu_lambda_df75aa3a_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140bced60
 namespace ns_TerminalMenu_lambda_46893360_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3039,13 +3031,6 @@ bool TerminalMenu_lambda_46893360_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140bcedb0
 namespace ns_TerminalMenu_lambda_46893360_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3124,12 +3109,6 @@ bool TerminalMenu_lambda_6ff1789e_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140bceed0
 namespace ns_TerminalMenu_lambda_b5de0529_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3369,12 +3348,6 @@ int TerminalMenu_lambda_4ef44d26_operator_call(Object* apArg1, Object2* apArg2)
 
 // @f4 0x140bcf180
 namespace ns_TerminalMenu_lambda_e902a6b3_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -3804,11 +3777,6 @@ unsigned int FindFirstGreaterEqualSorted<HackingGame::WordMapping, lambda_c34bb0
 
 // @f4 0x140bcf920
 namespace ns_BGSInventoryList_ForEach_lambda_0be2aa1e {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4062,11 +4030,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bab6dcab(List
 
 // @f4 0x140bcfc40
 namespace ns_BGSInventoryList_ForEach_lambda_bab6dcab {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -4814,21 +4777,6 @@ bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
 
 // @f4 0x140bd05e0
 namespace ns_BSTScatterTableBase_KillTable_TerminalMenu {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4950,14 +4898,6 @@ bool BSTScatterTableKernel_SetAt_TerminalMenu(HashTable* table, HashEntry* entri
 
 // @f4 0x140bd0990
 namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_TerminalMenu(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4993,21 +4933,6 @@ uint32_t SortedFind_HackingGame(uint32_t arg0, char* arg1, char* arg2)
 
 // @f4 0x140bd0a50
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TerminalMenu_lambda_a6a7630a_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -5314,12 +5239,6 @@ HolotapeSelectionCallback::HolotapeSelectionCallback()
 
 // @f4 0x140bd0fd0
 namespace ns_HackingGame_WordBucket_ctor {
-struct Task
-{
-    uint8_t unknown000[0x10];
-    uint64_t state;
-};
-
 struct Object
 {
     void* unknown000;
@@ -5824,13 +5743,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -5947,23 +5859,6 @@ Object* TerminalMenuUtils_HolotapeSelectionCallback_scalar_deleting_dtor(Object*
 namespace ns_TerminalMenu_scalar_deleting_dtor {
 extern "C" void TerminalMenu_dtor(void *obj);
 
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
@@ -5986,23 +5881,6 @@ void *ObjectStub::TerminalMenu_scalar_deleting_dtor(unsigned int flag)
 // @f4 0x140bd1b90
 namespace ns_TerminalMenuButtons_scalar_deleting_dtor {
 extern "C" void GameMenuBase_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
@@ -6321,24 +6199,6 @@ void* BSTScatterTableHeapAllocator_Allocate_TerminalMenu(ArrayAllocator*, uint32
 
 // @f4 0x140bd2090
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -6921,12 +6781,6 @@ template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::Destruct
 
 // @f4 0x140bd2970
 namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7622,13 +7476,6 @@ struct MemoryManager {
         }
         return &MemoryManager_Instance_cbuffer;
     }
-};
-
-// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
 };
 
 // src: modding community

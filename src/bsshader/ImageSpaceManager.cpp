@@ -12,6 +12,9 @@
 #include <type_traits>
 #include <d3d11.h>
 #include <xmmintrin.h>
+#include "shared/BSTAtomicValue.h"
+#include "shared/HandleOwner.h"
+#include "shared/ShaderMacro.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -2406,12 +2409,6 @@ void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, Texture** ars
 
 // @f4 0x1427e1810
 namespace ns_ImageSpaceManager_lambda_f9c7a5c4_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2470,18 +2467,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -19407,13 +19392,6 @@ Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(Descr
 
 // @f4 0x1428024f0
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[3];
 };
@@ -19755,14 +19733,6 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x142802910
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_1024CS_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[5];
 };
@@ -19794,14 +19764,6 @@ ShaderMacroTable BSImagespaceShaderBrightPassHDRBlurY15_1024CS::GetImagespaceFXM
 
 // @f4 0x142802970
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_180CS_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[5];
 };
@@ -19833,14 +19795,6 @@ ShaderMacroTable BSImagespaceShaderBrightPassHDRBlurY15_180CS::GetImagespaceFXMa
 
 // @f4 0x1428029d0
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_270CS_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[5];
 };
@@ -20094,14 +20048,6 @@ Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(Describer* descr
 
 // @f4 0x142802bb0
 namespace ns_BSImagespaceShaderDistantBlurFogged_GetImagespaceFXMacros {
-// D3D_SHADER_MACRO-style entry: define name and value.
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[3];
 };
@@ -20619,13 +20565,6 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x1428030d0
 namespace ns_BSImagespaceShaderHDRDownSample4RGB2Lum_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro(const char* name, const char* value)
-        : name(name), value(value) {}
-};
-
 struct ShaderMacroTable {
     ShaderMacro entries[4];
 };

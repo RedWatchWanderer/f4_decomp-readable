@@ -15,6 +15,8 @@
 #include "TESObjectREFR.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140015280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -851,11 +853,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aCRC, unsigned int aValue, unsigned int aStart);
 }
 
-// src: PC_PDB_2019 (BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor> >)
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -865,12 +862,6 @@ struct BSTScatterTableDefaultHashPolicy
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSPointerHandle<Actor>,RangeFollowerInfo*,BSTScatterTableDefaultKVStorage>)
 template <class Key, class T, class Storage>
 struct BSTScatterTableEntry
-{
-};
-
-// src: PC_PDB_2019 (BSTScatterTableHeapAllocator<...>)
-template <class Entry>
-struct BSTScatterTableHeapAllocator
 {
 };
 

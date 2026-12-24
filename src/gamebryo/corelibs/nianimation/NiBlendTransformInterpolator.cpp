@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141c24620
 namespace ns_NiBlendTransformInterpolator_CreateClone {
@@ -160,12 +161,6 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator_CreateObject()
 
 // @f4 0x141c24810
 namespace ns_NiBlendTransformInterpolator_ctor_bool {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiBlendInterpolator_ctor_bool(ConstructedObject* object);
 

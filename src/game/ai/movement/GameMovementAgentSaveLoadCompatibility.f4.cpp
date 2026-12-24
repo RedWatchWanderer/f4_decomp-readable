@@ -4,6 +4,7 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1409c2e90
 namespace ns_GameMovementAgentSaveLoadCompatibility_InitSDM {
@@ -52,8 +53,6 @@ struct MovementAgentFactory {
     const void* vtable;
     MovementAgentFactoryTable creators;
 };
-
-struct NoOpPreviousValueFunctor {};
 
 MovementAgentFactory& BSTSingletonImplicit_QInstance_MovementAgent();
 void BSTScatterTableBase_Rehash_MovementAgent(MovementAgentFactoryTable& table);

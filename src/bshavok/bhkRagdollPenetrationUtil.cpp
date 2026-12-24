@@ -13,6 +13,15 @@
 #include <stdint.h>
 #include <windows.h>
 #include "BSSpinLock.h"
+#include "shared/ArenaPage.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/ObjectArena.h"
+#include "shared/Page.h"
+#include "shared/Position.h"
+#include "shared/Vector4.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141db5330
 namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil {
@@ -27,11 +36,6 @@ __m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
 
 // @f4 0x141db5350
 namespace ns_hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* vector)
 {
@@ -1335,18 +1339,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
-};
-
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap
 {
@@ -1502,25 +1494,6 @@ void BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray::BSTArray_dtor_bhkRagdo
 
 // @f4 0x141db7940
 namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -1569,25 +1542,6 @@ void BSTObjectArena_dtor_bhkRagdollPenetrationUtil(ObjectArena* arena)
 
 // @f4 0x141db7a60
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor {
-// One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
-{
-    void* slots[32];
-    ArenaPage* next;
-};
-
-struct ObjectArena
-{
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -2550,20 +2504,6 @@ namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
 
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
-
 class PagedBuffer
 {
 public:
@@ -2596,20 +2536,6 @@ Position PagedBuffer::BSTObjectArena_Begin_bhkRagdollPenetrationUtil() const
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
-
-struct Page
-{
-    unsigned char data[0x100];
-    Page* next;
-};
-
-struct Position
-{
-    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
-
-    unsigned char* where;
-    void* owner;
-};
 
 class PagedBuffer
 {
@@ -3494,24 +3420,6 @@ void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
 
 // @f4 0x141db8cb0
 namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3543,24 +3451,6 @@ Cursor* BSTObjectArena_begin_bhkRagdollPenetrationUtil(Container* container, Cur
 
 // @f4 0x141db8d20
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

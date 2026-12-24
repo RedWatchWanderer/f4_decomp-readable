@@ -9,6 +9,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include <windows.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141b8ced0
 namespace ns_BSResource_MemoryFileLocation_ctor {
@@ -709,10 +710,6 @@ class BGSObjectInstance
 public:
     void* pForm;
     void* pInstanceData;
-};
-
-struct BSTScatterTableDefaultKVStorage
-{
 };
 
 template <class Key>

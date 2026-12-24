@@ -16,6 +16,13 @@
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
+#include "shared/ArrayCount.h"
+#include "shared/BSTPoint2.h"
+#include "shared/BSTPoint2Base.h"
+#include "shared/ChainTarget.h"
+#include "shared/Member38_Object.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1416adcf0
 namespace ns_AnimationStanceDataUtils_InitSDM {
@@ -742,36 +749,6 @@ void NiBinaryStreamLoad_char(Stream* apThis, void* apValue, unsigned int auiCoun
 
 // @f4 0x1416af370
 namespace ns_NiBinaryStreamLoad_AnimationBoneTransform {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -1060,11 +1037,6 @@ struct ArrayStorage
     uint32_t capacity;
 };
 
-struct ArrayCount
-{
-    uint32_t size;
-};
-
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
 ArrayCount* BSTArrayBase_ctor(ArrayCount* count) throw();
 
@@ -1084,7 +1056,6 @@ class StanceReference
 {
 public:
     StanceReference() throw() : references(0) {}
-
 
 private:
     uint32_t references;
@@ -1425,11 +1396,6 @@ struct Object;
 struct Member28_Object
 {
 	char data[0x10];
-};
-
-struct Member38_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -2058,14 +2024,6 @@ class BSTPointDefaultOps
 {
 };
 
-template <class T>
-class BSTPoint2Base
-{
-public:
-    T x;
-    T y;
-};
-
 template <class T, class Ops>
 class BSTPoint2 : public BSTPoint2Base<T>, public Ops
 {
@@ -2205,13 +2163,6 @@ template <class First, class Second>
 struct BSTTuple {
     First first;
     Second second;
-};
-
-template <class T>
-class BSTPoint2Base {
-public:
-    T x;
-    T y;
 };
 
 template <class T>
@@ -2579,16 +2530,6 @@ void BSTTupleUintAnimationStanceNodeLocationDataAnimationBoneTransformArray::Cle
 
 // @f4 0x1416b0ae0
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAnimationStanceData {
-// Stand-in for the object being set up: a link and a payload pointer after the two leading
-// dwords.
-struct ChainTarget
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    void* unk08;
-    void* unk10;
-};
-
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -3707,12 +3648,6 @@ void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned i
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
 
-template <class T, class Ops>
-struct BSTPoint2 {   // src: PDB 1.10.155
-    T x;
-    T y;
-};
-
 // src: F4SE (vtable order), PDB 1.10.155 (DoRead, m_uiAbsoluteCurrentPos)
 class NiBinaryStream {
 public:
@@ -3797,12 +3732,6 @@ void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned i
                     bool zeroFill);                          // MemoryManager::Allocate // src: PDB 1.10.155
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
-
-template <class T, class Ops>
-struct BSTPoint2 {   // src: PDB 1.10.155
-    T x;
-    T y;
-};
 
 // src: F4SE (vtable order), PDB 1.10.155 (DoRead, m_uiAbsoluteCurrentPos)
 class NiBinaryStream {
@@ -3990,13 +3919,6 @@ void BSTScatterTableBase_Rehash_IAnimationStanceData_4(void* self)
 
 // @f4 0x1416b25d0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;

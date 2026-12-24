@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141699630
 namespace ns_hkMath_quadReciprocal_hkQuaternionf {
@@ -20,11 +21,6 @@ __m128 hkMath_quadReciprocal_hkQuaternionf(const __m128* values)
 
 // @f4 0x141699650
 namespace ns_hkMath_quadReciprocalSquareRoot_hkQuaternionf {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkQuaternionf(const Vector4* vector)
 {

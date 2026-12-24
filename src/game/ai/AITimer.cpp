@@ -1,18 +1,12 @@
 // Functions of game/ai/AITimer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140e8f060
 namespace ns_AITimer_SaveGame {
 // src: PC_PDB_2019 0x140e8f060 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, layouts, the save helpers' layering)
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other

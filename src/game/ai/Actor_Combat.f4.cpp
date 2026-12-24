@@ -18,6 +18,9 @@
 #include "BSPointerHandle.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -306,11 +309,6 @@ class TESBoundObject;
 class BGSInventoryItem;
 class BGSEquipSlot;
 class BGSProjectile;
-
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 class TBO_InstanceData {
 public:
@@ -2180,12 +2178,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
-
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -2325,13 +2317,6 @@ class CombatController;
 class TESFaction;
 class BGSDialogueBranch;
 class SpellItem;
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T Flags;  // guess
-};
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -3026,7 +3011,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 
 class ActionInput {
@@ -3088,11 +3072,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 class NiPoint3 {

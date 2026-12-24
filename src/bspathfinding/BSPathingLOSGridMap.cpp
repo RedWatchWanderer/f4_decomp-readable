@@ -10,6 +10,12 @@
 #include <atomic>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/HashMap.h"
+#include "shared/Member40_Object.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/RefCounted.h"
+#include "shared/Visitor.h"
 
 // @f4 0x14251b2f0
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -78,11 +84,6 @@ struct Object;
 struct Member10_Object
 {
 	char data[0x30];
-};
-
-struct Member40_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -780,11 +781,6 @@ struct Cls {
     uint32_t unk18;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 extern "C" bool BSPathingLOSGrid_IsLocationSeen(Cls* self, void* arg)
 {
     void* result = nullptr;
@@ -1387,10 +1383,6 @@ struct EntryTable {
     Entry* entries;
 };
 
-struct Visitor {
-    uint64_t field_00;
-};
-
 int BSPathingLOSGridMap_lambda_21c00a25_operator_call(Visitor* visitor, int key, void* value);
 
 // Visits each entry that has a link until the callee returns something other than 1.
@@ -1460,21 +1452,6 @@ bool BSTScatterTableKernel_GetAt_BSPathingLOSGridMap(TableHeader* table, TableEn
 
 // @f4 0x14251d620
 namespace ns_BSTScatterTableBase_KillTable_BSPathingLOSGrid {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2963,16 +2940,6 @@ bool BSTScatterTableKernel_SetAt_BSPathingLOSGrid_BSTScatterTableHeapAllocator(S
 
 // @f4 0x14251f2d0
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSPathingLOSGrid_BSTScatterTableHeapAllocator {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSPathingLOSGrid_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSPathingLOSGrid(HashMap* map);

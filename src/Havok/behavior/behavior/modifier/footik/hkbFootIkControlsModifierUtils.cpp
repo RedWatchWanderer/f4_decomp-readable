@@ -8,6 +8,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141fcbca0
 namespace ns_hkbFootIkControlsModifierUtils_modifyInternal {
@@ -97,12 +98,6 @@ struct hkBool
 };
 
 struct hkaFootPlacementIkSolver;
-
-struct hkbEventProperty
-{
-    int m_id;
-    void* m_payload;
-};
 
 struct hkbFootIkDriver
 {

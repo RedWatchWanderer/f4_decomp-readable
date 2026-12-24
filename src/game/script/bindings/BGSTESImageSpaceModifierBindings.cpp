@@ -8,6 +8,10 @@
 #include <cstdint>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/BSScriptStackFrame.h"
+#include "shared/HandlePolicy.h"
+#include "shared/ScriptObjectRef.h"
+#include "shared/Sink.h"
 
 // @f4 0x1413f1320
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
@@ -57,18 +61,6 @@ void GameScript_mem_ImageSpaceModifier_Remove(void* apArg1, void* apArg2, void* 
 
 // @f4 0x1413f13a0
 namespace ns_GameScript_BindTESImageSpaceModifierTypeToScript {
-// Receives named entries by id.  src: reasoned name
-struct Sink {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
-};
-
 struct Holder {
     Sink* sink;
 };
@@ -701,26 +693,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(ItemSou
 
 // @f4 0x1413f1dc0
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -757,13 +729,6 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x1413f1e80
 namespace ns_BSScript_TypeTraits_TESImageSpaceModifier_GetFromStackFrame {
-// Papyrus (BSScript) stack frame of a native call: owning stack first, argument count at +0x38.  src: reasoned name
-struct BSScriptStackFrame {
-    void* parent;
-    uint8_t unk08[0x30];
-    uint32_t size;
-};
-
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
 // unpacks one script variable into the native argument; returns the unpacked value

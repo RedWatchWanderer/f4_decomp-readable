@@ -26,6 +26,11 @@
 #include <windows.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/CallbackMove.h"
+#include "shared/CallbackSlot.h"
+#include "shared/DeleterPtrStub.h"
+#include "shared/SettingLifetime.h"
+#include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 
 // @f4 0x142592060
 namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager {
@@ -2462,26 +2467,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
-
 struct CallbackBind {
     void* vftable;
     long long m_id;
@@ -3197,16 +3182,6 @@ void VectorEntryTable::bnet_impl_FixedVector_ClearStaticBuffer_128_16()
 // @f4 0x142595df0
 namespace ns_bnet_CallbackBind_Clone_bnet_std_BSModsManager {
 class LocalCallbackBind;
-
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
@@ -4404,16 +4379,6 @@ Result Object::bnet_Callback_MakePtr_UgcPagedContentListResult(void* a_arg1, voi
 namespace ns_bnet_CallbackBind_MakePtr_bnet_std_BSModsManager {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
-
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr
 {
@@ -4925,30 +4890,6 @@ UniquePtr<const Vec>&& Callback<UniquePtr<const Vec>, HttpResponseInfo>::MoveDat
 
 // @f4 0x142596cd0
 namespace ns_bnet_Callback_MoveData_UgcContent_25 {
-// src: PC_PDB_2019 0x142596cd0
-// A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
-// (pointer and custom deleter moved into a local, released through the deleter, destructor runs it once more on
-// null), then returns a reference to the owned pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
-
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-	}
-	void reset()
-	{
-		if (deleter) {
-			deleter(ptr);
-		}
-		ptr = 0;
-	}
-};
-
 template <class T>
 inline T Take(T &slot)
 {
@@ -10123,12 +10064,6 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(u
 
 // @f4 0x14259a9c0
 namespace ns_bnet_UniquePtr_reset_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10140,12 +10075,6 @@ void bnet_UniquePtr_reset_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x14259aa00
 namespace ns_bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10157,12 +10086,6 @@ void bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_reset(Ca
 
 // @f4 0x14259aa40
 namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10 {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10174,12 +10097,6 @@ void bnet_UniquePtr_reset_Callback_FixedVector_FixedString_10(CallbackSlot* slot
 
 // @f4 0x14259aa80
 namespace ns_bnet_UniquePtr_reset_Callback_FixedVector_UgcContent {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10191,12 +10108,6 @@ void bnet_UniquePtr_reset_Callback_FixedVector_UgcContent(CallbackSlot* slot) {
 
 // @f4 0x14259aac0
 namespace ns_bnet_UniquePtr_reset_FileChunk_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10208,12 +10119,6 @@ void bnet_UniquePtr_reset_FileChunk_HttpResponseInfo(CallbackSlot* slot) {
 
 // @f4 0x14259ab00
 namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcChunkUploadResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10244,12 +10149,6 @@ void ReleaseHandle::bnet_UniquePtr_reset_UgcContent_HttpResponseInfo()
 
 // @f4 0x14259ab80
 namespace ns_bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10261,12 +10160,6 @@ void bnet_UniquePtr_reset_UgcCreationResult_HttpResponseInfo(CallbackSlot* slot)
 
 // @f4 0x14259abc0
 namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10278,12 +10171,6 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_HttpResponseInfo(CallbackSlot*
 
 // @f4 0x14259ac00
 namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10295,12 +10182,6 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_HttpResponseInfo(CallbackSlo
 
 // @f4 0x14259ac40
 namespace ns_bnet_UniquePtr_reset_bnet_std_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_bnet_std_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10312,12 +10193,6 @@ void bnet_UniquePtr_reset_bnet_std_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x14259ac80
 namespace ns_bnet_UniquePtr_reset_10_16_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_10_16_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10347,12 +10222,6 @@ void OwnedResource::bnet_UniquePtr_reset_UgcContent_25_BSModsManager()
 
 // @f4 0x14259ad00
 namespace ns_bnet_UniquePtr_reset_FileChunk_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_FileChunk_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10364,12 +10233,6 @@ void bnet_UniquePtr_reset_FileChunk_BSModsManager(CallbackSlot* slot) {
 
 // @f4 0x14259ad40
 namespace ns_bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10381,12 +10244,6 @@ void bnet_UniquePtr_reset_UgcChunkUploadResult_BSModsManager(CallbackSlot* slot)
 
 // @f4 0x14259ad80
 namespace ns_bnet_UniquePtr_reset_UgcContent_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcContent_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10416,12 +10273,6 @@ void OwnedResource::bnet_UniquePtr_reset_UgcCreationResult_BSModsManager()
 
 // @f4 0x14259ae00
 namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10433,12 +10284,6 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_BSModsManager(CallbackSlot* sl
 
 // @f4 0x14259ae40
 namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_BSModsManager {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_UgcPagedContentListResult_BSModsManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10450,12 +10295,6 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_BSModsManager(CallbackSlot* 
 
 // @f4 0x14259ae80
 namespace ns_bnet_UniquePtr_reset_FixedVector_UgcContent {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_reset_FixedVector_UgcContent(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10467,12 +10306,6 @@ void bnet_UniquePtr_reset_FixedVector_UgcContent(CallbackSlot* slot) {
 
 // @f4 0x14259aec0
 namespace ns_bnet_UniquePtr_bnet_FileChunk_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_FileChunk_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10484,12 +10317,6 @@ void bnet_UniquePtr_bnet_FileChunk_reset(CallbackSlot* slot) {
 
 // @f4 0x14259af00
 namespace ns_bnet_UniquePtr_bnet_UgcChunkUploadResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcChunkUploadResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10501,12 +10328,6 @@ void bnet_UniquePtr_bnet_UgcChunkUploadResult_reset(CallbackSlot* slot) {
 
 // @f4 0x14259af40
 namespace ns_bnet_UniquePtr_bnet_UgcContent_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcContent_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10518,12 +10339,6 @@ void bnet_UniquePtr_bnet_UgcContent_reset(CallbackSlot* slot) {
 
 // @f4 0x14259af80
 namespace ns_bnet_UniquePtr_bnet_UgcCreationResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcCreationResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10535,12 +10350,6 @@ void bnet_UniquePtr_bnet_UgcCreationResult_reset(CallbackSlot* slot) {
 
 // @f4 0x14259afc0
 namespace ns_bnet_UniquePtr_bnet_UgcListCategoriesResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcListCategoriesResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10552,12 +10361,6 @@ void bnet_UniquePtr_bnet_UgcListCategoriesResult_reset(CallbackSlot* slot) {
 
 // @f4 0x14259b000
 namespace ns_bnet_UniquePtr_bnet_UgcPagedContentListResult_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_UgcPagedContentListResult_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -10999,10 +10802,6 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
-};
-
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

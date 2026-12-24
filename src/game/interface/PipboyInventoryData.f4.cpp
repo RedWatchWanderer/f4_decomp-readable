@@ -14,6 +14,12 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "Setting.h"
+#include "shared/BSTListHeapAllocator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c0b4a0
 namespace ns_PipboyInventoryUtils_GetEquipState {
@@ -1146,24 +1152,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
-// One slot of a scatter table: the key, the value and the next slot of its chain
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -2284,10 +2272,6 @@ PipboyArray* PipboyInventoryData::RetrievePipboyArrayFromItem(const BGSInventory
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PipboyInventoryData_RepopulateItemCardOnSection {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-struct PipboyValue {
-  void *methods;
-  char valueState[16];
-};
 struct PipboyUInt : PipboyValue {
   unsigned value;
 };
@@ -2912,8 +2896,6 @@ private:
     BSTScatterTable<BSFixedString, PipboyValue*> members;
 };
 
-class BSTListHeapAllocator {};
-
 template <class T, class Allocator>
 class BSTList {
     struct Node {
@@ -3488,7 +3470,6 @@ struct Entry {
   PipboyObject *value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 extern bool BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_NoOpPreviousValueFunctor(Kernel *self, Entry *apTable, unsigned auiHashValue,
                           const BGSComponent *const &aKey,

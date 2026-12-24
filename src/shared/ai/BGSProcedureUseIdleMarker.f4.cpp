@@ -8,11 +8,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140709830
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-class IProcedureTreeExecState { public: virtual ~IProcedureTreeExecState(); };
 template<class Derived, class Base> class BGSTypedItem : public Base {};
 struct TESPickNewIdleEvent;
 template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
@@ -275,13 +275,6 @@ class BGSProcessParams
 {
 public:
     Actor* rProcessingActor;        // 00
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState; its virtual functions are not needed here)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // src: PC_PDB_2019 (BGSProcessContext; 0x18 bytes)

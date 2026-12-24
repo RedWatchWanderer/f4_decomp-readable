@@ -13,6 +13,8 @@
 #include <new>
 #include <string.h>
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/FormFactoryBase.h"
 
 // @f4 0x14032e1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -22,7 +24,6 @@ namespace ns_TESObjectARMA_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
 
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
 void* AllocateDefaultAlignedBytes(size_t auiSize);
@@ -263,7 +264,6 @@ public:
 };
 }}
 
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -284,9 +284,6 @@ public:
         }
         new (&(*this)[index]) T(item);
     }
-};
-
-struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class K, class V, class Storage>
@@ -878,15 +875,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_dtor {
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
 
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
 class TESObjectARMA;  // src: RTTI
 
 // The factory for one form class and its form type.  src: RTTI
@@ -994,15 +982,6 @@ namespace ns_atexit_sArmorAddOnFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectARMA;  // src: RTTI
 

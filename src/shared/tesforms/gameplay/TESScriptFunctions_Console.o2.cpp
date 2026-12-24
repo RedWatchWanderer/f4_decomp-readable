@@ -21,6 +21,35 @@
 #include "TESForm.h"
 #include <atomic>
 #include <xutility>
+#include "shared/BSBitReader.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/CallbackCapture.h"
+#include "shared/CallbackImpl.h"
+#include "shared/CallbackOwner.h"
+#include "shared/ConsoleLog.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/FixedString.h"
+#include "shared/ForEachReferenceFunc.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/Scratch.h"
+#include "shared/ScriptArrayCallbackFunction.h"
+#include "shared/SortedRange.h"
+#include "shared/Sorter.h"
+#include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
+#include "shared/VirtualObject.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x14052d6b0
 namespace ns_Script_DumpNiUpdatesFunction {
@@ -5161,11 +5190,6 @@ struct SceneUpdate
     uint32_t flags;
 };
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct ActorUpdate
 {
     uint64_t updateState[13];
@@ -6550,12 +6574,6 @@ bool TESScriptFunctions_Console_lambda_c0b1684f_operator_call(const uint32_t& ke
 
 // @f4 0x140536bd0
 namespace ns_TESScriptFunctions_Console_lambda_02dfc106_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -6570,12 +6588,6 @@ bool TESScriptFunctions_Console_lambda_02dfc106_operator_call(uint32_t* key, uin
 
 // @f4 0x140536c50
 namespace ns_TESScriptFunctions_Console_lambda_39b1be26_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
@@ -6590,12 +6602,6 @@ bool TESScriptFunctions_Console_lambda_39b1be26_operator_call(uint32_t* key, uin
 
 // @f4 0x140536cd0
 namespace ns_TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -6610,12 +6616,6 @@ bool TESScriptFunctions_Console_lambda_7c0a8a3c_operator_call(uint32_t* key, uin
 
 // @f4 0x140536d50
 namespace ns_TESScriptFunctions_Console_lambda_a38fad72_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* queue, uint64_t value, uint32_t key);
 
@@ -6630,12 +6630,6 @@ bool TESScriptFunctions_Console_lambda_a38fad72_operator_call(uint32_t* key, uin
 
 // @f4 0x140536dd0
 namespace ns_TESScriptFunctions_Console_lambda_e01c0a5c_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
@@ -6650,12 +6644,6 @@ bool TESScriptFunctions_Console_lambda_e01c0a5c_operator_call(uint32_t* key, uin
 
 // @f4 0x140536e50
 namespace ns_TESScriptFunctions_Console_lambda_afd320fa_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -6706,15 +6694,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -6733,13 +6712,6 @@ bool TESScriptFunctions_Console_lambda_0db57a48_operator_call(void* unused, Reco
 
 // @f4 0x140536fa0
 namespace ns_TESScriptFunctions_Console_lambda_0db57a48_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -6770,15 +6742,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
@@ -6797,13 +6760,6 @@ bool TESScriptFunctions_Console_lambda_62df53e7_operator_call(void* unused, Reco
 
 // @f4 0x1405370f0
 namespace ns_TESScriptFunctions_Console_lambda_62df53e7_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -6834,15 +6790,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -6861,13 +6808,6 @@ bool TESScriptFunctions_Console_lambda_67fe2ef5_operator_call(void* unused, Reco
 
 // @f4 0x1405371c0
 namespace ns_TESScriptFunctions_Console_lambda_67fe2ef5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6898,15 +6838,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
@@ -6925,13 +6856,6 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Reco
 
 // @f4 0x1405372d0
 namespace ns_TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -7002,18 +6926,6 @@ bool TESScriptFunctions_Console_lambda_4cfabd10_helper_func_cdecl(void* object) 
 
 // @f4 0x140537460
 namespace ns_TESScriptFunctions_Console_lambda_b0d40ba8_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -7425,12 +7337,6 @@ int TESScriptFunctions_Console_lambda_bbe79b56_operator_call(Closure* self, Cont
 
 // @f4 0x140537d30
 namespace ns_TESScriptFunctions_Console_lambda_5692c766_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -8399,11 +8305,6 @@ class TypeInfo;
 class VariableDumper;
 class DumpContext;
 
-struct ConsoleLog
-{
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
-
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 const char* BSFixedString_QString(const BSFixedString* name);
@@ -8803,12 +8704,6 @@ void TESScriptFunctions_Console_lambda_92e73cb2_operator_call(PropertyGroupLog* 
 
 // @f4 0x140539ff0
 namespace ns_TESScriptFunctions_Console_lambda_74861679_operator_call {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 struct PropertyGroup
 {
     void* owner;        // 0x00
@@ -9161,11 +9056,6 @@ void* BSTThreadScrapFunction_ctor_lambda_2d6b8ee0(void* apThis)
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_2d6b8ee0 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -9199,11 +9089,6 @@ void* BSTThreadScrapFunction_ctor_lambda_d628282d(void* apThis)
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_4ebcbf81 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -9236,11 +9121,6 @@ void* BSTThreadScrapFunction_ctor_lambda_ba9be308(void* apThis)
 // @f4 0x14053be80
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_ba9be308 {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -9325,11 +9205,6 @@ void* BSTThreadScrapFunction_ctor_lambda_e6a7dd07(void* apThis)
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_e6a7dd07 {
 struct Arg;
 
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 // src: reasoned name
 struct Object {
     char unknown000[1];
@@ -9362,11 +9237,6 @@ void* BSTThreadScrapFunction_ctor_lambda_4ebcbf81(void* apThis)
 // @f4 0x14053c230
 namespace ns_std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_ctor_lambda_d628282d {
 struct Arg;
-
-// The helper's scratch output.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 // src: reasoned name
 struct Object {
@@ -9752,11 +9622,6 @@ uint32_t ArrayPartitionRecursive_BSFixedString_int(SortArray* self, ItemCompare 
 
 // @f4 0x14053cb30
 namespace ns_ArrayQuickSortRecursive_FormSortFunc {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_FormSortFunc(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_FormSortFunc(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -9803,11 +9668,6 @@ void ArrayQuickSortRecursive_BSPointerHandle_TESObjectREFR(SortArray* array, Sor
 
 // @f4 0x14053cc50
 namespace ns_ArrayQuickSortRecursive_BSFixedString_int {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSFixedString_int(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -12978,10 +12838,6 @@ public:
 
 extern const char str_3u_s[];   // the dump's line format (index, model name)
 
-// src: PC_PDB_2019 (BSTScatterTable building blocks)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -12992,10 +12848,6 @@ struct BSTScatterTableEntry
     Key key;                        // 0x00
     Value value;                    // 0x08
     BSTScatterTableEntry* pNext;    // 0x10 (null for an empty slot)
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits
@@ -13528,10 +13380,6 @@ class lambda_0b13e2fc870e20977d913b718b1b5503;
 typedef lambda_0b13e2fc870e20977d913b718b1b5503 LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -13613,10 +13461,6 @@ class lambda_573b147980e6b4fe02499c59704fb00a;
 typedef lambda_573b147980e6b4fe02499c59704fb00a LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -13698,10 +13542,6 @@ class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
 typedef lambda_a5f6bec27ce70096ed4d6e4ff5d588cb LoadedRefFunc;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 using BSContainer::ForEachResult;
-template<class F> struct ForEachReferenceFunc {
-    const F& arFunc;
-    ForEachReferenceFunc(const F& f) : arFunc(f) {}
-};
 class TESObjectCELL;
 class GridCellArray {
 public:
@@ -14112,14 +13952,6 @@ public:
     unsigned int Add(const T& value);
 };
 
-// src: reasoned reader for the packed variable user flags
-class BSBitReader {
-public:
-    const uint64_t* words;
-    size_t bitOffset;
-    size_t consumed;
-};
-
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
 }
@@ -14249,14 +14081,6 @@ template <class T, class Allocator>
 class BSTArray {
 public:
     unsigned int Add(const T& value);
-};
-
-// src: reasoned reader for the packed variable user flags
-class BSBitReader {
-public:
-    const uint64_t* words;
-    size_t bitOffset;
-    size_t consumed;
 };
 
 namespace BSContainer {
@@ -14390,14 +14214,6 @@ public:
     unsigned int Add(const T& value);
 };
 
-// src: reasoned reader for the packed variable user flags
-class BSBitReader {
-public:
-    const uint64_t* words;
-    size_t bitOffset;
-    size_t consumed;
-};
-
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
 }
@@ -14529,14 +14345,6 @@ public:
     unsigned int Add(const T& value);
 };
 
-// src: reasoned reader for the packed variable user flags
-class BSBitReader {
-public:
-    const uint64_t* words;
-    size_t bitOffset;
-    size_t consumed;
-};
-
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
 }
@@ -14666,14 +14474,6 @@ template <class T, class Allocator>
 class BSTArray {
 public:
     unsigned int Add(const T& value);
-};
-
-// src: reasoned reader for the packed variable user flags
-class BSBitReader {
-public:
-    const uint64_t* words;
-    size_t bitOffset;
-    size_t consumed;
 };
 
 namespace BSContainer {
@@ -14937,36 +14737,6 @@ void Table::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Cal
 
 // @f4 0x140541140
 namespace ns_NiBinaryStreamSave_unsigned_int {
-// A Gamebryo byte stream.  src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    // src: reasoned (stream slots 1-4)
-    virtual bool IsValid() const;
-    virtual void Seek(int offset);
-    virtual uint32_t GetPosition() const;
-    virtual void GetBufferInfo(void* info);
-    // src: reasoned (reads or writes raw bytes and returns the count)
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t Read(void* buffer, uint64_t bytes)
-    {
-        uint64_t read = DoRead(buffer, bytes);
-        absolutePosition += read;
-        return read;
-    }
-
-    uint64_t Write(const void* buffer, uint64_t bytes)
-    {
-        uint64_t written = DoWrite(buffer, bytes);
-        absolutePosition += written;
-        return written;
-    }
-
-    uint64_t absolutePosition;
-};
-
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
 public:
@@ -15024,18 +14794,6 @@ void NiBinaryStreamSave<uint32_t>(NiBinaryStream& stream, uint32_t* values, uint
 
 // @f4 0x140541170
 namespace ns_NiStreamSaveBinary_unsigned_int_TESScriptFunctions_Console {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(void* context, int count);
-    uint64_t total;
-};
-
 struct Object
 {
     uint8_t unknown000[0x3a0];
@@ -15993,16 +15751,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -16232,11 +15980,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (the key-only storage policy of a scatter-table set)
-struct BSTSetKeyValuePolicy
-{
-};
-
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry;
 
@@ -16261,11 +16004,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(akKey.pData), 0);
         return uiHash;
     }
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -16407,21 +16145,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatter
 
 // @f4 0x140545ee0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESScriptFunctions_Console_lambda_3b1c5883_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -16452,21 +16175,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883(TraversalNode* node, Tra
 
 // @f4 0x140545fb0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_509520d7 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESScriptFunctions_Console_lambda_509520d7_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -16497,21 +16205,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_509520d7(TraversalNode* node, Tra
 
 // @f4 0x140546080
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_8a26fdde {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int TESScriptFunctions_Console_lambda_8a26fdde_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -17215,10 +16908,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -17233,12 +16922,6 @@ struct ScriptArrayCallbackImpl_8698aa50 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_8698aa507c43b9faeedde86dfe883944>, BSTThreadScrapSTLAllocator<void>,
@@ -17262,28 +16945,6 @@ extern char std_Func_impl_vftable_lambda_bddc1f6b;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_bddc1f6b(CallbackOwner* owner, const CallbackCapture* capture)
@@ -17459,28 +17120,6 @@ extern char std_Func_impl_vftable_lambda_bddc1f6b;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_bddc1f6b(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -17521,10 +17160,6 @@ struct ThreadScrapSTLAllocator {
     volatile uint32_t unused;
 };
 
-// The empty BSTThreadScrapSTLAllocator<void> copy the function object keeps.
-struct ThreadScrapAllocatorCopy {
-};
-
 // The lambda's three captures.
 struct ScriptArrayCallbackLambda3 {
     void* capture0;
@@ -17539,12 +17174,6 @@ struct ScriptArrayCallbackImpl_8698aa50 {
     const void* vtable;
     ScriptArrayCallbackLambda3 callee;
     ThreadScrapAllocatorCopy allocator;
-};
-
-// std::function<bool(BSScrapArray<BSScript::Variable>&)> with BSTThreadScrapSTLAllocator: the impl pointer is at 0x18.
-struct ScriptArrayCallbackFunction {
-    void* storage[3];
-    void* impl;
 };
 
 // src: RTTI (vtable std::_Func_impl<_Callable_obj<lambda_8698aa507c43b9faeedde86dfe883944>, BSTThreadScrapSTLAllocator<void>,
@@ -17568,28 +17197,6 @@ extern char std_Func_impl_vftable_lambda_bddc1f6b;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_bddc1f6b(CallbackOwner* owner, const CallbackCapture* capture)
@@ -18434,10 +18041,6 @@ extern "C" ForceReloadLoadingTask* ForceReloadLoadingTask_ctor(ForceReloadLoadin
 // @f4 0x140549720
 namespace ns_IUIMessageData_ctor {
 extern char IUIMessageData_vftable;
-
-struct VtableObject {
-    void* vtable;
-};
 
 void UIMessage_ctor(VtableObject* object);
 

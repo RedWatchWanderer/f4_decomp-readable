@@ -5,12 +5,13 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstring>
+#include "shared/CheckResult.h"
+#include "shared/Subject.h"
 
 // @f4 0x142406230
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_5 {
 struct RefObj;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObj* obj);
-struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
@@ -139,7 +140,6 @@ void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Valu
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_6 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* val, CheckResult* cr, uint32_t& out);
@@ -1964,7 +1964,6 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_6 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 struct ASString;
@@ -4288,7 +4287,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField(const ThunkInfo& a_
 
 // @f4 0x142408ca0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_8 {
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
@@ -7923,11 +7921,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx_at_8;
@@ -8777,7 +8770,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Extensions {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct RefObj;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObj* obj);
-struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);

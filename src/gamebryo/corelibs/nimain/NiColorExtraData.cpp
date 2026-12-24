@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "shared/NiColor.h"
 
 // @f4 0x141bd0e80
 namespace ns_NiColorExtraData_CopyMembers {
@@ -160,15 +161,6 @@ NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiCol
 namespace ns_NiColorExtraData_ctor_NiColor {
 // src: PC_PDB_2019 0x141bd10e0 (declaration types; members are read and written at byte offsets)
 // NiColorExtraData::NiColorExtraData(class NiColor) (symbols file)
-
-// src: RTTI
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI
 class NiColorA

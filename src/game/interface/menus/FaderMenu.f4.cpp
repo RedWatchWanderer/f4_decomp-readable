@@ -8,6 +8,8 @@
 #include <memory>
 #include <new>
 #include "Setting.h"
+#include "shared/IMenu.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14126d330
 namespace ns_FaderMenu_ctor {
@@ -613,14 +615,6 @@ void FaderMenu::InitFade(const FaderData& arFaderData, bool abOnCreate)
 
 // @f4 0x14126e680
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent {
-class NiColorA {
-public:
-    float r; // +0x00
-    float g; // +0x04
-    float b; // +0x08
-    float a; // +0x0C
-};
-
 template <class T> class BSTOptional {
 public:
     bool HasValue() const { return hasValue; }
@@ -867,10 +861,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class FaderMenu : public IMenu {

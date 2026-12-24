@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include <math.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1421cc1a0
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
@@ -155,11 +156,6 @@ uint64_t Scaleform_Render_Matrix4x4Ref_float_ctor(uint64_t a0)
 // @f4 0x1421cc650
 namespace ns_Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_UserDataState_Data_ctor(ObjectSlot* slot, void* replacement)
 {

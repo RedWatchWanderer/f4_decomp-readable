@@ -7,6 +7,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x1404a8e20
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -66,7 +68,6 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(BGSDefaultObjec
 
 // @f4 0x1404a8ee0
 namespace ns_BGSDefaultObjectManager_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char BGSDefaultObjectManager_vftable[];
 void TESForm_dtor(DispatchObject* self);
 
@@ -771,23 +772,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

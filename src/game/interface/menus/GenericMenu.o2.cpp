@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "shared/AllocatorStub.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140b34030
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -66,13 +68,6 @@ bool GenericMenu_lambda_afc4d249_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b340f0
 namespace ns_GenericMenu_lambda_ab8470f8_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -93,13 +88,6 @@ bool GenericMenu_lambda_ab8470f8_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140b34140
 namespace ns_GenericMenu_lambda_ab8470f8_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -220,23 +208,6 @@ PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_ctor(PipboyOpeningSequenceM
 // @f4 0x140b34330
 namespace ns_GenericMenu_scalar_deleting_dtor {
 extern "C" void GenericMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 

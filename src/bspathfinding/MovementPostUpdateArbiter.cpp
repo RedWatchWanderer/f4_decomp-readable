@@ -10,10 +10,13 @@
 #include "IMovementState.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/CreatorObject.h"
+#include "shared/DispatchObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementArbiter.h"
 
 // @f4 0x1425391d0
 namespace ns_IMovementQueryDeltas_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementQueryDeltas_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -26,7 +29,6 @@ void IMovementQueryDeltas_dtor(DispatchObject* self)
 
 // @f4 0x1425391f0
 namespace ns_IMovementDeltaStore_dtor {
-struct DispatchObject { const void* dispatch; };
 extern const char IMovementDeltaStore_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
 
@@ -852,16 +854,6 @@ namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor {
 extern void* AutoRegisterFactory_vftable_MovementPostUpdateArbiter;
 extern void* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementArbiter(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
 void MovementArbiter_RegisterSaveType(bool flag, void* manager);
@@ -1264,10 +1256,6 @@ namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy
 
 #ifndef MovementArbiter_DESTRUCTOR_DECLARED
 #define MovementArbiter_DESTRUCTOR_DECLARED
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-};
 #endif
 
 void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x1411ee870
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
@@ -282,8 +283,6 @@ public:
 };
 
 class AStarSearchBase : public BSIntrusiveRefCounted {};
-
-struct BSTObjectArenaHeapAlloc {};
 
 template <class T, class TAlloc, unsigned int UI_PAGE_SIZE>
 class BSTObjectArena : public TAlloc {

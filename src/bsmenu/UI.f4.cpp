@@ -15,6 +15,7 @@
 #include <memory>
 #include <stdlib.h>
 #include <string.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x142041d60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -116,11 +117,6 @@ struct MenuMap {
         freeCount = capacity;
         lastFree = capacity;
     }
-};
-
-class BSTArrayIteratorBase {
-  public:
-    ~BSTArrayIteratorBase() {}
 };
 
 class MenuArray : public BSTArray<MenuPtr, BSTArrayHeapAllocator> {

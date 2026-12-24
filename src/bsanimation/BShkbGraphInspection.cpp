@@ -11,6 +11,11 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "shared/ArrayCount.h"
+#include "shared/BlockTree.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x14172a9b0
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine {
@@ -619,12 +624,6 @@ foundState:
 
 // @f4 0x14172c830
 namespace ns_BShkbGraphInspection_lambda_56a6ebab_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -647,13 +646,6 @@ bool BShkbGraphInspection_lambda_56a6ebab_operator_call(HandleOwner* owner, void
 
 // @f4 0x14172c8c0
 namespace ns_BShkbGraphInspection_lambda_ccf6d398_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -674,13 +666,6 @@ bool BShkbGraphInspection_lambda_ccf6d398_operator_call(void* context, ManagedOb
 
 // @f4 0x14172c910
 namespace ns_BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -788,23 +773,6 @@ BShkbUtils_StateRecursionDataScrapBSTArray* BShkbUtils_StateRecursionDataScrapBS
 
 // @f4 0x14172ca90
 namespace ns_BSTBTree_ctor_hkbNode_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -826,23 +794,6 @@ BlockTree* BSTBTree_ctor_hkbNode_uint(BlockTree* tree)
 
 // @f4 0x14172cae0
 namespace ns_BSTBTreePolicy_ctor_hkbNode_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -864,23 +815,6 @@ BlockTree* BSTBTreePolicy_ctor_hkbNode_uint(BlockTree* tree)
 
 // @f4 0x14172cb30
 namespace ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -902,23 +836,6 @@ BlockTree* BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjec
 
 // @f4 0x14172cb80
 namespace ns_BSTScrapSet_hkbNode_ctor_uint {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -940,11 +857,6 @@ BlockTree* BSTScrapSet_hkbNode_ctor_uint(BlockTree* tree)
 
 // @f4 0x14172cc00
 namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -971,11 +883,6 @@ void AllocatorArray::BSScrapArray_BShkbUtils_StateRecursionData_dtor()
 
 // @f4 0x14172cc30
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

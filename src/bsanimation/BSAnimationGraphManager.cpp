@@ -13,6 +13,15 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/EntryManager.h"
+#include "shared/FactoryMapEntry.h"
+#include "shared/HandleOwner.h"
+#include "shared/IBSTCreator.h"
+#include "shared/ManagedObject.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
@@ -909,12 +918,6 @@ int BSAnimationGraphManager_lambda_ef7c0a6e_helper_func_cdecl(Holder** item)
 
 // @f4 0x1416097b0
 namespace ns_BSAnimationGraphManager_lambda_16009b74_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -943,11 +946,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -969,13 +967,6 @@ bool BSAnimationGraphManager_lambda_ed61ce55_operator_call(void* context, Entry*
 
 // @f4 0x141609890
 namespace ns_BSAnimationGraphManager_lambda_ed61ce55_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2597,24 +2588,6 @@ uint32_t BSAnimationGraphManager_DependentManagerSmartPtrArray::AddUninitialized
 
 // @f4 0x14160cb40
 namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3082,12 +3055,6 @@ void BSTArray_DestructItems_BSAnimationGraphManager(TaggedPointerArray* array, u
 
 // @f4 0x14160d070
 namespace ns_BSTScatterTableKernel_GetAt_BSAnimationGraphManager_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -3386,23 +3353,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3533,28 +3483,10 @@ namespace ns_BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper {
 // src: PC_PDB_2019 0x14160d760
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,BSAnimationGraphLoadScrapper,64,BSTSingletonImplicit> >::QInstance
 
-
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSAnimationGraphLoadScrapper;
 class BSFixedString { const char* m_data; };
-
-// src: PC_PDB_2019 (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry<Key, const Creator*>)
-template <class Key, class Creator>
-struct FactoryMapEntry
-{
-    Key key;                            // 00
-    const Creator* value;               // 08
-    FactoryMapEntry* next;              // 10
-};
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSAnimationGraphLoadScrapper;
@@ -3956,24 +3888,6 @@ bool BSTArray_SetSize_BShkbAnimationGraph(RefObjectArray* array, uint32_t newSiz
 
 // @f4 0x14160de70
 namespace ns_BSTObjectArena_begin_BShkbAnimationGraph {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

@@ -6,6 +6,10 @@
 #include <stddef.h>
 #include "NiObject.h"
 #include <string.h>
+#include "shared/EntryManager.h"
+#include "shared/FUNCTION_DATA.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x14072d4a0
 namespace ns_TESParameters_InitItem {
@@ -42,12 +46,6 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bIsForm;
 };
 extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
-
-// src: PC_PDB_2019
-struct FUNCTION_DATA {
-    uint16_t iFunction;
-    void* pParam[2];
-};
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
@@ -236,12 +234,6 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bIsForm;
 };
 extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
-
-// src: PC_PDB_2019
-struct FUNCTION_DATA {
-    uint16_t iFunction;
-    void* pParam[2];
-};
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
@@ -556,12 +548,6 @@ struct SCRIPT_PARAM_TYPE_INFO {
     bool bIsForm;
 };
 extern SCRIPT_PARAM_TYPE_INFO scriptParameterDefs[];
-
-// src: PC_PDB_2019
-struct FUNCTION_DATA {
-    uint16_t iFunction;
-    void* pParam[2];
-};
 
 // How a condition's form parameters are stored.  src: reasoned name
 enum CONDITION_PARAM_TYPE {
@@ -1038,12 +1024,6 @@ unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsig
 
 // @f4 0x14072e070
 namespace ns_TESParameters_lambda_9e2c02ee_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1058,12 +1038,6 @@ bool TESParameters_lambda_9e2c02ee_operator_call(uint32_t* key, uint64_t* value)
 
 // @f4 0x14072e0f0
 namespace ns_TESParameters_lambda_4b05d4aa_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -1144,11 +1118,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
@@ -1170,13 +1139,6 @@ bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** item)
 
 // @f4 0x14072e2a0
 namespace ns_TESParameters_lambda_62537c59_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1197,13 +1159,6 @@ bool TESParameters_lambda_62537c59_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x14072e320
 namespace ns_TESParameters_lambda_ddb6788f_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1224,13 +1179,6 @@ bool TESParameters_lambda_ddb6788f_operator_call(void* context, ManagedObject* c
 
 // @f4 0x14072e370
 namespace ns_TESParameters_lambda_ddb6788f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

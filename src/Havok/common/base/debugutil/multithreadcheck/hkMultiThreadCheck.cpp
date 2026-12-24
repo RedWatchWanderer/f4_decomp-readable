@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x14175afd0
 namespace ns_hkMultiThreadCheck_disableChecks {
@@ -532,13 +533,6 @@ struct ThreadData
 {
     uint8_t unk00[0x58];
     void* heapAllocator;
-};
-
-struct AllocatorVtable
-{
-    void* unk00;
-    void* unk08;
-    void (*deallocate)(void* allocator, void* object, uint32_t size);
 };
 
 void hkCriticalSection_operator_delete(void* object)

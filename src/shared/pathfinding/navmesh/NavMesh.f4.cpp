@@ -14,6 +14,10 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/TESChildCell.h"
 
 // @f4 0x14073e2b0
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -219,7 +223,6 @@ NiPointer<T> BSPointerHandle<T, H>::get() const
     return result;
 }
 
-class TESChildCell { public: virtual ~TESChildCell(); };
 class PathingDoor { public: BSPointerHandle<TESObjectREFR> QDoor() const; };
 struct BSNavmeshTriangleDoorPortal
 {
@@ -378,14 +381,6 @@ bool NavMesh::UpdateNavMeshInfo()
 namespace ns_NavMesh_GetOverlappedNavmeshes {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>: static Lock/Unlock, the read side of the lock)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static null-testing Acquire/Release; the copy constructor acquires through its argument)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -418,12 +413,6 @@ public:
     T* operator->() const { return pPtr; }
 
     T* pPtr;
-};
-
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted
@@ -628,12 +617,6 @@ public:
     uint8_t cFormType;
 };
 
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
-
 struct BSIntrusiveRefCounted
 {
     uint32_t uiRefCount;
@@ -786,7 +769,6 @@ struct BSNavmeshVertex { NiPoint3 location; };
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 template <class T, class Allocator> class BSTArray;
 
-class BSTIteratorBase { public: ~BSTIteratorBase() {} };
 template <class T> class BSTArrayIterator : public BSTIteratorBase {
 public:
     explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
@@ -852,15 +834,6 @@ namespace ns_atexit_sNavMeshFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class NavMesh;  // src: RTTI
 

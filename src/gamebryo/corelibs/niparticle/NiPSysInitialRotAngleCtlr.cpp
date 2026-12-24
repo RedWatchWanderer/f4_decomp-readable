@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c73f40
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
@@ -117,7 +118,6 @@ void NiPSysInitialRotAngleCtlr_IsEqual(void)
 
 // @f4 0x141c74120
 namespace ns_NiPSysInitialRotAngleCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -131,7 +131,6 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor_char(DispatchObject* self)
 
 // @f4 0x141c74150
 namespace ns_NiPSysInitialRotAngleCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

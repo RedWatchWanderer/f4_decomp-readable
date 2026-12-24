@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "shared/SyncQueueObj.h"
 
 // @f4 0x1409c5600
 namespace ns_PassengerInteraction_InitHavok {
@@ -606,7 +607,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.pObject != 0;
 }
 
-
 enum SIT_SLEEP_STATE { SIT_SLEEP_STATE_NORMAL = 0 };
 class AIProcess {
 public:
@@ -634,12 +634,6 @@ public:
     virtual void* GetSourceBehaviorGraph() const;
     virtual TESActionData* Clone() const;
     virtual bool Process();
-};
-
-class SyncQueueObj {
-public:
-    virtual ~SyncQueueObj();
-    volatile long uiRefCount;
 };
 
 class BGSKeyword;

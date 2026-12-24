@@ -2,19 +2,19 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 // @f4 0x1419f8440
 namespace ns_hkbLuaBase_callLua {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1419f8440; hkbLuaBase::LuaFileInfo layout from tools\pdb_types.py); no SDK source; string literals read from the game image
 
-class hkaRaycastInterface;
 class hkbAttachmentManager;
 class hkbBehaviorGraph;
 class hkbCharacter;
 class hkbContext;
 class hkbEvent;
-class hkbEventBase;
-class hkbEventPayload;
 class hkbEventQueue;
 class hkbGeneratorOutput;
 class hkbGeneratorOutputListener;
@@ -26,7 +26,6 @@ class hkbNode;
 class hkbNodeInternalStateInfo;
 class hkbPhysicsInterface;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 struct hkbSyncVariableSetup;
 class hkbLuaBase
 {
@@ -84,25 +83,10 @@ public:
     hkbGeneratorOutput::Tracks* m_tracks;   // 0x0
     bool m_deleteTracks;   // 0x8
 };
-class hkbEventBase
-{
-public:
-    int m_id;   // 0x0
-    hkbEventPayload* m_payload;   // 0x8
-};
 class hkbEvent : public hkbEventBase
 {
 public:
     hkbNode* m_sender;   // 0x10
-};
-class hkaRaycastInterface
-{
-public:
-    virtual ~hkaRaycastInterface();   // the vptr at 0 (declared only)
-};
-class hkbSpatialQueryInterface : public hkaRaycastInterface
-{
-public:
 };
 namespace hkString {
     int strCmp(char const * a, char const * b);   // callee 0x141654840
@@ -141,7 +125,6 @@ namespace hkbInternal {
 extern "C" int hkbInternal_luaL_ref(hkbInternal::lua_State * s, int t);   // hkbInternal::luaL_ref (its decorated name ?luaL_ref@hkbInternal@@YAHPEAUlua_State@1@H@Z is not in the checker's symbol map, so the call binds by address)
 extern "C" int hkError_messageWarning(int id, char const * description, char const * file, int line);   // hkError::messageAssert (its decorated name ?messageAssert@hkError@@SAHHPEBD0H@Z is not in the checker's symbol map, so the call binds by address)
 
-
 int hkbLuaBase::callLua(const hkbLuaBase::LuaOptions* options, bool createRef, bool* returnValue)
 {
     if (!options || !options->m_script || !options->m_rootPath || hkString::strCmp(options->m_script, "") == 0 || !options->isValid())
@@ -174,7 +157,6 @@ int hkbLuaBase::callLua(const hkbLuaBase::LuaOptions* options, bool createRef, b
     {
         hkbInternal::lua_rawgeti(L, -10000, ref);
     }
-
 
     const int err = hkbInternal::lua_pcall(L, 0, returnValue != 0, 0);
     hkStringPtr msg;

@@ -9,6 +9,7 @@
 #include <Windows.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "shared/IMemoryStore.h"
 
 // @f4 0x141b1b910
 namespace ns_BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal {
@@ -602,12 +603,6 @@ public:
     CRITICAL_SECTION* pSection;
 };
 
-class IMemoryStore
-{
-public:
-    virtual ~IMemoryStore();
-};
-
 class BSSmallBlockAllocator : public IMemoryStore
 {
 public:
@@ -762,13 +757,6 @@ namespace BSSmallBlockAllocatorUtil
         int iCommittedBytes;              // 18
     };
 }
-
-// src: PC_PDB_2019 (IMemoryStore, reduced)
-class IMemoryStore
-{
-public:
-    virtual ~IMemoryStore();
-};
 
 // src: PC_PDB_2019 (BSSmallBlockAllocator)
 class BSSmallBlockAllocator : public IMemoryStore

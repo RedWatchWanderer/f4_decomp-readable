@@ -13,6 +13,9 @@
 #include "BSFixedString.h"
 #include <locale>
 #include <new>
+#include "shared/CreatorObject.h"
+#include "shared/FactoryBase.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14254d690
 namespace ns_MovementStateTweener_ctor {
@@ -913,16 +916,6 @@ namespace ns_AutoRegisterMovementAgentCreator_MovementStateTweener_ctor {
 extern void* AutoRegisterFactory_vftable_MovementStateTweener;
 extern void* AutoRegisterMovementAgentCreator_MovementStateTweener_vftable;
 
-struct FactoryBase {
-    void* field_00;
-    void* field_08;
-};
-
-// Auto-registering creator: only the vtable pointer is touched here.
-struct CreatorObject {
-    void* vtable;
-};
-
 FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
 void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
@@ -1181,10 +1174,6 @@ namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, MovementAgent* product)

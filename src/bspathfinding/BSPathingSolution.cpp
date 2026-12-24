@@ -19,6 +19,9 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <xlocale>
+#include "shared/ArrayCount.h"
+#include "shared/Factory.h"
+#include "shared/InitializedOwner.h"
 
 // @f4 0x14249c410
 namespace ns_BSPathingSolution_ctor {
@@ -1943,10 +1946,6 @@ namespace ns_AutoRegisterPathing_ctor_BSPathingSolution {
 extern const uint8_t AutoRegisterFactory_vftable_BSPathingSolution;
 extern const uint8_t AutoRegisterPathing_vftable_BSPathingSolution;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -1986,7 +1985,6 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t i
 
 // @f4 0x1424a2cb0
 namespace ns_BSScrapArray_BSPathingNode_ctor_BSPathingSolution {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_BSPathingNode_ctor_BSPathingSolution(InitializedOwner* self)
@@ -2024,7 +2022,6 @@ PointerListB* BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_ctor(
 
 // @f4 0x1424a2d10
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_BSPathingSolution {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_BSPathingSolution(InitializedOwner* self)
@@ -2039,7 +2036,6 @@ InitializedOwner* BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_BSPathingSol
 
 // @f4 0x1424a2d40
 namespace ns_BSTArray_ctor_SmoothHeights {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_ctor_SmoothHeights(InitializedOwner* self)
@@ -2110,11 +2106,6 @@ TargetObject* BSTSmallArray_BSVirtualPathingNode_2_ctor(TargetObject* self) {
 
 // @f4 0x1424a2ec0
 namespace ns_BSScrapArray_BSPathingNode_dtor_BSPathingSolution {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2141,11 +2132,6 @@ void AllocatorArray::BSScrapArray_BSPathingNode_dtor_BSPathingSolution()
 
 // @f4 0x1424a2ef0
 namespace ns_BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2172,11 +2158,6 @@ void AllocatorArray::BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingDat
 
 // @f4 0x1424a2f20
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -2203,11 +2184,6 @@ void AllocatorArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathing
 
 // @f4 0x1424a2f50
 namespace ns_BSTArray_dtor_SmoothHeights {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

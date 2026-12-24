@@ -12,6 +12,8 @@
 #include "BSScrapArray.h"
 #include <stddef.h>
 #include "havok_base.h"
+#include "shared/ConstructedObject.h"
+#include "shared/LookupKey.h"
 
 // @f4 0x141dc98f0
 namespace ns_bhkCharRigidBodyControllerCinfo_ctor {
@@ -3372,10 +3374,6 @@ int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) 
 
 // @f4 0x141dccd80
 namespace ns_Find_hknpBody_BSScrapArrayAllocator_hknpBody {
-struct LookupKey {
-    const void* object;
-};
-
 struct PointerArray {
     void* vtbl;
     const void** items;
@@ -3796,12 +3794,6 @@ bhkCharacterRigidBody::bhkCharacterRigidBody() : unk10(0)
 
 // @f4 0x141dcd160
 namespace ns_bhkCharacterRigidBodyCinfo_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void hknpCharacterRigidBodyCinfo_ctor(ConstructedObject* object);
 

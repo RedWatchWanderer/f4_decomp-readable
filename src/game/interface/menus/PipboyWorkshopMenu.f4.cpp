@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/PipboyWorkshopMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/MemberValue.h"
 
 // @f4 0x140ba0570
 namespace ns_PipboyWorkshopMenu_lambda_8ab4c576_operator_call {
@@ -12,12 +13,6 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 struct FixedText
 {
     const char* data;
-};
-
-struct MemberValue
-{
-    void*    vtable;
-    uint64_t unk08[2];
 };
 
 template <class T>

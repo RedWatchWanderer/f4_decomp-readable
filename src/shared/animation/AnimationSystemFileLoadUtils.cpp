@@ -6,15 +6,12 @@
 #include "BSTArray.h"
 #include <atomic>
 #include <stdint.h>
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x1407fe8c0
 namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -321,12 +318,6 @@ bool QueueAnimationsForProject(
 
 // @f4 0x1407ff150
 namespace ns_AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -341,12 +332,6 @@ bool AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call(uint32_t* key, u
 
 // @f4 0x1407ff1d0
 namespace ns_AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -361,13 +346,6 @@ bool AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call(uint32_t* key, u
 
 // @f4 0x1407ff260
 namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -388,13 +366,6 @@ bool AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call(void* context, M
 
 // @f4 0x1407ff2b0
 namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -458,16 +429,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* self, uint32_t* value)

@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <atomic>
 #include <type_traits>
+#include "shared/RefCounted.h"
 
 // @f4 0x141f66970
 namespace ns_BSEventEveryNEventsModifier_ctor {
@@ -350,11 +351,6 @@ struct Cls {
     void* unk60;
     uint8_t unk68[8];
     void* unk70;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 static inline void DecRef(void* ptr)

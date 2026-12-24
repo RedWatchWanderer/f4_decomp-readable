@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "shared/Factory.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
 
 // @f4 0x14078e5e0
 namespace ns_PathingRequestClosePoint_ctor {
@@ -88,11 +92,6 @@ namespace ns_PathingRequestClosePoint_ctor_2 {
 extern "C" void PathingRequest_ctor_2(void* self, void* other);
 extern "C" void BSPathingLocation_ctor_2(void* dst, void* src);
 extern "C" void* PathingRequestClosePoint_vftable;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     uint8_t unk00[0x140];
@@ -569,10 +568,6 @@ namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoin
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestClosePoint;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosePoint;
 
-struct Factory {
-    const void* vtable;
-};
-
 struct FactoryManager {
     uint8_t field_0[0x618];
     void* registry;
@@ -648,12 +643,6 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestCloseP
 
 // @f4 0x14078ec10
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2 {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -686,10 +675,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
 {
@@ -719,10 +704,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
 {
@@ -751,10 +732,6 @@ extern char IBSTCreator_BSPathingRequest_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)

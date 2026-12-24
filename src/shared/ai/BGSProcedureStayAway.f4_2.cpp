@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140028070
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
@@ -372,11 +373,6 @@ public:
       --size;
     }
   }
-};
-
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
 };
 
 template <class T, class Base> class BGSTypedItem : public Base {};

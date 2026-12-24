@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/EntryManager.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140d111e0
 namespace ns_AppResourceLoaders_InitSDM {
@@ -104,12 +107,6 @@ unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const 
 
 // @f4 0x140d114d0
 namespace ns_AppResourceLoaders_lambda_bbf72c11_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -204,13 +201,6 @@ bool AppResourceLoaders_lambda_53500569_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d117d0
 namespace ns_AppResourceLoaders_lambda_efbcd4c0_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -231,13 +221,6 @@ bool AppResourceLoaders_lambda_efbcd4c0_operator_call(void* context, ManagedObje
 
 // @f4 0x140d11820
 namespace ns_AppResourceLoaders_lambda_efbcd4c0_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -264,11 +247,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, Entry* entry);
@@ -290,13 +268,6 @@ bool AppResourceLoaders_lambda_68a45d6a_operator_call(void* context, Entry** ite
 
 // @f4 0x140d11910
 namespace ns_AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -317,13 +288,6 @@ bool AppResourceLoaders_lambda_68a45d6a_helper_func_cdecl(ManagedObject* const& 
 
 // @f4 0x140d119d0
 namespace ns_AppResourceLoaders_lambda_80639a3c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -344,13 +308,6 @@ bool AppResourceLoaders_lambda_80639a3c_operator_call(void* context, ManagedObje
 
 // @f4 0x140d11a20
 namespace ns_AppResourceLoaders_lambda_80639a3c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

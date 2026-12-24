@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <memory>
+#include "shared/IMenu.h"
 
 // @f4 0x140b14dc0
 #pragma push_macro("LocalBSInputEventUser")
@@ -610,10 +611,6 @@ struct MemoryContextScope {
 
 // src: RTTI (class key)
 class UIMessage;
-
-// A menu.  src: RTTI (class key)
-class IMenu {
-};
 
 // src: RTTI (class key)
 class ExamineConfirmMenu : public IMenu {

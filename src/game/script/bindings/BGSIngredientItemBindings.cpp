@@ -6,6 +6,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <utility>
+#include "shared/HandlePolicy.h"
+#include "shared/ManagedObject.h"
+#include "shared/PapyrusVariable.h"
+#include "shared/ScriptObjectRef.h"
 
 // @f4 0x1413ced10
 namespace ns_GameScript_BindIngredientItemTypeToScript {
@@ -257,13 +261,6 @@ bool BGSIngredientItemBindings_lambda_f321cf96_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413cf1f0
 namespace ns_BGSIngredientItemBindings_lambda_5dbea6d9_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -284,13 +281,6 @@ bool BGSIngredientItemBindings_lambda_5dbea6d9_operator_call(void* context, Mana
 
 // @f4 0x1413cf240
 namespace ns_BGSIngredientItemBindings_lambda_5dbea6d9_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -626,23 +616,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_IngredientItem(void* apArg1,
 
 // @f4 0x1413cf740
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2 {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-};
-
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
 extern "C" void atexit_BSScript_Variable_QNoneValue_noneVar();
@@ -857,26 +830,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_bool(LocalVari
 
 // @f4 0x1413cf9c0
 namespace ns_BSScript_TypeTraits_IngredientItem_ExtractFromVariable {
-struct ScriptObjectRef {
-    void* obj;
-};
-
-struct HandlePolicy {
-    virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
-    virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void* GetObjectForHandle(uint32_t typeId, uint64_t handle);
-};
-
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);

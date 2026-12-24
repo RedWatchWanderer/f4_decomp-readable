@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSISoundOutputModel.h"
 
 // @f4 0x1404c2080
 namespace ns_BGSStandardSoundDef_DoResolve {
@@ -104,7 +105,6 @@ struct MonitorArray : BSTSmallArrayHeapAllocator<24>
 };
 
 class BSISoundCategory;
-class BSISoundOutputModel;
 
 class BSISoundDescriptor
 {
@@ -141,12 +141,6 @@ struct TESForm
 {
     virtual ~TESForm();
     uint8_t unknown008[0x18];
-};
-
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();
 };
 
 struct BGSSoundOutput : TESForm, BSISoundOutputModel

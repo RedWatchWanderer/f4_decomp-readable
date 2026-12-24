@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <string.h>
+#include "shared/RefObject.h"
 
 // @f4 0x1424cac60
 namespace ns_BSPathingNode_ctor {
@@ -220,12 +221,6 @@ PlacedRecord* PlacedRecord::BSPathingNode_ctor_MovementMessage(const RecordBase&
 
 // @f4 0x1424cae30
 namespace ns_BSPathingNode_dtor {
-// A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    volatile long refCount;
-};
-
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct Holder {
     char unknown000[0x30];

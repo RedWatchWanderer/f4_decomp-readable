@@ -9,6 +9,12 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "TESForm.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/ManagedObject.h"
+#include "shared/RefCount.h"
+#include "shared/RefCounted.h"
+#include "shared/Scratch.h"
 
 // @f4 0x140433f90
 namespace ns_TESObjectREFR_Events_lambda_3763db3e_ctor {
@@ -89,15 +95,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1847,12 +1844,6 @@ void TESObjectREFR_Events_UnregisterForDeath(Object* object)
 
 // @f4 0x140435740
 namespace ns_TESObjectREFR_Events_SendDeath {
-struct RefCount {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long count;
-};
-
 class TESObjectREFR {
 public:
     char pad[0x20];
@@ -2234,11 +2225,6 @@ extern "C" void BSTEventSource_TESEquipEvent_Notify(void* self, void* arg);
 
 struct Cls {
     void* unk00;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 struct Obj {
@@ -2757,12 +2743,6 @@ void TESObjectREFR_Events_UnregisterForHolotapeChatter(Object* object)
 
 // @f4 0x1404362d0
 namespace ns_TESObjectREFR_Events_SendHolotapeChatter {
-struct RefCount {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long count;
-};
-
 class TESObjectREFR {
 public:
     char pad[0x20];
@@ -3213,11 +3193,6 @@ void TESObjectREFR_Events_UnregisterForLoadGame(Object* object)
 // @f4 0x140436800
 namespace ns_TESObjectREFR_Events_SendLoadGame {
 struct Manager;
-
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
 
 Manager* QSource_TESLoadGameEvent();
 void BSTEventSource_TESLoadGameEvent_Notify(Manager* manager, Scratch* scratch);
@@ -4412,12 +4387,6 @@ void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* object)
 
 // @f4 0x1404375c0
 namespace ns_TESObjectREFR_Events_SendSleepStartEvent {
-struct RefCount {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long count;
-};
-
 class TESObjectREFR {
 public:
     char pad[0x20];
@@ -6275,11 +6244,6 @@ void TESObjectREFR_Events_UnregisterForOnPlayerSwimming(Object* object)
 namespace ns_TESObjectREFR_Events_SendOnPlayerSwimming {
 struct Manager;
 
-// The scratch value the call fills in.  src: reasoned name
-struct Scratch {
-    void* value;
-};
-
 Manager* QSource_BGSOnPlayerSwimmingEvent();
 void BSTEventSource_BGSOnPlayerSwimmingEvent_Notify(Manager* manager, Scratch* scratch);
 
@@ -6419,15 +6383,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -6446,13 +6401,6 @@ bool TESObjectREFR_Events_lambda_af581309_operator_call(void* unused, Record** r
 
 // @f4 0x140438e80
 namespace ns_TESObjectREFR_Events_lambda_af581309_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

@@ -13,6 +13,10 @@
 #include <string.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/DispatchField.h"
+#include "shared/DispatchSource.h"
+#include "shared/Point3.h"
 
 // @f4 0x1401edcb0
 namespace ns_hkMath_quadAsin_Workshop {
@@ -1455,18 +1459,6 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const
 
 // @f4 0x1401fa3c0
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_Workshop {
-struct DispatchField
-{
-    uint8_t unknown000[0x12];
-    uint8_t unknown012;
-};
-
-struct DispatchSource
-{
-    uint8_t unknown000[0x20];
-    DispatchField* unknown020;
-};
-
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -2677,11 +2669,6 @@ public:
     BGSTypedKeywordValueArray<9> FilterKeywordA;           // +0x78
 };
 
-// The scatter table (BSTHashMap<unsigned int, unsigned int>); src: PC_PDB_2019 (callee names)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3078,13 +3065,6 @@ int Workshop_lambda_d67039b4_operator_call(void* apArg1, void* apArg2)
 // @f4 0x140212e10
 namespace ns_Workshop_lambda_3f2169cc_operator_call {
 struct Form;
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 // Four floats on a 16-byte boundary, the last one unused.
 union AlignedPoint

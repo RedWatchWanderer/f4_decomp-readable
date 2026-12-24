@@ -7,6 +7,14 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <cstdint>
+#include "shared/GameObject.h"
+#include "shared/Handler.h"
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ThreadData.h"
+#include "shared/hkObj.h"
+#include "shared/hkSignal.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14187a090
 namespace ns_hkMath_quadCos_hkbHandIkDriver {
@@ -831,18 +839,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkSignal
-{
-public:
-	void* m_pThis;
-
-	void destroy();
-};
-
-struct hkStringMapOperations
-{
-};
-
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap
 {
@@ -967,15 +963,6 @@ struct Object
 
 extern unsigned char hkBaseObject_vftable[];
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
-
 static inline void HkReleaseSlot(void** slot)
 {
     void* p = *slot;
@@ -1020,17 +1007,7 @@ struct Object
     void* m18; // +0x18
 };
 
-
 extern unsigned char hkBaseObject_vftable[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1098,27 +1075,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
 void hkbHandIkDriver_operator_delete(GameObject* object, uint64_t index)
 {
     uint16_t stored = object->storedIndex;
@@ -1135,27 +1091,6 @@ namespace ns_hkbHandle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
 
 void hkbHandle_operator_delete(GameObject* object, uint64_t index)
 {
@@ -1383,12 +1318,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     hkbHandIkDriver_dtor(self);
     if (flags & 1) {
@@ -1526,11 +1455,6 @@ template class hkArrayBase<hkbHandIkDriver::InternalHandData>;
 
 // @f4 0x14187d2d0
 namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

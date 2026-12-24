@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/ConstructedObject.h"
 
 // @f4 0x141b2f5e0
 namespace ns_BSInputDeviceFactory_CreateInputDevice {
@@ -107,12 +108,6 @@ void* BSInputDeviceFactory_CreateInputDevice(uint32_t type)
 
 // @f4 0x141b2f790
 namespace ns_BSPCKeyboardDevice_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSKeyboardDevice_ctor(ConstructedObject* object);
 

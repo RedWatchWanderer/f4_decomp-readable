@@ -9,6 +9,10 @@
 #include <string.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "shared/BSStringT.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member20_Object.h"
 
 // @f4 0x14147f7e0
 namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_ctor {
@@ -240,11 +244,6 @@ void GameScript_WaitEventHandler_SaveGame(Object* apArg1)
 namespace ns_GameScript_WaitEventHandler_LoadGame {
 struct Object;
 
-struct Member20_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x18];
@@ -381,12 +380,6 @@ bool BGSGameScriptWaitEventHandler_lambda_f84bc338_operator_call(unsigned int* a
 
 // @f4 0x141480050
 namespace ns_BGSGameScriptWaitEventHandler_lambda_3b89cbdc_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -409,13 +402,6 @@ bool BGSGameScriptWaitEventHandler_lambda_3b89cbdc_operator_call(HandleOwner* ow
 
 // @f4 0x1414800e0
 namespace ns_BGSGameScriptWaitEventHandler_lambda_6327d2db_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -436,13 +422,6 @@ bool BGSGameScriptWaitEventHandler_lambda_6327d2db_operator_call(void* context, 
 
 // @f4 0x141480130
 namespace ns_BGSGameScriptWaitEventHandler_lambda_6327d2db_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -708,19 +687,6 @@ public:
 
 class FixedLengthMemoryManagementPol
 {
-};
-
-template <class T, unsigned int SIZE, class POLICY>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];        // 000
-    char* pString;             // 400
-    unsigned int uiLength;     // 408
 };
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;

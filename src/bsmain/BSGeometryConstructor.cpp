@@ -9,6 +9,12 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/ArrayCount.h"
+#include "shared/InitializedOwner.h"
+#include "shared/Member28_Object.h"
+#include "shared/NiColorA.h"
+#include "shared/RefCounted.h"
+#include "shared/Vector3.h"
 
 // @f4 0x141ce1f20
 namespace ns_BSGeometryConstructor_ctor {
@@ -206,14 +212,6 @@ uint64_t BSGeometryConstructor_AddCone(uint64_t arg1, float arg2, float arg3, fl
 
 // @f4 0x141ce24c0
 namespace ns_BSGeometryConstructor_AddRoundedCone {
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 class NiMatrix3 {
 public:
     float entries[12];
@@ -478,13 +476,6 @@ void BSGeometryConstructor_AddArrow(Builder* self, const Point3* from, const Poi
 
 // @f4 0x141ce2b80
 namespace ns_BSGeometryConstructor_AddArrow_2 {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct BSArrowConstructor
 {
     virtual void unknown000();
@@ -507,13 +498,6 @@ void BSGeometryConstructor_AddArrow_2(uint64_t object, float value, const Vector
 
 // @f4 0x141ce2c80
 namespace ns_BSGeometryConstructor_AddWireArrow_2 {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct BSArrowConstructor
 {
     virtual void unknown000();
@@ -639,14 +623,6 @@ void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_
 // @f4 0x141ce31e0
 namespace ns_BSGeometryConstructor_AddTriangle {
 // src: PC_PDB_2019 0x141ce31e0
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiMatrix3 {
 public:
@@ -904,14 +880,6 @@ void BSGeometryConstructor::AddWireQuad(const NiPoint3* apVerts, const NiColorA&
 
 // @f4 0x141ce3620
 namespace ns_BSGeometryConstructor_AddLine {
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 class NiMatrix3;
 
 class BSNiLinesConstructor {
@@ -1006,11 +974,6 @@ void BSGeometryConstructor_AddLine(DebugDrawState* state, const Point3& start, c
 namespace ns_BSGeometryConstructor_Flush {
 struct Object;
 
-struct Member28_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x28];
@@ -1029,11 +992,6 @@ void BSGeometryConstructor_Flush(Object* apThis)
 
 // @f4 0x141ce3e30
 namespace ns_BSGeometryConstructor_SetParentNode {
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
-
 struct Cls {
     RefCounted* unk00;
     uint8_t unk08[0x40];
@@ -1114,7 +1072,6 @@ void BSGeometryConstructor_FillColorArray(uint64_t argument1,int64_t argument2,u
 
 // @f4 0x141ce45e0
 namespace ns_BSScrapArray_NiColorA_ctor {
-struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
@@ -1152,11 +1109,6 @@ PointerListB* BSTArray_NiColorA_BSScrapArrayAllocator_ctor(PointerListB* self)
 
 // @f4 0x141ce4850
 namespace ns_BSScrapArray_NiColorA_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1183,11 +1135,6 @@ void AllocatorArray::BSScrapArray_NiColorA_dtor()
 
 // @f4 0x141ce4890
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

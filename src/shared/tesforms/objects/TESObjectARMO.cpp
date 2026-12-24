@@ -17,6 +17,11 @@
 #include <string.h>
 #include "Setting.h"
 #include <atomic>
+#include "shared/ManagedObject.h"
+#include "shared/Member38_Object.h"
+#include "shared/RecordTable.h"
+#include "shared/Resource.h"
+#include "shared/ResourceSlot.h"
 
 // @f4 0x140330b60
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -36,13 +41,6 @@ bool TESObjectARMO_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 
 // @f4 0x140330bb0
 namespace ns_TESObjectARMO_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2797,11 +2795,6 @@ public:
 	virtual Result0* V87();
 };
 
-struct Member38_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	char pad00[0x38];
@@ -3612,13 +3605,6 @@ int TESObjectARMO_lambda_cf880af0_operator_call(Object* object, Source* source, 
 
 // @f4 0x1403336f0
 namespace ns_TESObjectARMO_lambda_ba64cfdf_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3639,13 +3625,6 @@ bool TESObjectARMO_lambda_ba64cfdf_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140333740
 namespace ns_TESObjectARMO_lambda_ba64cfdf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3691,13 +3670,6 @@ bool TESObjectARMO_lambda_8a4aac9b_helper_func_cdecl(void** handle)
 
 // @f4 0x140333830
 namespace ns_TESObjectARMO_lambda_174d3e14_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3718,13 +3690,6 @@ bool TESObjectARMO_lambda_174d3e14_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140333880
 namespace ns_TESObjectARMO_lambda_174d3e14_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4380,12 +4345,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_818ab99c(void* owner, void* value)
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_714ba34b {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint32_t formId;
     uint32_t unk04;
@@ -4556,12 +4515,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const FormData* 
 
 // @f4 0x140334880
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_f58185c5 {
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -6188,20 +6141,6 @@ int InitializeArmorFormFactory() {
 
 // @f4 0x142b64a80
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO {
-struct Resource
-{
-    virtual void Detach() = 0;
-    virtual void DeleteThis() = 0;
-
-    long referenceFlags;
-};
-
-struct ResourceSlot
-{
-    Resource* resource;
-    uint64_t key;
-};
-
 extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO()

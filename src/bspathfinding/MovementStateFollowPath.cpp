@@ -15,6 +15,8 @@
 #include <locale>
 #include <new>
 #include <intrin.h>
+#include "shared/FixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x14254e6c0
 namespace ns_MovementStateFollowPath_ctor {
@@ -788,10 +790,6 @@ namespace ns_AutoRegisterCreator_ctor_MovementStateFollowPath {
 extern const void* const AutoRegisterFactory_vftable_MovementStateFollowPath[];
 extern const void* const AutoRegisterCreator_vftable_MovementStateFollowPath[];
 
-struct FixedString {
-    const char* data;
-};
-
 struct FactoryManager {
     void* vftable;       // 00
     char factories[1];   // 08 (map name -> creator)
@@ -1115,10 +1113,6 @@ namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Destroy(void*, MovementAgent* product)

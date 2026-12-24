@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/BlockTree.h"
+#include "shared/FixedString.h"
+#include "shared/TreeBlock.h"
 
 // @f4 0x1426fd2f0
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -1845,23 +1848,6 @@ BSScript_BoundScript_PropertySettingScrapBSTArray* BSScript_BoundScript_Property
 
 // @f4 0x142700840
 namespace ns_BSTBTree_ctor_BSFixedString_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1883,23 +1869,6 @@ BlockTree* BSTBTree_ctor_BSFixedString_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x142700890
 namespace ns_BSTBTreePolicy_ctor_BSFixedString_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1921,23 +1890,6 @@ BlockTree* BSTBTreePolicy_ctor_BSFixedString_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x1427008e0
 namespace ns_BSTHashMapBase_ctor_BSScriptBoundScript {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1959,23 +1911,6 @@ BlockTree* BSTHashMapBase_ctor_BSScriptBoundScript(BlockTree* tree)
 
 // @f4 0x142700930
 namespace ns_BSTScrapSet_BSFixedString_ctor_BSScriptBoundScript {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -2253,9 +2188,6 @@ BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, 
 
 // @f4 0x142700c40
 namespace ns_BSScript_BoundScript_PropertySetting_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
 // Destructor of the member at +8.
@@ -2279,9 +2211,6 @@ void NamedEntry::BSScript_BoundScript_PropertySetting_dtor()
 
 // @f4 0x142700c60
 namespace ns_BSScript_StructElement_dtor {
-struct FixedString {
-    const char* data;
-};
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
 // Destructor of the member at +8.

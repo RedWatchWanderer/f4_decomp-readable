@@ -10,6 +10,11 @@
 #include <math.h>
 #include <cstring>
 #include <intrin.h>
+#include "shared/ASStringManager.h"
+#include "shared/ConstructedObject.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ObjectSlot.h"
+#include "shared/TableType.h"
 
 // @f4 0x142156460
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
@@ -8926,8 +8931,6 @@ struct Entry {
     __forceinline void Clear() { NextInChain = -2; }
 };
 
-struct TableType { uintptr_t EntryCount; uintptr_t SizeMask; };
-
 struct HashSetBase {
     TableType* pTable;
     __forceinline Entry& E(uintptr_t i) { return *(((Entry*)(pTable + 1)) + i); }
@@ -9198,11 +9201,6 @@ struct Entry {
     __forceinline Entry(const Entry& e) : NextInChain(e.NextInChain), Value(e.Value) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline void SetValue(Namespace* const& v) { Value = v; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -11168,11 +11166,6 @@ void* Scaleform_HashsetCachedNodeEntry_ctor_uint64_GFx_AS3_Value(Object2* apArg1
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_NamespaceInstanceFactory_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NamespaceInstanceFactory_ctor(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
@@ -12160,11 +12153,6 @@ CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* sel
 extern uint8_t Scaleform_GFx_AS3_fl_net_URLRequestTI;
 }
 
-struct ASStringManager {
-    uint8_t unk00[0x68];
-    uint8_t nullNode[0x28];
-};
-
 struct ASStringNode {
     uint8_t unk00[0x08];
     ASStringManager* pManager;
@@ -12640,12 +12628,6 @@ Scaleform::GFx::AS3::InstanceTraits::Activation::Activation(Scaleform::GFx::AS3:
 
 // @f4 0x142164e20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(ConstructedObject* object);
 
@@ -19412,24 +19394,6 @@ HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::~HashSetBase()
 
 // @f4 0x142169240
 namespace ns_Scaleform_HashSetBase_dtor_Value_HashFunctor_AllocatorGH {
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* ptr);
-};
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct GlobalHeap

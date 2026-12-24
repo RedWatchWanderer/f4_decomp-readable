@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/Member18_Object.h"
 
 // @f4 0x142563220
 namespace ns_VelocityObstacle_MovingSphere_Write {
@@ -233,11 +236,6 @@ struct Arg1
 	unsigned int u10;
 	unsigned int u14;
 	Member18_Arg1 k18;
-};
-
-struct Member18_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -1123,13 +1121,6 @@ namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObsta
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> >, its vtable set by hand.
 struct Unknown_Functor {
     const void* const* vtable;
@@ -1267,11 +1258,6 @@ void* BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle_2(void* self) {
 
 // @f4 0x1425663e0
 namespace ns_BSScrapArray_BSScrapArray_BSFastNavmeshVertHandle_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1298,11 +1284,6 @@ void AllocatorArray::BSScrapArray_BSScrapArray_BSFastNavmeshVertHandle_dtor()
 
 // @f4 0x142566410
 namespace ns_BSScrapArray_BSFastNavmeshVertHandle_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1329,11 +1310,6 @@ void AllocatorArray::BSScrapArray_BSFastNavmeshVertHandle_dtor()
 
 // @f4 0x142566440
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -1360,11 +1336,6 @@ void AllocatorArray::BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayA
 
 // @f4 0x142566470
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ConstructedObject.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141bd7420
 namespace ns_NiTriStrips_CreateClone {
@@ -526,12 +528,6 @@ void* NiTriStrips_ctor_ushort_NiGeometryData(void* self, uint16_t usVertices, Pt
 
 // @f4 0x141bd7cb0
 namespace ns_NiTriStrips_ctor_NiTriStripsData {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject* object);
 
@@ -548,7 +544,6 @@ ConstructedObject* NiTriStrips_ctor_NiTriStripsData(ConstructedObject* object)
 
 // @f4 0x141bd7ce0
 namespace ns_NiTriStrips_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiTriStrips_vftable[];
 void NiTriBasedGeom_ctor(DispatchObject* self);
 

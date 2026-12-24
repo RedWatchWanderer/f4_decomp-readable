@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/FixedString.h"
 
 // @f4 0x14204a830
 namespace ns_InterfaceStrings_QBarterMenu {
@@ -466,12 +467,6 @@ void* InterfaceStrings_QDialogueShowSpeechChallenge()
 
 // @f4 0x14204b0d0
 namespace ns_InterfaceStrings_QExamineConfirmMenu {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S24_InterfaceStrings;
 extern FixedString ExamineConfirmMenuStr;
 
@@ -554,12 +549,6 @@ void* InterfaceStrings_QFaderMenu()
 
 // @f4 0x14204b250
 namespace ns_InterfaceStrings_QFavoritesMenu {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
 extern uint32_t S28_InterfaceStrings;
 extern FixedString FavoritesMenuStr;
 

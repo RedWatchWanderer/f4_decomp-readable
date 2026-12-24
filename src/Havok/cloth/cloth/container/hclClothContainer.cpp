@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/DispatchObject.h"
+#include "shared/SharedObject.h"
 
 // @f4 0x141f808b0
 namespace ns_hclClothContainer_ctor {
@@ -42,7 +44,6 @@ hclClothContainer::hclClothContainer()
 
 // @f4 0x141f808f0
 namespace ns_hclClothContainer_ctor_hkFinishLoadedObjectFlag {
-struct DispatchObject { const void* dispatch; };
 extern const char hclClothContainer_vftable[];
 
 DispatchObject* hclClothContainer_ctor(DispatchObject* self)
@@ -315,17 +316,6 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
 
 // @f4 0x141f80c80
 namespace ns_hkRefPtr_hclCollidable_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hclCollidable_dtor(SharedObject** slot)

@@ -16,6 +16,28 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/BSAnimationDBData.h"
+#include "shared/BlockPool.h"
+#include "shared/BlockTree.h"
+#include "shared/ChainNode.h"
+#include "shared/ChainTable.h"
+#include "shared/CountedList.h"
+#include "shared/EntryNode.h"
+#include "shared/FixedStr.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HkReferencedObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolBlock.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTable.h"
+#include "shared/SharedObject.h"
+#include "shared/SortedRange.h"
+#include "shared/TableEntry.h"
+#include "shared/TreeBlock.h"
+#include "shared/hkObj.h"
 
 // @f4 0x141702da0
 namespace ns_BShkbUtils_LoadBehaviorProject {
@@ -1317,11 +1339,6 @@ public:
     ~AutoMemContext() throw() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
-};
-
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
 };
 
 class hkLoader : public hkReferencedObject {
@@ -2825,12 +2842,6 @@ namespace
 
 // @f4 0x141708d80
 namespace ns_BShkbUtils_lambda_dedab063_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2853,13 +2864,6 @@ bool BShkbUtils_lambda_dedab063_operator_call(HandleOwner* owner, void** handle)
 
 // @f4 0x141708e10
 namespace ns_BShkbUtils_lambda_7df6889e_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2880,13 +2884,6 @@ bool BShkbUtils_lambda_7df6889e_operator_call(void* context, ManagedObject* cons
 
 // @f4 0x141708e60
 namespace ns_BShkbUtils_lambda_7df6889e_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -3047,11 +3044,6 @@ template unsigned int ArrayPartitionRecursive<BSBoneLODSetting, ArrayQuickSortFu
 
 // @f4 0x1417092d0
 namespace ns_ArrayQuickSortRecursive_BSBoneLODSetting {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_BSBoneLODSetting(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSBoneLODSetting(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -3326,19 +3318,6 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStri
 
 // @f4 0x1417096f0
 namespace ns_BSTScatterTableKernel_GetAt_BShkbUtils {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
 void BSFixedString_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -3988,13 +3967,6 @@ void LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8(
 
 // @f4 0x14170a450
 namespace ns_QuickSort_BSBoneLODSetting {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_BSBoneLODSetting(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSBoneLODSetting(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -4142,10 +4114,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
 
 // @f4 0x14170a7b0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor {
-struct FixedStr {
-    void* pData;
-};
-
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 }
@@ -4225,8 +4193,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x14170a920
 namespace ns_BSTScatterTableKernel_SetAt_BShkbUtils {
-struct FixedStr { void* pData; };
-
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
@@ -4345,14 +4311,6 @@ extern "C" void BSTScatterTableBase_SetAtImpl_ushort_hkbStateMachine_BSTScatterT
 
 // @f4 0x14170ab60
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSFixedString_int(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4371,14 +4329,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableKernel(Scatt
 
 // @f4 0x14170abf0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BShkbUtils(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -4497,23 +4447,6 @@ void hkDeallocateStack_hkbStateMachine_ProspectiveTransitionInfo(Entry10* block,
 
 // @f4 0x14170afb0
 namespace ns_BSTBTree_ctor_hkbNode_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -4535,23 +4468,6 @@ BlockTree* BSTBTree_ctor_hkbNode_BSTScrapSet(BlockTree* tree)
 
 // @f4 0x14170b000
 namespace ns_BSTBTreePolicy_ctor_hkbNode_BSTScrapSet {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -4584,23 +4500,6 @@ void* BSTDefaultScrapScatterTable_BSFixedString_BSFixedString_ctor_uint(void* ap
 
 // @f4 0x14170b070
 namespace ns_BSTHashMapBase_ctor_BShkbUtils {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -4862,23 +4761,6 @@ void* BSTScrapHashMap_BSFixedString_BSFixedString_ctor_uint(void* apArg1)
 
 // @f4 0x14170b3f0
 namespace ns_BSTScrapSet_hkbNode_ctor_BShkbUtils {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -5453,15 +5335,6 @@ struct Object
     void* m8; // +0x8
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -5763,17 +5636,6 @@ void Element16Array::hkArray_dtor_hkbStateMachine()
 
 // @f4 0x14170c330
 namespace ns_hkRefPtr_hkaAnimation_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkaAnimation_dtor(SharedObject** slot)
@@ -5795,17 +5657,6 @@ void hkRefPtr_hkaAnimation_dtor(SharedObject** slot)
 
 // @f4 0x14170c390
 namespace ns_hkRefPtr_hkbStringEventPayload_dtor {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hkbStringEventPayload_dtor(SharedObject** slot)
@@ -5827,10 +5678,6 @@ void hkRefPtr_hkbStringEventPayload_dtor(SharedObject** slot)
 
 // @f4 0x14170c420
 namespace ns_BSResourceAssetLoader_Entry_dtor {
-struct EntryNode {
-    uint64_t fields[4];
-};
-
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BSAnimationDBData(void* apQueue, EntryNode* apEntry);
 
@@ -6028,17 +5875,6 @@ void hkbAssetLoader_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x14170c5c0
 namespace ns_hkRefPtr_hkaSkeletonMapper_operator_assign {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
 void hkRefPtr_hkaSkeletonMapper_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -6793,12 +6629,6 @@ struct TlsBlock {
     Allocator* alloc58;
 };
 
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
 hkObj* target(hkObj* self, uint32_t flags) {
     self->vtbl = &hkBaseObject_vftable;
     if (flags & 1) {
@@ -6813,12 +6643,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14170d1c0
 namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Add {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -7672,12 +7496,6 @@ void ReferenceArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_De
 
 // @f4 0x14170dda0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_short_BShkbUtils_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7708,12 +7526,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 
 // @f4 0x14170de00
 namespace ns_BSTScatterTableKernel_GetAt_BShkbUtils_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -7854,12 +7666,6 @@ template struct BSTScatterTableBase<FixedStringShortTraits>;
 
 // @f4 0x14170df00
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableScrapAllocator_8 {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
 struct HashTable {
     uint32_t field_00;
     uint32_t capacity;
@@ -9007,24 +8813,6 @@ namespace
 
 // @f4 0x14170ea10
 namespace ns_BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -9188,24 +8976,6 @@ void* BSTObjectArena_Reserve_BSResourceAssetLoader(Queue* q) {
 
 // @f4 0x14170ec50
 namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -9446,13 +9216,6 @@ bool BSTScatterTableKernel_SetAt_ushort_hkbStateMachine_BSTScatterTableHeapAlloc
 
 // @f4 0x14170f100
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -9503,13 +9266,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_int_BSTScatterTableHeapAllocator(
 
 // @f4 0x14170f250
 namespace ns_BSTScatterTableKernel_SetAt_BShkbUtils_2 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
 struct ScatterTable
 {
     uint32_t unknown;
@@ -9736,15 +9492,6 @@ void HashTable::BSTScatterTableBase_SetAtImpl_ushort_hkbStateMachine_BSTScatterT
 
 // @f4 0x14170f680
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedString_int(HashMap* map);
@@ -9762,15 +9509,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocato
 
 // @f4 0x14170f710
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BShkbUtils(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(HashMap* map);

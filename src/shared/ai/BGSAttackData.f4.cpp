@@ -9,6 +9,9 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -28,10 +31,6 @@ extern "C"
     void TESForm_AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);   // TESForm::AddCompileIndex
     TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID
 }
-
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey, class TValue, class TStorage>
 struct BSTScatterTableEntry
@@ -881,10 +880,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -894,19 +889,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -1436,10 +1418,6 @@ class BGSAttackData : public NiRefObject {
 };
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
@@ -1571,9 +1549,6 @@ public:
     T* m_pObject;
 };
 
-struct BSTScatterTableDefaultKVStorage {
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
@@ -1583,10 +1558,6 @@ struct BSTScatterTableEntry {
     Key key;                        // 00
     T value;                        // 08
     BSTScatterTableEntry* pNext;    // 10
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 template <class Key, class T, class Storage, class HashPolicy, class Allocator, int N>

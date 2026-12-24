@@ -9,6 +9,8 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include <float.h>
+#include "shared/NiColorA.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c58ae0
 namespace ns_NiPSysMeshEmitter_LinkObject {
@@ -42,11 +44,6 @@ public:
 class NiGeometry : public NiObject {
 };
 class BSTriShape : public NiObject {
-};
-
-// src: RTTI (NiTNewInterface)
-template <class T>
-class NiTNewInterface {
 };
 
 // src: PDB 1.10.155 (NiTArray: m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy and the methods SetSize, SetAt, AddFirstEmpty; bodies are the library's usual ones)
@@ -219,15 +216,6 @@ NiObject* NiPSysMeshEmitter::CreateObject()
 // @f4 0x141c58e70
 namespace ns_NiPSysMeshEmitter_ctor_char {
 // NiPSysMeshEmitter constructor: emits particles from the surface of a list of meshes.
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiRefObject
 {
@@ -433,7 +421,6 @@ public:
                       NiColorA initialColor, float initialRadius, float lifeSpan, float lifeSpanVariation,
                       float radiusVariation);
     virtual ~NiPSysMeshEmitter();
-
 
     EmitterArray emitterPositions;
     EmitterArray emitterNormals;

@@ -3,6 +3,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417ed300
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -26,14 +28,8 @@ template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkParserBuffer;
 class hkStreamReader;
-struct hkStringMapOperations;
 class hkXmlLexAnalyzer;
 class hkXmlStreamParser;
-
-// src: Havok 2014.1.0 Common/Base/Container/StringMap/hkStringMap.h
-struct hkStringMapOperations
-{
-};
 
 // src: Havok 2014.1.0 Common/Base/Container/StringMap/hkCachedHashMap.h
 template<> class hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>
@@ -158,12 +154,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
 };
 
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectImpl.h:23

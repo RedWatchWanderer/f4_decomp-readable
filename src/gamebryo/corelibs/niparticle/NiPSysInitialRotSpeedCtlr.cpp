@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c746a0
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
@@ -203,7 +204,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedCtlr_ctor_char()
 
 // @f4 0x141c748b0
 namespace ns_NiPSysInitialRotSpeedCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysInitialRotSpeedCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

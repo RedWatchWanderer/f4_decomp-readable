@@ -6,6 +6,8 @@
 #include <cstdint>
 #include <cstdarg>
 #include <stdint.h>
+#include "shared/Input.h"
+#include "shared/WideStringStorage.h"
 
 // @f4 0x142676f70
 namespace ns_bnet_EventLog_LogEventRequest_dtor {
@@ -82,12 +84,6 @@ namespace bnet
 
 // @f4 0x142677030
 namespace ns_bnet_EventLog_LogEventRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];
@@ -133,17 +129,6 @@ void* bnet_EventLog_LogEventRequest_ApplyResponse(Owner* owner, void* output, In
 
 // @f4 0x142677360
 namespace ns_bnet_EventLog_LogEventRequest_GetEndpoint {
-struct WideStringStorage
-{
-    wchar_t* begin;
-    wchar_t* end;
-    wchar_t* limit;
-    size_t unk18;
-    wchar_t inlineBuffer[1];
-
-    ptrdiff_t capacity() const { return limit - begin; }
-};
-
 struct RequestStorage
 {
     unsigned char unk00[0x22668];

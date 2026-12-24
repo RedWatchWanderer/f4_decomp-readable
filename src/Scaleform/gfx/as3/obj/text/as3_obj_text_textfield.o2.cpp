@@ -4,6 +4,11 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "shared/Matrix3x4.h"
+#include "shared/PmfBaseA.h"
+#include "shared/PmfBaseB.h"
+#include "shared/StaticDispatchReceiver_State.h"
+#include "shared/StaticDispatchReceiver_Target.h"
 
 // @f4 0x1423b3bb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet {
@@ -4527,11 +4532,6 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t arg1
 
 // @f4 0x142b31ad0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Text_All {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -4546,18 +4546,6 @@ void InitIdentityMatrix()
 
 // @f4 0x142b31b10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4576,18 +4564,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1()
 
 // @f4 0x142b31b40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4606,18 +4582,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2()
 
 // @f4 0x142b31b70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4636,18 +4600,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font()
 
 // @f4 0x142b31ba0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4666,8 +4618,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText()
 
 // @f4 0x142b31bd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear(void* event);
@@ -4683,18 +4633,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1() {
 
 // @f4 0x142b31c00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4713,18 +4651,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_Array()
 
 // @f4 0x142b31c30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4743,18 +4669,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2()
 
 // @f4 0x142b31c60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4773,8 +4687,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4()
 
 // @f4 0x142b31c90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet(void* event);
@@ -4790,8 +4702,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_6() {
 
 // @f4 0x142b31cc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet(void* event);
@@ -4807,8 +4717,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8() {
 
 // @f4 0x142b31cf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet(void* event);
@@ -4824,8 +4732,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_10() {
 
 // @f4 0x142b31d20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet(void* event);
@@ -4841,8 +4747,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextField() {
 
 // @f4 0x142b31d50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet(void* event);
@@ -4858,8 +4762,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_16() {
 
 // @f4 0x142b31d80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet(void* event);
@@ -4875,18 +4777,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_NativeMenu() {
 
 // @f4 0x142b31db0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4905,8 +4795,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_19_TextFormat()
 
 // @f4 0x142b31de0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet(void* event);
@@ -4922,8 +4810,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_21() {
 
 // @f4 0x142b31e10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet(void* event);
@@ -4939,8 +4825,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_23() {
 
 // @f4 0x142b31e40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeGet(void* event);
@@ -4956,18 +4840,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25() {
 
 // @f4 0x142b31e70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -4986,18 +4858,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27()
 
 // @f4 0x142b31ea0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5016,8 +4876,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29()
 
 // @f4 0x142b31ed0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsGet(void* event);
@@ -5033,18 +4891,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_30() {
 
 // @f4 0x142b31f00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5063,18 +4909,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32()
 
 // @f4 0x142b31f30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5093,8 +4927,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33()
 
 // @f4 0x142b31f60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet(void* event);
@@ -5110,8 +4942,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_34() {
 
 // @f4 0x142b31f90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_multilineGet(void* event);
@@ -5127,18 +4957,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_36() {
 
 // @f4 0x142b31fc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5157,18 +4975,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38()
 
 // @f4 0x142b31ff0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5187,18 +4993,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39()
 
 // @f4 0x142b32020
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5217,18 +5011,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_41()
 
 // @f4 0x142b32050
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5247,18 +5029,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43()
 
 // @f4 0x142b32080
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5277,18 +5047,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_45()
 
 // @f4 0x142b320b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5307,18 +5065,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47()
 
 // @f4 0x142b320e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5337,8 +5083,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48()
 
 // @f4 0x142b32110
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessGet(void* event);
@@ -5354,18 +5098,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_49() {
 
 // @f4 0x142b32140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5384,18 +5116,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet()
 
 // @f4 0x142b32170
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5414,18 +5134,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53()
 
 // @f4 0x142b321a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5444,18 +5152,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55()
 
 // @f4 0x142b321d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5474,18 +5170,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_57()
 
 // @f4 0x142b32200
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5504,8 +5188,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_58()
 
 // @f4 0x142b32230
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessGet(void* event);
@@ -5521,18 +5203,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_59() {
 
 // @f4 0x142b32260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5551,8 +5221,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61()
 
 // @f4 0x142b32290
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet(void* event);
@@ -5568,8 +5236,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_63() {
 
 // @f4 0x142b322c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapGet(void* event);
@@ -5585,8 +5251,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_65() {
 
 // @f4 0x142b322f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet(void* event);
@@ -5602,18 +5266,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12() {
 
 // @f4 0x142b32320
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5632,18 +5284,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_14()
 
 // @f4 0x142b32350
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5662,8 +5302,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15()
 
 // @f4 0x142b32380
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet(void* event);
@@ -5679,8 +5317,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2() {
 
 // @f4 0x142b323b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet(void* event);
@@ -5696,8 +5332,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4() {
 
 // @f4 0x142b323e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet(void* event);
@@ -5713,8 +5347,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6() {
 
 // @f4 0x142b32410
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet(void* event);
@@ -5730,18 +5362,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8() {
 
 // @f4 0x142b32440
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5760,18 +5380,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_10()
 
 // @f4 0x142b32470
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5790,8 +5398,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat()
 
 // @f4 0x142b324a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningGet(void* event);
@@ -5807,8 +5413,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16() {
 
 // @f4 0x142b324d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingGet(void* event);
@@ -5824,8 +5428,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18() {
 
 // @f4 0x142b32500
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginGet(void* event);
@@ -5841,8 +5443,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20() {
 
 // @f4 0x142b32530
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingGet(void* event);
@@ -5858,8 +5458,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22() {
 
 // @f4 0x142b32560
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginGet(void* event);
@@ -5875,8 +5473,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24() {
 
 // @f4 0x142b32590
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeGet(void* event);
@@ -5892,18 +5488,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26() {
 
 // @f4 0x142b325c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5922,18 +5506,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_28_Array()
 
 // @f4 0x142b325f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5952,8 +5524,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30()
 
 // @f4 0x142b32620
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineGet(void* event);
@@ -5969,18 +5539,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32() {
 
 // @f4 0x142b32650
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -5999,8 +5557,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34()
 
 // @f4 0x142b32680
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet(void* event);
@@ -6016,8 +5572,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12() {
 
 // @f4 0x142b326b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicGet(void* event);
@@ -6033,18 +5587,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14() {
 
 // @f4 0x142b326e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6063,18 +5605,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long()
 
 // @f4 0x142b32710
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6093,18 +5623,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Class()
 
 // @f4 0x142b32740
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6123,18 +5641,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_Array()
 
 // @f4 0x142b32770
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6153,18 +5659,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Font_3()
 
 // @f4 0x142b327a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6183,18 +5677,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_Object()
 
 // @f4 0x142b327d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6213,18 +5695,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3()
 
 // @f4 0x142b32800
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6243,8 +5713,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_TextFormat()
 
 // @f4 0x142b32830
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet(void* event);
@@ -6260,18 +5728,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_1() {
 
 // @f4 0x142b32860
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6290,18 +5746,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_3()
 
 // @f4 0x142b32890
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6320,8 +5764,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5()
 
 // @f4 0x142b328c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet(void* event);
@@ -6337,8 +5779,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_7() {
 
 // @f4 0x142b328f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet(void* event);
@@ -6354,8 +5794,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_9() {
 
 // @f4 0x142b32920
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet(void* event);
@@ -6371,18 +5809,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_17() {
 
 // @f4 0x142b32950
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6401,8 +5827,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_TextFormat()
 
 // @f4 0x142b32980
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet(void* event);
@@ -6418,8 +5842,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_22() {
 
 // @f4 0x142b329b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(void* event);
@@ -6435,8 +5857,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_24() {
 
 // @f4 0x142b329e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_gridFitTypeSet(void* event);
@@ -6452,8 +5872,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26() {
 
 // @f4 0x142b32a10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextSet(void* event);
@@ -6469,8 +5887,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28() {
 
 // @f4 0x142b32a40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_31_long {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet(void* event);
@@ -6486,8 +5902,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_31_long() {
 
 // @f4 0x142b32a70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet(void* event);
@@ -6503,18 +5917,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_35() {
 
 // @f4 0x142b32aa0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6533,8 +5935,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_37()
 
 // @f4 0x142b32ad0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_restrictSet(void* event);
@@ -6550,18 +5950,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40() {
 
 // @f4 0x142b32b00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6580,18 +5968,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_42_long()
 
 // @f4 0x142b32b30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_44_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6610,8 +5986,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_44_long()
 
 // @f4 0x142b32b60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_selectableSet(void* event);
@@ -6627,8 +6001,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_46() {
 
 // @f4 0x142b32b90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_sharpnessSet(void* event);
@@ -6644,18 +6016,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50() {
 
 // @f4 0x142b32bc0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6674,18 +6034,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_52_StyleSheet()
 
 // @f4 0x142b32bf0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6704,8 +6052,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54()
 
 // @f4 0x142b32c20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(void* event);
@@ -6721,8 +6067,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_56() {
 
 // @f4 0x142b32c50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet(void* event);
@@ -6738,18 +6082,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_60() {
 
 // @f4 0x142b32c80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6768,8 +6100,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62()
 
 // @f4 0x142b32cb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardSet(void* event);
@@ -6785,18 +6115,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_64() {
 
 // @f4 0x142b32ce0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6815,18 +6133,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_66()
 
 // @f4 0x142b32d10
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6845,18 +6151,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67()
 
 // @f4 0x142b32d40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6875,18 +6169,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_68_Rectangle()
 
 // @f4 0x142b32d70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_70_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6905,8 +6187,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_70_long()
 
 // @f4 0x142b32da0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_SPtr(void* event);
@@ -6922,18 +6202,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_71() {
 
 // @f4 0x142b32dd0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_73_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6952,18 +6220,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_73_long()
 
 // @f4 0x142b32e00
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_74_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -6982,18 +6238,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_74_long()
 
 // @f4 0x142b32e30
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7012,18 +6256,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextLineMetrics()
 
 // @f4 0x142b32e60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_76_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7042,18 +6274,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_76_long()
 
 // @f4 0x142b32e90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_77_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7072,18 +6292,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_77_long()
 
 // @f4 0x142b32ec0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_78_long {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7102,18 +6310,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_78_long()
 
 // @f4 0x142b32ef0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7132,8 +6328,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80()
 
 // @f4 0x142b32f20
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet(void* event);
@@ -7149,8 +6343,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_11() {
 
 // @f4 0x142b32f50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet(void* event);
@@ -7166,8 +6358,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_13() {
 
 // @f4 0x142b32f80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet(void* event);
@@ -7183,8 +6373,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1() {
 
 // @f4 0x142b32fb0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet(void* event);
@@ -7200,8 +6388,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_3() {
 
 // @f4 0x142b32fe0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet(void* event);
@@ -7217,8 +6403,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_5() {
 
 // @f4 0x142b33010
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet(void* event);
@@ -7234,8 +6418,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_7() {
 
 // @f4 0x142b33040
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(void* event);
@@ -7251,8 +6433,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_9() {
 
 // @f4 0x142b33070
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_kerningSet(void* event);
@@ -7268,8 +6448,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_17() {
 
 // @f4 0x142b330a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leadingSet(void* event);
@@ -7285,8 +6463,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_19() {
 
 // @f4 0x142b330d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_leftMarginSet(void* event);
@@ -7302,8 +6478,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_21() {
 
 // @f4 0x142b33100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_letterSpacingSet(void* event);
@@ -7319,8 +6493,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_23() {
 
 // @f4 0x142b33130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_rightMarginSet(void* event);
@@ -7336,8 +6508,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_25() {
 
 // @f4 0x142b33160
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(void* event);
@@ -7353,8 +6523,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_27() {
 
 // @f4 0x142b33190
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsSet(void* event);
@@ -7370,8 +6538,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_29_Array() {
 
 // @f4 0x142b331c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_targetSet(void* event);
@@ -7387,8 +6553,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31() {
 
 // @f4 0x142b331f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_underlineSet(void* event);
@@ -7404,8 +6568,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_33() {
 
 // @f4 0x142b33220
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlSet(void* event);
@@ -7421,8 +6583,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35() {
 
 // @f4 0x142b33250
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet(void* event);
@@ -7438,8 +6598,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11() {
 
 // @f4 0x142b33280
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentSet(void* event);
@@ -7455,8 +6613,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_13() {
 
 // @f4 0x142b332b0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_italicSet(void* event);
@@ -7472,18 +6628,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_15() {
 
 // @f4 0x142b332e0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7502,18 +6646,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3()
 
 // @f4 0x142b33310
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7532,18 +6664,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_7()
 
 // @f4 0x142b33340
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7562,18 +6682,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_StyleSheet()
 
 // @f4 0x142b33370
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7592,18 +6700,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69()
 
 // @f4 0x142b333a0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7622,18 +6718,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72()
 
 // @f4 0x142b333d0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7652,8 +6736,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextFormat()
 
 // @f4 0x142b33400
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(void* event);
@@ -7669,18 +6751,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_82() {
 
 // @f4 0x142b33430
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7699,18 +6769,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_2()
 
 // @f4 0x142b33460
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7729,18 +6787,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5()
 
 // @f4 0x142b33490
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7759,18 +6805,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextField_81()
 
 // @f4 0x142b334c0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7789,18 +6823,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextFormat()
 
 // @f4 0x142b334f0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7819,18 +6841,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_1()
 
 // @f4 0x142b33520
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7849,18 +6859,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_4()
 
 // @f4 0x142b33550
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6 {
-class PmfBaseA
-{
-public:
-    int iA;
-};
-
-class PmfBaseB
-{
-public:
-    int iB;
-};
-
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
@@ -7879,8 +6877,6 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6()
 
 // @f4 0x142b33580
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_8 {
-struct StaticDispatchReceiver_State {};
-struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(void* event);

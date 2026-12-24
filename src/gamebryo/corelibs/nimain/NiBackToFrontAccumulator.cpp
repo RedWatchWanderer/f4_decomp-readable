@@ -3,15 +3,11 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x141bda710
 namespace ns_NiBackToFrontAccumulator_CreateClone {
 class NiCloningProcess;
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;

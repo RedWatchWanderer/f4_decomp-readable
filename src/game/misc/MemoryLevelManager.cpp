@@ -7,15 +7,12 @@
 #include <emmintrin.h>
 #include <new>
 #include <string.h>
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnerStandIn.h"
 
 // @f4 0x140d54060
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -38,13 +35,6 @@ bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, void**
 
 // @f4 0x140d540d0
 namespace ns_MemoryLevelManager_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -422,12 +412,6 @@ bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, voi
 
 // @f4 0x140d54630
 namespace ns_MemoryLevelManager_lambda_9095820e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -455,13 +439,6 @@ bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, voi
 
 // @f4 0x140d54740
 namespace ns_MemoryLevelManager_lambda_a9205569_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -482,13 +459,6 @@ bool MemoryLevelManager_lambda_a9205569_operator_call(void* context, ManagedObje
 
 // @f4 0x140d54790
 namespace ns_MemoryLevelManager_lambda_a9205569_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -534,13 +504,6 @@ bool MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d54920
 namespace ns_MemoryLevelManager_lambda_f92b361d_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);

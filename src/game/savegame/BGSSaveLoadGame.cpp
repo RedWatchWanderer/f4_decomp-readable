@@ -19,6 +19,20 @@
 #include <windows.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/ArrayCount.h"
+#include "shared/BGSChangeFlags.h"
+#include "shared/HandleOwner.h"
+#include "shared/HashMap.h"
+#include "shared/ManagedObject.h"
+#include "shared/NiPtrElem.h"
+#include "shared/NiRefObj.h"
+#include "shared/RefCounted.h"
+#include "shared/RemovedEntry.h"
+#include "shared/SetEntry.h"
+#include "shared/SetTable.h"
+#include "shared/SortList.h"
+#include "shared/Sorter.h"
 
 // @f4 0x140cdb8f0
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -35,13 +49,6 @@ bool BGSSaveLoadGame_lambda_3917b636_operator_call(unsigned int* apValue, void**
 
 // @f4 0x140cdb940
 namespace ns_BGSSaveLoadGame_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -904,11 +911,6 @@ bool BGSSaveLoadGame::AddChange(TESForm* apForm, BGSChangeFlags aiChanges, bool 
 
 // @f4 0x140cdcf40
 namespace ns_BGSSaveLoadGame_GetChange {
-// Which parts of a form changed.  src: modding community (Buffout 4 PDB)
-struct BGSChangeFlags {
-    uint32_t flags;
-};
-
 // The game's form records.  src: modding community (Buffout 4 PDB)
 class TESForm {
 public:
@@ -2462,12 +2464,6 @@ int SortSaveForms(const SaveForm& left, const SaveForm& right)
 
 // @f4 0x140ce05b0
 namespace ns_BGSSaveLoadGame_lambda_650f9711_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -2528,13 +2524,6 @@ bool BGSSaveLoadGame_lambda_efbdab3c_helper_func_cdecl(void* apArg)
 
 // @f4 0x140ce0770
 namespace ns_BGSSaveLoadGame_lambda_cc728662_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2555,13 +2544,6 @@ bool BGSSaveLoadGame_lambda_cc728662_operator_call(void* context, ManagedObject*
 
 // @f4 0x140ce07c0
 namespace ns_BGSSaveLoadGame_lambda_cc728662_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2760,11 +2742,6 @@ uint32_t ArrayPartitionRecursive_SaveForm(SortArray* self, ItemCompare compare, 
 
 // @f4 0x140ce09b0
 namespace ns_ArrayQuickSortRecursive_SaveForm {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_SaveForm(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -3808,12 +3785,6 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* functo
 
 // @f4 0x140ce1900
 namespace ns_QuickSort_SaveForm {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_SaveForm(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_SaveForm(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -4349,11 +4320,6 @@ extern "C" void* SaveGameFormInfo_ctor(SaveGameFormInfo_ctor_Struct* self)
 
 // @f4 0x140ce2370
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4380,11 +4346,6 @@ void AllocatorArray::BSScrapArray_BSTTuple_unsigned_int_unsigned_int_dtor()
 
 // @f4 0x140ce23a0
 namespace ns_BSScrapArray_SaveForm_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4436,11 +4397,6 @@ void BGSLoadFormDataPtrArray::BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_dto
 
 // @f4 0x140ce2410
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4467,11 +4423,6 @@ void AllocatorArray::BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAll
 
 // @f4 0x140ce2440
 namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4616,11 +4567,6 @@ void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(char* arg0)
 
 // @f4 0x140ce2720
 namespace ns_GatherChangedFormsFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4647,11 +4593,6 @@ void AllocatorArray::GatherChangedFormsFunctor_dtor()
 
 // @f4 0x140ce2750
 namespace ns_GatherSaveFormsFunctor_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -4789,11 +4730,6 @@ struct Cls {
     uint32_t unk14;
     uint8_t unk18[0x2e8];
     void* unk300;
-};
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
 };
 
 extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(void* self, void* unused, void* handle)
@@ -6005,12 +5941,6 @@ namespace ns_BSTScatterTableKernel_Remove_BSPointerHandle_Actor {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
@@ -6023,12 +5953,6 @@ bool BSTScatterTableKernel_Remove_BSPointerHandle_Actor(ScatterTable64* table, S
 
 // @f4 0x140ce3b00
 namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage {
-// src: PDB 1.10.155 - BSTScatterTableKernel<...>::AlwaysMatchFunctor: stateless
-// predicate that matches any key.
-struct AlwaysMatchFunctor  // src: PDB 1.10.155
-{
-};
-
 // src: PDB 1.10.155 - BSTScatterTableKernel<...>::ConditionalRemoveAt, invoked with the
 // always-matching predicate.
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(void *apThis, void *apTable, unsigned int auiHashValue,
@@ -6138,21 +6062,6 @@ void Array::BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_SetAllocSize(uint32_t
 
 // @f4 0x140ce3dd0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2 {
-struct SetEntry
-{
-    uint32_t key;
-    SetEntry* next;
-};
-
-struct SetTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
-};
-
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
@@ -6317,16 +6226,6 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
 
 // @f4 0x140ce4090
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2 {
-// A hash map whose entry table sits at +0x20.
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(HashMap* map);
@@ -6601,17 +6500,6 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame()
 
 // @f4 0x142bd7f10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadGame {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)

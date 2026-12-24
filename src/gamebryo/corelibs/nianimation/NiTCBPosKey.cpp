@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c52d50
 namespace ns_NiTCBPosKey_RegisterLoader {
@@ -293,11 +294,6 @@ namespace ns_NiTCBPosKey_Interpolate {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAnimationKey
-{
-protected:
-    float time;         // 0x00
-};
 class NiPosKey : public NiAnimationKey
 {
 protected:

@@ -4,6 +4,8 @@
 #include <string.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/AllocInfo.h"
+#include "shared/TableType.h"
 
 // @f4 0x14228e9c0
 namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode {
@@ -50,8 +52,6 @@ struct Entry {
     __forceinline uintptr_t GetCachedHash(uintptr_t) const { return CachedHash; }
     __forceinline void Clear() { Scaleform_HashsetCachedNodeEntry_Clear_Text(this); }
 };
-
-struct TableType { uintptr_t EntryCount; uintptr_t SizeMask; };
 
 struct HashSetBase {
     TableType* pTable;
@@ -171,11 +171,6 @@ struct Entry {
     __forceinline Entry(const K& k, intptr_t next) : NextInChain(next), Value(k) {}
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline void SetCachedHash(uintptr_t h) { CachedHash = h; }
-};
-
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
 };
 
 struct HashSetBase {
@@ -4553,10 +4548,6 @@ bool Derived::DoLoad(void* unused, void* a3, void* a4, void* a5, void* a6, void*
 
 // @f4 0x14229b7d0
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ImageDesc {
-struct AllocInfo {
-    uint32_t StatId;
-};
-
 class MemoryHeap {
 public:
     virtual void v00() = 0;

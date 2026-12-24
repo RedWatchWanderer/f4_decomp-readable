@@ -7,6 +7,8 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/EntryManager.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x1410cb7f0
 namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_ctor {
@@ -76,13 +78,6 @@ bool CombatBehaviorTreeNode_lambda_3917b636_operator_call(unsigned int* apValue,
 
 // @f4 0x1410cb8b0
 namespace ns_CombatBehaviorTreeNode_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -900,11 +895,6 @@ struct Entry {
     volatile uint32_t flags;  // 0C
 };
 
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
@@ -926,13 +916,6 @@ bool CombatBehaviorTreeNode_lambda_96a1ecbf_operator_call(void* context, Entry**
 
 // @f4 0x1410cc1c0
 namespace ns_CombatBehaviorTreeNode_lambda_96a1ecbf_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

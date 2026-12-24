@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x140050470
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -1202,13 +1203,6 @@ bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140051c30
 namespace ns_BGSMod_Template_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1366,13 +1360,6 @@ bool BGSMod_Template_lambda_197e5cb6_operator_call(const uint32_t& key, void* co
 
 // @f4 0x140051f90
 namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1393,13 +1380,6 @@ bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject*
 
 // @f4 0x140051fe0
 namespace ns_BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

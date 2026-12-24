@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <Windows.h>
+#include "shared/hkFixedArray.h"
 
 // @f4 0x14188a3b0
 namespace ns_hkbGeneratorOutputUtils_zeroTracks {
@@ -1263,14 +1264,6 @@ public:
         return p;
     }
 
-};
-
-template <typename T>
-class hkFixedArray
-{
-protected:
-    T* m_data;
-    int m_size;
 };
 
 template <typename T>

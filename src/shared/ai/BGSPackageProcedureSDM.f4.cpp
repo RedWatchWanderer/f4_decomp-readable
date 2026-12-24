@@ -3,6 +3,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSTypedItem.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IProcedureTreeItem.h"
 
 // @f4 0x1406b8720
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -25,12 +28,6 @@ struct PermutationArray
     BSTArrayBase base;
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 class BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState
 {
 public:
@@ -38,11 +35,6 @@ public:
     virtual ~BGSProcedureTreeOneChildExecState();
 
     IProcedureTreeExecState* pChildState;  // +0x08
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 class BGSProcedureTreeRandomExecState : public BGSTypedItem<BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState>
@@ -88,12 +80,6 @@ public:
     void* pHead;
 };
 
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-};
-
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem
 {
 public:
@@ -110,11 +96,6 @@ public:
 
     BSTArray<IProcedureTreeItem*> ChildrenA;
     unsigned int uiFlags;
-};
-
-template <class T, class Base>
-class BGSTypedItem : public Base
-{
 };
 
 class BGSPackageFlagOverrides;
@@ -235,12 +216,6 @@ struct Record {
 // Clears a record.  src: reasoned
 Record* ClearRecordFields(Record* record);
 
-// The interface the creator returns.  src: modding community (Buffout 4 PDB, name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
-};
-
 // What the dialogue procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
 public:
@@ -308,12 +283,6 @@ struct BSTArray {
 template <class T, class Base>
 struct BSTDerivedCreator {
     Base* Create();
-};
-
-// The interface the creator returns.  src: modding community (Buffout 4 PDB, name)
-class IProcedureTreeExecState {
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 // Runs the procedures of a group at the same time.  src: RTTI (vtable name); layout src: reasoned

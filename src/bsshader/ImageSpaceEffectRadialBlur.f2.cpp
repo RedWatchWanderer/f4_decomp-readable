@@ -1,6 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectRadialBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/Viewport.h"
 
 // @f4 0x142899fb0
 namespace ns_ImageSpaceEffectRadialBlur_IsActive {
@@ -51,9 +52,6 @@ struct ProjectionMatrix {
         const float *coefficient = element + 4 * row;
         return coefficient[0] * x + coefficient[1] * y + coefficient[2] * z + coefficient[3];
     }
-};
-struct Viewport {
-    float left, right, top, bottom;
 };
 struct ProjectionCamera {
     char sceneObject[0x120];

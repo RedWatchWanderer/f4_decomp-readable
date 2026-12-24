@@ -16,6 +16,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include <new>
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x1406409a0
 namespace ns_TrapTargetEntry_DataSetupFinished {
@@ -1912,13 +1913,6 @@ enum ForEachResult
     kContinue = 1
 };
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase

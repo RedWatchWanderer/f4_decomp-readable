@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418b7230
 namespace ns_hkbBehaviorLoadingUtils_loadBehavior {
@@ -121,10 +122,6 @@ public:
 
 // The iterator type of Havok's hash maps.  src: PC_PDB_2019 (class name)
 class Dummy;
-
-// src: PC_PDB_2019 (class name)
-struct hkStringMapOperations {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class Operations, class Allocator>

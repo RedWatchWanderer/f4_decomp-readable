@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/QUEST_DATA.h"
 
 // @f4 0x1407f8d40
 namespace ns_BGSStoryTeller_AddStoryEvent {
@@ -156,12 +157,6 @@ namespace BSJobs {
 class JobList;
 }
 class QueuedPromoteQuestTask;
-struct QUEST_DATA {
-  float fQuestDelayTime;
-  unsigned short usFlags;
-  unsigned char ucPriority;
-  unsigned char ucQuestType;
-};
 
 class TESQuest : public TESForm {
 public:

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <intrin.h>
+#include "shared/CountedList.h"
 
 // @f4 0x141b27830
 namespace ns_ControlMap_ctor {
@@ -1610,13 +1611,6 @@ unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, UserEvent
 
 // @f4 0x141b2ac00
 namespace ns_QuickSort_ControlMap {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_ControlMap(CountedList* list, void* key, uint32_t first, uint32_t last);
 

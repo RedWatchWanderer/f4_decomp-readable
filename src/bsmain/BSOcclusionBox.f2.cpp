@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3A.h"
 #include <string.h>
+#include "shared/NiFrustum.h"
 
 // @f4 0x141cc8a50
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -58,11 +59,6 @@ template<class T, class Owner> class NiTFlags { public: T m_uFlags; };
 template<class T> class NiRect { public: T m_left,m_right,m_top,m_bottom; };
 // src: NiAVObject, PC PDB; fields after m_kWorld also determine the camera-frustum offset.
 static_assert(sizeof(NiBound)==0x10 && sizeof(NiAVObject)==0x120,"PC base scene layout");
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-};
 class NiCamera : public NiAVObject {
 public:
     float m_aafWorldToCam[4][4];

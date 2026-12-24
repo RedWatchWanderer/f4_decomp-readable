@@ -32,6 +32,7 @@
 #include <wchar.h>
 #include <math.h>
 #include <xmemory0>
+#include "shared/CallbackSlot.h"
 
 // @f4 0x1425af180
 namespace ns_bnet_UniquePtr_StaticCast_EmptyTerminationCB {
@@ -91,12 +92,6 @@ UniquePtr<void> bnet_UniquePtr_StaticCast_EmptyTerminationCB(UniquePtr<void>&& p
 
 // @f4 0x1425af8f0
 namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_EmptyTerminationCB_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -108,12 +103,6 @@ void bnet_UniquePtr_bnet_EmptyTerminationCB_dtor(CallbackSlot* slot) {
 
 // @f4 0x1425af930
 namespace ns_bnet_UniquePtr_bnet_Job_dtor {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Job_dtor(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -187,12 +176,6 @@ CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination
 
 // @f4 0x1425b0ec0
 namespace ns_bnet_UniquePtr_bnet_EmptyTerminationCB_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_EmptyTerminationCB_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -204,12 +187,6 @@ void bnet_UniquePtr_bnet_EmptyTerminationCB_reset(CallbackSlot* slot) {
 
 // @f4 0x1425b0f00
 namespace ns_bnet_UniquePtr_bnet_Job_reset {
-// Clears a callback slot: runs the stored callback on the context, then clears the context.
-struct CallbackSlot {
-  void* context;
-  void (*callback)(void*);
-};
-
 void bnet_UniquePtr_bnet_Job_reset(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {

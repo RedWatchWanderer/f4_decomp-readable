@@ -3,11 +3,12 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "shared/CheckResult.h"
+#include "shared/Subject.h"
 
 // @f4 0x1423bd350
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_18_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
@@ -237,11 +238,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13 {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
@@ -1143,11 +1139,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point_at_8;
@@ -1203,11 +1194,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16_at_8;
@@ -1259,7 +1245,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* subjec
 // @f4 0x1423be490
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D_17 {
 extern double Scaleform_GFx_NumberUtil_NaN();
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
@@ -1377,11 +1362,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;
@@ -1955,7 +1935,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_2 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct RefObj;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObj* obj);
-struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj);
@@ -2593,11 +2572,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_ColorTransformTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform_at_8;
@@ -2767,11 +2741,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;
@@ -3023,11 +2992,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_MatrixTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix_at_8;
@@ -3081,11 +3045,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_1 {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_MatrixTI;
@@ -3143,11 +3102,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point_at_8;
@@ -3201,11 +3155,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_7_Matrix3D {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
@@ -3263,11 +3212,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D_at_8;
@@ -3321,11 +3265,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI;
@@ -3615,11 +3554,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_vec_Vector_doubleTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double_at_8;
@@ -3823,11 +3757,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5 {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
@@ -4147,7 +4076,6 @@ void ThunkFunc2<Classes::fl_geom::Vector3D, 1, double, Instances::fl_geom::Vecto
 // @f4 0x1423c1660
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_6_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
-struct CheckResult { bool result; };
 struct Value;
 struct LocalVM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
@@ -4683,11 +4611,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2 {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_ColorTransformTI;
@@ -5254,11 +5177,6 @@ struct Source {
     int64_t base;
 };
 
-struct Subject {
-    char field_00[0xa8];
-    char skip;
-};
-
 extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17_at_8;
@@ -5428,11 +5346,6 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_3_Point {
 struct Source {
     char field_00[0x10];
     int64_t base;
-};
-
-struct Subject {
-    char field_00[0xa8];
-    char skip;
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;

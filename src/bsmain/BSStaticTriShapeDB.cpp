@@ -13,6 +13,19 @@
 #include <utility>
 #include "BSReadWriteLock.h"
 #include "Setting.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/Container.h"
+#include "shared/Ctrl.h"
+#include "shared/Cursor.h"
+#include "shared/Group.h"
+#include "shared/HandleOwner.h"
+#include "shared/Member10_Object.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/SlotBlock.h"
+#include "shared/SourceStruct.h"
+#include "shared/VolInt.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -1350,12 +1363,6 @@ extern "C" void BSStaticTriShapeDB_lambda_c0639b6d_helper_func_cdecl(void* self,
 
 // @f4 0x141c84460
 namespace ns_BSStaticTriShapeDB_lambda_4336fd2a_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1624,18 +1631,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -3085,7 +3080,6 @@ bool BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShape
 
 // @f4 0x141c85940
 namespace ns_BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB_2 {
-struct BSTObjectArenaHeapAlloc {};
 class BSSHA1 {
 public:
     class Value {
@@ -3434,16 +3428,6 @@ struct Item {
     uint32_t state;
 };
 
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
-};
-
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(Group* self, uint32_t* value)
 {
     uint32_t* link = &self->index;
@@ -3506,8 +3490,6 @@ struct BTEntry
     DataList kValue;      // +0x18
 };
 } }
-
-struct BSTObjectArenaHeapAlloc {};
 
 template <class K, class V, class E, class A, unsigned int N, unsigned int F> struct BSTBTreePolicy
 {
@@ -5772,11 +5754,6 @@ struct Arg1
 	unsigned int u24;
 };
 
-struct Member10_Object
-{
-	char data[0x8];
-};
-
 struct Object
 {
 	unsigned int u0;
@@ -6342,25 +6319,16 @@ QueuedHandles* BSStaticTriShapeDB_QueuedHandles_scalar_deleting_dtor(QueuedHandl
 
 // @f4 0x141c88700
 namespace ns_BSResource_REntryCache_AcquireIfExist_BSStaticTriShapeDB {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -6389,7 +6357,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -6508,16 +6475,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -6646,12 +6603,6 @@ int BSTObjectArena_Add_Builder(void* apArg1, void* apArg2)
 
 // @f4 0x141c88b90
 namespace ns_BSTObjectArena_Add_CpuBuffer {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_CpuBuffer(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -6740,24 +6691,6 @@ void Entry::BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1(const Source* source
 
 // @f4 0x141c89100
 namespace ns_BSTObjectArena_Begin_CpuBuffer {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -9176,23 +9109,6 @@ struct Unknown_Functor {
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
 
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -10446,11 +10362,6 @@ void** PointerQueue::BSTObjectArena_Reserve_Builder()
 
 // @f4 0x141c8cac0
 namespace ns_BSTObjectArena_Reserve_CpuBuffer {
-struct SlotBlock {
-    void* slots[128];
-    SlotBlock* next;
-};
-
 struct SlotQueue {
     char pad[0x10];
     SlotBlock** linkTail;
@@ -11289,13 +11200,6 @@ void* BSTArray_begin_BSStaticTriShapeDB(Source* self, void* out)
 
 // @f4 0x141c8d5d0
 namespace ns_BSTArray_end_BSStaticTriShapeDB {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
 extern "C" uint64_t* BSTArray_end_BSStaticTriShapeDB(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 

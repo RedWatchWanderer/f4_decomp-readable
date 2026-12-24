@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "shared/FactoryCreator.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1416e6880
 namespace ns_BShkNonTransformController_ConstructionInfo_ParseName {
@@ -330,13 +332,6 @@ namespace ns_BSTCreateFactoryManager_Create_BShkNonTransformController {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 FactoryCreator* BSTFactoryManager_GetFactory_BShkNonTransformController(FactoryManager* manager, const BSFixedString& name);
 
@@ -353,12 +348,6 @@ void* CreateByName(const BSFixedString& name)
 
 // @f4 0x1416e6d30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkNonTransformController_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;

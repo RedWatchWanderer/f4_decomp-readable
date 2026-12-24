@@ -6,6 +6,9 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "shared/AttenIndexPair.h"
+#include "shared/BSStream.h"
+#include "shared/FactoryCreator.h"
 
 // @f4 0x14250e270
 namespace ns_BSNavmeshInfo_ctor {
@@ -740,13 +743,6 @@ namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingDoor_64_Create {
 class BSFixedString;
 class FactoryManager;
 
-class FactoryCreator
-{
-public:
-    virtual ~FactoryCreator();
-    virtual void* Create();
-};
-
 FactoryManager* BSTSingletonImplicit_QInstance_BSPathingDoor();
 FactoryCreator* BSTFactoryManager_GetFactory_BSPathingDoor(FactoryManager* manager, const BSFixedString& name);
 
@@ -910,12 +906,6 @@ struct AttenIndexArray
     BSTArrayBase base;
 };
 
-struct AttenIndexPair
-{
-    uint32_t uiIndex;
-    float fVolume;
-};
-
 struct ScrapFunctor
 {
     const void* vftable;
@@ -957,13 +947,6 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
 
 // @f4 0x14250f7f0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingDoor {
-struct BSStream {
-    void (**vtbl)(void);
-    __forceinline void ReadU32(uint32_t& out) {
-        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
-    }
-};
-
 struct PathingObj {
     void (**vtbl)(void);
     volatile long refCount;

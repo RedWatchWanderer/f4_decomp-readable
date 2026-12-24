@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
 
 // @f4 0x1402abb90
 namespace ns_BGSRefCollectionAlias_lambda_3763db3e_ctor {
@@ -279,13 +280,6 @@ bool BGSRefCollectionAlias_lambda_adbc509b_operator_call(const uint32_t& key, vo
 
 // @f4 0x1402ac3a0
 namespace ns_BGSRefCollectionAlias_lambda_a6711633_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -306,13 +300,6 @@ bool BGSRefCollectionAlias_lambda_a6711633_operator_call(void* context, ManagedO
 
 // @f4 0x1402ac3f0
 namespace ns_BGSRefCollectionAlias_lambda_a6711633_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);

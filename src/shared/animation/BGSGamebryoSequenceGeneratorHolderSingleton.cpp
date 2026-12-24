@@ -5,6 +5,13 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/RegistryHost.h"
+#include "shared/RegistryKey.h"
+#include "shared/TableEntry.h"
+#include "shared/TraversalChildren.h"
+#include "shared/TraversalNode.h"
 
 // @f4 0x14080ae50
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -246,17 +253,6 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(void* self, 
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call {
 class RegistryItem;
 
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
@@ -275,13 +271,6 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call(cons
 
 // @f4 0x14080b650
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -302,13 +291,6 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call(void
 
 // @f4 0x14080b6a0
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -366,21 +348,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGame
 
 // @f4 0x14080b770
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76 {
-struct TraversalChildren {
-    char pad_000[0x128];
-    void** children;
-    char pad_130[2];
-    unsigned short childCount;
-};
-
-struct TraversalNode {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual TraversalChildren* GetChildren();
-};
-
 struct TraversalVisitor;
 
 int BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -566,10 +533,6 @@ extern char IGamebryoSequenceGeneratorHolderSingleton_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -591,12 +554,6 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 
 // @f4 0x14080bb00
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;

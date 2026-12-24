@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "shared/StaticObject.h"
 
 // @f4 0x1424e6cc0
 namespace ns_MovementAgent_ctor {
@@ -925,10 +926,6 @@ void BSTScatterTableKernel_NoOpFunctor_uchar_64()
 // @f4 0x1424e7950
 namespace ns_BSTSingletonImplicit_NullMovementState_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
 
 extern int BSTSingletonImplicit_NullMovementState_QInstance_initBarrier;
 extern uint32_t BSTSingletonImplicit_NullMovementState_QInstance_local_static_guard;

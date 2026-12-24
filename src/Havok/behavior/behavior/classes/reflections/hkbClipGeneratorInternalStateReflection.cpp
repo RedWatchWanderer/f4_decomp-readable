@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de0c50
 namespace ns_finishLoadedObjecthkbClipGeneratorInternalState {
@@ -115,17 +116,6 @@ void init_hkbClipGeneratorInternalStateClass()
 
 // @f4 0x142afa580
 namespace ns_init_hkbClipGeneratorInternalStateTypeInfo {
-// Havok's per-class type information record.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    unsigned __int64 size;
-};
-
 extern hkTypeInfo hkbClipGeneratorInternalStateTypeInfo;
 const void* getVtablehkbClipGeneratorInternalState();
 void finishLoadedObjecthkbClipGeneratorInternalState(void* object, int finishing);

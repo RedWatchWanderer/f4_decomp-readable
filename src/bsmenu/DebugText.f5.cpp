@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/BSTIteratorBase.h"
+#include "shared/IDebugText.h"
 
 // @f4 0x14211afc0
 namespace ns_DebugText_ClearText {
@@ -56,14 +58,6 @@ struct DebugTextData
     BSStringT<char, -1, DynamicMemoryManagementPol> sText;   // 0x18
     unsigned char pad28[0x18];
     DebugTextDisplay* pDisplay;     // 0x40
-};
-
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor keeps the iterator in its home slot through the optimizer, as the game's code does
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
 };
 
 // src: modding community, typed view of the array allocator
@@ -215,10 +209,6 @@ struct MemoryContext {
     etMemContextS = next;
   }
   ~MemoryContext() { etMemContextS = previous; }
-};
-class IDebugText {
-public:
-  virtual ~IDebugText();
 };
 class DebugText : public IDebugText {
   struct sPrintData {

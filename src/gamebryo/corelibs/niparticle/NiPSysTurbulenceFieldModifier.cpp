@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "shared/SavedContext.h"
 
 // @f4 0x141c7ad10
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
@@ -210,11 +211,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 extern const void* NiPSysTurbulenceFieldModifier_vftable[];
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 // Particle-system turbulence field modifier (RTTI NiPSysTurbulenceFieldModifier).
 struct NiPSysTurbulenceFieldModifier

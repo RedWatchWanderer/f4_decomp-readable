@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/BSEventFlag.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x141b50290
 namespace ns_BSJobs_JobList_ctor {
@@ -1342,12 +1344,6 @@ void BSJobs_JobThread_ForEachThread_lambda_5220284c(SetupBlock* block)
 
 // @f4 0x141b51da0
 namespace ns_BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ctor {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -1421,12 +1417,6 @@ extern "C" LocalBSTArray* BSTArray_BSTAtomicValue_unsigned_int_BSTArrayHeapAlloc
 
 // @f4 0x141b51ec0
 namespace ns_BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_ctor_uint {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -2748,11 +2738,6 @@ public:
 };
 
 namespace BSStringPool { class Entry; }
-
-class BSEventFlag {
-public:
-    void* hEvent;
-};
 
 namespace BSJobs {
 

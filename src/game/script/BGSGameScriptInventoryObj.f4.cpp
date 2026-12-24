@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "shared/VarType.h"
 
 // @f4 0x1412c65e0
 namespace ns_GameScript_CreateVarFromValue_FormOrInventoryObj {
@@ -18,7 +19,6 @@ struct TypePtr {
         if (p && _InterlockedDecrement(&p->refCount) == 0) p->DeleteThis(1);
     }
 };
-struct VarType { union { uint64_t raw64; uint32_t raw; }; };
 struct LocalVariable { VarType type; uint64_t value; };
 struct Form {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -152,7 +152,6 @@ struct TypePtr {
         if (p && _InterlockedDecrement(&p->refCount) == 0) p->DeleteThis(1);
     }
 };
-struct VarType { union { uint64_t raw64; uint32_t raw; }; };
 struct LocalVariable { VarType type; uint64_t value; };
 struct Form { uint8_t pad00[0x14]; uint32_t formId; };
 struct RefrOrInv { void* pRefr; Form* pContainer; uint16_t uiUniqueId; };
@@ -729,13 +728,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -873,13 +865,6 @@ struct TypePtr {
             p->DeleteThis(1);
         }
     }
-};
-
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
 };
 
 struct Variable {

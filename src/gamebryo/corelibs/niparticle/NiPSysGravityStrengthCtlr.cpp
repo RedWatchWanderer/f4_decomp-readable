@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c73510
 namespace ns_NiPSysGravityStrengthCtlr_CreateClone {
@@ -110,7 +111,6 @@ void NiPSysGravityStrengthCtlr_IsEqual(void)
 
 // @f4 0x141c736f0
 namespace ns_NiPSysGravityStrengthCtlr_ctor_char {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysGravityStrengthCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 

@@ -15,6 +15,13 @@
 #include <vector>
 #include <memory>
 #include <xmmintrin.h>
+#include "shared/CallbackCapture.h"
+#include "shared/CallbackImpl.h"
+#include "shared/CallbackOwner.h"
+#include "shared/CopyableBlock.h"
+#include "shared/OwnedRef.h"
+#include "shared/RefBase.h"
+#include "shared/RefStub.h"
 
 // @f4 0x1428352a0
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -1275,28 +1282,6 @@ extern char std_Func_impl_vftable_lambda_0f372fe2;
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
-
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0f372fe2(CallbackOwner* owner, const CallbackCapture* capture)
 {
@@ -1314,7 +1299,6 @@ void std_Func_class_Do_alloc_lambda_0f372fe2(CallbackOwner* owner, const Callbac
 
 // @f4 0x142837050
 namespace ns_std_Func_class_Do_alloc_lambda_2f6d6b02 {
-
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1323,28 +1307,6 @@ extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCapture* capture)
@@ -1363,7 +1325,6 @@ void std_Func_class_Do_alloc_lambda_2f6d6b02(CallbackOwner* owner, const Callbac
 
 // @f4 0x142837270
 namespace ns_std_Func_class_Reset_lambda_0f372fe2 {
-
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1372,28 +1333,6 @@ extern char std_Func_impl_vftable_lambda_0f372fe2;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0f372fe2(CallbackOwner* owner, const CallbackCapture* capture)
@@ -1412,7 +1351,6 @@ void std_Func_class_Reset_lambda_0f372fe2(CallbackOwner* owner, const CallbackCa
 
 // @f4 0x142837320
 namespace ns_std_Func_class_Reset_lambda_2f6d6b02 {
-
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1421,28 +1359,6 @@ extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCapture* capture)
@@ -1461,7 +1377,6 @@ void std_Func_class_Reset_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCa
 
 // @f4 0x142837540
 namespace ns_std_Func_class_Reset_alloc_lambda_0f372fe2 {
-
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1470,28 +1385,6 @@ extern char std_Func_impl_vftable_lambda_0f372fe2;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0f372fe2(CallbackOwner* owner, const CallbackCapture* capture)
@@ -1510,7 +1403,6 @@ void std_Func_class_Reset_alloc_lambda_0f372fe2(CallbackOwner* owner, const Call
 
 // @f4 0x1428375f0
 namespace ns_std_Func_class_Reset_alloc_lambda_2f6d6b02 {
-
 // Shared engine heap manager and its one-time setup guard.
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1519,28 +1411,6 @@ extern char std_Func_impl_vftable_lambda_2f6d6b02;
 
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
-
-struct CallbackCapture
-{
-    uint64_t field_00;
-    uint64_t field_08;
-};
-
-struct CallbackImpl
-{
-    void* vtable;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct CallbackOwner
-{
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    CallbackImpl* impl;
-};
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_2f6d6b02(CallbackOwner* owner, const CallbackCapture* capture)
@@ -1575,19 +1445,6 @@ void* BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor(vo
 
 // @f4 0x142838020
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem { RefBase* obj; };
 
 struct ScrapArr {
@@ -1791,15 +1648,6 @@ void std_Func_class_dtor_DebrisInstanceNode(OwnerBlock239D* self)
 
 // @f4 0x142838290
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1829,15 +1677,6 @@ void ObjectStub::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
 
 // @f4 0x1428382e0
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1867,15 +1706,6 @@ void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGrou
 
 // @f4 0x142838330
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1905,15 +1735,6 @@ void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGrou
 
 // @f4 0x142838380
 namespace ns_std_function_void_cdecl_unsigned_int_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1943,15 +1764,6 @@ void ObjectStub::std_function_void_cdecl_unsigned_int_dtor()
 
 // @f4 0x1428383d0
 namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor {
-struct RefStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Release(bool fromOther);
-};
-
 struct ObjectStub
 {
     void *unk00;
@@ -1981,13 +1793,6 @@ void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 
 // @f4 0x142838420
 namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2653,19 +2458,6 @@ uint32_t NiPointerNVFlex_DebrisInstanceNodeArray::AddUninitialized()
 
 // @f4 0x142838c90
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear {
-struct RefBase {
-    virtual void Delete0();
-    virtual void Destroy();
-    volatile long refCount;
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            Destroy();
-        }
-    }
-};
-
 struct Elem8 {
     RefBase* obj;
 };
@@ -2814,12 +2606,6 @@ void PointerArray::BSTArray_RemoveFast_NVFlex(uint32_t a_index, uint32_t a_count
 
 // @f4 0x142838f10
 namespace ns_std_Func_impl_Copy_lambda_0130c5f5 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3007,12 +2793,6 @@ Object* std_Func_impl_Copy_lambda_8e243b3f(Object* apThis, void* apWhere)
 
 // @f4 0x142839170
 namespace ns_std_Func_impl_Copy_lambda_caa16e10 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3968,12 +3748,6 @@ bool NiPointer::IsNull()
 
 // @f4 0x142839860
 namespace ns_std_Func_impl_Move_lambda_0130c5f5 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_0130c5f5;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4162,12 +3936,6 @@ Object* std_Func_impl_Move_lambda_8e243b3f(Object* apThis, void* apWhere)
 
 // @f4 0x142839ac0
 namespace ns_std_Func_impl_Move_lambda_caa16e10 {
-// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
-struct CopyableBlock {
-    void* vtable;
-    void* payload;
-};
-
 extern char std_Func_impl_vftable_lambda_caa16e10;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

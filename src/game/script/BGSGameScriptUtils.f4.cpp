@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include "Setting.h"
 #include <utility>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/VarType.h"
 
 // @f4 0x141358f50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2131,13 +2133,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -2277,13 +2272,6 @@ struct TypePtr {
     }
 };
 
-struct VarType {
-    union {
-        uint64_t raw64;
-        uint32_t raw;
-    };
-};
-
 struct Variable {
     VarType type;
     uint64_t value;
@@ -2421,8 +2409,6 @@ public:
 private:
     BSStringPool::Entry* pData;
 };
-
-class FixedLengthMemoryManagementPol {};
 
 template <class T, unsigned int N, class Policy>
 class BSStringT

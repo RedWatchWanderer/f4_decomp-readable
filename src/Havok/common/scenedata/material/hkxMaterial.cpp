@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/HashSlot.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141ab5f80
 namespace ns_hkxMaterial_addProperty {
@@ -176,15 +178,6 @@ struct Object2
     int mc; // +0xc
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;
@@ -271,11 +264,6 @@ uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* source
 
 // @f4 0x141ab6830
 namespace ns_hkArrayBase_hkxMaterial_Property_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

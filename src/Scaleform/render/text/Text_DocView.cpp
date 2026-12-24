@@ -3,6 +3,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1422815d0
 namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat {
@@ -590,11 +591,6 @@ Result* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_Id
 namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_DocView {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 struct ObjectSlotPair
 {
     ObjectSlot first;
@@ -617,11 +613,6 @@ ObjectSlotPair* Scaleform_HashsetNodeEntry_ctor_Text_DocView(ObjectSlotPair* des
 // @f4 0x142281e80
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_FontManagerBase_ctor(ObjectSlot* slot, void* replacement)
 {

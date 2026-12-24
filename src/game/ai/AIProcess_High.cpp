@@ -21,6 +21,11 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "Setting.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/FixedString.h"
+#include "shared/ManagedObject.h"
+#include "shared/Point3.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140e34a20
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -37,13 +42,6 @@ bool AIProcess_High_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 
 // @f4 0x140e34a70
 namespace ns_AIProcess_High_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -2906,10 +2904,6 @@ bool HasOptionalDwordAt8Offset348(const uint32_t* const* fields) {
 namespace ns_AIProcess_GetWeaponSubgraphID {
 // addr: 0x140e38f40
 // src: public symbols, PC_PDB_2019 0x140e38f40 (AIProcess::GetWeaponSubgraphID)
-
-struct SubgraphIdentifier {
-    unsigned __int64 ulIdentifier;
-};
 
 SubgraphIdentifier* SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apOut);
 
@@ -10235,7 +10229,6 @@ struct MovementOutput {
 };
 struct Timer { float start, target; };
 struct GunState { uintptr_t collisionRequest; Timer updateTimer; float changedTime; };
-struct FixedString { const char* data; };
 struct AttackData { uintptr_t referenceState[2]; FixedString event; };
 struct EquippedItem { void* object; void* instance; void* slot; uint32_t index; void* data; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
@@ -10315,7 +10308,6 @@ extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*)());
-
 
 void CachedValues_SaveGame(void*, SaveBuffer*);
 void ActorPackage_SaveGame(void*, SaveBuffer*);
@@ -11133,7 +11125,6 @@ struct DetectionEvent {
     }
 };
 struct ReanimateData { uint32_t actor; void* spell; };
-struct FixedString { const char* data; };
 struct AttackData { uintptr_t referenceState[2]; FixedString event; };
 struct EquippedItem { void* object; void* instance; void* slot; uint32_t index; void* data; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
@@ -11744,7 +11735,6 @@ inline bool GetSmartPointer(const PointerHandle& arHandle, NiPointer<TESObjectRE
 }
 void AIProcess_SetupSpecialIdle(AIProcess*, void*, uint32_t, void*, bool, void*);
 void BGSLoadGameBuffer_LoadData_NiPoint3A(SaveReader*, void*, uint32_t);
-
 
 // src: PC_PDB_2019 0x140e3f8b0
 void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
@@ -16779,13 +16769,6 @@ bool AIProcess_GetAnimationGraphDelta(Source* source, uint32_t* valuesOut, uint3
 
 // @f4 0x140e483f0
 namespace ns_AIProcess_SetAnimationGraphDelta {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct TargetData
 {
     char pad00[0x520];
@@ -17449,12 +17432,6 @@ Member* Owner::AIProcess_QAnimationGraphAngleMod() const
 
 // @f4 0x140e48510
 namespace ns_AIProcess_SetAnimationGraphAngleMod {
-struct Point3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
@@ -18307,13 +18284,6 @@ void ActorProcess::AIProcess_SetPlayerActivated(uint8_t status)
 
 // @f4 0x140e48940
 namespace ns_AIProcess_SetDesiredPathingData {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Source
 {
     int32_t mode;
@@ -20348,7 +20318,6 @@ public:
   ~ActionEventString() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
-class BGSAction;
 class TESObjectREFR;
 class AIProcess;
 class Actor;
@@ -20606,11 +20575,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 extern bool AIProcess_SetTargetForPackage(AIProcess *self, class Actor *apActor) throw();
 extern bool Actor_IsKnockedOut(Actor const *self) throw();

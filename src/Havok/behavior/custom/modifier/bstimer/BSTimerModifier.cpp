@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <emmintrin.h>
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141f75e70
 namespace ns_BSTimerModifier_ctor {
@@ -307,19 +308,9 @@ struct Object2
     int m74; // +0x74
 };
 
-
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char BSTimerModifier_vftable[];
 void hkbNode_ctor(void*, void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {

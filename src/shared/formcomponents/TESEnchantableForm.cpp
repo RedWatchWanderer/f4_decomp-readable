@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/ManagedObject.h"
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x140150420
 namespace ns_TESEnchantableForm_ctor {
@@ -282,13 +284,6 @@ bool TESEnchantableForm_lambda_c20a0e6e_helper_func_cdecl(void* const& item)
 
 // @f4 0x1401507f0
 namespace ns_TESEnchantableForm_lambda_6e8c59af_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -309,13 +304,6 @@ bool TESEnchantableForm_lambda_6e8c59af_operator_call(void* context, ManagedObje
 
 // @f4 0x140150840
 namespace ns_TESEnchantableForm_lambda_6e8c59af_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -343,10 +331,6 @@ extern char BaseFormComponent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESEnchantableForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

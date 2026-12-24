@@ -12,6 +12,11 @@
 #include <Windows.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/Bucket.h"
+#include "shared/ConstructedObject.h"
+#include "shared/HandleOwner.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x142924b50
 namespace ns_IntersectScreenBounds {
@@ -626,12 +631,6 @@ uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t arg1, uint64_t a
 
 // @f4 0x142927d40
 namespace ns_BSSystemMonitor_lambda_ca053472_operator_call {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -692,13 +691,6 @@ bool BSSystemMonitor_lambda_38293202_helper_func_cdecl(void* apArg)
 
 // @f4 0x142927ec0
 namespace ns_BSSystemMonitor_lambda_87249459_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -719,13 +711,6 @@ bool BSSystemMonitor_lambda_87249459_operator_call(void* context, ManagedObject*
 
 // @f4 0x142927f10
 namespace ns_BSSystemMonitor_lambda_87249459_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1607,12 +1592,6 @@ BSSystemMonitorMessageMemOps::MemOp::MemOp(
 
 // @f4 0x142928ae0
 namespace ns_BSSystemMonitor_MemOpsThread_ctor {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void BSThread_ctor(ConstructedObject* object);
 
@@ -2336,11 +2315,6 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOp
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
-
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps();
 
@@ -2434,23 +2408,6 @@ struct Unknown_Functor {
 
 template <class T>
 inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
 
 // A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
 template <class T>

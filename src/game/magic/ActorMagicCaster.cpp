@@ -17,6 +17,11 @@
 #include <emmintrin.h>
 #include "BSTEventSink.h"
 #include <Windows.h>
+#include "shared/Collector.h"
+#include "shared/FixedString.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
 
 // @f4 0x140c52310
 namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
@@ -86,13 +91,6 @@ bool ActorMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140c523d0
 namespace ns_ActorMagicCaster_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3404,8 +3402,6 @@ void* MemoryManager_Allocate(void* cbuffer, unsigned __int64 size, unsigned int 
 void BSFixedString_ctor_2(void* self, const void* source);
 void BSTArray_Add_ActorWardHealthChannel(void* array, void* channel);
 
-struct FixedString { const char* data; };
-
 struct AnimationGraphDataChannel
 {
     const void* vftable;      // 0x00
@@ -4174,13 +4170,6 @@ bool ActorMagicCaster_lambda_30171d0c_operator_call(unsigned int* apValue, void*
 
 // @f4 0x140c55410
 namespace ns_ActorMagicCaster_lambda_98a307a3_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4201,13 +4190,6 @@ bool ActorMagicCaster_lambda_98a307a3_operator_call(void* context, ManagedObject
 
 // @f4 0x140c55460
 namespace ns_ActorMagicCaster_lambda_98a307a3_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4253,13 +4235,6 @@ bool ActorMagicCaster_lambda_df640886_helper_func_cdecl(void* apArg)
 
 // @f4 0x140c55550
 namespace ns_ActorMagicCaster_lambda_631f4358_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4280,13 +4255,6 @@ bool ActorMagicCaster_lambda_631f4358_operator_call(void* context, ManagedObject
 
 // @f4 0x140c555a0
 namespace ns_ActorMagicCaster_lambda_631f4358_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -4357,11 +4325,6 @@ struct Form
     uint64_t unk10;
     uint16_t unk18;
     uint8_t formType;
-};
-
-struct Collector
-{
-    void* unk00;
 };
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -6090,19 +6053,6 @@ void init_bhkConvert_vHk2BSScaleSC_ActorMagicCaster()
 
 // @f4 0x142bd4850
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

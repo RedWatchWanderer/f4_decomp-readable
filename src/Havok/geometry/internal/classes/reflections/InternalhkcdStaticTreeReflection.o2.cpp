@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141a60000
 namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete {
@@ -117,12 +118,6 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage32_scalar_deleting_dtor(ValueBuffer* buffer)
 {
     int32_t count = buffer->count;
@@ -151,12 +146,6 @@ public:
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
 
 ValueBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_scalar_deleting_dtor(ValueBuffer* buffer)
 {

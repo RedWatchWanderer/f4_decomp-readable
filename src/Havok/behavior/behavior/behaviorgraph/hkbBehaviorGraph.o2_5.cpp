@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/hkbEventBase.h"
 
 // @f4 0x1417415d0
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
@@ -401,9 +402,7 @@ class hkbCharacter;
 class hkbContext;
 class hkbCustomIdSelector;
 class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
-class hkbEventPayload;
 class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbGenerateNodesJob;
@@ -559,12 +558,6 @@ struct hkbNodeChildInfo
 	hkBool m_reset;
 	hkBool m_syncToParent;
 	hkBool m_stopped;
-};
-class hkbEventBase
-{
-public:
-	int m_id;
-	hkbEventPayload* m_payload;
 };
 class hkbEvent : public hkbEventBase
 {

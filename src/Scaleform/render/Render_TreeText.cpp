@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <cstdint>
+#include "shared/ConstructedObject.h"
+#include "shared/Matrix3x4.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x1423f1750
 namespace ns_Scaleform_ConstructAlt_TreeText {
@@ -105,12 +108,6 @@ uint64_t Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_Nonloc
 
 // @f4 0x1423f1850
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_EntryData {
-// The object under construction: its vtable pointer comes first.
-struct ConstructedObject
-{
-    const void* vtable;  // 0x00
-};
-
 // Base constructor of the object.
 void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(ConstructedObject* object);
 
@@ -338,11 +335,6 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct ObjectSlot
-{
-    void* object;
-};
-
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
@@ -406,11 +398,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2 {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
-
-struct ObjectSlot
-{
-    void* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText_2(ObjectSlot* destination, ObjectSlot* source)
 {
@@ -2491,11 +2478,6 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, Cl
 
 // @f4 0x142b364f0
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_TreeText {
-struct Matrix3x4
-{
-    float rows[3][4];
-};
-
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

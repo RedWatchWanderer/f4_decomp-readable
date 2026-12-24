@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <new>
+#include "shared/Input.h"
 
 // @f4 0x142697730
 namespace ns_bnet_UgcChunkedUploadCompletionRequest_ctor {
@@ -92,12 +93,6 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142697900
 namespace ns_bnet_UgcChunkedUploadCompletionRequest_ApplyResponse {
-struct Input
-{
-    uint32_t field_0;
-    uint32_t field_4;
-};
-
 struct Target
 {
     uint8_t field_0[0x18];

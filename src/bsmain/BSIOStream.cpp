@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "shared/BSFixedString_dtor_.h"
 
 // @f4 0x141cc5880
 namespace ns_BSIOStreamTraits_ctor_char {
@@ -370,13 +371,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct RefStream_141cc60c0
 {
     virtual void Destroy(uint32_t flags) throw();
@@ -613,13 +607,6 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
 
 // @f4 0x141cc6320
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct RefStream_141cc6320
 {
     virtual void Destroy(uint32_t flags) throw();
@@ -725,13 +712,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
-
 struct RefStream_141cc63f0
 {
     virtual void Destroy(uint32_t flags) throw();
@@ -801,13 +781,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-    const char* data;
-};
 
 struct RefStream_141cc6490
 {

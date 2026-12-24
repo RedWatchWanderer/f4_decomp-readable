@@ -31,6 +31,16 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <cstdint>
+#include "shared/ActorHandle.h"
+#include "shared/BGSLoadFormData.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ManagedObject.h"
+#include "shared/Member18_Object.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/SavedContext.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -50,13 +60,6 @@ bool ExtraDataObjects_lambda_3917b636_operator_call(const uint32_t& key, void* c
 
 // @f4 0x1400b7090
 namespace ns_ExtraDataObjects_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -933,11 +936,6 @@ void ExtraLightLayout::ExtraLight_dtor()
 // @f4 0x1400b7ce0
 namespace ns_ExtraFollower_RemoveNonFollowers {
 extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext
-{
-    uint32_t value;
-};
 
 struct ItemArray
 {
@@ -4176,9 +4174,6 @@ public:
     }
 };
 
-// Its fields are not used here.
-class BGSLoadFormData {};
-
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
@@ -4847,10 +4842,6 @@ void ExtraReflectedRefs::ClearReferenceData()
 // @f4 0x1400bb130
 namespace ns_ExtraReflectedRefs_RemoveReference {
 struct ObjectReference;
-struct ReferenceHandle
-{
-    uint32_t value;
-};
 
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* output);
 extern __declspec(thread) int32_t etMemContextS;
@@ -5335,11 +5326,6 @@ void ExtraWaterLightRefs::ClearReferenceData()
 // @f4 0x1400bbad0
 namespace ns_ExtraWaterLightRefs_RemoveReference {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -7820,12 +7806,6 @@ struct ResourceHolder {
     Resource* resource;
 };
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Vector4 {
     float x;
     float y;
@@ -9283,13 +9263,6 @@ namespace ns_BGSRefAliasInstanceData_SaveGame {
 // src: PDB 1.10.155 (class, member, method, parameter and static names, bases, layouts, the save helpers' layering)
 
 class TESForm;
-
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -11007,13 +10980,6 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data) + size); }
 };
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (member, the constructors, members at their offsets, the size, 0x3)
 struct BGSNumericIDIndex
 {
@@ -12727,12 +12693,6 @@ void ExtraRefrPath::LoadGame(void* apLoadGameBuffer)
 
 // @f4 0x1400c3890
 namespace ns_ExtraRefrPath_SaveGame {
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -12828,7 +12788,6 @@ public:
     uint32_t m_capacity;    // 10
     uint32_t m_size;        // 14
 };
-
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
@@ -12994,11 +12953,6 @@ struct Localm18
 {
 	void* p0;
 	void* p8;
-};
-
-struct Member18_Object
-{
-	char data[0x8];
 };
 
 struct Object
@@ -13428,12 +13382,6 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1400c4200
 namespace ns_ExtraGroupConstraint_SaveGame {
-// src: symbol map (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t m_handle;
-};
-
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
 
@@ -13530,7 +13478,6 @@ public:
     uint32_t m_capacity;    // 10
     uint32_t m_size;        // 14
 };
-
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
@@ -15225,13 +15172,6 @@ namespace ns_ExtraInputEnableLayer_SaveGame {
 // src: PC_PDB_2019 0x1400c5f50 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, bases, layouts, the save helpers' layering)
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
-
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
 // and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
 // size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
@@ -15760,11 +15700,6 @@ public:
     T* m_pointer;
 };
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -15778,12 +15713,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)

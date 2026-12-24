@@ -9,6 +9,9 @@
 #include "BSScrapArray.h"
 #include <windows.h>
 #include <string.h>
+#include "shared/Bucket.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
 
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
@@ -793,24 +796,6 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
 
 // @f4 0x1424aac00
 namespace ns_BSTObjectArena_Begin_PathingTaskData {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -1107,11 +1092,6 @@ void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRef
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear();

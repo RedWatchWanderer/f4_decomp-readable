@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/DispatchObject.h"
 
 // @f4 0x141c71c40
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -140,7 +141,6 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char()
 
 // @f4 0x141c71e50
 namespace ns_NiPSysFieldAttenuationCtlr_ctor {
-struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldAttenuationCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 

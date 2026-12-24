@@ -3,14 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141f71630
 namespace ns_hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier {
-struct Vector4
-{
-    __m128 value;
-};
-
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vector4* vector)
 {

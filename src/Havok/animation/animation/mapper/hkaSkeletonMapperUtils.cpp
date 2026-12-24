@@ -7,6 +7,8 @@
 #include <new>
 #include <cstdint>
 #include <intrin.h>
+#include "shared/HashSlot.h"
+#include "shared/ValueBuffer.h"
 
 // @f4 0x1419a47e0
 #pragma push_macro("g_vectorfConstants")
@@ -1474,12 +1476,6 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
-};
-
 void hkArrayBase_Match_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
@@ -1784,11 +1780,6 @@ void hkArrayBase_hkaSkeletonMapperData_ChainMapping_pushBack(EntryArray* array, 
 
 // @f4 0x1419aab60
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ namespace ns_PowerArmor_SwitchToPowerArmor {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
 
 typedef volatile long VLong;
 
@@ -765,13 +765,6 @@ namespace PowerArmor {
     void InitializeBatteryValue(Actor& arWearer, TESObjectREFR* apArmorFurniture);
     void SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurniture, bool abFromFurnitureEnter);
 }
-
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 // The engine's array iterator.
 template <class T>

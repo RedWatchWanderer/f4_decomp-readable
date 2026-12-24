@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141be5410
 namespace ns_NiBoxBV_BoxSphereFindIntersect {
@@ -16,11 +17,6 @@ public:
         z = point.z;
         return *this;
     }
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiBoxBV : public NiBoundingVolume {
@@ -111,11 +107,6 @@ public:
         z = point.z;
         return *this;
     }
-};
-
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
 };
 
 class NiBoxBV : public NiBoundingVolume {

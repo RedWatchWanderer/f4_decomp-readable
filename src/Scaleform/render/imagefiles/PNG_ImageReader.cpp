@@ -6,15 +6,12 @@
 #include <setjmp.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/Member8_Object.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142421020
 namespace ns_Scaleform_Render_FileHeaderReader_8_ctor {
 struct Object;
-
-struct Member8_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -334,11 +331,6 @@ namespace ns_Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor {
 struct Object;
 class Type;
 
-struct Member8_Object
-{
-	char data[0x8];
-};
-
 struct Member10_Object
 {
 	char data[0x188];
@@ -403,11 +395,6 @@ Object* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(Object* apThis, un
 namespace ns_Scaleform_Render_PNG_MemoryBufferImage_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_Image_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-};
 
 struct Cls {
     uint8_t unk00[0x38];

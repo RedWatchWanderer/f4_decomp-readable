@@ -12,6 +12,12 @@
 #include "Setting.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTAtomicValue.h"
+#include "shared/Bucket.h"
+#include "shared/Ctrl.h"
+#include "shared/Group.h"
+#include "shared/ManagedObject.h"
+#include "shared/VolInt.h"
 
 // @f4 0x141c8d6b0
 namespace ns_BSModelDB_NameContext_ctor {
@@ -1202,13 +1208,6 @@ bool BSModelDB_lambda_632a5948_operator_call(unsigned int* apValue, void** appOb
 
 // @f4 0x141c8ed40
 namespace ns_BSModelDB_lambda_01b159ed_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1229,13 +1228,6 @@ bool BSModelDB_lambda_01b159ed_operator_call(void* context, ManagedObject* const
 
 // @f4 0x141c8ed90
 namespace ns_BSModelDB_lambda_01b159ed_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1331,18 +1323,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1638,25 +1618,16 @@ void HolderA::Release(Entry *apEntry)
 
 // @f4 0x141c8f4b0
 namespace ns_BSResource_REntryCache_ForEach_lambda_bfaa8ed0 {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -1685,7 +1656,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -1696,25 +1666,16 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x141c8f560
 namespace ns_BSResource_REntryCache_ForEach_lambda_cdbd77e4 {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -1743,7 +1704,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2120,16 +2080,6 @@ struct Element {
 struct Item {
     char pad[0xc];
     uint32_t state;
-};
-
-struct Group {
-    char pad1[0x78];
-    uint32_t count;
-    char pad2[0xc];
-    uint32_t flags;
-    void* array;
-    char pad3[0x30];
-    uint32_t index;
 };
 
 uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* self, uint32_t* value)
@@ -2715,25 +2665,16 @@ void* BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor(void* object, u
 
 // @f4 0x141c908c0
 namespace ns_BSResource_REntryCache_AcquireIfAvail_NiNode {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiNode(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2762,7 +2703,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2805,25 +2745,16 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 
 // @f4 0x141c909f0
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiNode {
-struct VolInt {
-    volatile long v;
-    VolInt() {}
-    explicit VolInt(long x) : v(x) {}
-};
-
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
-
 struct Lock;
-
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode(Lock* self, void* arg);
 }
-
 
 struct Lock {
     VolInt lock;
@@ -2852,7 +2783,6 @@ struct Lock {
     // src: reasoned name
     void WithReadLock(void* arg);
 };
-
 
 void Lock::WithReadLock(void* arg) {
     LockRead();
@@ -2910,16 +2840,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -3075,11 +2995,6 @@ void BSResource_EntryDB_BSModelDB_DBTraits_CancelLoads(Object* apArg1)
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode: clears the object's 0x10000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
-
-struct Bucket {
-    uint32_t count;        // 00
-    uint32_t entries[31];  // 04
-};
 
 struct Object {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_NiNode();

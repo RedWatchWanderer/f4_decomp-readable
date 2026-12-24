@@ -16,6 +16,7 @@
 #include "IKeywordFormBase.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -91,12 +92,6 @@ namespace Scaleform
 
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1, SkipChildren = 2 }; }
 namespace BSCRC32 { void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiInit); }
-
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 // src: PDB 1.10.155 (function templates CRC: the four-byte form and the one that picks it by size)
 namespace BSCRC32
@@ -579,7 +574,6 @@ private:
 public:
     EntryType* pTable;
 };
-
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // (Its use: the empty-stack removal predicate of StackQuantityMap's conditional remove. Its call operator is written in view because the carried helper below inlines it.)

@@ -13,6 +13,15 @@
 #include <string.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/BlockPool.h"
+#include "shared/Container.h"
+#include "shared/Cursor.h"
+#include "shared/IMemoryStoreBase.h"
+#include "shared/NodeQueue.h"
+#include "shared/PointerBlockPool.h"
+#include "shared/PoolBlock.h"
+#include "shared/QueueNode.h"
+#include "shared/TwoPointers.h"
 
 // @f4 0x141b16bb0
 namespace ns_CompactingStore_HandleType_Access {
@@ -59,11 +68,6 @@ namespace CompactingStore
 
 // @f4 0x141b16c20
 namespace ns_CompactingStore_Accessor_ctor {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
 TwoPointers* CompactingStore_Accessor_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -1229,12 +1233,6 @@ struct HeapStats
     uint64_t iTotalFree;
 };
 
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
-
 namespace CompactingStore
 {
     struct BlockHeader;
@@ -1350,12 +1348,6 @@ bool CompactingStore_Store_ContainsBlockImpl(const Pool* pool, const char* addre
 // @f4 0x141b17ed0
 namespace ns_CompactingStore_Store_RequestCompact {
 extern int CompactingStore_uiWantFree;
-
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore {
 
@@ -1863,12 +1855,6 @@ size_t Store::MergeFrom(FreeBlock* apFreeBlock)
 
 // @f4 0x141b18980
 namespace ns_CompactingStore_Store_PushFree {
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
-
 namespace CompactingStore
 {
 struct BlockHeader
@@ -3064,12 +3050,6 @@ template void EmitStore<int>();
 
 // @f4 0x141b19af0
 namespace ns_BSTObjectArena_Add_CompactingStore {
-// A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
-struct PointerBlockPool {
-    char unknown000[0x38];
-    uint32_t count;
-};
-
 void** BSTObjectArena_Reserve_CompactingStore(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
@@ -3084,24 +3064,6 @@ uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const*
 
 // @f4 0x141b19b80
 namespace ns_BSTObjectArena_Begin_CompactingStore {
-struct Cursor {
-    char* position;
-    void* owner;
-
-    Cursor() {}
-    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
-};
-
-struct Container {
-    char pad_00[8];
-    void* field_08;
-    char pad_10[8];
-    char* field_18;
-    char pad_20[8];
-    char* field_28;
-    char* field_30;
-};
-
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3229,23 +3191,6 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 
 // @f4 0x141b19e00
 namespace ns_BSTObjectArena_RemoveHeadPage_CompactingStore {
-struct QueueNode
-{
-	uint8_t unk00[0x100];
-	QueueNode* next;
-};
-
-struct NodeQueue
-{
-	void* unk00;
-	QueueNode* head;
-	QueueNode** tailLink;
-	QueueNode* tail;
-	QueueNode* freeList;
-	QueueNode* unk28;
-	QueueNode* cursor;
-};
-
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -3281,24 +3226,6 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 
 // @f4 0x141b19e80
 namespace ns_BSTObjectArena_Reserve_CompactingStore {
-struct PoolBlock
-{
-    void* items[32];
-    PoolBlock* next;
-};
-
-struct BlockPool
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PoolBlock** tailLink;
-    PoolBlock* current;
-    PoolBlock* freeList;
-    void** cursor;
-    PoolBlock* first;
-    uint32_t count;
-};
-
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_CompactingStore(BlockPool* pool)

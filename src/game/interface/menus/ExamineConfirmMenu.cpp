@@ -9,6 +9,15 @@
 #include "BSFixedString.h"
 #include <memory>
 #include <atomic>
+#include "shared/EntryManager.h"
+#include "shared/HandleEntry.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/OwnerStandIn.h"
+#include "shared/PoolEntry.h"
+#include "shared/PoolOwner.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x140b14ba0
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -986,12 +995,6 @@ int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visit
 
 // @f4 0x140b16420
 namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1006,12 +1009,6 @@ bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* v
 
 // @f4 0x140b164a0
 namespace ns_ExamineConfirmMenu_lambda_c56ecb9e_operator_call {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -1030,11 +1027,6 @@ namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call {
 struct Entry {
     char pad00[0xc];
     volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager {
-    char pad000[0x100];
-    char pending[1];  // 100
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1058,13 +1050,6 @@ bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** ite
 
 // @f4 0x140b16580
 namespace ns_ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1464,21 +1449,6 @@ bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* entries, ui
 
 // @f4 0x140b16ac0
 namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
 struct PoolAllocator;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1747,13 +1717,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
@@ -2018,12 +1981,6 @@ void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* blo
 
 // @f4 0x140b17300
 namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2234,19 +2191,6 @@ void init_g_ExamineConfirmMenuFactory()
 
 // @f4 0x142bcbf10
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
 // The handle table: 0x200000 entries ending at 0x1458cd038.
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

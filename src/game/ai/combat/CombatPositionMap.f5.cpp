@@ -10,6 +10,7 @@
 #include "BSTSingletonSDM.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x1408bfc40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -47,13 +48,6 @@ public:
         this->iBits = arHandle.iBits;
         return *this;
     }
-};
-
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
 template <class T0, class T1>

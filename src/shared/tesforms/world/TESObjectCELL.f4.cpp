@@ -32,6 +32,10 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/FormFactoryBase.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/TESRegionList.h"
 
 // @f4 0x1403ac3c0
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -2021,11 +2025,6 @@ void TESObjectCELL::DetachCombinedObjectArt()
 namespace ns_TESObjectCELL_SetRegionList {
 // addr: 0x1403b4c90
 // src: reasoned from region list ownership and TLS state save/restore
-
-class TESRegionList {
-public:
-    virtual ~TESRegionList();
-};
 
 class ExtraDataList;
 
@@ -7739,10 +7738,6 @@ public:
   }
   operator T *() const { return ptr; }
 };
-class BSTIteratorBase {
-public:
-  ~BSTIteratorBase() {}
-};
 template <class T> struct ArrayIterator : BSTIteratorBase {
   T *current;
   ArrayIterator(T *p) : current(p) {}
@@ -10565,7 +10560,6 @@ public:
     }
     operator T*() const { return ptr; }
 };
-class BSTIteratorBase { public: ~BSTIteratorBase() {} };
 template<class T> struct ArrayIterator : BSTIteratorBase {
     T* current;
     ArrayIterator(T* p) : current(p) {}
@@ -12182,7 +12176,6 @@ class TESObjectLAND : public TESFormBase {
 public:
   LandData data;
 };
-struct NoOpPreviousValueFunctor {};
 struct ScatterTable {
   char pad[0x20];
   void *entries;
@@ -12282,7 +12275,6 @@ struct UpdateData {
 struct PobjFunctor {
   CollectedObjectData **ppData;
 };
-
 
 class lambda_40eac6fc85b88dcc6c01940b4d9ba373 {
 public:
@@ -14769,15 +14761,6 @@ namespace ns_atexit_sCellFactory {
 // destroys the base part.  src: RTTI (the vtable it stores)
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
 
 class TESObjectCELL;  // src: RTTI
 

@@ -20,6 +20,32 @@
 #include "BSScrapArray.h"
 #include <functional>
 #include <memory>
+#include "shared/ArrayCount.h"
+#include "shared/CountedList.h"
+#include "shared/Ctrl.h"
+#include "shared/DatabaseHandles.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/InitObject.h"
+#include "shared/Interface.h"
+#include "shared/ListNode.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/Part.h"
+#include "shared/PointerEntry.h"
+#include "shared/PointerList.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/RecordTable.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/SavedContext.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/SearchValue.h"
+#include "shared/SortedRange.h"
+#include "shared/ValueChainNode.h"
 
 // @f4 0x14010dfe0
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -39,13 +65,6 @@ bool TESDataHandler_lambda_3917b636_operator_call(const uint32_t& key, void* con
 
 // @f4 0x14010e030
 namespace ns_TESDataHandler_lambda_4b841932_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -3044,10 +3063,6 @@ public:
 // Thread's memory-context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct SavedContext {
-    uint32_t value;
-};
-
 class TESDataHandler {
 public:
     uint8_t unk000[0xfb0];
@@ -4448,11 +4463,6 @@ struct BSFixedString
     uint64_t pad;
 };
 
-struct NoOpFunctor
-{
-    uint8_t dummy;
-};
-
 void BSFixedString_ctor_char(BSFixedString* self, const char* str);
 void BSFixedString_dtor(BSFixedString* self);
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
@@ -5534,11 +5544,6 @@ uint32_t TESDataHandler_lambda_48af346b_helper_func_cdecl(uint64_t arg1)
 namespace ns_TESDataHandler_lambda_f1eb1234_operator_call {
 struct ActorProcess;
 
-struct ReferenceHandle
-{
-    uint32_t value;
-};
-
 struct HandleRefObject
 {
     virtual ~HandleRefObject();
@@ -5939,13 +5944,6 @@ bool TESDataHandler_lambda_cdeafdc8_helper_func_cdecl(void** handle)
 
 // @f4 0x14011f1e0
 namespace ns_TESDataHandler_lambda_611978a5_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5966,13 +5964,6 @@ bool TESDataHandler_lambda_611978a5_operator_call(void* context, ManagedObject* 
 
 // @f4 0x14011f230
 namespace ns_TESDataHandler_lambda_611978a5_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -5993,13 +5984,6 @@ bool TESDataHandler_lambda_611978a5_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x14011f290
 namespace ns_TESDataHandler_lambda_bc926776_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6020,13 +6004,6 @@ bool TESDataHandler_lambda_bc926776_operator_call(void* context, ManagedObject* 
 
 // @f4 0x14011f2e0
 namespace ns_TESDataHandler_lambda_bc926776_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -6047,13 +6024,6 @@ bool TESDataHandler_lambda_bc926776_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x14011f360
 namespace ns_TESDataHandler_lambda_a2657beb_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -6074,13 +6044,6 @@ bool TESDataHandler_lambda_a2657beb_operator_call(void* context, ManagedObject* 
 
 // @f4 0x14011f3b0
 namespace ns_TESDataHandler_lambda_a2657beb_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
@@ -6101,18 +6064,6 @@ bool TESDataHandler_lambda_a2657beb_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x14011f4e0
 namespace ns_TESDataHandler_lambda_c108a690_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -6141,12 +6092,6 @@ int TESDataHandler_lambda_5f1dc015_operator_call(void* apArg1)
 
 // @f4 0x14011f610
 namespace ns_TESDataHandler_lambda_207c9681_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -6357,11 +6302,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 
 // @f4 0x14011f940
 namespace ns_ArrayQuickSortRecursive_TESForm_int {
-struct SortedRange {
-    char pad[0x10];
-    unsigned int count;
-};
-
 unsigned int ArrayPartitionRecursive_TESForm_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_TESForm_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -6834,20 +6774,6 @@ namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_158d6047
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f(void* element, void* first, void* second);
 
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_158d6047(PointerList* list, MatchContext* context) {
     int result = 1;
@@ -7152,11 +7078,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x140120750
 namespace ns_BGSInventoryList_ForEach_BarterFindFunctor {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
 
@@ -7415,12 +7336,6 @@ finish:
 
 // @f4 0x140120b00
 namespace ns_BGSMod_Container_ForEachAttachment_lambda_f8d35099 {
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -9144,11 +9059,6 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
-{
-    void* value;
-};
-
 bool IsInArray_TESForm_BSScrapArrayAllocator(SearchArray* array, SearchValue* target)
 {
     uint32_t count = array->count;
@@ -9244,11 +9154,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_uint_TESForm(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -9292,11 +9197,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_TESDataHandler(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -9401,11 +9301,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_BGSRelationship(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -9444,10 +9339,6 @@ namespace ns_BSTGlobalEvent_Notify_AnimationDataCleanupEvent {
 struct Pool;
 struct Item;
 
-struct Part {
-    char unknown000[1];
-};
-
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
@@ -9473,10 +9364,6 @@ void BSTGlobalEvent_Notify_AnimationDataCleanupEvent(Item* item)
 namespace ns_BSTGlobalEvent_Notify_AnimationDataSetupEvent {
 struct Pool;
 struct Item;
-
-struct Part {
-    char unknown000[1];
-};
 
 // An object whose working part sits at +0x10.  src: reasoned name
 struct Owner {
@@ -9570,13 +9457,6 @@ void BSResource_EntryBucketQueue_Process_lambda_356f3084(SlotRing* ring, NodeSin
 
 // @f4 0x1401224b0
 namespace ns_QuickSort_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
 uint32_t ArrayPartitionRecursive_TESForm_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_TESForm_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -10185,14 +10065,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_TESForm_BSTScatterTableKernel(S
 
 // @f4 0x140122f80
 namespace ns_BSTScatterTableBase_SetAtImpl_TESDataHandler_2 {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
 void BSTScatterTableBase_Rehash_Stream(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESDataHandler_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -10563,12 +10435,6 @@ Obj* BSTArray_ctor_BSTSmartPointer_NavMesh(Obj* self)
 
 // @f4 0x1401233b0
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_TESDataHandler {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
 {
@@ -11010,26 +10876,6 @@ Object* BSTScatterTableScrapAllocator_ctor_char(Object* object)
 
 // @f4 0x140123b50
 namespace ns_BSTScrapHashMap_ctor_char {
-// The two handles the object takes from the database.
-struct DatabaseHandles
-{
-    uint64_t handle;  // 0x00
-    uint64_t unk08;   // 0x08
-};
-
-// The object under construction: a vtable word, counters and two handles.
-struct InitObject
-{
-    uint32_t unk00;          // 0x00
-    uint32_t unk04;          // 0x04
-    uint32_t unk08;          // 0x08
-    uint32_t unk0c;          // 0x0c
-    uint32_t unk10;          // 0x10
-    uint32_t unk14;          // 0x14
-    void* vtable;            // 0x18
-    DatabaseHandles handles; // 0x20
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSTScatterTableKernel_deadbeef_BSPointerHandle_char;
@@ -11549,11 +11395,6 @@ void TESObjectWEAPPtrArrayScrap::BSScrapArray_TESObjectWEAP_dtor()
 
 // @f4 0x140124470
 namespace ns_BSSimpleList_TESFile_dtor {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -11630,11 +11471,6 @@ void BGSStoryManagerNodeBasePtrArray::BSTArray_BGSStoryManagerNodeBase_BSTArrayH
 
 // @f4 0x140124590
 namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11661,11 +11497,6 @@ void AllocatorArray::BSTArray_NavMesh_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1401245c0
 namespace ns_BSTArray_TESFile_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11717,11 +11548,6 @@ void TESFilePtrArray::BSTArray_TESFile_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140124630
 namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -11748,11 +11574,6 @@ void AllocatorArray::BSTArray_TESForm_BSScrapArrayAllocator_dtor()
 
 // @f4 0x140124660
 namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;
@@ -12853,11 +12674,6 @@ extern "C" std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign_Struc
 
 // @f4 0x140125840
 namespace ns_BSContainer_ArrayElementDeleter_TESForm_operator_call {
-struct Interface
-{
-    virtual void unknown000(int value) = 0;
-};
-
 int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -13093,10 +12909,6 @@ extern char BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_Archive2_ClearRegistryEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -13126,10 +12938,6 @@ extern char BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -13158,10 +12966,6 @@ extern char BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_Archive2_RegisteredEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -13534,10 +13338,6 @@ extern char BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ArchiveClearRegistrationListener_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -13566,10 +13366,6 @@ extern char BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESDataHandler_ArchiveRegistrationListener_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -13800,10 +13596,6 @@ extern char BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
-
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESDataHandler_PSGRegistrationListener_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 {
@@ -13861,16 +13653,6 @@ struct BSSafeSleep
 		}
 		else
 			Sleep(1);
-	}
-};
-
-struct Ctrl
-{
-	volatile long iValue;
-
-	long CompareExchange(volatile long aiComparand, volatile long aiExchange)
-	{
-		return _InterlockedCompareExchange(&iValue, aiExchange, aiComparand);
 	}
 };
 
@@ -14166,17 +13948,6 @@ uint32_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_AddFirstEmpty(Poi
 
 // @f4 0x140126a20
 namespace ns_BSSimpleList_TESFile_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -14213,17 +13984,6 @@ void BSSimpleList_TESFile_AddHead(ValueChainNode* head, void** source, ValueChai
 
 // @f4 0x140126ac0
 namespace ns_BSSimpleList_TESRegion_AddHead {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "shared/HashSlot.h"
 
 // @f4 0x141a61300
 namespace ns_hkaAnimation_getNumDataChunks {
@@ -456,11 +457,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141a61e10
 namespace ns_hkArrayBase_hkaAnnotationTrack_reserve {
-struct HashSlot
-{
-    uint32_t value;
-};
-
 struct HashTable
 {
     int unk00;

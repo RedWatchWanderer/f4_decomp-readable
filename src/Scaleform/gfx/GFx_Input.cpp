@@ -3,6 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
 // @f4 0x14220ac20
 namespace ns_Scaleform_GFx_InputEventsQueue_ctor {
@@ -589,16 +590,6 @@ uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(Object* obje
 
 // @f4 0x14220b250
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_WeakPtr {
-// Scaleform_ArrayDataBase_GetCapacity_WeakPtr: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    uint64_t unk10;
-};
-
 uint64_t Scaleform_ArrayDataBase_GetCapacity_WeakPtr(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141ee5850
 namespace ns_hkbJigglerGroup_dtor {
@@ -17,18 +18,8 @@ struct Object
     void* m30; // +0x30
 };
 
-
 extern unsigned char hkbJigglerGroup_vftable[];
 void hkbBindable_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* p)
 {

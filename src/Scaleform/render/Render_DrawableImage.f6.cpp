@@ -3,6 +3,8 @@
 #include <new>
 #include <string.h>
 #include <type_traits>
+#include "shared/Rect.h"
+#include "shared/Size.h"
 
 // @f4 0x1422d8400
 namespace ns_Scaleform_Render_DrawableImage_Compare {
@@ -16,11 +18,6 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* que
 
 }
 
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
-
 struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
@@ -28,15 +25,6 @@ struct RefCounted {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual Size GetSize() const = 0;
-};
-
-struct Rect {
-    int32_t v[4];
-    __forceinline Rect() {}
-    __forceinline Rect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Size& sz) { v[0] = 0; v[1] = 0; v[2] = (int32_t)sz.Width; v[3] = (int32_t)sz.Height; }
-    __forceinline void SetRect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Rect& o) { SetRect(o.v[0], o.v[1], o.v[2], o.v[3]); }
 };
 
 struct Point {
@@ -170,11 +158,6 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* que
 
 }
 
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
-
 struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
@@ -182,15 +165,6 @@ struct RefCounted {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual Size GetSize() const = 0;
-};
-
-struct Rect {
-    int32_t v[4];
-    __forceinline Rect() {}
-    __forceinline Rect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Size& sz) { v[0] = 0; v[1] = 0; v[2] = (int32_t)sz.Width; v[3] = (int32_t)sz.Height; }
-    __forceinline void SetRect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Rect& o) { SetRect(o.v[0], o.v[1], o.v[2], o.v[3]); }
 };
 
 struct Point {
@@ -4442,11 +4416,6 @@ extern void* Scaleform_Render_DICommand_HitTest_vftable[];
 void __fastcall Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void* dst, const void* src);
 }
 
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
-
 struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
@@ -4577,11 +4546,6 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* que
 extern void* Scaleform_Render_DICommand_HitTest_vftable[];
 void __fastcall Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void* dst, const void* src);
 }
-
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
 
 struct RefCounted {
     virtual void v0() = 0;
@@ -4732,11 +4696,6 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* que
 
 }
 
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
-
 struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
@@ -4744,15 +4703,6 @@ struct RefCounted {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual Size GetSize() const = 0;
-};
-
-struct Rect {
-    int32_t v[4];
-    __forceinline Rect() {}
-    __forceinline Rect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Size& sz) { v[0] = 0; v[1] = 0; v[2] = (int32_t)sz.Width; v[3] = (int32_t)sz.Height; }
-    __forceinline void SetRect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Rect& o) { SetRect(o.v[0], o.v[1], o.v[2], o.v[3]); }
 };
 
 struct Point {
@@ -5133,11 +5083,6 @@ void __fastcall Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void* que
 
 }
 
-struct Size {
-    uint32_t Width;
-    uint32_t Height;
-};
-
 struct RefCounted {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
@@ -5145,15 +5090,6 @@ struct RefCounted {
     virtual void v3() = 0;
     virtual void v4() = 0;
     virtual Size GetSize() const = 0;
-};
-
-struct Rect {
-    int32_t v[4];
-    __forceinline Rect() {}
-    __forceinline Rect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Size& sz) { v[0] = 0; v[1] = 0; v[2] = (int32_t)sz.Width; v[3] = (int32_t)sz.Height; }
-    __forceinline void SetRect(int32_t a, int32_t b, int32_t c, int32_t d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    __forceinline Rect(const Rect& o) { SetRect(o.v[0], o.v[1], o.v[2], o.v[3]); }
 };
 
 struct Point {

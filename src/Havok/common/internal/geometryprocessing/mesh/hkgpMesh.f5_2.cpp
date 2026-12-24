@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x14194ff60
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -433,13 +434,6 @@ namespace ns_hkgpMesh_generateEmptySpaceSamples {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpMesh
 #define HKMASKALIGN_SPECIAL_MEMBERS
-
-struct hkStridedVertices
-{
-    const float* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 
 class hkgpConvexHull : public hkReferencedObject
 {

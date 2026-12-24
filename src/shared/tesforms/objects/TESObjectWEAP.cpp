@@ -28,6 +28,27 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <type_traits>
+#include "shared/ArrayCount.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSAimModelData.h"
+#include "shared/BGSModPropertyValue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/Form.h"
+#include "shared/FormEntry.h"
+#include "shared/FormTypeCollector.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ManagedObject.h"
+#include "shared/MatchContext.h"
+#include "shared/PointerList.h"
+#include "shared/RecordTable.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/Vector3.h"
+#include "shared/VtableObject.h"
 
 // @f4 0x140347f60
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -3942,10 +3963,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -3955,19 +3972,6 @@ struct BSTScatterTableDefaultHashPolicy
         BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
-};
-
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -4121,11 +4125,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: symbol map (scatter table template parameters)
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -4139,12 +4138,6 @@ struct BSTScatterTableEntry
     Key key;                        // 00
     Value value;                    // 08
     BSTScatterTableEntry* next;     // 10
-};
-
-// src: symbol map
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
@@ -4957,13 +4950,6 @@ WeaponFiredEvent_ctor_Entry::WeaponFiredEvent_ctor_Entry(void* o, const WeaponFi
 
 // @f4 0x14034e040
 namespace ns_WeaponFiredEvent_dtor {
-// BSHandleRefObject: the low 10 bits of refCount are the count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
 // An object whose handle-refcounted base sits at +0x20.
 struct Object {
     char pad00[0x20];
@@ -5329,15 +5315,6 @@ struct Record {
     uint32_t field_04;
     uint32_t field_08;
     volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -6563,24 +6540,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x90];
     BGSZoomData* zoomData;  // +0x90
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "pgZoomDataImageSpace" weapon instance property (the string sits next to it in the property table).
@@ -8243,24 +8202,6 @@ public:
     int hitBehavior;  // +0x118
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "ehhitbehavior" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponHitBehaviorProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -8478,24 +8419,6 @@ public:
     unsigned short ammoCapacity;  // +0x130
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "iammocapacity" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAmmoCapacityProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -8703,24 +8626,6 @@ public:
     signed char weaponType;  // +0x137
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "ewtype" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponTypeProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -8762,24 +8667,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 0 = player only
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bplayeronly" weapon instance property (the string sits next to it in the property table).
@@ -8871,24 +8758,6 @@ public:
     unsigned int flags;  // +0x110, bit 3 = charging reload
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bchargingreload" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponChargingReloadProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -8919,24 +8788,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 9 = charging-attack
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bChargingAttack" weapon instance property (the string sits next to it in the property table).
@@ -8971,24 +8822,6 @@ public:
     unsigned int flags;  // +0x110, bit 4 = minor crime
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bminorcrime" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponMinorCrimeProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9019,24 +8852,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 5 = fixed range
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bfixedrange" weapon instance property (the string sits next to it in the property table).
@@ -9250,24 +9065,6 @@ public:
     unsigned int flags;  // +0x110, bit 11 = hold-input-to-power
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bHoldInputToPower" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponHoldInputToPowerProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9298,24 +9095,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 16 = repeatable-single-fire
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bRepeatableSingleFire" weapon instance property (the string sits next to it in the property table).
@@ -9392,24 +9171,6 @@ public:
     unsigned int flags;  // +0x110, bit 14 = ignore resistance
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bignoreresist" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponIgnoreResistProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9442,24 +9203,6 @@ public:
     unsigned int flags;  // +0x110, bit 15 = automatic
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bautomatic" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAutomaticProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9490,24 +9233,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 17 = can't drop
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bcantdrop" weapon instance property (the string sits next to it in the property table).
@@ -9555,24 +9280,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 20 = non-playable
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bnonplayable" weapon instance property (the string sits next to it in the property table).
@@ -9704,24 +9411,6 @@ public:
     unsigned short attackDamage;  // +0x132
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "iattackdamage" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackDamageProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9768,24 +9457,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x10c];
     int value;  // +0x10c
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "ivalue" weapon instance property (the string sits next to it in the property table).
@@ -9969,24 +9640,6 @@ public:
     TESForm* aimModel;  // +0x88
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "paAimModel" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAimModelProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -9997,50 +9650,15 @@ bool GetWeaponAimModelProperty(const TBO_InstanceData* data, BGSModPropertyValue
 
 // @f4 0x1403506b0
 namespace ns_WeaponProperties_ModAMfAimModelMinConeDegrees {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10066,38 +9684,10 @@ void SetWeaponAimModelMinConeDegreesProperty(TBO_InstanceData* data, const BGSMo
 
 // @f4 0x140350770
 namespace ns_WeaponProperties_GetAMfAimModelMinConeDegrees {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -10138,50 +9728,15 @@ bool GetWeaponAimModelMinConeDegreesProperty(const TBO_InstanceData* data, BGSMo
 
 // @f4 0x1403507d0
 namespace ns_WeaponProperties_ModAMfAimModelMaxConeDegrees {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10207,38 +9762,10 @@ void SetWeaponAimModelMaxConeDegreesProperty(TBO_InstanceData* data, const BGSMo
 
 // @f4 0x140350890
 namespace ns_WeaponProperties_GetAMfAimModelMaxConeDegrees {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -10279,50 +9806,15 @@ bool GetWeaponAimModelMaxConeDegreesProperty(const TBO_InstanceData* data, BGSMo
 
 // @f4 0x1403508f0
 namespace ns_WeaponProperties_ModAMfAimModelConeIncreasePerShot {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10348,38 +9840,10 @@ void SetWeaponAimModelConeIncreasePerShotProperty(TBO_InstanceData* data, const 
 
 // @f4 0x1403509b0
 namespace ns_WeaponProperties_GetAMfAimModelConeIncreasePerShot {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -10420,50 +9884,15 @@ bool GetWeaponAimModelConeIncreasePerShotProperty(const TBO_InstanceData* data, 
 
 // @f4 0x140350a10
 namespace ns_WeaponProperties_ModAMfAimModelConeDecreasePerSec {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10489,38 +9918,10 @@ void SetWeaponAimModelConeDecreasePerSecProperty(TBO_InstanceData* data, const B
 
 // @f4 0x140350ad0
 namespace ns_WeaponProperties_GetAMfAimModelConeDecreasePerSec {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -10561,50 +9962,15 @@ bool GetWeaponAimModelConeDecreasePerSecProperty(const TBO_InstanceData* data, B
 
 // @f4 0x140350b30
 namespace ns_WeaponProperties_ModAMuAimModelConeDecreaseDelayMs {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10630,62 +9996,16 @@ void SetWeaponAimModelConeDecreaseDelayMsProperty(TBO_InstanceData* data, const 
 
 // @f4 0x140350bf0
 namespace ns_WeaponProperties_GetAMuAimModelConeDecreaseDelayMs {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
 public:
     char m_pad[0x88];
     BGSAimModel* aimModel;  // +0x88
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "uAimModelConeDecreaseDelayMs" weapon instance property (the string sits next to it
@@ -10703,50 +10023,15 @@ bool GetWeaponAimModelConeDecreaseDelayMsProperty(const TBO_InstanceData* data, 
 
 // @f4 0x140350c50
 namespace ns_WeaponProperties_ModAMfAimModelConeSneakMultiplier {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10772,38 +10057,10 @@ void SetWeaponAimModelConeSneakMultiplierProperty(TBO_InstanceData* data, const 
 
 // @f4 0x140350d10
 namespace ns_WeaponProperties_GetAMfAimModelConeSneakMultiplier {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -10844,50 +10101,15 @@ bool GetWeaponAimModelConeSneakMultiplierProperty(const TBO_InstanceData* data, 
 
 // @f4 0x140350d70
 namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSpringForce {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -10960,50 +10182,15 @@ bool WeaponProperties_GetAMfAimModelRecoilDiminishSpringForce(ValueOwner* owner,
 
 // @f4 0x140350e90
 namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSightsMult {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11042,13 +10229,6 @@ struct Node
     uint8_t bounds[1];
 };
 
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct Actor
 {
     uint8_t unk00[0x88];
@@ -11077,50 +10257,15 @@ bool Actor::WeaponProperties_GetAMfAimModelRecoilDiminishSightsMult(Vector3* res
 
 // @f4 0x140350fb0
 namespace ns_WeaponProperties_ModAMfAimModelRecoilMaxDegPerShot {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11146,38 +10291,10 @@ void SetWeaponAimModelRecoilMaxDegPerShotProperty(TBO_InstanceData* data, const 
 
 // @f4 0x140351070
 namespace ns_WeaponProperties_GetAMfAimModelRecoilMaxDegPerShot {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -11285,38 +10402,10 @@ void WeaponProperties_ModAMfAimModelRecoilMinDegPerShot(WeaponAimData* weapon, c
 
 // @f4 0x140351190
 namespace ns_WeaponProperties_GetAMfAimModelRecoilMinDegPerShot {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -11357,50 +10446,15 @@ bool GetWeaponAimModelRecoilMinDegPerShotProperty(const TBO_InstanceData* data, 
 
 // @f4 0x1403511f0
 namespace ns_WeaponProperties_ModAMfAimModelRecoilHipMult {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11426,38 +10480,10 @@ void SetWeaponAimModelRecoilHipMultProperty(TBO_InstanceData* data, const BGSMod
 
 // @f4 0x1403512b0
 namespace ns_WeaponProperties_GetAMfAimModelRecoilHipMult {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -11498,50 +10524,15 @@ bool GetWeaponAimModelRecoilHipMultProperty(const TBO_InstanceData* data, BGSMod
 
 // @f4 0x140351310
 namespace ns_WeaponProperties_ModAMuAimModelRecoilShotsForRunaway {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11567,62 +10558,16 @@ void SetWeaponAimModelRecoilShotsForRunawayProperty(TBO_InstanceData* data, cons
 
 // @f4 0x1403513d0
 namespace ns_WeaponProperties_GetAMuAimModelRecoilShotsForRunaway {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
 public:
     char m_pad[0x88];
     BGSAimModel* aimModel;  // +0x88
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "uAimModelRecoilShotsForRunaway" weapon instance property (the string sits next to it
@@ -11640,50 +10585,15 @@ bool GetWeaponAimModelRecoilShotsForRunawayProperty(const TBO_InstanceData* data
 
 // @f4 0x140351430
 namespace ns_WeaponProperties_ModAMfAimModelRecoilArcDeg {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11709,38 +10619,10 @@ void SetWeaponAimModelRecoilArcDegProperty(TBO_InstanceData* data, const BGSModP
 
 // @f4 0x1403514f0
 namespace ns_WeaponProperties_GetAMfAimModelRecoilArcDeg {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -11781,50 +10663,15 @@ bool GetWeaponAimModelRecoilArcDegProperty(const TBO_InstanceData* data, BGSModP
 
 // @f4 0x140351550
 namespace ns_WeaponProperties_ModAMfAimModelRecoilArcRotateDeg {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -11850,38 +10697,10 @@ void SetWeaponAimModelRecoilArcRotateDegProperty(TBO_InstanceData* data, const B
 
 // @f4 0x140351610
 namespace ns_WeaponProperties_GetAMfAimModelRecoilArcRotateDeg {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -11922,50 +10741,15 @@ bool GetWeaponAimModelRecoilArcRotateDegProperty(const TBO_InstanceData* data, B
 
 // @f4 0x140351670
 namespace ns_WeaponProperties_ModAMfAimModelConeIronSightsMultiplier {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
 
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
-
 class TBO_InstanceData;
 
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
-
-class TESObjectWEAP
-{
-public:
-    char m_pad[0x220];
-    BGSAimModel* aimModel;  // +0x220 (weaponData.aimModel, weaponData at +0x198)
-};
 
 class BGSModPropertyMod;
 
@@ -12115,38 +10899,10 @@ extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* self, void* a2
 
 // @f4 0x140351850
 namespace ns_WeaponProperties_GetAMfAimModelBaseStability {
-// Aim model data (the DNAM record of an AMDL form), 0x40 bytes.
-struct BGSAimModelData
-{
-    float minConeDegrees;               // +0x00
-    float maxConeDegrees;               // +0x04
-    float coneIncreasePerShot;          // +0x08
-    float coneDecreasePerSec;           // +0x0c
-    unsigned int coneDecreaseDelayMs;   // +0x10
-    float coneSneakMultiplier;          // +0x14
-    float recoilDiminishSpringForce;    // +0x18
-    float recoilDiminishSightsMult;     // +0x1c
-    float recoilMaxDegPerShot;          // +0x20
-    float recoilMinDegPerShot;          // +0x24
-    float recoilHipMult;                // +0x28
-    unsigned int recoilShotsForRunaway; // +0x2c
-    float recoilArcDeg;                 // +0x30
-    float recoilArcRotateDeg;           // +0x34
-    float coneIronSightsMultiplier;     // +0x38
-    float baseStability;                // +0x3c
-};
-
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
 // Copies one aim model data block into another.
 BGSAimModelData* BGSAimModel_Data_operator_assign(BGSAimModelData* aimData, const BGSAimModelData* other);
-
-class BGSAimModel
-{
-public:
-    char m_formPad[0x20];   // TESForm base
-    BGSAimModelData data;   // +0x20
-};
 
 class TBO_InstanceData
 {
@@ -12199,24 +10955,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x90];
     TESForm* zoomData;  // +0x90
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "pzZoomData" weapon instance property (the string sits next to it in the property table).
@@ -12357,24 +11095,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 21 = has scope
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bHasScope" weapon instance property (the string sits next to it in the property table).
@@ -12935,24 +11655,6 @@ public:
     WeaponFiringData* firingData;  // +0x98
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "uNumProjectiles" weapon instance property (the string sits next to it
 // in the property table): 0 when the instance has no firing data.
 bool GetWeaponNumProjectilesProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
@@ -13010,24 +11712,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x10];
     TESForm* attackSound;  // +0x10
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "psAttackSound" weapon instance property (the string sits next to it in the property table).
@@ -13088,24 +11772,6 @@ public:
     TESForm* attackSound2D;  // +0x18
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "psAttackSound2D" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackSound2DProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13162,24 +11828,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x20];
     TESForm* attackLoop;  // +0x20
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "psAttackLoop" weapon instance property (the string sits next to it in the property table).
@@ -13240,24 +11888,6 @@ public:
     TESForm* attackFailSound;  // +0x28
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "psAttackFailSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackFailSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13314,24 +11944,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x30];
     TESForm* idleSound;  // +0x30
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "psIdleSound" weapon instance property (the string sits next to it in the property table).
@@ -13392,24 +12004,6 @@ public:
     TESForm* equipSound;  // +0x38
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "psEquipSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13466,24 +12060,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x40];
     TESForm* unEquipSound;  // +0x40
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "psUnEquipSound" weapon instance property (the string sits next to it in the property table).
@@ -13544,24 +12120,6 @@ public:
     TESForm* fastEquipSound;  // +0x48
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "psFastEquipSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponFastEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13618,24 +12176,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x58];
     TESForm* impactDataSet;  // +0x58
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "piImpactDataSet" weapon instance property (the string sits next to it in the property table).
@@ -13696,24 +12236,6 @@ public:
     TESForm* ammo;  // +0x68
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "poAmmo" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAmmoProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13770,24 +12292,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x60];
     TESForm* nPCAmmoList;  // +0x60
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "pnNPCammoList" weapon instance property (the string sits next to it in the property table).
@@ -13848,24 +12352,6 @@ public:
     TESForm* equipSlot;  // +0x70
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "ptEquipSlot" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponEquipSlotProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13924,24 +12410,6 @@ public:
     TESForm* critEffect;  // +0x78
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "plCritEffect" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponCritEffectProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -13990,24 +12458,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x114];
     int soundLevel;  // +0x114
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "elSoundLevel" weapon instance property (the string sits next to it in the property table).
@@ -14210,24 +12660,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x136];
     unsigned char accuracyBonus;  // +0x136
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "cAccuracyBonus" weapon instance property (the string sits next to it in the property table).
@@ -14764,24 +13196,6 @@ public:
     unsigned int flags;  // +0x110, bit 22 = bolt-action
 };
 
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
-};
-
 // src: reasoned name. Getter of the "bBoltAction" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponBoltActionProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
@@ -14828,24 +13242,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x110];
     unsigned int flags;  // +0x110, bit 24 = disable-shells
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "bDisableShells" weapon instance property (the string sits next to it in the property table).
@@ -14896,24 +13292,6 @@ class TBO_InstanceData
 public:
     char m_pad[0x108];
     int staggerValue;  // +0x108
-};
-
-// A typed property value: type 1 holds an integer.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        int i;
-        float f;
-        void* p;
-    };
 };
 
 // src: reasoned name. Getter of the "esStaggerValue" weapon instance property (the string sits next to it in the property table).
@@ -16135,15 +14513,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
@@ -16162,13 +14531,6 @@ bool TESObjectWEAP_lambda_810f933c_operator_call(void* unused, Record** recordSl
 
 // @f4 0x140354050
 namespace ns_TESObjectWEAP_lambda_810f933c_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -16199,15 +14561,6 @@ struct Record {
     volatile uint32_t flags;
 };
 
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -16226,13 +14579,6 @@ bool TESObjectWEAP_lambda_7673480f_operator_call(void* unused, Record** recordSl
 
 // @f4 0x140354100
 namespace ns_TESObjectWEAP_lambda_7673480f_helper_func_cdecl {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -16253,18 +14599,6 @@ bool TESObjectWEAP_lambda_7673480f_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x140354180
 namespace ns_TESObjectWEAP_lambda_ad2dd58e_operator_call {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry {
-    TESForm* form;
-};
-
-struct FormTypeCollector {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -16422,12 +14756,6 @@ extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lam
 
 // @f4 0x140354530
 namespace ns_TESObjectWEAP_lambda_249f2ae0_operator_call {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
 struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
@@ -17047,20 +15375,6 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_6f217846(ModItemArray* array,
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d90d7c4f {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
 
 // Returns the failing test result, or 1 when every entry passed.
 int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d90d7c4f(PointerList* list, MatchContext* context) {
@@ -17882,12 +16196,6 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec(void* owner, void* value)
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8 {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint32_t formId;
     uint32_t unk04;
@@ -18191,12 +16499,6 @@ bool BSConnectPoint::ForEachParent<ParentVisitor>(NiAVObject* apObject, const Pa
 
 // @f4 0x140356420
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_62943b9f {
-struct RecordTable {
-    uint8_t* payload;
-    uint32_t length;
-    uint32_t unk0c;
-};
-
 struct TableEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -18827,11 +17129,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
@@ -19762,10 +18059,6 @@ ConcreteFormFactory<TESObjectWEAP, 43>::ConcreteFormFactory(const char* name)
 namespace ns_TESObjectWEAP_Data_ctor {
 extern char TESObjectWEAP_Data_vftable;
 
-struct VtableObject {
-    void* vtable;
-};
-
 void TESObjectWEAP_InstanceData_ctor(VtableObject* object);
 
 // Initializes the base part, then stores this type's vtable.
@@ -19906,11 +18199,6 @@ extern "C" void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_dtor(Array* 
 
 // @f4 0x140358460
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_dtor {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
 struct AllocatorArray {
     void* allocator;
     void* data;

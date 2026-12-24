@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/Point3.h"
 
 // @f4 0x140027200
 namespace ns_hknpClosestHitCollector_getHits {
@@ -1560,13 +1561,6 @@ void init_bhkConvert_vBS2HkScaleSC_BGSProcedureRange()
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureRange {
 // init_bhkConvert_vHk2BSScaleSC_BGSProcedureRange: static initialiser: sets all three components of the global point
 // vHk2BSScaleSC_BGSProcedureRange to the global value fHk2BSScaleSC_BGSProcedureRange.
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 extern float fHk2BSScaleSC_BGSProcedureRange;
 extern Point3 vHk2BSScaleSC_BGSProcedureRange;

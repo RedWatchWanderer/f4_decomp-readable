@@ -28,6 +28,14 @@
 #include "BSScrapArray.h"
 #include <stddef.h>
 #include <stdlib.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/FixedString.h"
+#include "shared/Member10_Object.h"
+#include "shared/Member20_Object.h"
+#include "shared/Member28_Object.h"
 
 // @f4 0x141daae30
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -103,11 +111,6 @@ BSClothExtraData* CreateClothFor3d(NiAVObject& arCloth3d, const char* apModelPat
 // @f4 0x141daaf00
 namespace ns_BSClothUtils_CacheCurrentAVObjectName {
 struct Object;
-
-struct Member10_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -1690,11 +1693,6 @@ uint64_t FindTriShapeOwnerByName(void* target, void* key)
 
 // @f4 0x141daf520
 namespace ns_BSClothUtils_lambda_ab125ee5_operator_call {
-// Pooled string handle (one pointer).
-struct FixedString {
-    const char* data;
-};
-
 int BSFixedString_QLength(const FixedString* string);                     // nonzero when the string is set
 void BSFixedString_ctor_2(FixedString* string, const FixedString* source); // copy-construct
 void BSFixedString_operator_assign(FixedString* string, const FixedString* source); // assign
@@ -2600,10 +2598,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2615,28 +2609,11 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
-
-// A set stores only the key.
-struct BSTSetKeyValuePolicy
-{
-};
 template <class Key, class Value>
 struct BSTScatterTableEntry<Key, Value, BSTSetKeyValuePolicy>
 {
     Key kKey;
     BSTScatterTableEntry* pNext;
-};
-
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2810,7 +2787,6 @@ public:
         this->ForEachImpl(kShim);
     }
 };
-
 
 // src: Havok SDK (hkaSkeleton: the name follows hkReferencedObject)
 class hkaSkeleton : public hkReferencedObject
@@ -3443,11 +3419,6 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(Object* apArg1, Object2* apArg2, Object
 // @f4 0x141db1820
 namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_ctor {
 struct Object;
-
-struct Member20_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {
@@ -4554,11 +4525,6 @@ namespace ns_BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor {
 struct Object;
 struct Result1;
 class Type2_58;
-
-struct Member28_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

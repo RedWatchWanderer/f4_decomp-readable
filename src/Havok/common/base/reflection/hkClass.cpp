@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstddef>
 #include <emmintrin.h>
+#include "shared/hkObj.h"
 
 // @f4 0x1414ff350
 namespace ns_hkClass_ctor {
@@ -1326,12 +1327,6 @@ struct Allocator {
 struct TlsBlock {
     uint8_t unk00[0x58];
     Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
 };
 
 hkObj* target(hkObj* self, uint32_t flags) {

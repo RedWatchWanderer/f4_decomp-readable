@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/Member18_Object.h"
 
 // @f4 0x14014c810
 namespace ns_TESAIForm_lambda_b4f61d57_ctor {
@@ -114,11 +115,6 @@ TESAIForm::TESAIForm()
 // @f4 0x14014c920
 namespace ns_TESAIForm_dtor {
 struct Object;
-
-struct Member18_Object
-{
-	char data[0x8];
-};
 
 struct Object
 {

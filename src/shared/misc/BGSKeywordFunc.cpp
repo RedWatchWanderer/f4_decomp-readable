@@ -13,6 +13,10 @@
 #include <string.h>
 #include <intrin.h>
 #include <atomic>
+#include "shared/HashEntry.h"
+#include "shared/HashMap.h"
+#include "shared/HashTable.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x1401b14f0
 namespace ns_BGSKeywordFunc_RemapNode {
@@ -1386,12 +1390,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc(void*, void* block)
 
 // @f4 0x1401b2660
 namespace ns_BSTScatterTableKernel_GetAt_BGSKeywordFunc_2 {
-struct TableEntry {
-    uint64_t key;
-    uint64_t value;
-    TableEntry* next;
-};
-
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -1423,13 +1421,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSKeywordFunc_2(TableEntry* 
 // @f4 0x1401b26c0
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSKeywordFunc {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -1784,22 +1775,6 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(C
 
 // @f4 0x1401b2a70
 namespace ns_BSTScatterTableKernel_SetAt_BGSKeywordFunc_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSKeywordFunc(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1838,15 +1813,6 @@ bool BSTScatterTableKernel_SetAt_BGSKeywordFunc_2(HashTable* table, HashEntry* e
 
 // @f4 0x1401b2bc0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2 {
-struct HashMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSKeywordFunc(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSKeywordFunc(HashMap* map);

@@ -12,6 +12,7 @@
 #include <new>
 #include <utility>
 #include <stdint.h>
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1416e8920
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -304,7 +305,6 @@ struct AnimationFileVisitor {
     AnimationFileLookupSingleton* lookup;
     unsigned int operator()(const BSResource::FileID& arFileID, const StreamPtr& arspStream) const;
 };
-struct NoOpPreviousValueFunctor {};
 
 extern bool ReadAnimiationFileData(BSResourceNiBinaryStream& arGeneratorDataFile, unsigned int& arVersion,
                           FileList& arFilesInProjectA, bool& arbForSubgraph, char* aReadFilename);

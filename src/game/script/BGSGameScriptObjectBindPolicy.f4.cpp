@@ -10,6 +10,9 @@
 #include <memory>
 #include <new>
 #include "NiRefObject.h"
+#include "shared/BSStorage.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14131bee0
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
@@ -668,10 +671,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
-
-// src: PC_PDB_2019 (class name)
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     unsigned int operator()(const K& aKey) const
@@ -688,11 +687,6 @@ struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry* pNext;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1448,16 +1442,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int Read(unsigned __int64 auiNumBytes, unsigned char* apBuffer) const;   // +0x20
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -1769,16 +1753,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int Read(unsigned __int64 auiNumBytes, unsigned char* apBuffer) const;   // +0x20
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -1956,16 +1930,6 @@ public:
     BSFixedString();
     ~BSFixedString();
     BSStringPool::Entry* pData;
-};
-
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int Read(unsigned __int64 auiNumBytes, unsigned char* apBuffer) const;   // +0x20
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2459,16 +2423,6 @@ public:
     BSFixedString();
     ~BSFixedString();
     BSStringPool::Entry* pData;
-};
-
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int Read(unsigned __int64 auiNumBytes, unsigned char* apBuffer) const;   // +0x20
 };
 
 struct BSTSmartPointerIntrusiveRefCount;

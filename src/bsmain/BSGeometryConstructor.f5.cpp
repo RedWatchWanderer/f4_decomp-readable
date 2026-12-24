@@ -1,6 +1,7 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141ce21a0
 namespace ns_BSGeometryConstructor_AddCone {
@@ -27,14 +28,6 @@ public:
 class NiMatrix3 {
 public:
     float entry[3][3];
-};
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class BSUtilities {
@@ -103,14 +96,6 @@ public:
     float entry[3][3];
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
 class BSUtilities {
 public:
     static void GetRotationZToVectorTranspose(const NiPoint3A& arVector, NiMatrix3& arMatrix);
@@ -175,14 +160,6 @@ public:
 class NiMatrix3 {
 public:
     float entry[3][3];
-};
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
 };
 
 class BSUtilities {

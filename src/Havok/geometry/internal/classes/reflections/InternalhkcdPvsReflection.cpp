@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/ValueBuffer.h"
 
 // @f4 0x141def090
 namespace ns_cleanupLoadedObjecthkcdStaticPvsBlockHeader {
@@ -182,12 +183,6 @@ public:
     virtual void Entry10();
     virtual void Entry18();
     virtual void Deallocate(void* block, uint32_t bytes);
-};
-
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
 };
 
 void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)

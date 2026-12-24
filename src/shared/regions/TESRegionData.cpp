@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "shared/PolymorphicObject.h"
 
 // @f4 0x14028c480
 namespace ns_TESRegionData_ctor {
@@ -103,10 +104,6 @@ extern char TESRegionData_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)

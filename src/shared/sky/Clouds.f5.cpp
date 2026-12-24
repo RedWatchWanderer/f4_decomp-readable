@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/NiColor.h"
 
 // @f4 0x140645e20
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -19,14 +20,6 @@ class NiTexture;
 class BSGeometry;
 class TESWeather;
 class Sky;
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiColorA
 {

@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/TESCamera.h"
 
 // @f4 0x1412523e0
 namespace ns_ThirdPersonState_HandleEvent {
@@ -257,11 +258,6 @@ class BSCameraFOVControl;
 
 class NiQuaternion { public: float w, x, y, z; };
 class NiPoint2 { public: float x, y; };
-
-class TESCamera {
-public:
-    virtual ~TESCamera();
-};
 
 class PlayerCamera : public TESCamera {
 public:

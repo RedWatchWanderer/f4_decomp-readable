@@ -25,6 +25,8 @@
 #include "havok_base.h"
 #include "BSPathingLocation.h"
 #include "NiTransform.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/TESModel.h"
 
 // @f4 0x140fdffa0
 namespace ns_VATS_PredictCommandDamage {
@@ -676,16 +678,8 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
 
 // @f4 0x140fe0e30
 namespace ns_VATS_GetQueuedTargetCountUnique {
-
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -3302,13 +3296,6 @@ public:
     virtual ~TESFullName();
 
     void* fullName;             // 08  BSFixedString
-};
-
-// src: PC_PDB_2019 (TESModel)
-class TESModel
-{
-public:
-    virtual ~TESModel();
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP: TESBoundObject at 0, TESFullName at 68, BGSModelMaterialSwap at 78)

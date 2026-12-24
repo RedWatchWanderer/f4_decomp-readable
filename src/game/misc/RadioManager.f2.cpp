@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include <new>
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
 
 // @f4 0x140cc0ed0
 namespace ns_RadioManager_LoadGame {
@@ -307,20 +309,6 @@ public:
     struct ExtraResolutionData;
 
     virtual ~BSISoundDescriptor();
-};
-
-// src: PDB 1.10.155 (class BSISoundCategory: the category interface)
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-};
-
-// src: PDB 1.10.155 (class BSISoundOutputModel: the output model interface)
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();
 };
 
 // src: PDB 1.10.155 (class BGSSoundDescriptorForm: the TESForm and descriptor bases, the member; the size, 0x30)

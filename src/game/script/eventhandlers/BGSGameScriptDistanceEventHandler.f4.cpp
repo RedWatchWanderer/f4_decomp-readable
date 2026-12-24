@@ -10,6 +10,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTIteratorBase.h"
 
 // @f4 0x14147a4c0
 namespace ns_GameScript_DistanceEventHandler_Update {
@@ -492,13 +494,6 @@ enum ForEachResult
 };
 }
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
@@ -635,11 +630,6 @@ namespace GameScript
 
 // @f4 0x14147ae90
 namespace ns_GameScript_DistanceEventHandler_HandleChanged {
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -692,7 +682,6 @@ namespace GameScript {
 class DistanceEventHandler {
 public:
     void HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle);
-
 
     uint8_t unk00[0x18];
     BSSpinLock lock;                                    // +0x18
